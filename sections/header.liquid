@@ -867,6 +867,15 @@
     }
   }
 
+  /* On mobile/tablet the CTA moves into the menu drawer instead (see
+     snippets/header-drawer.liquid); only show the row's own copy at
+     true desktop widths. */
+  @media screen and (max-width: 989px) {
+    .header__column .header-cta-button {
+      display: none;
+    }
+  }
+
   .header__columns {
     /* Three column layout */
     --header-left: 1fr;

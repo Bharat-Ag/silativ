@@ -1194,7 +1194,11 @@ summary:hover {
   width: var(--size-style-width-mobile, var(--size-style-width));
   height: var(--size-style-height-mobile, var(--size-style-height));
 
-  @media screen and (min-width: 750px) {
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    width: var(--size-style-width-tablet, var(--size-style-width));
+  }
+
+  @media screen and (min-width: 990px) {
     width: var(--size-style-width);
     height: var(--size-style-height);
   }

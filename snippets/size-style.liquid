@@ -34,6 +34,18 @@
   --size-style-height: {{ settings.height }};
 {%- endif -%}
 
+{% if settings.width_tablet == 'custom' %}
+  --size-style-width-tablet:
+  {{- settings.custom_width_tablet }}%;
+{%- elsif settings.width_tablet == 'custom_px' -%}
+  --size-style-width-tablet:
+  {{- settings.custom_width_tablet_px }}px;
+{%- elsif settings.width_tablet == 'fill' -%}
+  --size-style-width-tablet: 100%;
+{%- elsif settings.width_tablet == 'fit-content' -%}
+  --size-style-width-tablet: {{ settings.width_tablet }};
+{%- endif -%}
+
 {% if settings.width_mobile == 'custom' %}
   --size-style-width-mobile:
   {{- settings.custom_width_mobile }}%; --size-style-width-mobile-min:

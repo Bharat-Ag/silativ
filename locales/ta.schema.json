@@ -727,6 +727,7 @@
     "below_media": "மீடியாவுக்குக் கீழே"
   },
   "settings": {
+    "width_tablet": "Tablet width",
     "use_global_formula_card_style": "Use global formula card style",
     "video_controls": "Show controls",
     "video_muted": "Muted",

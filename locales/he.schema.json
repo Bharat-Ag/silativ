@@ -727,6 +727,7 @@
     "direction_top_start": "למעלה, התחלה"
   },
   "settings": {
+    "width_tablet": "Tablet width",
     "use_global_formula_card_style": "Use global formula card style",
     "video_controls": "Show controls",
     "video_muted": "Muted",

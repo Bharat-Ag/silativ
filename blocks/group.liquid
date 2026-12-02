@@ -216,6 +216,51 @@
     },
     {
       "type": "select",
+      "id": "width_tablet",
+      "label": "t:settings.width_tablet",
+      "options": [
+        {
+          "value": "fit-content",
+          "label": "t:options.fit_content"
+        },
+        {
+          "value": "fill",
+          "label": "t:options.fill"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.custom"
+        },
+        {
+          "value": "custom_px",
+          "label": "t:options.custom_px"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "custom_width_tablet",
+      "label": "t:settings.custom_width",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ block.settings.width_tablet == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_width_tablet_px",
+      "label": "t:settings.custom_width_px",
+      "min": 0,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "default": 300,
+      "visible_if": "{{ block.settings.width_tablet == 'custom_px' }}"
+    },
+    {
+      "type": "select",
       "id": "width_mobile",
       "label": "t:settings.width_mobile",
       "options": [

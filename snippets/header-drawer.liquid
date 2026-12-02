@@ -722,6 +722,15 @@
         {%- endif -%}
       </div>
 
+      {% if data_header_drawer_type == 'mobile-drawer' and section.settings.show_cta_button %}
+        <div
+          class="menu-drawer__cta menu-drawer__animated-element"
+          style="--menu-drawer-animation-index: {{ linklist.links.size | plus: 1 }};"
+        >
+          {% render 'header-cta-button', settings: section.settings %}
+        </div>
+      {% endif %}
+
       {% liquid
         if block_settings.menu_style == 'featured_collections'
           assign top_level_featured_collections = linklist.links | where: 'type', 'collection_link'
@@ -1349,6 +1358,15 @@
     padding: 0;
     margin-block: auto var(--padding-sm);
     margin-inline-start: var(--padding-xl);
+  }
+
+  .menu-drawer__cta {
+    padding-inline: var(--padding-xl);
+    padding-block-end: var(--padding-sm);
+  }
+
+  .menu-drawer__cta .header-cta-button {
+    width: 100%;
   }
 
   .menu-drawer__account {
