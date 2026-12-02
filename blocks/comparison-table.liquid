@@ -1,0 +1,843 @@
+{%- doc -%}
+  A heading above a white comparison table: a sticky row-label column next
+  to a horizontally scrolling row of "comparison-card" theme blocks (one per
+  competitor/product). One card can be marked "Highlighted by default" so it
+  shows the featured dark-gradient treatment at rest; hovering (or focusing)
+  any other card temporarily features that one instead - handled purely in
+  CSS. Row labels, table/card colors, and the hover-card treatment are set
+  once here and shared by every card, so a row of cards doesn't repeat the
+  same settings.
+{%- enddoc -%}
+
+{% liquid
+  assign block_settings = block.settings
+%}
+
+{% assign row_labels = block_settings.row_label_1
+  | append: '||' | append: block_settings.row_label_2
+  | append: '||' | append: block_settings.row_label_3
+  | append: '||' | append: block_settings.row_label_4
+  | append: '||' | append: block_settings.row_label_5
+  | append: '||' | append: block_settings.row_label_6
+  | append: '||' | append: block_settings.row_label_7
+  | split: '||'
+%}
+
+{% capture cards_content %}
+  {% content_for 'blocks' %}
+{% endcapture %}
+
+<div
+  class="comparison-table"
+  style="
+    --cmp-row-h: {{ block_settings.row_height_px | default: 51 }}px;
+    --cmp-image-height: {{ block_settings.card_image_height_px | default: 245 }}px;
+    --cmp-image-radius: {{ block_settings.card_image_radius_px | default: 20 }}px;
+    --cmp-name-margin-top: {{ block_settings.card_name_margin_top_px | default: 24 }}px;
+    --cmp-labels-width: {{ block_settings.labels_column_width_px | default: 295 }}px;
+    --cmp-label-padding-start: {{ block_settings.row_label_padding_start_px | default: 50 }}px;
+    --cmp-cards-desktop: {{ block_settings.cards_visible_desktop | default: 5 }};
+    --cmp-cards-tablet: {{ block_settings.cards_visible_tablet | default: 3 }};
+    --cmp-cards-mobile: {{ block_settings.cards_visible_mobile | default: 1.5 }};
+    --cmp-divider-color: {{ block_settings.divider_color | default: '#e3e6eb' }};
+    --cmp-divider-bottom-inset: {{ block_settings.divider_bottom_inset_px | default: 32 }}px;
+    --cmp-value-padding-start: {{ block_settings.value_padding_start_px | default: 56 }}px;
+    --cmp-value-padding-end: {{ block_settings.value_padding_end_px | default: 20 }}px;
+    --cmp-card-padding-top: {{ block_settings.card_padding_top_px | default: 0 }}px;
+    --cmp-card-padding-bottom: {{ block_settings.card_padding_bottom_px | default: 0 }}px;
+    --cmp-content-padding-top: {{ block_settings.content_padding_top_px | default: 0 }}px;
+    --cmp-content-padding-bottom: {{ block_settings.content_padding_bottom_px | default: 0 }}px;
+    --cmp-content-padding-left: {{ block_settings.content_padding_left_px | default: 0 }}px;
+    --cmp-content-padding-right: {{ block_settings.content_padding_right_px | default: 0 }}px;
+    --cmp-card-bg: {{ block_settings.card_background_color | default: '#ffffff' }};
+    --cmp-table-radius: {{ block_settings.table_border_radius | default: 28 }}px;
+    --cmp-hover-from: {{ block_settings.hover_gradient_start_color | default: '#1b4467' }};
+    --cmp-hover-to: {{ block_settings.hover_gradient_end_color | default: '#2b6a9a' }};
+    --cmp-hover-text: {{ block_settings.hover_text_color | default: '#ffffff' }};
+    --cmp-hover-image-box: {{ block_settings.hover_image_box_color | default: '#c9d6e4' }};
+    --cmp-hover-radius: {{ block_settings.hover_border_radius | default: 30 }}px;
+    --cmp-hover-pop: {{ block_settings.hover_pop_px | default: 24 }}px;
+    --cmp-hover-scale: {{ block_settings.hover_scale_percent | default: 105 | divided_by: 100.0 }};
+    --cmp-button-bg: {{ block_settings.button_background_color | default: '#ffffff' }};
+    --cmp-button-text: {{ block_settings.button_text_color | default: '#16405f' }};
+    --cmp-button-bottom-inset: {{ block_settings.button_bottom_inset_px | default: 38 }}px;
+    --cmp-button-area: {{ block_settings.button_area_height_px | default: 110 }}px;
+    --cmp-button-margin-top: {{ block_settings.button_margin_top_px | default: 0 }}px;
+    --cmp-button-font-size: {{ block_settings.button_font_size | default: 21 }}px;
+    --cmp-button-width: {% if block_settings.button_width_mode == 'full' %}100%{% else %}{{ block_settings.button_width_px | default: 203 }}px{% endif %};
+    --cmp-button-height: {{ block_settings.button_height_px | default: 52 }}px;
+  "
+  {{ block.shopify_attributes }}
+>
+  {% if block_settings.heading != blank %}
+    <h2
+      class="comparison-table__heading"
+      style="
+        {% if block_settings.heading_font_size != blank %}font-size: {{ block_settings.heading_font_size }}px;{% endif %}
+        {% if block_settings.heading_color != blank %}color: {{ block_settings.heading_color }};{% endif %}
+        {% if block_settings.heading_max_width_px != blank and block_settings.heading_max_width_px > 0 %}max-width: {{ block_settings.heading_max_width_px }}px;{% endif %}
+        margin-block-end: {{ block_settings.heading_margin_bottom_px | default: 90 }}px;
+        padding-block-start: {{ block_settings['heading_padding-block-start'] }}px;
+        padding-block-end: {{ block_settings['heading_padding-block-end'] }}px;
+        padding-inline-start: {{ block_settings['heading_padding-inline-start'] }}px;
+        padding-inline-end: {{ block_settings['heading_padding-inline-end'] }}px;
+      "
+    >
+      {{- block_settings.heading -}}
+    </h2>
+  {% endif %}
+
+  <comparison-table class="comparison-table__component">
+    <div
+      class="comparison-table__card"
+      style="
+        padding-block-start: {{ block_settings['table_padding-block-start'] }}px;
+        padding-block-end: {{ block_settings['table_padding-block-end'] }}px;
+        padding-inline-start: {{ block_settings['table_padding-inline-start'] }}px;
+        padding-inline-end: {{ block_settings['table_padding-inline-end'] }}px;
+      "
+    >
+      <div class="comparison-table__body">
+        <div class="comparison-table__labels">
+          <span class="comparison-table__labels-rule" aria-hidden="true"></span>
+          {% for label in row_labels %}
+            <div
+              class="comparison-table__label-row"
+              style="
+                {% if block_settings.row_label_font_size != blank %}font-size: {{ block_settings.row_label_font_size }}px;{% endif %}
+                {% if block_settings.row_label_color != blank %}color: {{ block_settings.row_label_color }};{% endif %}
+              "
+            >
+              {{- label -}}
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="comparison-table__track-wrap">
+          <div
+            class="comparison-table__track"
+            ref="track"
+            role="list"
+            aria-label="{{ 'accessibility.slideshow' | t }}"
+          >
+            {{ cards_content }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% if block_settings.show_arrows %}
+      <div class="comparison-table__arrows">
+        <button
+          type="button"
+          class="comparison-table__arrow flip-x"
+          on:click="/prev"
+          aria-label="{{ 'accessibility.slideshow_previous' | t }}"
+        >
+          {{ 'icon-arrow.svg' | inline_asset_content }}
+        </button>
+        <button
+          type="button"
+          class="comparison-table__arrow"
+          on:click="/next"
+          aria-label="{{ 'accessibility.slideshow_next' | t }}"
+        >
+          {{ 'icon-arrow.svg' | inline_asset_content }}
+        </button>
+      </div>
+    {% endif %}
+  </comparison-table>
+</div>
+
+{% stylesheet %}
+  .comparison-table {
+    width: 100%;
+  }
+
+  .comparison-table__component {
+    display: block;
+    width: 100%;
+  }
+
+  .comparison-table__heading {
+    margin-block-start: 0;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .comparison-table__card {
+    background-color: var(--cmp-card-bg, #fff);
+    border-radius: var(--cmp-table-radius, 28px);
+  }
+
+  .comparison-table__body {
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+  }
+
+  .comparison-table__labels {
+    position: relative;
+    flex: 0 0 var(--cmp-labels-width, 295px);
+    width: var(--cmp-labels-width, 295px);
+    padding-block: var(--cmp-hover-pop, 24px);
+    padding-inline-start: var(--cmp-label-padding-start, 50px);
+    box-sizing: border-box;
+  }
+
+  .comparison-table__labels-rule {
+    display: block;
+    position: absolute;
+    inset-inline-start: var(--cmp-label-padding-start, 50px);
+    top: calc(var(--cmp-hover-pop, 36px) + var(--cmp-image-height, 245px) - 6px);
+    width: 147px;
+    height: 1px;
+    background-color: var(--cmp-divider-color, #e3e6eb);
+  }
+
+  .comparison-table__label-row {
+    display: flex;
+    align-items: center;
+    height: var(--cmp-row-h, 51px);
+    color: var(--color-foreground);
+  }
+
+  .comparison-table__label-row:nth-child(2) {
+    margin-block-start: calc(var(--cmp-image-height, 245px) + 80px);
+  }
+
+  .comparison-table__track-wrap {
+    display: block;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .comparison-table__track {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding-block: var(--cmp-hover-pop, 24px);
+    padding-inline: var(--cmp-hover-pop, 24px);
+    scrollbar-width: none;
+    --cmp-card-width: calc(100% / var(--cmp-cards-mobile, 1.5));
+  }
+
+  @media screen and (min-width: 768px) {
+    .comparison-table__track {
+      --cmp-card-width: calc(100% / var(--cmp-cards-tablet, 3));
+    }
+  }
+
+  @media screen and (min-width: 1280px) {
+    .comparison-table__track {
+      --cmp-card-width: calc(100% / var(--cmp-cards-desktop, 5));
+    }
+  }
+
+  .comparison-table__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .comparison-table__arrows {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--gap-2xs, 8px);
+    padding-block-start: var(--margin-md, 24px);
+    padding-inline: var(--padding-md, 24px);
+  }
+
+  .comparison-table__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid #d8dce1;
+    background: transparent;
+    color: #55606b;
+    cursor: pointer;
+    transition: background-color var(--animation-speed) var(--animation-easing),
+      border-color var(--animation-speed) var(--animation-easing),
+      color var(--animation-speed) var(--animation-easing);
+  }
+
+  .comparison-table__arrow:hover {
+    background-color: #14344b;
+    border-color: #14344b;
+    color: #ffffff;
+  }
+
+  .comparison-table__arrow svg {
+    width: 72%;
+    height: 42%;
+  }
+
+  @media screen and (max-width: 989px) {
+    .comparison-table__labels {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.comparison_table",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_comparison-card"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:settings.content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "Por qué los hombres se pasan a Vitalis."
+    },
+    {
+      "type": "number",
+      "id": "heading_font_size",
+      "label": "t:settings.size",
+      "default": 64
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "heading_color",
+      "label": "t:settings.text_color",
+      "default": "#16405f"
+    },
+    {
+      "type": "number",
+      "id": "heading_max_width_px",
+      "label": "t:settings.custom_max_width_px",
+      "default": 1090
+    },
+    {
+      "type": "number",
+      "id": "heading_margin_bottom_px",
+      "label": "t:settings.bottom",
+      "default": 90
+    },
+    {
+      "type": "range",
+      "id": "heading_padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "heading_padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "heading_padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "heading_padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:settings.row"
+    },
+    {
+      "type": "text",
+      "id": "row_label_1",
+      "label": "t:settings.label",
+      "default": "Resultados visibles"
+    },
+    {
+      "type": "text",
+      "id": "row_label_2",
+      "label": "t:settings.label",
+      "default": "Testado en laboratorio"
+    },
+    {
+      "type": "text",
+      "id": "row_label_3",
+      "label": "t:settings.label",
+      "default": "Garantía"
+    },
+    {
+      "type": "text",
+      "id": "row_label_4",
+      "label": "t:settings.label",
+      "default": "Sin fármacos ni hormonas"
+    },
+    {
+      "type": "text",
+      "id": "row_label_5",
+      "label": "t:settings.label",
+      "default": "Llega a la raíz"
+    },
+    {
+      "type": "text",
+      "id": "row_label_6",
+      "label": "t:settings.label",
+      "default": "Rutina"
+    },
+    {
+      "type": "text",
+      "id": "row_label_7",
+      "label": "t:settings.label",
+      "default": "Precio"
+    },
+    {
+      "type": "number",
+      "id": "row_height_px",
+      "label": "t:settings.height",
+      "default": 51
+    },
+    {
+      "type": "number",
+      "id": "row_label_font_size",
+      "label": "t:settings.size",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "row_label_color",
+      "label": "t:settings.text_color",
+      "default": "#16405f"
+    },
+    {
+      "type": "number",
+      "id": "row_label_padding_start_px",
+      "label": "t:settings.left",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "number",
+      "id": "labels_column_width_px",
+      "label": "t:settings.width",
+      "default": 295
+    },
+    {
+      "type": "number",
+      "id": "card_image_height_px",
+      "label": "t:settings.height",
+      "default": 245
+    },
+    {
+      "type": "number",
+      "id": "card_image_radius_px",
+      "label": "t:settings.border_radius",
+      "default": 20
+    },
+    {
+      "type": "number",
+      "id": "card_name_margin_top_px",
+      "label": "t:settings.top",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "number",
+      "id": "card_padding_top_px",
+      "label": "t:settings.top",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "card_padding_bottom_px",
+      "label": "t:settings.bottom",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "value_padding_start_px",
+      "label": "t:settings.left",
+      "default": 56
+    },
+    {
+      "type": "number",
+      "id": "value_padding_end_px",
+      "label": "t:settings.right",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "t:settings.content"
+    },
+    {
+      "type": "number",
+      "id": "content_padding_top_px",
+      "label": "t:settings.top",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "content_padding_bottom_px",
+      "label": "t:settings.bottom",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "content_padding_left_px",
+      "label": "t:settings.left",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "content_padding_right_px",
+      "label": "t:settings.right",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "cards_visible_desktop",
+      "label": "t:settings.columns",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "cards_visible_tablet",
+      "label": "t:settings.mobile_columns",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "number",
+      "id": "cards_visible_mobile",
+      "label": "t:settings.mobile_columns",
+      "default": 1.5
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "t:settings.show_arrows",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:content.appearance"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "card_background_color",
+      "label": "t:settings.background_color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "divider_color",
+      "label": "t:settings.divider_color",
+      "default": "#e3e6eb"
+    },
+    {
+      "type": "number",
+      "id": "divider_bottom_inset_px",
+      "label": "t:settings.bottom",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "table_border_radius",
+      "label": "t:settings.border_radius",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "table_padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "table_padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "table_padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "table_padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "t:settings.hover_effect"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "hover_gradient_start_color",
+      "label": "t:settings.gradient_start_color",
+      "default": "#1b4467"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "hover_gradient_end_color",
+      "label": "t:settings.gradient_end_color",
+      "default": "#2b6a9a"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "hover_text_color",
+      "label": "t:settings.text_color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "hover_image_box_color",
+      "label": "t:settings.background_color",
+      "default": "#c9d6e4"
+    },
+    {
+      "type": "range",
+      "id": "hover_border_radius",
+      "label": "t:settings.border_radius",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "hover_pop_px",
+      "label": "t:settings.size",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "number",
+      "id": "hover_scale_percent",
+      "label": "t:settings.size",
+      "default": 105
+    },
+    {
+      "type": "header",
+      "content": "t:content.cta_button"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "button_background_color",
+      "label": "t:settings.background_color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "button_text_color",
+      "label": "t:settings.text_color",
+      "default": "#16405f"
+    },
+    {
+      "type": "number",
+      "id": "button_font_size",
+      "label": "t:settings.size",
+      "default": 21
+    },
+    {
+      "type": "select",
+      "id": "button_width_mode",
+      "label": "t:settings.width",
+      "options": [
+        {
+          "value": "custom",
+          "label": "t:options.custom"
+        },
+        {
+          "value": "full",
+          "label": "t:options.fill"
+        }
+      ],
+      "default": "custom"
+    },
+    {
+      "type": "number",
+      "id": "button_width_px",
+      "label": "t:settings.custom_width",
+      "default": 203,
+      "visible_if": "{{ block.settings.button_width_mode == 'custom' }}"
+    },
+    {
+      "type": "number",
+      "id": "button_height_px",
+      "label": "t:settings.height",
+      "default": 52
+    },
+    {
+      "type": "number",
+      "id": "button_bottom_inset_px",
+      "label": "t:settings.bottom",
+      "default": 38
+    },
+    {
+      "type": "number",
+      "id": "button_margin_top_px",
+      "label": "t:settings.top",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "button_area_height_px",
+      "label": "t:settings.height",
+      "default": 110
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.comparison_table",
+      "blocks": {
+        "card_1": {
+          "type": "_comparison-card",
+          "settings": {
+            "name": "Vitalis Labs",
+            "highlighted": true,
+            "value_1": "8–12 semanas",
+            "value_2": "Sí",
+            "value_3": "120 días",
+            "value_4": "Sí",
+            "value_5": "Sí, 0,5 mm",
+            "value_6": "5 min/semana",
+            "value_7": "Desde [X] €/mes"
+          }
+        },
+        "card_2": {
+          "type": "_comparison-card",
+          "settings": {
+            "name": "Otros kits de microinfusión",
+            "value_1": "Sin datos",
+            "value_2": "Casi nunca",
+            "value_3": "30–60 días",
+            "value_4": "Varía",
+            "value_5": "Profundidad variable",
+            "value_6": "Varía",
+            "value_7": "~[X] €/mes"
+          }
+        },
+        "card_3": {
+          "type": "_comparison-card",
+          "settings": {
+            "name": "Minoxidil",
+            "value_1": "12–16 semanas",
+            "value_2": "Sí",
+            "value_3": "No",
+            "value_4": "No",
+            "value_5": "Superficie",
+            "value_6": "2 veces al día",
+            "value_7": "Gasto continuo"
+          }
+        },
+        "card_4": {
+          "type": "_comparison-card",
+          "settings": {
+            "name": "Finasteride",
+            "value_1": "12–24 semanas",
+            "value_2": "Sí",
+            "value_3": "No",
+            "value_4": "No (hormonal)",
+            "value_5": "Vía oral",
+            "value_6": "Pastilla diaria",
+            "value_7": "Gasto continuo"
+          }
+        },
+        "card_5": {
+          "type": "_comparison-card",
+          "settings": {
+            "name": "Injerto capilar",
+            "value_1": "9–18 meses",
+            "value_2": "—",
+            "value_3": "No",
+            "value_4": "Sí",
+            "value_5": "Trasplante",
+            "value_6": "Cirugía + recuperación",
+            "value_7": "[3.000–10.000] €"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5"
+      ]
+    }
+  ]
+}
+{% endschema %}

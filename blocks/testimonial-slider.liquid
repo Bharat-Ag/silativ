@@ -1,0 +1,171 @@
+{%- doc -%}
+  Renders a set of nested blocks (typically `group`) as a one-at-a-time slider,
+  with a counter and prev/next controls. Only this block's own content cycles;
+  siblings elsewhere on the page stay static.
+{%- enddoc -%}
+
+{% capture blocks_content %}
+  {% content_for 'blocks' %}
+{% endcapture %}
+
+<testimonial-slider class="testimonial-slider">
+  <div
+    class="testimonial-slider__track"
+    ref="track"
+  >
+    {{ blocks_content }}
+  </div>
+
+  <div class="testimonial-slider__controls">
+    <p
+      class="testimonial-slider__counter paragraph"
+      aria-live="polite"
+    >
+      <span ref="counterCurrent">01</span>
+      <span aria-hidden="true">/</span>
+      <span ref="counterTotal">01</span>
+    </p>
+
+    <div class="testimonial-slider__arrows">
+      <button
+        type="button"
+        class="testimonial-slider__arrow flip-x"
+        ref="prevButton"
+        on:click="/prev"
+        aria-label="{{ 'content.pagination.previous' | t }}"
+      >
+        {{ 'icon-arrow.svg' | inline_asset_content }}
+      </button>
+      <button
+        type="button"
+        class="testimonial-slider__arrow"
+        ref="nextButton"
+        on:click="/next"
+        aria-label="{{ 'content.pagination.next' | t }}"
+      >
+        {{ 'icon-arrow.svg' | inline_asset_content }}
+      </button>
+    </div>
+  </div>
+</testimonial-slider>
+
+{% schema %}
+{
+  "name": "t:names.testimonial_slider",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_testimonial-quote"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.testimonial_slider",
+      "category": "t:categories.basic",
+      "blocks": {
+        "quote-1": {
+          "type": "_testimonial-quote",
+          "settings": {
+            "author_name": "t:text_defaults.full_name"
+          }
+        }
+      },
+      "block_order": ["quote-1"]
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+  .testimonial-slider {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* All slides stack in the same grid cell so swapping the active one
+     cross-fades in place instead of jumping (display:none has no transition). */
+  .testimonial-slider__track {
+    display: grid;
+    grid-template: 1fr / 1fr;
+  }
+
+  /* :not(style) excludes the per-block <style> tags (e.g. from contrast-override)
+     that render as siblings of each nested group's own wrapper element. */
+  .testimonial-slider__track > :not(style) {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 434px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--animation-speed) var(--animation-easing);
+  }
+
+  /* Default (no-JS) state: only the first slide shows. Scoped to :not(--active)
+     so it fully steps aside once the component takes over. */
+  .testimonial-slider__track:not(.testimonial-slider__track--active) > :not(style):first-of-type {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Once the component is active, it manages visibility via .is-active instead. */
+  .testimonial-slider__track--active > .is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .testimonial-slider__track > :not(style) {
+      transition: none;
+    }
+  }
+
+  .testimonial-slider__controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap-sm);
+  }
+
+  .testimonial-slider__counter {
+    color: var(--color-foreground);
+    margin: 0;
+  }
+
+  .testimonial-slider__arrows {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-2xs);
+  }
+
+  .testimonial-slider__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 1px solid #d8dce1;
+    background: transparent;
+    color: #55606b;
+    cursor: pointer;
+    transition: background-color var(--animation-speed) var(--animation-easing),
+      border-color var(--animation-speed) var(--animation-easing),
+      color var(--animation-speed) var(--animation-easing);
+  }
+
+  .testimonial-slider__arrow:hover {
+    background-color: #14344b;
+    border-color: #14344b;
+    color: #ffffff;
+  }
+
+  .testimonial-slider__arrow svg {
+    width: 42%;
+    height: 42%;
+  }
+{% endstylesheet %}

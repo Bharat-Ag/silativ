@@ -1,0 +1,571 @@
+{%- doc -%}
+  A single testimonial card: quote, author name, and an author photo or an
+  initials avatar derived from the name when no photo is set. Intended as a
+  child of the `testimonial-slider` block.
+{%- enddoc -%}
+
+{% liquid
+  assign block_settings = block.settings
+  assign words = block_settings.author_name | strip | split: ' '
+  assign initials = ''
+  for word in words limit: 2
+    assign first_char = word | slice: 0, 1 | upcase
+    assign initials = initials | append: first_char
+  endfor
+
+  assign use_global = block_settings.use_global_testimonial_style
+
+  assign effective_background_color = block_settings.background_color
+  assign effective_text_color = block_settings.text_color
+  assign effective_avatar_background_color = block_settings.avatar_background_color
+  assign effective_avatar_text_color = block_settings.avatar_text_color
+  assign effective_quote_font_size = block_settings.quote_font_size
+  assign effective_author_name_font_size = block_settings.author_name_font_size
+  assign effective_border = block_settings.border
+  assign effective_border_width = block_settings.border_width
+  assign effective_border_opacity = block_settings.border_opacity
+  assign effective_border_color = block_settings.border_color
+  assign effective_border_radius = block_settings.border_radius
+  assign effective_padding_block_start = block_settings['padding-block-start']
+  assign effective_padding_block_end = block_settings['padding-block-end']
+  assign effective_padding_inline_start = block_settings['padding-inline-start']
+  assign effective_padding_inline_end = block_settings['padding-inline-end']
+  assign effective_quote_padding_block_start = block_settings['quote_padding-block-start']
+  assign effective_quote_padding_block_end = block_settings['quote_padding-block-end']
+  assign effective_quote_padding_inline_start = block_settings['quote_padding-inline-start']
+  assign effective_quote_padding_inline_end = block_settings['quote_padding-inline-end']
+  assign effective_author_padding_block_start = block_settings['author_padding-block-start']
+  assign effective_author_padding_block_end = block_settings['author_padding-block-end']
+  assign effective_author_padding_inline_start = block_settings['author_padding-inline-start']
+  assign effective_author_padding_inline_end = block_settings['author_padding-inline-end']
+
+  if use_global
+    assign effective_background_color = settings.testimonial_background_color
+    assign effective_text_color = settings.testimonial_text_color
+    assign effective_avatar_background_color = settings.testimonial_avatar_background_color
+    assign effective_avatar_text_color = settings.testimonial_avatar_text_color
+    assign effective_quote_font_size = settings.testimonial_quote_font_size
+    assign effective_author_name_font_size = settings.testimonial_author_name_font_size
+    assign effective_border = settings.testimonial_border
+    assign effective_border_width = settings.testimonial_border_width
+    assign effective_border_opacity = settings.testimonial_border_opacity
+    assign effective_border_color = settings.testimonial_border_color
+    assign effective_border_radius = settings.testimonial_border_radius
+    assign effective_padding_block_start = settings.testimonial_padding_top
+    assign effective_padding_block_end = settings.testimonial_padding_bottom
+    assign effective_padding_inline_start = settings.testimonial_padding_left
+    assign effective_padding_inline_end = settings.testimonial_padding_right
+    assign effective_quote_padding_block_start = settings.testimonial_quote_padding_top
+    assign effective_quote_padding_block_end = settings.testimonial_quote_padding_bottom
+    assign effective_quote_padding_inline_start = settings.testimonial_quote_padding_left
+    assign effective_quote_padding_inline_end = settings.testimonial_quote_padding_right
+    assign effective_author_padding_block_start = settings.testimonial_author_padding_top
+    assign effective_author_padding_block_end = settings.testimonial_author_padding_bottom
+    assign effective_author_padding_inline_start = settings.testimonial_author_padding_left
+    assign effective_author_padding_inline_end = settings.testimonial_author_padding_right
+  endif
+%}
+
+{% render 'contrast-override',
+  background_color: effective_background_color,
+  text_color: effective_text_color,
+  section_id: block.id
+%}
+
+<div
+  class="testimonial-quote spacing-style border-style{% if effective_background_color != blank or effective_text_color != blank %} color-custom-{{ block.id }}{% endif %}"
+  style="
+    {% if effective_padding_block_start != blank %}--padding-block-start: {{ effective_padding_block_start }}px;{% endif %}
+    {% if effective_padding_block_end != blank %}--padding-block-end: {{ effective_padding_block_end }}px;{% endif %}
+    {% if effective_padding_inline_start != blank %}--padding-inline-start: {{ effective_padding_inline_start }}px;{% endif %}
+    {% if effective_padding_inline_end != blank %}--padding-inline-end: {{ effective_padding_inline_end }}px;{% endif %}
+    --border-width: {{ effective_border_width }}px;
+    --border-style: {{ effective_border }};
+    --border-color: {% if effective_border_color != blank %}rgb({{ effective_border_color.rgba }}){% else %}rgb(var(--color-border-rgb) / {{ effective_border_opacity | divided_by: 100.0 }}){% endif %};
+    --border-radius: {{ effective_border_radius }}px;
+    {% if effective_border_radius > 0 %} overflow: clip; {% endif %}
+    {% if effective_avatar_background_color != blank %}
+      --testimonial-avatar-background: {{ effective_avatar_background_color }};
+    {% endif %}
+    {% if effective_avatar_text_color != blank %}
+      --testimonial-avatar-text: {{ effective_avatar_text_color }};
+    {% endif %}
+    {% if effective_quote_font_size != blank %}
+      --testimonial-quote-font-size: {{ effective_quote_font_size }};
+    {% endif %}
+    {% if effective_author_name_font_size != blank %}
+      --testimonial-author-name-font-size: {{ effective_author_name_font_size }};
+    {% endif %}
+  "
+  {{ block.shopify_attributes }}
+>
+  {% if block_settings.quote != blank %}
+    <div
+      class="testimonial-quote__text"
+      style="
+        {% if effective_quote_padding_block_start != blank %}
+          padding-block-start: {{ effective_quote_padding_block_start }}px;
+        {% endif %}
+        {% if effective_quote_padding_block_end != blank %}
+          padding-block-end: {{ effective_quote_padding_block_end }}px;
+        {% endif %}
+        {% if effective_quote_padding_inline_start != blank %}
+          padding-inline-start: {{ effective_quote_padding_inline_start }}px;
+        {% endif %}
+        {% if effective_quote_padding_inline_end != blank %}
+          padding-inline-end: {{ effective_quote_padding_inline_end }}px;
+        {% endif %}
+      "
+    >
+      {{ block_settings.quote }}
+    </div>
+  {% endif %}
+
+  {% if block_settings.author_name != blank %}
+    <div
+      class="testimonial-quote__author"
+      style="
+        {% if effective_author_padding_block_start != blank %}
+          padding-block-start: {{ effective_author_padding_block_start }}px;
+        {% endif %}
+        {% if effective_author_padding_block_end != blank %}
+          padding-block-end: {{ effective_author_padding_block_end }}px;
+        {% endif %}
+        {% if effective_author_padding_inline_start != blank %}
+          padding-inline-start: {{ effective_author_padding_inline_start }}px;
+        {% endif %}
+        {% if effective_author_padding_inline_end != blank %}
+          padding-inline-end: {{ effective_author_padding_inline_end }}px;
+        {% endif %}
+      "
+    >
+      {% if block_settings.author_image != blank %}
+        {{
+          block_settings.author_image
+          | image_url: width: 80
+          | image_tag:
+            width: 40,
+            height: 40,
+            alt: block_settings.author_name,
+            class: 'testimonial-quote__author-photo',
+            loading: 'lazy'
+        }}
+      {% else %}
+        <span
+          class="testimonial-quote__author-initials"
+          aria-hidden="true"
+        >
+          {{- initials -}}
+        </span>
+      {% endif %}
+      <span class="testimonial-quote__author-name">
+        {{- block_settings.author_name -}}
+      </span>
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "t:names.testimonial_quote",
+  "tag": null,
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "quote",
+      "label": "t:settings.text"
+    },
+    {
+      "type": "text",
+      "id": "author_name",
+      "label": "t:settings.name"
+    },
+    {
+      "type": "image_picker",
+      "id": "author_image",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_global_testimonial_style",
+      "label": "t:settings.use_global_testimonial_style",
+      "default": false,
+      "info": "t:info.edit_global_testimonial_style_in_theme_settings"
+    },
+    {
+      "type": "select",
+      "id": "quote_font_size",
+      "label": "t:settings.size",
+      "options": [
+        {
+          "value": "0.875rem",
+          "label": "14px"
+        },
+        {
+          "value": "1rem",
+          "label": "16px"
+        },
+        {
+          "value": "1.125rem",
+          "label": "18px"
+        },
+        {
+          "value": "1.25rem",
+          "label": "20px"
+        },
+        {
+          "value": "1.5rem",
+          "label": "24px"
+        },
+        {
+          "value": "2rem",
+          "label": "32px"
+        }
+      ],
+      "default": "1.25rem",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "quote_padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "quote_padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "quote_padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "quote_padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.name",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "select",
+      "id": "author_name_font_size",
+      "label": "t:settings.size",
+      "options": [
+        {
+          "value": "0.75rem",
+          "label": "12px"
+        },
+        {
+          "value": "0.875rem",
+          "label": "14px"
+        },
+        {
+          "value": "1rem",
+          "label": "16px"
+        },
+        {
+          "value": "1.125rem",
+          "label": "18px"
+        },
+        {
+          "value": "1.25rem",
+          "label": "20px"
+        }
+      ],
+      "default": "1rem",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "author_padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "author_padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "author_padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "author_padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.appearance",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "background_color",
+      "label": "t:settings.background_color",
+      "default": "#e7ebee",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "text_color",
+      "label": "t:settings.text_color",
+      "default": "#13324f",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "avatar_background_color",
+      "label": "t:settings.avatar_background_color",
+      "default": "#13324f",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "avatar_text_color",
+      "label": "t:settings.avatar_text_color",
+      "default": "#ffffff",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.borders",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "select",
+      "id": "border",
+      "label": "t:settings.style",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.none"
+        },
+        {
+          "value": "solid",
+          "label": "t:options.solid"
+        }
+      ],
+      "default": "none",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "label": "t:settings.thickness",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 1,
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false and block.settings.border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "border_opacity",
+      "label": "t:settings.opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false and block.settings.border != 'none' }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "border_color",
+      "label": "t:settings.color",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false and block.settings.border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "t:settings.border_radius",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 16,
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.testimonial_quote",
+      "settings": {
+        "author_name": "t:text_defaults.full_name"
+      }
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+  .testimonial-quote {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md);
+    min-height: 434px;
+    color: var(--color, var(--color-foreground));
+    background-color: var(--color-background, transparent);
+  }
+
+  .testimonial-quote__text.testimonial-quote__text {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    font-size: var(--testimonial-quote-font-size, 1.25rem);
+    line-height: var(--line-height--body-normal);
+    color: inherit;
+  }
+
+  .testimonial-quote__text p {
+    margin: 0;
+  }
+
+  .testimonial-quote__author {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-2xs);
+    margin-top: auto;
+  }
+
+  .testimonial-quote__author-photo {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .testimonial-quote__author-initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: var(--testimonial-avatar-background, var(--color-foreground));
+    color: var(--testimonial-avatar-text, var(--color-background));
+    font-size: 0.875rem;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .testimonial-quote__author-name.testimonial-quote__author-name {
+    font-weight: 600;
+    font-size: var(--testimonial-author-name-font-size, 1rem);
+  }
+{% endstylesheet %}

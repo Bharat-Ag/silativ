@@ -1,0 +1,753 @@
+{%- doc -%}
+  A content column (eyebrow, heading, paragraph, accordion-style tabs, button)
+  paired with an image column where the visible image swaps to match whichever
+  tab is currently open. Layout proportion is configurable (default 60/40).
+  Every text element (eyebrow, heading, paragraph, button) has its own font
+  size, color, padding and max-width; the accordion's divider and active-row
+  color are configurable too.
+{%- enddoc -%}
+
+{% capture tabs_content %}
+  {% content_for 'blocks' %}
+{% endcapture %}
+
+{% liquid
+  assign block_settings = block.settings
+  assign content_width = block_settings.content_width | default: 60
+  assign image_width = 100 | minus: content_width
+%}
+
+<tech-tabs
+  class="tech-tabs"
+  style="
+    --tech-tabs-content-width: {{ content_width }}%;
+    --tech-tabs-image-width: {{ image_width }}%;
+    --tech-tabs-image-height: {{ block_settings.image_height_px }}px;
+    --tech-tabs-active-bg: {{ block_settings.active_background_color }};
+    --tech-tabs-border-color: {{ block_settings.divider_color }};
+    --tech-tabs-border-width: {{ block_settings.divider_width }}px;
+    --tech-tabs-rows-gap: {{ block_settings.tabs_gap }}px;
+    --tech-tabs-row-padding-block-start: {{ block_settings['row_padding-block-start'] }}px;
+    --tech-tabs-row-padding-block-end: {{ block_settings['row_padding-block-end'] }}px;
+    --tech-tabs-row-padding-inline-start: {{ block_settings['row_padding-inline-start'] }}px;
+    --tech-tabs-row-padding-inline-end: {{ block_settings['row_padding-inline-end'] }}px;
+  "
+  {{ block.shopify_attributes }}
+>
+  <div class="tech-tabs__content">
+    {% if block_settings.eyebrow != blank %}
+      <p
+        class="tech-tabs__eyebrow"
+        style="
+          {% if block_settings.eyebrow_font_size != blank %}font-size: {{ block_settings.eyebrow_font_size }}px;{% endif %}
+          {% if block_settings.eyebrow_color != blank %}color: {{ block_settings.eyebrow_color }};{% endif %}
+          {% if block_settings.eyebrow_max_width_px != blank and block_settings.eyebrow_max_width_px > 0 %}max-width: {{ block_settings.eyebrow_max_width_px }}px;{% endif %}
+          padding-block-start: {{ block_settings['eyebrow_padding-block-start'] }}px;
+          padding-block-end: {{ block_settings['eyebrow_padding-block-end'] }}px;
+          padding-inline-start: {{ block_settings['eyebrow_padding-inline-start'] }}px;
+          padding-inline-end: {{ block_settings['eyebrow_padding-inline-end'] }}px;
+        "
+      >
+        {{- block_settings.eyebrow -}}
+      </p>
+    {% endif %}
+
+    {% if block_settings.heading != blank %}
+      <h2
+        class="tech-tabs__heading"
+        style="
+          {% if block_settings.heading_font_size != blank %}font-size: {{ block_settings.heading_font_size }}px;{% endif %}
+          {% if block_settings.heading_color != blank %}color: {{ block_settings.heading_color }};{% endif %}
+          {% if block_settings.heading_max_width_px != blank and block_settings.heading_max_width_px > 0 %}max-width: {{ block_settings.heading_max_width_px }}px;{% endif %}
+          padding-block-start: {{ block_settings['heading_padding-block-start'] }}px;
+          padding-block-end: {{ block_settings['heading_padding-block-end'] }}px;
+          padding-inline-start: {{ block_settings['heading_padding-inline-start'] }}px;
+          padding-inline-end: {{ block_settings['heading_padding-inline-end'] }}px;
+        "
+      >
+        {{- block_settings.heading -}}
+      </h2>
+    {% endif %}
+
+    {% if block_settings.paragraph != blank %}
+      <div
+        class="tech-tabs__paragraph rte"
+        style="
+          {% if block_settings.paragraph_font_size != blank %}font-size: {{ block_settings.paragraph_font_size }}px;{% endif %}
+          {% if block_settings.paragraph_color != blank %}color: {{ block_settings.paragraph_color }};{% endif %}
+          {% if block_settings.paragraph_max_width_px != blank and block_settings.paragraph_max_width_px > 0 %}max-width: {{ block_settings.paragraph_max_width_px }}px;{% endif %}
+          padding-block-start: {{ block_settings['paragraph_padding-block-start'] }}px;
+          padding-block-end: {{ block_settings['paragraph_padding-block-end'] }}px;
+          padding-inline-start: {{ block_settings['paragraph_padding-inline-start'] }}px;
+          padding-inline-end: {{ block_settings['paragraph_padding-inline-end'] }}px;
+        "
+      >
+        {{ block_settings.paragraph }}
+      </div>
+    {% endif %}
+
+    <div
+      class="tech-tabs__accordion"
+      ref="tabsWrap"
+      style="
+        margin-block-start: {{ block_settings.accordion_margin_top }}px;
+        {% if block_settings.accordion_max_width_px != blank and block_settings.accordion_max_width_px > 0 %}max-width: {{ block_settings.accordion_max_width_px }}px;{% endif %}
+      "
+    >
+      {{ tabs_content }}
+    </div>
+
+    {% if block_settings.button_label != blank %}
+      <a
+        href="{{ block_settings.button_link }}"
+        class="tech-tabs__button {{ block_settings.button_style_class }}"
+        style="
+          margin-block-start: {{ block_settings.button_margin_top }}px;
+          {% if block_settings.button_font_size != blank %}font-size: {{ block_settings.button_font_size }}px;{% endif %}
+          padding-block-start: {{ block_settings['button_padding-block-start'] }}px;
+          padding-block-end: {{ block_settings['button_padding-block-end'] }}px;
+          padding-inline-start: {{ block_settings['button_padding-inline-start'] }}px;
+          padding-inline-end: {{ block_settings['button_padding-inline-end'] }}px;
+          {% case block_settings.button_width %}
+            {% when 'fill' %}
+              width: 100%;
+            {% when 'custom_px' %}
+              width: {{ block_settings.button_custom_width_px }}px;
+            {% else %}
+              width: fit-content;
+          {% endcase %}
+        "
+        {% if block_settings.button_open_in_new_tab %}
+          target="_blank"
+          rel="noopener noreferrer"
+        {% endif %}
+      >
+        {{- block_settings.button_label -}}
+      </a>
+    {% endif %}
+  </div>
+</tech-tabs>
+
+{% schema %}
+{
+  "name": "t:names.tech_tabs",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_tech-tab"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "t:settings.width",
+      "min": 30,
+      "max": 70,
+      "step": 5,
+      "unit": "%",
+      "default": 60
+    },
+    {
+      "type": "number",
+      "id": "image_height_px",
+      "label": "t:settings.custom_height_px",
+      "default": 712
+    },
+    {
+      "type": "header",
+      "content": "t:settings.eyebrow_text"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:settings.eyebrow_text"
+    },
+    {
+      "type": "number",
+      "id": "eyebrow_font_size",
+      "label": "t:settings.size",
+      "default": 13
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "eyebrow_color",
+      "label": "t:settings.text_color",
+      "default": "#14344b"
+    },
+    {
+      "type": "number",
+      "id": "eyebrow_max_width_px",
+      "label": "t:settings.custom_max_width_px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:settings.heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading"
+    },
+    {
+      "type": "number",
+      "id": "heading_font_size",
+      "label": "t:settings.size",
+      "default": 40
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "heading_color",
+      "label": "t:settings.text_color",
+      "default": "#14344b"
+    },
+    {
+      "type": "number",
+      "id": "heading_max_width_px",
+      "label": "t:settings.custom_max_width_px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "heading_padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "heading_padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "heading_padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "heading_padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:settings.text"
+    },
+    {
+      "type": "richtext",
+      "id": "paragraph",
+      "label": "t:settings.text"
+    },
+    {
+      "type": "number",
+      "id": "paragraph_font_size",
+      "label": "t:settings.size",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "paragraph_color",
+      "label": "t:settings.text_color",
+      "default": "#586779"
+    },
+    {
+      "type": "number",
+      "id": "paragraph_max_width_px",
+      "label": "t:settings.custom_max_width_px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "paragraph_padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "paragraph_padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "paragraph_padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "paragraph_padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:names.accordion"
+    },
+    {
+      "type": "number",
+      "id": "accordion_max_width_px",
+      "label": "t:settings.custom_max_width_px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "accordion_margin_top",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "tabs_gap",
+      "label": "t:settings.gap",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "active_background_color",
+      "label": "t:settings.background_color",
+      "default": "#eff7ff"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "divider_color",
+      "label": "t:settings.divider_color",
+      "default": "#e2e5e9"
+    },
+    {
+      "type": "range",
+      "id": "divider_width",
+      "label": "t:settings.thickness",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "row_padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "row_padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "row_padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "row_padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "t:content.cta_button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:settings.label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:settings.link"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_open_in_new_tab",
+      "label": "t:settings.open_new_tab",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "button_style_class",
+      "label": "t:settings.style",
+      "options": [
+        {
+          "value": "button",
+          "label": "t:options.primary"
+        },
+        {
+          "value": "button-secondary",
+          "label": "t:options.secondary"
+        },
+        {
+          "value": "button-tertiary",
+          "label": "t:options.tertiary"
+        }
+      ],
+      "default": "button"
+    },
+    {
+      "type": "number",
+      "id": "button_font_size",
+      "label": "t:settings.size",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "button_width",
+      "label": "t:settings.width_desktop",
+      "options": [
+        {
+          "value": "fit-content",
+          "label": "t:options.fit_content"
+        },
+        {
+          "value": "fill",
+          "label": "t:options.fill"
+        },
+        {
+          "value": "custom_px",
+          "label": "t:options.custom_px"
+        }
+      ],
+      "default": "fit-content"
+    },
+    {
+      "type": "range",
+      "id": "button_custom_width_px",
+      "label": "t:settings.custom_width_px",
+      "min": 100,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "default": 250,
+      "visible_if": "{{ block.settings.button_width == 'custom_px' }}"
+    },
+    {
+      "type": "range",
+      "id": "button_margin_top",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "button_padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "button_padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "button_padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "button_padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.tech_tabs",
+      "category": "t:categories.basic",
+      "blocks": {
+        "tab-1": {
+          "type": "_tech-tab",
+          "settings": {
+            "title": "t:text_defaults.accordion_heading",
+            "open_by_default": true
+          }
+        }
+      },
+      "block_order": [
+        "tab-1"
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+  .tech-tabs {
+    position: relative;
+    width: 100%;
+    min-height: var(--tech-tabs-image-height, 712px);
+  }
+
+  .tech-tabs__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: var(--tech-tabs-content-width, 60%);
+    padding-inline-end: var(--gap-xl, 48px);
+    box-sizing: border-box;
+  }
+
+  .tech-tabs__eyebrow,
+  .tech-tabs__heading {
+    margin: 0;
+  }
+
+  .tech-tabs__accordion {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--tech-tabs-rows-gap, 0px);
+  }
+
+  .tech-tab {
+    width: 100%;
+    border-bottom: var(--tech-tabs-border-width, 1px) solid var(--tech-tabs-border-color, var(--color-border));
+  }
+
+  .tech-tab:first-child {
+    border-top: var(--tech-tabs-border-width, 1px) solid var(--tech-tabs-border-color, var(--color-border));
+  }
+
+  .tech-tab[open] {
+    background: var(--tech-tabs-active-bg, transparent);
+    border-color: transparent;
+  }
+
+  .tech-tab__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap-sm);
+    padding-block-start: var(--tech-tabs-row-padding-block-start, 1rem);
+    padding-block-end: var(--tech-tabs-row-padding-block-end, 1rem);
+    padding-inline-start: var(--tech-tabs-row-padding-inline-start, 1.25rem);
+    padding-inline-end: var(--tech-tabs-row-padding-inline-end, 1.25rem);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .tech-tab__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .tech-tab__title {
+    font-weight: 600;
+  }
+
+  .tech-tab__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    flex-shrink: 0;
+    transition: transform var(--animation-speed) var(--animation-easing);
+  }
+
+  .tech-tab__icon svg {
+    width: 0.7rem;
+    height: 0.7rem;
+    transition: transform var(--animation-speed) var(--animation-easing);
+  }
+
+  .tech-tab[open] .tech-tab__icon svg {
+    transform: rotate(45deg);
+  }
+
+  .tech-tab__description {
+    padding-inline-start: var(--tech-tabs-row-padding-inline-start, 1.25rem);
+    padding-inline-end: var(--tech-tabs-row-padding-inline-end, 1.25rem);
+    padding-block-end: var(--tech-tabs-row-padding-block-end, 1.25rem);
+  }
+
+  .tech-tab__description :is(p) {
+    margin: 0;
+  }
+
+  .tech-tabs__button.tech-tabs__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--style-border-radius-buttons-primary, 999px);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    height: auto;
+    min-height: 0;
+  }
+
+  .tech-tab__image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--tech-tabs-image-width, 40%);
+    height: var(--tech-tabs-image-height, 712px);
+  }
+
+  .tech-tab__image-tag {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: var(--style-border-radius-buttons-primary, 24px);
+  }
+
+  @media screen and (max-width: 989px) {
+    .tech-tabs {
+      min-height: 0;
+    }
+
+    .tech-tabs__content {
+      width: 100%;
+      padding-inline-end: 0;
+    }
+
+    .tech-tab__image {
+      position: static;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      margin-block-start: var(--margin-sm, 16px);
+    }
+  }
+{% endstylesheet %}

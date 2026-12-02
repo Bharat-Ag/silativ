@@ -1,0 +1,432 @@
+{%- doc -%}
+  A single before/after result card for the results-slider block: two
+  labeled images side by side plus a name/age and a short result tag below.
+  Card background, border and name/tag typography either come from this
+  block's own settings or, when "Use shared style" is on, from the parent
+  results-slider's "Result card" theme settings - so a row of result cards
+  doesn't need the same styling settings repeated on every card. Image
+  height/gap and the Before/After badge appearance are owned by the parent
+  results-slider block itself (as CSS custom properties that cascade down),
+  since those should stay visually consistent across every card in the row.
+{%- enddoc -%}
+
+{% liquid
+  assign block_settings = block.settings
+  assign use_global = block_settings.use_global_result_card_style
+
+  assign effective_name_font_size = block_settings.name_font_size
+  assign effective_name_color = block_settings.name_color
+  assign effective_tag_font_size = block_settings.tag_font_size
+  assign effective_tag_color = block_settings.tag_color
+  assign effective_background_color = block_settings.card_background_color
+  assign effective_border = block_settings.card_border
+  assign effective_border_width = block_settings.card_border_width
+  assign effective_border_opacity = block_settings.card_border_opacity
+  assign effective_border_color = block_settings.card_border_color
+  assign effective_border_radius = block_settings.card_border_radius
+  assign effective_padding_block_start = block_settings['card_padding-block-start']
+  assign effective_padding_block_end = block_settings['card_padding-block-end']
+  assign effective_padding_inline_start = block_settings['card_padding-inline-start']
+  assign effective_padding_inline_end = block_settings['card_padding-inline-end']
+
+  if use_global
+    assign effective_name_font_size = settings.result_card_name_font_size
+    assign effective_name_color = settings.result_card_name_color
+    assign effective_tag_font_size = settings.result_card_tag_font_size
+    assign effective_tag_color = settings.result_card_tag_color
+    assign effective_background_color = settings.result_card_background_color
+    assign effective_border = settings.result_card_border
+    assign effective_border_width = settings.result_card_border_width
+    assign effective_border_opacity = settings.result_card_border_opacity
+    assign effective_border_color = settings.result_card_border_color
+    assign effective_border_radius = settings.result_card_border_radius
+    assign effective_padding_block_start = settings.result_card_padding_top
+    assign effective_padding_block_end = settings.result_card_padding_bottom
+    assign effective_padding_inline_start = settings.result_card_padding_left
+    assign effective_padding_inline_end = settings.result_card_padding_right
+  endif
+
+  render 'contrast-override', background_color: effective_background_color, section_id: block.id
+%}
+
+{% capture card_markup %}
+  <div
+    class="result-card{% if effective_background_color != blank %} color-custom-{{ block.id }}{% endif %}"
+    style="
+      border-style: {{ effective_border }};
+      border-width: {{ effective_border_width }}px;
+      --border-color: {% if effective_border_color != blank %}rgb({{ effective_border_color.rgba }}){% else %}rgb(var(--color-border-rgb) / {{ effective_border_opacity | divided_by: 100.0 }}){% endif %};
+      border-color: var(--border-color);
+      --border-radius: {{ effective_border_radius }}px;
+      {% if effective_border_radius > 0 %}overflow: clip;{% endif %}
+    "
+    {{ block.shopify_attributes }}
+  >
+    <div class="result-card__images">
+      <div class="result-card__image-wrap">
+        {%- if block_settings.before_image != blank -%}
+          {{
+            block_settings.before_image
+            | image_url: width: 1200
+            | image_tag:
+              widths: '400, 600, 900, 1200',
+              sizes: '(min-width: 750px) 25vw, 50vw',
+              loading: 'lazy',
+              class: 'result-card__image'
+          }}
+        {%- else -%}
+          {{ 'product-apparel-1' | placeholder_svg_tag: 'result-card__image' }}
+        {%- endif -%}
+        {% if block_settings.before_label != blank %}
+          <span class="result-card__badge">{{ block_settings.before_label }}</span>
+        {% endif %}
+      </div>
+      <div class="result-card__image-wrap">
+        {%- if block_settings.after_image != blank -%}
+          {{
+            block_settings.after_image
+            | image_url: width: 1200
+            | image_tag:
+              widths: '400, 600, 900, 1200',
+              sizes: '(min-width: 750px) 25vw, 50vw',
+              loading: 'lazy',
+              class: 'result-card__image'
+          }}
+        {%- else -%}
+          {{ 'product-apparel-2' | placeholder_svg_tag: 'result-card__image' }}
+        {%- endif -%}
+        {% if block_settings.after_label != blank %}
+          <span class="result-card__badge">{{ block_settings.after_label }}</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div
+      class="result-card__meta"
+      style="
+        padding-block-start: {{ effective_padding_block_start }}px;
+        padding-block-end: {{ effective_padding_block_end }}px;
+        padding-inline-start: {{ effective_padding_inline_start }}px;
+        padding-inline-end: {{ effective_padding_inline_end }}px;
+      "
+    >
+      {% if block_settings.name != blank %}
+        <span
+          class="result-card__name"
+          style="
+            {% if effective_name_font_size != blank %}font-size: {{ effective_name_font_size }}px;{% endif %}
+            {% if effective_name_color != blank %}color: {{ effective_name_color }};{% endif %}
+          "
+        >
+          {{- block_settings.name -}}
+          {%- if block_settings.age != blank %}, {{ block_settings.age }}{% endif -%}
+        </span>
+      {% endif %}
+      {% if block_settings.result_tag != blank %}
+        <span
+          class="result-card__tag"
+          style="
+            {% if effective_tag_font_size != blank %}font-size: {{ effective_tag_font_size }}px;{% endif %}
+            {% if effective_tag_color != blank %}color: {{ effective_tag_color }};{% endif %}
+          "
+        >
+          {{- block_settings.result_tag -}}
+        </span>
+      {% endif %}
+    </div>
+  </div>
+{% endcapture %}
+
+{% render 'slideshow-slide', index: 0, class: 'result-card-slide', children: card_markup, navigate_to_slide: false %}
+
+{% stylesheet %}
+  .result-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-background, transparent);
+    border-radius: var(--border-radius, 0);
+  }
+
+  .result-card__images {
+    display: flex;
+    width: 100%;
+    gap: var(--results-slider-image-gap, 1px);
+    background-color: var(--results-slider-divider-color, #e2e5e9);
+  }
+
+  .result-card__image-wrap {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    height: var(--results-slider-image-height, 380px);
+    overflow: hidden;
+  }
+
+  .result-card__image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .result-card__badge {
+    position: absolute;
+    inset-block-end: var(--results-slider-badge-offset, 12px);
+    inset-inline-start: var(--results-slider-badge-offset, 12px);
+    background-color: var(--results-slider-badge-bg, #ffffff);
+    color: var(--results-slider-badge-color, #1a1a1a);
+    font-size: var(--results-slider-badge-font-size, 12px);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding-block: var(--results-slider-badge-padding-block, 6px);
+    padding-inline: var(--results-slider-badge-padding-inline, 12px);
+    border-radius: var(--results-slider-badge-radius, 4px);
+  }
+
+  .result-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap-sm);
+    background:#fff;
+  }
+
+  .result-card__name {
+    font-weight: 600;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.result_card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "before_image",
+      "label": "t:settings.before_image"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image",
+      "label": "t:settings.after_image"
+    },
+    {
+      "type": "text",
+      "id": "before_label",
+      "label": "t:settings.label",
+      "default": "ANTES"
+    },
+    {
+      "type": "text",
+      "id": "after_label",
+      "label": "t:settings.label",
+      "default": "DESPUÉS"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.content"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "t:settings.name"
+    },
+    {
+      "type": "number",
+      "id": "age",
+      "label": "t:settings.age"
+    },
+    {
+      "type": "text",
+      "id": "result_tag",
+      "label": "t:settings.description"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_global_result_card_style",
+      "label": "t:settings.use_global_result_card_style",
+      "default": true,
+      "info": "t:info.edit_global_result_card_style_in_theme_settings"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.name",
+      "visible_if": "{{ block.settings.use_global_result_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "name_font_size",
+      "label": "t:settings.size",
+      "default": 16,
+      "visible_if": "{{ block.settings.use_global_result_card_style == false }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "name_color",
+      "label": "t:settings.text_color",
+      "default": "#14344b",
+      "visible_if": "{{ block.settings.use_global_result_card_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.description",
+      "visible_if": "{{ block.settings.use_global_result_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "tag_font_size",
+      "label": "t:settings.size",
+      "default": 14,
+      "visible_if": "{{ block.settings.use_global_result_card_style == false }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "tag_color",
+      "label": "t:settings.text_color",
+      "default": "#586779",
+      "visible_if": "{{ block.settings.use_global_result_card_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.appearance",
+      "visible_if": "{{ block.settings.use_global_result_card_style == false }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "card_background_color",
+      "label": "t:settings.background_color",
+      "default": "#ffffff",
+      "visible_if": "{{ block.settings.use_global_result_card_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.borders",
+      "visible_if": "{{ block.settings.use_global_result_card_style == false }}"
+    },
+    {
+      "type": "select",
+      "id": "card_border",
+      "label": "t:settings.style",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.none"
+        },
+        {
+          "value": "solid",
+          "label": "t:options.solid"
+        }
+      ],
+      "default": "solid",
+      "visible_if": "{{ block.settings.use_global_result_card_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "card_border_width",
+      "label": "t:settings.thickness",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 1,
+      "visible_if": "{{ block.settings.use_global_result_card_style == false and block.settings.card_border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "card_border_opacity",
+      "label": "t:settings.opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ block.settings.use_global_result_card_style == false and block.settings.card_border != 'none' }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "card_border_color",
+      "label": "t:settings.color",
+      "default": "#e2e5e9",
+      "visible_if": "{{ block.settings.use_global_result_card_style == false and block.settings.card_border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "label": "t:settings.border_radius",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 16,
+      "visible_if": "{{ block.settings.use_global_result_card_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding",
+      "visible_if": "{{ block.settings.use_global_result_card_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "card_padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "visible_if": "{{ block.settings.use_global_result_card_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "card_padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "visible_if": "{{ block.settings.use_global_result_card_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "card_padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "visible_if": "{{ block.settings.use_global_result_card_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "card_padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "visible_if": "{{ block.settings.use_global_result_card_style == false }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.result_card",
+      "settings": {
+        "name": "James T.",
+        "age": 34,
+        "result_tag": "Cresta · 16 semanas"
+      }
+    }
+  ]
+}
+{% endschema %}

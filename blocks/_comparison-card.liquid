@@ -1,0 +1,449 @@
+{%- doc -%}
+  A single column of the comparison-table block: a product image, name, and
+  one value per row (matching the parent's row labels, in the same order).
+  One card can be marked "Highlighted by default" so it shows the featured
+  (dark) treatment at rest; hovering any other card temporarily features
+  that one instead. Name/value typography either come from this block's own
+  settings or, when "Use shared style" is on, from the parent's "Comparison
+  card" theme settings. Card colors (background, hover gradient, image box,
+  button) are intentionally owned by the parent only, so every column in the
+  table always matches.
+{%- enddoc -%}
+
+{% liquid
+  assign block_settings = block.settings
+  assign use_global = block_settings.use_global_comparison_card_style
+
+  assign effective_name_font_size = block_settings.name_font_size
+  assign effective_name_color = block_settings.name_color
+  assign effective_value_font_size = block_settings.value_font_size
+  assign effective_value_color = block_settings.value_color
+
+  if use_global
+    assign effective_name_font_size = settings.comparison_card_name_font_size
+    assign effective_name_color = settings.comparison_card_name_color
+    assign effective_value_font_size = settings.comparison_card_value_font_size
+    assign effective_value_color = settings.comparison_card_value_color
+  endif
+%}
+
+{% assign values = block_settings.value_1
+  | append: '||' | append: block_settings.value_2
+  | append: '||' | append: block_settings.value_3
+  | append: '||' | append: block_settings.value_4
+  | append: '||' | append: block_settings.value_5
+  | append: '||' | append: block_settings.value_6
+  | append: '||' | append: block_settings.value_7
+  | split: '||'
+%}
+
+<div
+  class="comparison-card{% if block_settings.highlighted %} is-default-highlighted{% endif %}"
+  {{ block.shopify_attributes }}
+>
+  <div class="comparison-card__image-box">
+    {%- if block_settings.image != blank -%}
+      {{
+        block_settings.image
+        | image_url: width: 600
+        | image_tag:
+          widths: '300, 450, 600',
+          sizes: '(min-width: 1280px) 18vw, (min-width: 768px) 30vw, 60vw',
+          loading: 'lazy',
+          alt: block_settings.image_alt,
+          class: 'comparison-card__image'
+      }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'comparison-card__image' }}
+    {%- endif -%}
+  </div>
+
+  <div
+    class="comparison-card__content"
+  >
+    {% if block_settings.name != blank %}
+      <p
+        class="comparison-card__name"
+        style="
+          {% if effective_name_font_size != blank %}font-size: {{ effective_name_font_size }}px;{% endif %}
+          {% if block_settings.name_max_width_px != blank and block_settings.name_max_width_px > 0 %}max-width: {{ block_settings.name_max_width_px }}px;{% endif %}
+          --cmp-name-color: {{ effective_name_color }};
+        "
+      >
+        {{- block_settings.name -}}
+      </p>
+    {% endif %}
+
+    <div class="comparison-card__values">
+      {% for value in values %}
+        <div
+          class="comparison-card__value"
+          style="
+            {% if effective_value_font_size != blank %}font-size: {{ effective_value_font_size }}px;{% endif %}
+            --cmp-value-color: {{ effective_value_color }};
+          "
+        >
+          {{- value -}}
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if block_settings.button_label != blank %}
+      <a
+        href="{{ block_settings.button_link | default: '#' }}"
+        class="comparison-card__button"
+      >
+        {{- block_settings.button_label -}}
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+{% stylesheet %}
+  /* Height is constant for every card (plain or featured) so rows always
+     stay aligned with the labels and with each other - only `transform:
+     scale()` changes on hover/highlight, which never affects layout. The
+     CTA button's space is reserved permanently (--cmp-button-area), just
+     invisible until featured. */
+  .comparison-card {
+    position: relative;
+    flex: 0 0 var(--cmp-card-width, 20%);
+    width: var(--cmp-card-width, 20%);
+    box-sizing: border-box;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    padding-block-start: var(--cmp-card-padding-top, 0px);
+    padding-block-end: var(--cmp-card-padding-bottom, 0px);
+    padding-inline-start: var(--cmp-value-padding-start, 56px);
+    padding-inline-end: var(--cmp-value-padding-end, 20px);
+    height: calc(
+      var(--cmp-image-height, 245px) + var(--cmp-name-area, 80px) + (7 * var(--cmp-row-h, 51px)) +
+        var(--cmp-card-padding-top, 0px) + var(--cmp-card-padding-bottom, 0px) + var(--cmp-content-padding-top, 0px) +
+        var(--cmp-content-padding-bottom, 0px) + var(--cmp-button-area, 110px)
+    );
+    transform: scale(1);
+    transform-origin: center center;
+    transition: transform var(--animation-speed) var(--animation-easing),
+      background var(--animation-speed) var(--animation-easing),
+      border-radius var(--animation-speed) var(--animation-easing);
+  }
+
+  /* Divider: only between two plain cards (never beside the highlighted/dark
+     card, never after the last card). A rounded-cap line inset from the
+     table's bottom edge, not a full-height border. */
+  .comparison-card:not(:last-child):not(.is-default-highlighted)::after {
+    content: '';
+    position: absolute;
+    inset-inline-end: 0;
+    top: 0;
+    bottom: var(--cmp-divider-bottom-inset, 32px);
+    width: 1px;
+    border-radius: 28px;
+    background-color: var(--cmp-divider-color, #e3e6eb);
+    transition: opacity var(--animation-speed) var(--animation-easing);
+  }
+
+  .comparison-card:hover::after,
+  .comparison-card:focus-within::after {
+    opacity: 0;
+  }
+
+  .comparison-card__image-box {
+    height: var(--cmp-image-height, 245px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--animation-speed) var(--animation-easing),
+      padding var(--animation-speed) var(--animation-easing);
+  }
+
+  .comparison-card__content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding-block-start: var(--cmp-content-padding-top, 0px);
+    padding-block-end: var(--cmp-content-padding-bottom, 0px);
+    padding-inline-start: var(--cmp-content-padding-left, 0px);
+    padding-inline-end: var(--cmp-content-padding-right, 0px);
+    position: relative; flex-grow: 1;
+  }
+
+  .comparison-card__image,
+  .comparison-card__image-box .placeholder-svg {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .comparison-card__name {
+    margin: 0;
+    margin-block-start: var(--cmp-name-margin-top, 24px);
+    height: 56px;
+    display: flex;
+    align-items: flex-start;
+    font-weight: 700;
+    color: var(--cmp-name-color, inherit);
+  }
+
+  .comparison-card__values {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .comparison-card__value {
+    display: flex;
+    align-items: center;
+    height: var(--cmp-row-h, 51px);
+    color: var(--cmp-value-color, inherit);
+  }
+
+  .comparison-card__button {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--cmp-button-bottom-inset, 38px) - var(--cmp-button-margin-top, 0px));
+    transform: translateX(-50%) translateY(6px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--cmp-button-width, 203px);
+    height: var(--cmp-button-height, 52px);
+    border-radius: 999px;
+    background-color: var(--cmp-button-bg, #fff);
+    color: var(--cmp-button-text, #16405f);
+    font-size: var(--cmp-button-font-size, 21px);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--animation-speed) var(--animation-easing),
+      visibility var(--animation-speed) var(--animation-easing),
+      transform var(--animation-speed) var(--animation-easing);
+  }
+
+  /* Featured (hover) treatment: the default-highlighted card shows it at
+     rest; whichever card is hovered/focused shows it instead, reverting the
+     default one. :has() lets the sibling revert react to any card's hover. */
+  .comparison-table__track:has(.comparison-card:hover) .comparison-card.is-default-highlighted:not(:hover),
+  .comparison-table__track:has(.comparison-card:focus-within) .comparison-card.is-default-highlighted:not(:focus-within) {
+    transform: scale(1);
+    background: none;
+    border-radius: 0;
+  }
+
+  .comparison-table__track:has(.comparison-card:hover) .comparison-card.is-default-highlighted:not(:hover) .comparison-card__image-box,
+  .comparison-table__track:has(.comparison-card:focus-within) .comparison-card.is-default-highlighted:not(:focus-within) .comparison-card__image-box {
+    background-color: transparent;
+    padding: 0;
+  }
+
+  .comparison-table__track:has(.comparison-card:hover) .comparison-card.is-default-highlighted:not(:hover) .comparison-card__name,
+  .comparison-table__track:has(.comparison-card:focus-within) .comparison-card.is-default-highlighted:not(:focus-within) .comparison-card__name {
+    color: var(--cmp-name-color, inherit);
+  }
+
+  .comparison-table__track:has(.comparison-card:hover) .comparison-card.is-default-highlighted:not(:hover) .comparison-card__value,
+  .comparison-table__track:has(.comparison-card:focus-within) .comparison-card.is-default-highlighted:not(:focus-within) .comparison-card__value {
+    color: var(--cmp-value-color, inherit);
+  }
+
+  .comparison-table__track:has(.comparison-card:hover) .comparison-card.is-default-highlighted:not(:hover) .comparison-card__button,
+  .comparison-table__track:has(.comparison-card:focus-within) .comparison-card.is-default-highlighted:not(:focus-within) .comparison-card__button {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(6px);
+  }
+
+  .comparison-card.is-default-highlighted,
+  .comparison-card:hover,
+  .comparison-card:focus-within {
+    transform: scale(var(--cmp-hover-scale, 1.05));
+    background: linear-gradient(180deg, var(--cmp-hover-from, #1b4467), var(--cmp-hover-to, #2b6a9a));
+    border-radius: var(--cmp-hover-radius, 30px);
+    z-index: var(--layer-raised);
+  }
+
+  .comparison-card.is-default-highlighted .comparison-card__image-box,
+  .comparison-card:hover .comparison-card__image-box,
+  .comparison-card:focus-within .comparison-card__image-box {
+    background-color: var(--cmp-hover-image-box, #c9d6e4);
+    border-radius: 18px;
+    padding-block-start: 15px;
+    padding-inline: 15px;
+  }
+
+  .comparison-card.is-default-highlighted .comparison-card__name,
+  .comparison-card:hover .comparison-card__name,
+  .comparison-card:focus-within .comparison-card__name,
+  .comparison-card.is-default-highlighted .comparison-card__value,
+  .comparison-card:hover .comparison-card__value,
+  .comparison-card:focus-within .comparison-card__value {
+    color: var(--cmp-hover-text, #fff);
+  }
+
+  .comparison-card.is-default-highlighted .comparison-card__button,
+  .comparison-card:hover .comparison-card__button,
+  .comparison-card:focus-within .comparison-card__button {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media screen and (max-width: 749px) {
+    .comparison-card {
+      padding-inline: var(--padding-sm, 16px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .comparison-card,
+    .comparison-card__image-box,
+    .comparison-card__button {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.comparison_card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "t:settings.video_alt_text"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "t:settings.name"
+    },
+    {
+      "type": "number",
+      "id": "name_max_width_px",
+      "label": "t:settings.custom_max_width_px",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "value_1",
+      "label": "t:settings.value"
+    },
+    {
+      "type": "text",
+      "id": "value_2",
+      "label": "t:settings.value"
+    },
+    {
+      "type": "text",
+      "id": "value_3",
+      "label": "t:settings.value"
+    },
+    {
+      "type": "text",
+      "id": "value_4",
+      "label": "t:settings.value"
+    },
+    {
+      "type": "text",
+      "id": "value_5",
+      "label": "t:settings.value"
+    },
+    {
+      "type": "text",
+      "id": "value_6",
+      "label": "t:settings.value"
+    },
+    {
+      "type": "text",
+      "id": "value_7",
+      "label": "t:settings.value"
+    },
+    {
+      "type": "checkbox",
+      "id": "highlighted",
+      "label": "t:settings.highlighted_by_default",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:content.cta_button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:settings.label",
+      "default": "Empezar Ahora"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:settings.link"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_global_comparison_card_style",
+      "label": "t:settings.use_global_comparison_card_style",
+      "default": true,
+      "info": "t:info.edit_global_comparison_card_style_in_theme_settings"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.name",
+      "visible_if": "{{ block.settings.use_global_comparison_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "name_font_size",
+      "label": "t:settings.size",
+      "default": 26,
+      "visible_if": "{{ block.settings.use_global_comparison_card_style == false }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "name_color",
+      "label": "t:settings.text_color",
+      "default": "#16405f",
+      "visible_if": "{{ block.settings.use_global_comparison_card_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.value",
+      "visible_if": "{{ block.settings.use_global_comparison_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "value_font_size",
+      "label": "t:settings.size",
+      "default": 18,
+      "visible_if": "{{ block.settings.use_global_comparison_card_style == false }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "value_color",
+      "label": "t:settings.text_color",
+      "default": "#2b3a4a",
+      "visible_if": "{{ block.settings.use_global_comparison_card_style == false }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.comparison_card",
+      "settings": {
+        "name": "t:text_defaults.full_name"
+      }
+    }
+  ]
+}
+{% endschema %}

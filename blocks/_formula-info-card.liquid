@@ -1,0 +1,176 @@
+{%- doc -%}
+  One staircased frosted-glass card inside the "Formula video hero" section:
+  a short title and a description line. Size, position, and the glass
+  treatment (fill/border color, opacity, blur) are all owned by the parent
+  section via inherited custom properties, so every card in the stack always
+  matches and the staircase offsets stay in one place. Title/description
+  typography either come from this block's own settings or, when "Use
+  shared style" is on, from the parent theme's "Formula card" settings -
+  same pattern as the comparison-table cards.
+{%- enddoc -%}
+
+{% liquid
+  assign block_settings = block.settings
+  assign use_global = block_settings.use_global_formula_card_style
+
+  assign effective_title_font_size = block_settings.title_font_size
+  assign effective_title_color = block_settings.title_color
+  assign effective_description_font_size = block_settings.description_font_size
+  assign effective_description_color = block_settings.description_color
+  assign effective_description_max_width_px = block_settings.description_max_width_px
+
+  if use_global
+    assign effective_title_font_size = settings.formula_card_title_font_size
+    assign effective_title_color = settings.formula_card_title_color
+    assign effective_description_font_size = settings.formula_card_description_font_size
+    assign effective_description_color = settings.formula_card_description_color
+    assign effective_description_max_width_px = settings.formula_card_description_max_width_px
+  endif
+%}
+
+<div
+  class="fv__card"
+  role="listitem"
+  {{ block.shopify_attributes }}
+>
+  {% if block_settings.title != blank %}
+    <p
+      class="fv__card-title"
+      style="
+        {% if effective_title_font_size != blank %}font-size: {{ effective_title_font_size }}px;{% endif %}
+        {% if effective_title_color != blank %}color: {{ effective_title_color }};{% endif %}
+      "
+    >
+      {{- block_settings.title | escape -}}
+    </p>
+  {% endif %}
+  {% if block_settings.description != blank %}
+    <p
+      class="fv__card-description"
+      style="
+        {% if effective_description_font_size != blank %}font-size: {{ effective_description_font_size }}px;{% endif %}
+        {% if effective_description_color != blank %}color: {{ effective_description_color }};{% endif %}
+        {% if effective_description_max_width_px != blank and effective_description_max_width_px > 0 %}max-width: {{ effective_description_max_width_px }}px;{% endif %}
+      "
+    >
+      {{- block_settings.description | escape -}}
+    </p>
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .fv__card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding-block-start: var(--fv-card-padding-top, 20px);
+    padding-block-end: var(--fv-card-padding-bottom, 20px);
+    padding-inline-start: var(--fv-card-padding-left, 20px);
+    padding-inline-end: var(--fv-card-padding-right, 20px);
+    border-radius: var(--fv-card-radius, 14px);
+    background-color: color-mix(in srgb, var(--fv-glass-bg, #fff) var(--fv-glass-opacity, 18%), transparent);
+    border-style: var(--fv-card-border-style, solid);
+    border-width: var(--fv-card-border-width, 1px);
+    border-color: color-mix(in srgb, var(--fv-glass-border, #fff) var(--fv-card-border-opacity, 28%), transparent);
+    backdrop-filter: blur(var(--fv-glass-blur, 12px)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--fv-glass-blur, 12px)) saturate(140%);
+    color: inherit;
+  }
+
+  .fv__card-title {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .fv__card-description {
+    margin: 0;
+    line-height: 1.25;
+    opacity: var(--opacity-80, 0.8);
+  }
+
+  @media screen and (min-width: 1024px) {
+    .fv__card {
+      gap: calc(10 / 1920 * 100cqw);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.formula_info_card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:settings.title"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "t:settings.description"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_global_formula_card_style",
+      "label": "t:settings.use_global_formula_card_style",
+      "default": true,
+      "info": "t:info.edit_global_formula_card_style_in_theme_settings"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.title",
+      "visible_if": "{{ block.settings.use_global_formula_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "title_font_size",
+      "label": "t:settings.size",
+      "default": 24,
+      "visible_if": "{{ block.settings.use_global_formula_card_style == false }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "title_color",
+      "label": "t:settings.text_color",
+      "default": "#ffffff",
+      "visible_if": "{{ block.settings.use_global_formula_card_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.description",
+      "visible_if": "{{ block.settings.use_global_formula_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "description_font_size",
+      "label": "t:settings.size",
+      "default": 16,
+      "visible_if": "{{ block.settings.use_global_formula_card_style == false }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "description_color",
+      "label": "t:settings.text_color",
+      "default": "#ffffff",
+      "visible_if": "{{ block.settings.use_global_formula_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "description_max_width_px",
+      "label": "t:settings.custom_max_width_px",
+      "default": 0,
+      "visible_if": "{{ block.settings.use_global_formula_card_style == false }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.formula_info_card"
+    }
+  ]
+}
+{% endschema %}

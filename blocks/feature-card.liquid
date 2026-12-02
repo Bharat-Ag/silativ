@@ -1,0 +1,297 @@
+{%- doc -%}
+  A single small text card, intended to be repeated in a row (e.g. a 3-up
+  feature/benefit row). Styling (background, border, radius, padding, color)
+  is either set per-card or pulled from the shared "Feature cards" theme
+  settings, so a row of these doesn't need the same settings repeated on
+  every card.
+{%- enddoc -%}
+
+{% liquid
+  assign block_settings = block.settings
+  assign use_global = block_settings.use_global_feature_card_style
+
+  assign effective_background_color = block_settings.background_color
+  assign effective_text_color = block_settings.text_color
+  assign effective_font_size = block_settings.font_size
+  assign effective_border = block_settings.border
+  assign effective_border_width_top = block_settings.border_width_top
+  assign effective_border_width_right = block_settings.border_width_right
+  assign effective_border_width_bottom = block_settings.border_width_bottom
+  assign effective_border_width_left = block_settings.border_width_left
+  assign effective_border_opacity = block_settings.border_opacity
+  assign effective_border_color = block_settings.border_color
+  assign effective_border_radius = block_settings.border_radius
+  assign effective_padding_block_start = block_settings['padding-block-start']
+  assign effective_padding_block_end = block_settings['padding-block-end']
+  assign effective_padding_inline_start = block_settings['padding-inline-start']
+  assign effective_padding_inline_end = block_settings['padding-inline-end']
+
+  if use_global
+    assign effective_background_color = settings.feature_card_background_color
+    assign effective_text_color = settings.feature_card_text_color
+    assign effective_font_size = settings.feature_card_font_size
+    assign effective_border = settings.feature_card_border
+    assign effective_border_width_top = settings.feature_card_border_width_top
+    assign effective_border_width_right = settings.feature_card_border_width_right
+    assign effective_border_width_bottom = settings.feature_card_border_width_bottom
+    assign effective_border_width_left = settings.feature_card_border_width_left
+    assign effective_border_opacity = settings.feature_card_border_opacity
+    assign effective_border_color = settings.feature_card_border_color
+    assign effective_border_radius = settings.feature_card_border_radius
+    assign effective_padding_block_start = settings.feature_card_padding_top
+    assign effective_padding_block_end = settings.feature_card_padding_bottom
+    assign effective_padding_inline_start = settings.feature_card_padding_left
+    assign effective_padding_inline_end = settings.feature_card_padding_right
+  endif
+%}
+
+{% render 'contrast-override',
+  background_color: effective_background_color,
+  text_color: effective_text_color,
+  section_id: block.id
+%}
+
+<div
+  class="feature-card spacing-style border-style{% if effective_background_color != blank or effective_text_color != blank %} color-custom-{{ block.id }}{% endif %}"
+  style="
+    {% if effective_padding_block_start != blank %}--padding-block-start: {{ effective_padding_block_start }}px;{% endif %}
+    {% if effective_padding_block_end != blank %}--padding-block-end: {{ effective_padding_block_end }}px;{% endif %}
+    {% if effective_padding_inline_start != blank %}--padding-inline-start: {{ effective_padding_inline_start }}px;{% endif %}
+    {% if effective_padding_inline_end != blank %}--padding-inline-end: {{ effective_padding_inline_end }}px;{% endif %}
+    border-style: {{ effective_border }};
+    border-top-width: {{ effective_border_width_top }}px;
+    border-right-width: {{ effective_border_width_right }}px;
+    border-bottom-width: {{ effective_border_width_bottom }}px;
+    border-left-width: {{ effective_border_width_left }}px;
+    --border-color: {% if effective_border_color != blank %}rgb({{ effective_border_color.rgba }}){% else %}rgb(var(--color-border-rgb) / {{ effective_border_opacity | divided_by: 100.0 }}){% endif %};
+    border-color: var(--border-color);
+    --border-radius: {{ effective_border_radius }}px;
+    {% if effective_border_radius > 0 %} overflow: clip; {% endif %}
+    {% if effective_font_size != blank %}font-size: {{ effective_font_size }}px;{% endif %}
+  "
+  {{ block.shopify_attributes }}
+>
+  {% if block_settings.text != blank %}
+    {{ block_settings.text }}
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "t:names.feature_card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:settings.text"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_global_feature_card_style",
+      "label": "t:settings.use_global_feature_card_style",
+      "default": true,
+      "info": "t:info.edit_global_feature_card_style_in_theme_settings"
+    },
+    {
+      "type": "number",
+      "id": "font_size",
+      "label": "t:settings.size",
+      "default": 16,
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.appearance",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "background_color",
+      "label": "t:settings.background_color",
+      "default": "#eef1f4",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "text_color",
+      "label": "t:settings.text_color",
+      "default": "#14344b",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.borders",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
+      "type": "select",
+      "id": "border",
+      "label": "t:settings.style",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.none"
+        },
+        {
+          "value": "solid",
+          "label": "t:options.solid"
+        }
+      ],
+      "default": "solid",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "border_width_top",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 1,
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false and block.settings.border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "border_width_right",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 1,
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false and block.settings.border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "border_width_bottom",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 1,
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false and block.settings.border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "border_width_left",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 1,
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false and block.settings.border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "border_opacity",
+      "label": "t:settings.opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false and block.settings.border != 'none' }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "border_color",
+      "label": "t:settings.color",
+      "default": "#ffffffb3",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false and block.settings.border != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "t:settings.border_radius",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 16,
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 28,
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 28,
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.feature_card",
+      "settings": {
+        "text": "t:html_defaults.make_things_better_extended"
+      }
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+  .feature-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    width: 100%;
+    align-self: stretch;
+    color: var(--color, var(--color-foreground));
+    background-color: var(--color-background, transparent);
+    line-height: var(--line-height--body-normal);
+  }
+
+  .feature-card :is(p) {
+    margin: 0;
+  }
+{% endstylesheet %}

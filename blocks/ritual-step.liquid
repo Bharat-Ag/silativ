@@ -1,0 +1,322 @@
+{%- doc -%}
+  A single numbered step (number, title, description) for the Ritual-style
+  step list. Each text element has its own font size and color, either set
+  per-block or pulled from the shared "Ritual steps" theme settings.
+{%- enddoc -%}
+
+{% liquid
+  assign block_settings = block.settings
+  assign use_global = block_settings.use_global_ritual_style
+
+  assign effective_number_color = block_settings.number_color
+  assign effective_number_font_size = block_settings.number_font_size
+  assign effective_title_color = block_settings.title_color
+  assign effective_title_font_size = block_settings.title_font_size
+  assign effective_description_color = block_settings.description_color
+  assign effective_description_font_size = block_settings.description_font_size
+  assign effective_row_gap = block_settings.row_gap
+  assign effective_text_gap = block_settings.text_gap
+
+  if use_global
+    assign effective_number_color = settings.ritual_number_color
+    assign effective_number_font_size = settings.ritual_number_font_size
+    assign effective_title_color = settings.ritual_title_color
+    assign effective_title_font_size = settings.ritual_title_font_size
+    assign effective_description_color = settings.ritual_description_color
+    assign effective_description_font_size = settings.ritual_description_font_size
+    assign effective_row_gap = settings.ritual_row_gap
+    assign effective_text_gap = settings.ritual_text_gap
+  endif
+%}
+
+<div
+  class="ritual-step spacing-style"
+  style="
+    {% render 'spacing-style', settings: block_settings %}
+    {% if effective_row_gap != blank %}gap: {{ effective_row_gap }}px;{% endif %}
+  "
+  {{ block.shopify_attributes }}
+>
+  {% if block_settings.number != blank %}
+    <span
+      class="ritual-step__number"
+      style="
+        {% if effective_number_color != blank %}color: {{ effective_number_color }};{% endif %}
+        {% if effective_number_font_size != blank %}font-size: {{ effective_number_font_size }}px;{% endif %}
+      "
+    >
+      {{- block_settings.number -}}
+    </span>
+  {% endif %}
+
+  <div
+    class="ritual-step__text"
+    style="{% if effective_text_gap != blank %}gap: {{ effective_text_gap }}px;{% endif %}"
+  >
+    {% if block_settings.title != blank %}
+      <p
+        class="ritual-step__title"
+        style="
+          {% if effective_title_color != blank %}color: {{ effective_title_color }};{% endif %}
+          {% if effective_title_font_size != blank %}font-size: {{ effective_title_font_size }};{% endif %}
+        "
+      >
+        {{- block_settings.title -}}
+      </p>
+    {% endif %}
+
+    {% if block_settings.description != blank %}
+      <div
+        class="ritual-step__description"
+        style="
+          {% if effective_description_color != blank %}color: {{ effective_description_color }};{% endif %}
+          {% if effective_description_font_size != blank %}font-size: {{ effective_description_font_size }};{% endif %}
+        "
+      >
+        {{ block_settings.description }}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:names.ritual_step",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "number",
+      "label": "t:settings.number"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:settings.title"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:settings.description"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_global_ritual_style",
+      "label": "t:settings.use_global_ritual_style",
+      "default": false,
+      "info": "t:info.edit_global_ritual_style_in_theme_settings"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.number",
+      "visible_if": "{{ block.settings.use_global_ritual_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "number_font_size",
+      "label": "t:settings.size",
+      "default": 14,
+      "visible_if": "{{ block.settings.use_global_ritual_style == false }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "number_color",
+      "label": "t:settings.text_color",
+      "default": "#9aa5b1",
+      "visible_if": "{{ block.settings.use_global_ritual_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.title",
+      "visible_if": "{{ block.settings.use_global_ritual_style == false }}"
+    },
+    {
+      "type": "select",
+      "id": "title_font_size",
+      "label": "t:settings.size",
+      "options": [
+        {
+          "value": "1rem",
+          "label": "16px"
+        },
+        {
+          "value": "1.125rem",
+          "label": "18px"
+        },
+        {
+          "value": "1.25rem",
+          "label": "20px"
+        },
+        {
+          "value": "1.5rem",
+          "label": "24px"
+        },
+        {
+          "value": "2rem",
+          "label": "32px"
+        }
+      ],
+      "default": "1.25rem",
+      "visible_if": "{{ block.settings.use_global_ritual_style == false }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "title_color",
+      "label": "t:settings.text_color",
+      "default": "#14344b",
+      "visible_if": "{{ block.settings.use_global_ritual_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.description",
+      "visible_if": "{{ block.settings.use_global_ritual_style == false }}"
+    },
+    {
+      "type": "select",
+      "id": "description_font_size",
+      "label": "t:settings.size",
+      "options": [
+        {
+          "value": "0.75rem",
+          "label": "12px"
+        },
+        {
+          "value": "0.875rem",
+          "label": "14px"
+        },
+        {
+          "value": "1rem",
+          "label": "16px"
+        },
+        {
+          "value": "1.125rem",
+          "label": "18px"
+        },
+        {
+          "value": "1.25rem",
+          "label": "20px"
+        }
+      ],
+      "default": "1rem",
+      "visible_if": "{{ block.settings.use_global_ritual_style == false }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "description_color",
+      "label": "t:settings.text_color",
+      "default": "#586779",
+      "visible_if": "{{ block.settings.use_global_ritual_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.layout",
+      "visible_if": "{{ block.settings.use_global_ritual_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "row_gap",
+      "label": "t:settings.gap",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 16,
+      "visible_if": "{{ block.settings.use_global_ritual_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "text_gap",
+      "label": "t:settings.gap",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 4,
+      "visible_if": "{{ block.settings.use_global_ritual_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.ritual_step",
+      "settings": {
+        "number": "01",
+        "title": "t:names.ritual_step"
+      }
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+  .ritual-step {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .ritual-step__number {
+    flex-shrink: 0;
+    margin-top: 0.3em;
+  }
+
+  .ritual-step__text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ritual-step__title.ritual-step__title {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .ritual-step__description :is(p) {
+    margin: 0;
+  }
+{% endstylesheet %}

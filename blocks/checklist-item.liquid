@@ -1,0 +1,250 @@
+{%- doc -%}
+  A single checklist/feature line: a checkmark glyph followed by text. The
+  default icon is a plain "✓" character (matching the theme's existing
+  look); set a custom icon URL - an image URL or a data:image/svg+xml data
+  URI - to replace it with a custom icon image instead. Typography, icon and
+  spacing either come from this block's own settings or, when "Use shared
+  style" is on, from the parent "Checklist item" theme settings - so a list
+  of these doesn't need the same settings repeated on every line.
+{%- enddoc -%}
+
+{% liquid
+  assign block_settings = block.settings
+  assign use_global = block_settings.use_global_checklist_item_style
+
+  assign effective_font_size = block_settings.font_size
+  assign effective_text_color = block_settings.text_color
+  assign effective_icon_size = block_settings.icon_size_px
+  assign effective_icon_color = block_settings.icon_color
+  assign effective_gap = block_settings.gap_px
+  assign effective_padding_block_start = block_settings['padding-block-start']
+  assign effective_padding_block_end = block_settings['padding-block-end']
+  assign effective_padding_inline_start = block_settings['padding-inline-start']
+  assign effective_padding_inline_end = block_settings['padding-inline-end']
+
+  if use_global
+    assign effective_font_size = settings.checklist_item_font_size
+    assign effective_text_color = settings.checklist_item_text_color
+    assign effective_icon_size = settings.checklist_item_icon_size
+    assign effective_icon_color = settings.checklist_item_icon_color
+    assign effective_gap = settings.checklist_item_gap
+    assign effective_padding_block_start = settings.checklist_item_padding_top
+    assign effective_padding_block_end = settings.checklist_item_padding_bottom
+    assign effective_padding_inline_start = settings.checklist_item_padding_left
+    assign effective_padding_inline_end = settings.checklist_item_padding_right
+  endif
+%}
+
+<div
+  class="checklist-item"
+  style="
+    gap: {{ effective_gap | default: 8 }}px;
+    {% if effective_font_size != blank %}font-size: {{ effective_font_size }}px;{% endif %}
+    {% if effective_text_color != blank %}color: {{ effective_text_color }};{% endif %}
+    {% if block_settings.max_width_px != blank and block_settings.max_width_px > 0 %}max-width: {{ block_settings.max_width_px }}px;{% endif %}
+    padding-block-start: {{ effective_padding_block_start }}px;
+    padding-block-end: {{ effective_padding_block_end }}px;
+    padding-inline-start: {{ effective_padding_inline_start }}px;
+    padding-inline-end: {{ effective_padding_inline_end }}px;
+  "
+  {{ block.shopify_attributes }}
+>
+  <span
+    class="checklist-item__icon{% if block_settings.custom_icon_url == blank %} checklist-item__icon--default{% endif %}"
+    style="
+      width: {{ effective_icon_size | default: 20 }}px;
+      height: {{ effective_icon_size | default: 20 }}px;
+      {% if effective_icon_color != blank %}color: {{ effective_icon_color }};{% endif %}
+      {% if block_settings.custom_icon_url != blank %}
+        background-image: url('{{ block_settings.custom_icon_url }}');
+        background-size: {{ block_settings.icon_fit | default: 'contain' }};
+      {% endif %}
+    "
+    aria-hidden="true"
+  >{%- if block_settings.custom_icon_url == blank -%}✓{%- endif -%}</span>
+  {% if block_settings.text != blank %}
+    <span class="checklist-item__text">{{ block_settings.text }}</span>
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .checklist-item {
+    display: flex;
+    align-items: center;
+    line-height: var(--line-height--body-normal);
+  }
+
+  .checklist-item__icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .checklist-item__icon--default {
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .checklist-item__text {
+    min-width: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.checklist_item",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:settings.text"
+    },
+    {
+      "type": "text",
+      "id": "custom_icon_url",
+      "label": "t:settings.custom_icon_url",
+      "info": "t:info.custom_icon_url_help"
+    },
+    {
+      "type": "select",
+      "id": "icon_fit",
+      "label": "t:settings.media_fit",
+      "options": [
+        {
+          "value": "contain",
+          "label": "t:options.contain"
+        },
+        {
+          "value": "cover",
+          "label": "t:options.cover"
+        }
+      ],
+      "default": "contain",
+      "visible_if": "{{ block.settings.custom_icon_url != blank }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_global_checklist_item_style",
+      "label": "t:settings.use_global_checklist_item_style",
+      "default": true,
+      "info": "t:info.edit_global_checklist_item_style_in_theme_settings"
+    },
+    {
+      "type": "header",
+      "content": "t:content.text",
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "font_size",
+      "label": "t:settings.size",
+      "default": 16,
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "text_color",
+      "label": "t:settings.text_color",
+      "default": "#ffffff",
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "max_width_px",
+      "label": "t:settings.custom_max_width_px",
+      "default": 0,
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.icons",
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "icon_size_px",
+      "label": "t:settings.size",
+      "default": 20,
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "icon_color",
+      "label": "t:settings.color",
+      "default": "#ffffff",
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "gap_px",
+      "label": "t:settings.gap",
+      "default": 8,
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding",
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.checklist_item",
+      "settings": {
+        "text": "t:text_defaults.be_bold"
+      }
+    }
+  ]
+}
+{% endschema %}

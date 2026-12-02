@@ -1,0 +1,3305 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_jVaWmY": {
+      "type": "hero",
+      "blocks": {
+        "text_heading": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Detén la caída.<br>Reactiva el folículo.<br>Vuelve a ser tú.</p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "custom_max_width_px": 600,
+            "alignment": "left",
+            "type_preset": "h1",
+            "font_family": "",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "#ffffff",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "group_checklist": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 4,
+            "width": "fit-content",
+            "custom_width": 100,
+            "custom_width_px": 300,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100,
+            "custom_width_mobile_px": 300,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "gradient_angle": 180,
+            "overlay_color_end": "",
+            "gradient_color_stop": 0,
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "text_check_01": {
+              "type": "checklist-item",
+              "settings": {
+                "text": "Libre de fármacos y hormonas",
+                "custom_icon_url": "",
+                "icon_fit": "contain",
+                "use_global_checklist_item_style": true,
+                "font_size": 16,
+                "text_color": "#ffffff",
+                "max_width_px": 0,
+                "icon_size_px": 20,
+                "icon_color": "#ffffff",
+                "gap_px": 8,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_check_02": {
+              "type": "checklist-item",
+              "settings": {
+                "text": "5 minutos, una vez por semana, en casa",
+                "custom_icon_url": "",
+                "icon_fit": "contain",
+                "use_global_checklist_item_style": true,
+                "font_size": 16,
+                "text_color": "#ffffff",
+                "max_width_px": 0,
+                "icon_size_px": 20,
+                "icon_color": "#ffffff",
+                "gap_px": 8,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_check_03": {
+              "type": "checklist-item",
+              "settings": {
+                "text": "Activos de crecimiento estudiados clínicamente",
+                "custom_icon_url": "",
+                "icon_fit": "contain",
+                "use_global_checklist_item_style": true,
+                "font_size": 16,
+                "text_color": "#ffffff",
+                "max_width_px": 0,
+                "icon_size_px": 20,
+                "icon_color": "#ffffff",
+                "gap_px": 8,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_check_01",
+            "text_check_02",
+            "text_check_03"
+          ]
+        },
+        "button_cta": {
+          "type": "button",
+          "settings": {
+            "label": "Empezar Ahora",
+            "link": "shopify://collections/all",
+            "open_in_new_tab": false,
+            "style_class": "button-custom",
+            "custom_button_background": "#ffffff",
+            "custom_button_text": "#081525",
+            "custom_button_border": "#ffffff",
+            "link_text_color": "",
+            "width": "custom_px",
+            "custom_width": 100,
+            "custom_width_px": 210,
+            "custom_width_vw": 30,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100,
+            "custom_width_mobile_px": 200,
+            "custom_width_mobile_vw": 60,
+            "height": "fit-content",
+            "custom_height": 100,
+            "custom_height_px": 57,
+            "custom_height_vw": 8,
+            "font_size": 16,
+            "line_height": "normal",
+            "font": "subheading",
+            "letter_spacing": "normal",
+            "case": "",
+            "use_global_button_padding": false,
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 32,
+            "padding-inline-end": 32,
+            "hover_effect": "scale"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_heading",
+        "group_checklist",
+        "button_cta"
+      ],
+      "name": "t:names.hero",
+      "settings": {
+        "media_type_1": "image",
+        "image_1": "shopify://shop_images/hero-bg.webp",
+        "media_type_2": "image",
+        "stack_media_on_mobile": false,
+        "custom_mobile_media": false,
+        "media_type_1_mobile": "image",
+        "media_type_2_mobile": "image",
+        "link": "",
+        "open_in_new_tab": false,
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "flex-end",
+        "align_baseline": true,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 28,
+        "section_width": "page-width",
+        "section_height": "large",
+        "section_height_custom": 50,
+        "background_color": "rgba(0,0,0,0)",
+        "toggle_overlay": false,
+        "overlay_color": "#081525a8",
+        "overlay_style": "solid",
+        "gradient_direction": "to bottom",
+        "gradient_angle": 180,
+        "overlay_color_end": "",
+        "gradient_color_stop": 0,
+        "blurred_reflection": false,
+        "reflection_opacity": 75,
+        "padding-block-start": 100,
+        "padding-block-end": 100
+      }
+    },
+    "section_trustbar": {
+      "type": "section",
+      "blocks": {
+        "text_trust_01": {
+          "type": "group",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 8,
+            "width": "fit-content",
+            "custom_width": 100,
+            "custom_width_px": 300,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100,
+            "custom_width_mobile_px": 300,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "gradient_angle": 180,
+            "overlay_color_end": "",
+            "gradient_color_stop": 0,
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "text_stars": {
+              "type": "text",
+              "settings": {
+                "text": "<p>&#9733;&#9733;&#9733;&#9733;&#9733;</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "custom_max_width_px": 600,
+                "alignment": "center",
+                "type_preset": "paragraph",
+                "font_family": "",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "nowrap",
+                "text_color": "#f5c518",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_rating_label": {
+              "type": "text",
+              "settings": {
+                "text": "<p>25,000+ Hombres Lo están usando</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "custom_max_width_px": 600,
+                "alignment": "center",
+                "type_preset": "paragraph",
+                "font_family": "",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "nowrap",
+                "text_color": "#e7ecf2",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_stars",
+            "text_rating_label"
+          ]
+        },
+        "text_trust_02": {
+          "type": "text",
+          "settings": {
+            "text": "<p>&middot;&nbsp;&nbsp;Envío Gratis</p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "custom_max_width_px": 600,
+            "alignment": "center",
+            "type_preset": "paragraph",
+            "font_family": "",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "nowrap",
+            "text_color": "#e7ecf2",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "text_trust_03": {
+          "type": "text",
+          "settings": {
+            "text": "<p>&middot;&nbsp;&nbsp;Garantía De 120 Días</p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "custom_max_width_px": 600,
+            "alignment": "center",
+            "type_preset": "paragraph",
+            "font_family": "",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "nowrap",
+            "text_color": "#e7ecf2",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "text_trust_04": {
+          "type": "text",
+          "settings": {
+            "text": "<p>&middot;&nbsp;&nbsp;Pago Seguro</p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "custom_max_width_px": 600,
+            "alignment": "center",
+            "type_preset": "paragraph",
+            "font_family": "",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "nowrap",
+            "text_color": "#e7ecf2",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_trust_01",
+        "text_trust_02",
+        "text_trust_03",
+        "text_trust_04"
+      ],
+      "name": "Trust bar",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "center",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 32,
+        "section_width": "full-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "#081525",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "gradient_angle": 180,
+        "overlay_color_end": "",
+        "gradient_color_stop": 0,
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 20,
+        "padding-block-end": 20
+      }
+    },
+    "section_necesidad": {
+      "type": "section",
+      "blocks": {
+        "content_group": {
+          "type": "group",
+          "name": "Contenido",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 24,
+            "width": "custom",
+            "custom_width": 52,
+            "custom_width_px": 300,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "custom_width_mobile_px": 300,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "gradient_angle": 180,
+            "overlay_color_end": "",
+            "gradient_color_stop": 0,
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 80
+          },
+          "blocks": {
+            "heading": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Los hombres no hablan<br/>de su pelo. Nosotros sí.</p>",
+                "width": "fit-content",
+                "max_width": "custom_px",
+                "custom_max_width_px": 480,
+                "alignment": "left",
+                "type_preset": "h3",
+                "font_family": "",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#14344b",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "para1": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Champús anticaída, espumas, lociones, vitaminas. Todos tienen el mismo problema: se quedan en la superficie del cuero cabelludo. La barrera de la piel bloquea la mayoría de los activos antes de que lleguen a la raíz. Y la raíz es donde empieza el problema.</p>",
+                "width": "100%",
+                "max_width": "custom_px",
+                "custom_max_width_px": 620,
+                "alignment": "left",
+                "type_preset": "paragraph",
+                "font_family": "",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#14354b",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "para2": {
+              "type": "text",
+              "settings": {
+                "text": "<p>No es que tu pelo no tenga solución. Es que el tratamiento nunca llegaba al folículo.</p>",
+                "width": "100%",
+                "max_width": "custom_px",
+                "custom_max_width_px": 620,
+                "alignment": "left",
+                "type_preset": "paragraph",
+                "font_family": "",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#14354b",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "heading",
+            "para1",
+            "para2"
+          ]
+        },
+        "cards_row": {
+          "type": "group",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "flex-start",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "gap": 16,
+            "width": "custom",
+            "custom_width": 60,
+            "custom_width_px": 860,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "custom_width_mobile_px": 300,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "gradient_angle": 180,
+            "overlay_color_end": "",
+            "gradient_color_stop": 0,
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 80
+          },
+          "blocks": {
+            "card_01": {
+              "type": "feature-card",
+              "settings": {
+                "text": "<p>El folículo no muere de golpe: se debilita, se encoge y se duerme.</p>",
+                "use_global_feature_card_style": true,
+                "font_size": 16,
+                "background_color": "#eef1f4",
+                "text_color": "#14344b",
+                "border": "solid",
+                "border_width_top": 1,
+                "border_width_right": 1,
+                "border_width_bottom": 1,
+                "border_width_left": 1,
+                "border_opacity": 100,
+                "border_color": "#ffffffb3",
+                "border_radius": 16,
+                "padding-block-start": 28,
+                "padding-block-end": 28,
+                "padding-inline-start": 20,
+                "padding-inline-end": 20
+              },
+              "blocks": {}
+            },
+            "card_02": {
+              "type": "feature-card",
+              "settings": {
+                "text": "<p>Mientras siga vivo, se puede reactivar.</p>",
+                "use_global_feature_card_style": true,
+                "font_size": 16,
+                "background_color": "#eef1f4",
+                "text_color": "#14344b",
+                "border": "solid",
+                "border_width_top": 1,
+                "border_width_right": 1,
+                "border_width_bottom": 1,
+                "border_width_left": 1,
+                "border_opacity": 100,
+                "border_color": "#ffffffb3",
+                "border_radius": 16,
+                "padding-block-start": 28,
+                "padding-block-end": 28,
+                "padding-inline-start": 20,
+                "padding-inline-end": 20
+              },
+              "blocks": {}
+            },
+            "card_03": {
+              "type": "feature-card",
+              "settings": {
+                "text": "<p>El reto nunca fue el activo. Fue la forma de entregarlo.</p>",
+                "use_global_feature_card_style": true,
+                "font_size": 16,
+                "background_color": "#eef1f4",
+                "text_color": "#14344b",
+                "border": "solid",
+                "border_width_top": 1,
+                "border_width_right": 1,
+                "border_width_bottom": 1,
+                "border_width_left": 1,
+                "border_opacity": 100,
+                "border_color": "#ffffffb3",
+                "border_radius": 16,
+                "padding-block-start": 28,
+                "padding-block-end": 28,
+                "padding-inline-start": 20,
+                "padding-inline-end": 20
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "card_01",
+            "card_02",
+            "card_03"
+          ]
+        }
+      },
+      "block_order": [
+        "content_group",
+        "cards_row"
+      ],
+      "name": "La necesidad",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-end",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-end",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 32,
+        "section_width": "full-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "image",
+        "background_color": "#ffffff",
+        "video_position": "cover",
+        "background_image": "shopify://shop_images/need-section.webp",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "gradient_angle": 180,
+        "overlay_color_end": "",
+        "gradient_color_stop": 0,
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 80,
+        "padding-block-end": 80
+      }
+    },
+    "section_tecnologia": {
+      "type": "section",
+      "blocks": {
+        "tech_tabs_block": {
+          "type": "tech-tabs",
+          "settings": {
+            "content_width": 50,
+            "image_height_px": 712,
+            "eyebrow": "LA TECNOLOGÍA",
+            "eyebrow_font_size": 13,
+            "eyebrow_color": "#14344b",
+            "eyebrow_max_width_px": 0,
+            "eyebrow_padding-block-start": 0,
+            "eyebrow_padding-block-end": 8,
+            "eyebrow_padding-inline-start": 0,
+            "eyebrow_padding-inline-end": 0,
+            "heading": "Conoce el sistema de micro-infusión Vitalis.",
+            "heading_font_size": 40,
+            "heading_color": "#14344b",
+            "heading_max_width_px": 500,
+            "heading_padding-block-start": 0,
+            "heading_padding-block-end": 16,
+            "heading_padding-inline-start": 0,
+            "heading_padding-inline-end": 0,
+            "paragraph": "<p>Un sistema clínico que atraviesa la barrera del cuero cabelludo y lleva los activos justo donde se necesitan: al folículo dormido.</p>",
+            "paragraph_font_size": 15,
+            "paragraph_color": "#0a1628",
+            "paragraph_max_width_px": 451,
+            "paragraph_padding-block-start": 0,
+            "paragraph_padding-block-end": 0,
+            "paragraph_padding-inline-start": 0,
+            "paragraph_padding-inline-end": 0,
+            "accordion_max_width_px": 600,
+            "accordion_margin_top": 16,
+            "tabs_gap": 0,
+            "active_background_color": "#eff7ff",
+            "divider_color": "#99a2ab",
+            "divider_width": 1,
+            "row_padding-block-start": 16,
+            "row_padding-block-end": 16,
+            "row_padding-inline-start": 20,
+            "row_padding-inline-end": 20,
+            "button_label": "Quiero Probarlo",
+            "button_link": "shopify://collections/all",
+            "button_open_in_new_tab": true,
+            "button_style_class": "button",
+            "button_font_size": 16,
+            "button_width": "custom_px",
+            "button_custom_width_px": 220,
+            "button_margin_top": 30,
+            "button_padding-block-start": 8,
+            "button_padding-block-end": 8,
+            "button_padding-inline-start": 28,
+            "button_padding-inline-end": 28
+          },
+          "blocks": {
+            "tab_01": {
+              "type": "_tech-tab",
+              "settings": {
+                "title": "1. Abre el camino",
+                "description": "<p>Micro-canales de 0,5 mm atraviesan la barrera de la piel y activan el riego sanguíneo de la zona.</p>",
+                "image": "shopify://shop_images/tab-1.webp",
+                "open_by_default": true,
+                "use_global_tech_tab_style": true,
+                "title_font_size": 18,
+                "title_color": "#14344b",
+                "description_font_size": 15,
+                "description_color": "#586779",
+                "description_max_width_px": 0
+              },
+              "blocks": {}
+            },
+            "tab_02": {
+              "type": "_tech-tab",
+              "settings": {
+                "title": "2. Activa la raíz",
+                "description": "<p>El sérum llega directo a la raíz del folículo, reactivando su ciclo natural de crecimiento.</p>",
+                "image": "shopify://shop_images/tab-2.webp",
+                "open_by_default": false,
+                "use_global_tech_tab_style": true,
+                "title_font_size": 18,
+                "title_color": "#14344b",
+                "description_font_size": 15,
+                "description_color": "#586779",
+                "description_max_width_px": 0
+              },
+              "blocks": {}
+            },
+            "tab_03": {
+              "type": "_tech-tab",
+              "settings": {
+                "title": "3. Ancla el pelo",
+                "description": "<p>Los activos se fijan en el folículo, fortaleciendo la fibra capilar desde dentro.</p>",
+                "image": "shopify://shop_images/tab-3.webp",
+                "open_by_default": false,
+                "use_global_tech_tab_style": true,
+                "title_font_size": 18,
+                "title_color": "#14344b",
+                "description_font_size": 15,
+                "description_color": "#586779",
+                "description_max_width_px": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "tab_01",
+            "tab_02",
+            "tab_03"
+          ]
+        }
+      },
+      "block_order": [
+        "tech_tabs_block"
+      ],
+      "name": "La tecnología",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 24,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "#ffffff",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "gradient_angle": 180,
+        "overlay_color_end": "",
+        "gradient_color_stop": 0,
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 100,
+        "padding-block-end": 100
+      }
+    },
+    "section_formula": {
+      "type": "formula-video",
+      "blocks": {
+        "card_1": {
+          "type": "_formula-info-card",
+          "settings": {
+            "title": "Niacinamida — [X]%",
+            "description": "Qué hace: [ej. estimula la fase de crecimiento del folículo] · Dato: [resultado del test]"
+          }
+        },
+        "card_2": {
+          "type": "_formula-info-card",
+          "settings": {
+            "title": "Pantenol — [X]%",
+            "description": "Qué hace: [ej. estimula la fase de crecimiento del folículo] · Dato: [resultado del test]"
+          }
+        },
+        "card_3": {
+          "type": "_formula-info-card",
+          "settings": {
+            "title": "Ácido hialurónico — [X]%",
+            "description": "Qué hace: [ej. estimula la fase de crecimiento del folículo] · Dato: [resultado del test]"
+          }
+        }
+      },
+      "block_order": ["card_1", "card_2", "card_3"],
+      "settings": {
+        "bg_type": "image",
+        "bg_image": "shopify://shop_images/bg-vdo.webp",
+        "product_image": "shopify://shop_images/section-overlay-main-product.webp"
+      }
+    },
+    "section_comparison": {
+      "type": "section",
+      "blocks": {
+        "comparison_table_block": {
+          "type": "comparison-table",
+          "settings": {
+            "heading": "Por qué los hombres se pasan a Vitalis.",
+            "heading_font_size": 56,
+            "heading_color": "#14344b",
+            "heading_max_width_px": 1090,
+            "heading_margin_bottom_px": 90,
+            "heading_padding-block-start": 0,
+            "heading_padding-block-end": 0,
+            "heading_padding-inline-start": 0,
+            "heading_padding-inline-end": 0,
+            "row_label_1": "Resultados visibles",
+            "row_label_2": "Testado en laboratorio",
+            "row_label_3": "Garantía",
+            "row_label_4": "Sin fármacos ni hormonas",
+            "row_label_5": "Llega a la raíz",
+            "row_label_6": "Rutina",
+            "row_label_7": "Precio",
+            "row_height_px": 40,
+            "row_label_font_size": 14,
+            "row_label_color": "#16405f",
+            "row_label_padding_start_px": 21,
+            "labels_column_width_px": 295,
+            "card_image_height_px": 245,
+            "card_image_radius_px": 20,
+            "card_name_margin_top_px": 24,
+            "card_padding_top_px": 10,
+            "card_padding_bottom_px": 0,
+            "value_padding_start_px": 10,
+            "value_padding_end_px": 10,
+            "content_padding_top_px": 20,
+            "content_padding_bottom_px": 0,
+            "content_padding_left_px": 18,
+            "content_padding_right_px": 0,
+            "cards_visible_desktop": 5,
+            "cards_visible_tablet": 3,
+            "cards_visible_mobile": 1.5,
+            "show_arrows": true,
+            "card_background_color": "#ffffff",
+            "divider_color": "#e3e6eb",
+            "divider_bottom_inset_px": 32,
+            "table_border_radius": 28,
+            "table_padding-block-start": 0,
+            "table_padding-block-end": 0,
+            "table_padding-inline-start": 40,
+            "table_padding-inline-end": 40,
+            "hover_gradient_start_color": "#1b4467",
+            "hover_gradient_end_color": "#2b6a9a",
+            "hover_text_color": "#ffffff",
+            "hover_image_box_color": "#c9d6e4",
+            "hover_border_radius": 20,
+            "hover_pop_px": 36,
+            "hover_scale_percent": 105,
+            "button_background_color": "#ffffff",
+            "button_text_color": "#16405f",
+            "button_font_size": 15,
+            "button_width_mode": "full",
+            "button_width_px": 180,
+            "button_height_px": 40,
+            "button_bottom_inset_px": 38,
+            "button_margin_top_px": 20,
+            "button_area_height_px": 110
+          },
+          "blocks": {
+            "card_vitalis": {
+              "type": "_comparison-card",
+              "settings": {
+                "image": "shopify://shop_images/product-1.png",
+                "image_alt": "",
+                "name": "Vitalis Labs",
+                "name_max_width_px": 0,
+                "value_1": "8–12 semanas",
+                "value_2": "Sí",
+                "value_3": "120 días",
+                "value_4": "Sí",
+                "value_5": "Sí, 0,5 mm",
+                "value_6": "5 min/semana",
+                "value_7": "Desde [X] €/mes",
+                "highlighted": true,
+                "button_label": "Empezar Ahora",
+                "button_link": "",
+                "use_global_comparison_card_style": true,
+                "name_font_size": 26,
+                "name_color": "#16405f",
+                "value_font_size": 18,
+                "value_color": "#2b3a4a"
+              },
+              "blocks": {}
+            },
+            "card_otros": {
+              "type": "_comparison-card",
+              "settings": {
+                "image": "shopify://shop_images/product-2a.png",
+                "image_alt": "",
+                "name": "Otros kits de microinfusión",
+                "name_max_width_px": 0,
+                "value_1": "Sin datos",
+                "value_2": "Casi nunca",
+                "value_3": "30–60 días",
+                "value_4": "Varía",
+                "value_5": "Profundidad variable",
+                "value_6": "Varía",
+                "value_7": "~[X] €/mes",
+                "highlighted": false,
+                "button_label": "Empezar Ahora",
+                "button_link": "",
+                "use_global_comparison_card_style": true,
+                "name_font_size": 26,
+                "name_color": "#16405f",
+                "value_font_size": 18,
+                "value_color": "#2b3a4a"
+              },
+              "blocks": {}
+            },
+            "card_minoxidil": {
+              "type": "_comparison-card",
+              "settings": {
+                "image": "shopify://shop_images/product-3a.png",
+                "image_alt": "",
+                "name": "Minoxidil",
+                "name_max_width_px": 0,
+                "value_1": "12–16 semanas",
+                "value_2": "Sí",
+                "value_3": "No",
+                "value_4": "No",
+                "value_5": "Superficie",
+                "value_6": "2 veces al día",
+                "value_7": "Gasto continuo",
+                "highlighted": false,
+                "button_label": "Empezar Ahora",
+                "button_link": "",
+                "use_global_comparison_card_style": true,
+                "name_font_size": 26,
+                "name_color": "#16405f",
+                "value_font_size": 18,
+                "value_color": "#2b3a4a"
+              },
+              "blocks": {}
+            },
+            "card_finasteride": {
+              "type": "_comparison-card",
+              "settings": {
+                "image": "shopify://shop_images/product-4a.png",
+                "image_alt": "",
+                "name": "Finasteride",
+                "name_max_width_px": 0,
+                "value_1": "12–24 semanas",
+                "value_2": "Sí",
+                "value_3": "No",
+                "value_4": "No (hormonal)",
+                "value_5": "Vía oral",
+                "value_6": "Pastilla diaria",
+                "value_7": "Gasto continuo",
+                "highlighted": false,
+                "button_label": "Empezar Ahora",
+                "button_link": "",
+                "use_global_comparison_card_style": true,
+                "name_font_size": 26,
+                "name_color": "#16405f",
+                "value_font_size": 18,
+                "value_color": "#2b3a4a"
+              },
+              "blocks": {}
+            },
+            "card_injerto": {
+              "type": "_comparison-card",
+              "settings": {
+                "image": "shopify://shop_images/product-5a.png",
+                "image_alt": "",
+                "name": "Injerto capilar",
+                "name_max_width_px": 0,
+                "value_1": "9–18 meses",
+                "value_2": "—",
+                "value_3": "No",
+                "value_4": "Sí",
+                "value_5": "Trasplante",
+                "value_6": "Cirugía + recuperación",
+                "value_7": "[3.000–10.000] €",
+                "highlighted": false,
+                "button_label": "Empezar Ahora",
+                "button_link": "",
+                "use_global_comparison_card_style": true,
+                "name_font_size": 26,
+                "name_color": "#16405f",
+                "value_font_size": 18,
+                "value_color": "#2b3a4a"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "card_vitalis",
+            "card_otros",
+            "card_minoxidil",
+            "card_finasteride",
+            "card_injerto"
+          ]
+        }
+      },
+      "block_order": [
+        "comparison_table_block"
+      ],
+      "name": "Comparativa",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "#e9ecf1",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "gradient_angle": 180,
+        "overlay_color_end": "",
+        "gradient_color_stop": 0,
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 100,
+        "padding-block-end": 100
+      }
+    },
+    "section_results": {
+      "type": "section",
+      "blocks": {
+        "results_slider_block": {
+          "type": "results-slider",
+          "settings": {
+            "eyebrow": "",
+            "eyebrow_font_size": 13,
+            "eyebrow_color": "#55606b",
+            "eyebrow_max_width_px": 0,
+            "eyebrow_padding-block-start": 0,
+            "eyebrow_padding-block-end": 8,
+            "eyebrow_padding-inline-start": 0,
+            "eyebrow_padding-inline-end": 0,
+            "heading": "Resultados reales. Hombres reales.",
+            "heading_font_size": 40,
+            "heading_color": "#14344b",
+            "heading_max_width_px": 0,
+            "heading_padding-block-start": 0,
+            "heading_padding-block-end": 0,
+            "heading_padding-inline-start": 0,
+            "heading_padding-inline-end": 0,
+            "content_width": 55,
+            "description": "<p>Una mirada más cercana a las personas detrás de las rutinas. En sus propias palabras.</p>",
+            "description_font_size": 16,
+            "description_color": "#55606b",
+            "description_max_width_px": 0,
+            "description_padding-block-start": 0,
+            "description_padding-block-end": 0,
+            "description_padding-inline-start": 0,
+            "description_padding-inline-end": 0,
+            "cards_visible": 2,
+            "cards_visible_mobile": 1,
+            "cards_gap_px": 24,
+            "card_image_height_px": 380,
+            "card_image_gap_px": 2,
+            "image_divider_color": "#e2e5e9",
+            "loop_slides": true,
+            "footer_margin_top_px": 48,
+            "caption": "Resultados de clientes reales. Pueden variar entre personas.",
+            "caption_font_size": 14,
+            "caption_color": "#8a94a0",
+            "caption_max_width_px": 0,
+            "caption_padding-block-start": 0,
+            "caption_padding-block-end": 0,
+            "caption_padding-inline-start": 0,
+            "caption_padding-inline-end": 0,
+            "badge_font_size": 12,
+            "badge_background_color": "#ffffff",
+            "badge_text_color": "#1a1a1a",
+            "badge_padding_block_px": 6,
+            "badge_padding_inline_px": 12,
+            "badge_border_radius": 4,
+            "arrow_background_color": "#ffffff",
+            "arrow_icon_color": "#55606b",
+            "arrow_border_color": "#d8dce1",
+            "arrow_border_width": 1,
+            "arrow_size_px": 48,
+            "arrow_hover_background_color": "#14344b",
+            "arrow_hover_icon_color": "#ffffff"
+          },
+          "blocks": {
+            "result_card_1": {
+              "type": "_result-card",
+              "settings": {
+                "before_image": "shopify://shop_images/james-before.webp",
+                "after_image": "shopify://shop_images/james-after.webp",
+                "before_label": "ANTES",
+                "after_label": "DESPUÉS",
+                "name": "James T.",
+                "age": 34,
+                "result_tag": "Cresta · 16 semanas",
+                "use_global_result_card_style": true,
+                "name_font_size": 16,
+                "name_color": "#14344b",
+                "tag_font_size": 14,
+                "tag_color": "#586779",
+                "card_background_color": "#ffffff",
+                "card_border": "solid",
+                "card_border_width": 1,
+                "card_border_opacity": 100,
+                "card_border_color": "#e2e5e9",
+                "card_border_radius": 16,
+                "card_padding-block-start": 20,
+                "card_padding-block-end": 20,
+                "card_padding-inline-start": 20,
+                "card_padding-inline-end": 20
+              },
+              "blocks": {}
+            },
+            "result_card_2": {
+              "type": "_result-card",
+              "settings": {
+                "before_image": "shopify://shop_images/michael-before.webp",
+                "after_image": "shopify://shop_images/michael-after.webp",
+                "before_label": "ANTES",
+                "after_label": "DESPUÉS",
+                "name": "Michael R.",
+                "age": 41,
+                "result_tag": "Tiempos y cresta · 24 semanas",
+                "use_global_result_card_style": true,
+                "name_font_size": 16,
+                "name_color": "#14344b",
+                "tag_font_size": 14,
+                "tag_color": "#586779",
+                "card_background_color": "#ffffff",
+                "card_border": "solid",
+                "card_border_width": 1,
+                "card_border_opacity": 100,
+                "card_border_color": "#e2e5e9",
+                "card_border_radius": 16,
+                "card_padding-block-start": 20,
+                "card_padding-block-end": 20,
+                "card_padding-inline-start": 20,
+                "card_padding-inline-end": 20
+              },
+              "blocks": {}
+            },
+            "result_card_pkENJf": {
+              "type": "_result-card",
+              "settings": {
+                "before_image": "shopify://shop_images/marcus-before.webp",
+                "after_image": "shopify://shop_images/marcus-after.webp",
+                "before_label": "ANTES",
+                "after_label": "DESPUÉS",
+                "name": "Marcus D.,",
+                "age": 38,
+                "result_tag": "Acrecentamiento difuso · 12 semanas",
+                "use_global_result_card_style": true,
+                "name_font_size": 16,
+                "name_color": "#14344b",
+                "tag_font_size": 14,
+                "tag_color": "#586779",
+                "card_background_color": "#ffffff",
+                "card_border": "solid",
+                "card_border_width": 1,
+                "card_border_opacity": 100,
+                "card_border_color": "#e2e5e9",
+                "card_border_radius": 16,
+                "card_padding-block-start": 20,
+                "card_padding-block-end": 20,
+                "card_padding-inline-start": 20,
+                "card_padding-inline-end": 20
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "result_card_1",
+            "result_card_2",
+            "result_card_pkENJf"
+          ]
+        }
+      },
+      "block_order": [
+        "results_slider_block"
+      ],
+      "name": "Resultados",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "gradient_angle": 180,
+        "overlay_color_end": "",
+        "gradient_color_stop": 0,
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 80,
+        "padding-block-end": 80
+      }
+    },
+    "product_list_fa6P9H": {
+      "type": "product-list",
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "static": true,
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_list_text_YFtzcL": {
+              "type": "_product-list-text",
+              "name": "t:names.collection_title",
+              "settings": {
+                "text": "<h3>{{ closest.collection.title }}</h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h4",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_list_button_MWeP9V": {
+              "type": "_product-list-button",
+              "name": "t:names.product_list_button",
+              "settings": {
+                "label": "View all",
+                "open_in_new_tab": false,
+                "style_class": "link",
+                "custom_button_background": "{{ settings.color_palette.foreground }}",
+                "custom_button_text": "{{ settings.color_palette.background }}",
+                "custom_button_border": "{{ settings.color_palette.background }}",
+                "link_text_color": "",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_list_text_YFtzcL",
+            "product_list_button_MWeP9V"
+          ]
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4,
+            "background_color": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_677WP3": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "adapt",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_YXxMTj": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_JQzVV4": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "text_color": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_677WP3",
+            "product_title_YXxMTj",
+            "price_JQzVV4"
+          ]
+        }
+      },
+      "disabled": true,
+      "name": "t:names.product_list",
+      "settings": {
+        "collection": "all",
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "max_products": 8,
+        "columns": 4,
+        "mobile_columns": "2",
+        "mobile_card_size": "60cqw",
+        "columns_gap": 8,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "horizontal_alignment": "flex-start",
+        "gap": 28,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
+    "section_hbUde8": {
+      "type": "section",
+      "blocks": {
+        "group_m3diA1": {
+          "type": "group",
+          "name": "Imagen / video",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "flex-end",
+            "gap": 5,
+            "width": "fill",
+            "custom_width": 100,
+            "custom_width_px": 300,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "custom_width_mobile_px": 300,
+            "height": "fill",
+            "custom_height": 100,
+            "background_media": "image",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image": "shopify://shop_images/process-section-img.webp",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "gradient_angle": 180,
+            "overlay_color_end": "",
+            "gradient_color_stop": 0,
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 30,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 60,
+            "padding-inline-start": 40,
+            "padding-inline-end": 40
+          },
+          "blocks": {
+            "icon_play01": {
+              "type": "text",
+              "settings": {
+                "text": "<p>▷</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "custom_max_width_px": 600,
+                "alignment": "left",
+                "type_preset": "custom",
+                "font_family": "",
+                "font": "var(--font-body--family)",
+                "font_size": "2.5rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#ffffff",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_capt10n": {
+              "type": "text",
+              "settings": {
+                "text": "<h3>El ritual, de cerca.</h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "custom_max_width_px": 600,
+                "alignment": "left",
+                "type_preset": "h3",
+                "font_family": "",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#ffffff",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "icon_play01",
+            "text_capt10n"
+          ]
+        },
+        "group_c0nt3nt": {
+          "type": "group",
+          "name": "Contenido",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 32,
+            "width": "custom",
+            "custom_width": 40,
+            "custom_width_px": 300,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "custom_width_mobile_px": 300,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "gradient_angle": 180,
+            "overlay_color_end": "",
+            "gradient_color_stop": 0,
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "text_h3ad1ng": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>5 minutos. Una vez por semana.</h2>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "custom_max_width_px": 600,
+                "alignment": "left",
+                "type_preset": "h2",
+                "font_family": "",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#14344b",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "group_st3ps": {
+              "type": "group",
+              "name": "Pasos",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 24,
+                "width": "custom",
+                "custom_width": 77,
+                "custom_width_px": 300,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "custom_width_mobile_px": 300,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "gradient_angle": 180,
+                "overlay_color_end": "",
+                "gradient_color_stop": 0,
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 70
+              },
+              "blocks": {
+                "ritual_step_01": {
+                  "type": "ritual-step",
+                  "settings": {
+                    "number": "01",
+                    "title": "Aplica",
+                    "description": "<p>Unas gotas de sérum en las zonas con menos densidad.</p>",
+                    "use_global_ritual_style": true,
+                    "number_font_size": 14,
+                    "number_color": "#9aa5b1",
+                    "title_font_size": "1.25rem",
+                    "title_color": "#14344b",
+                    "description_font_size": "1rem",
+                    "description_color": "#586779",
+                    "row_gap": 16,
+                    "text_gap": 4,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 15
+                  },
+                  "blocks": {}
+                },
+                "ritual_step_02": {
+                  "type": "ritual-step",
+                  "settings": {
+                    "number": "02",
+                    "title": "Presiona",
+                    "description": "<p>Unas gotas de sérum en las zonas con menos densidad.</p>",
+                    "use_global_ritual_style": true,
+                    "number_font_size": 14,
+                    "number_color": "#9aa5b1",
+                    "title_font_size": "1.25rem",
+                    "title_color": "#14344b",
+                    "description_font_size": "1rem",
+                    "description_color": "#586779",
+                    "row_gap": 16,
+                    "text_gap": 4,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "ritual_step_03": {
+                  "type": "ritual-step",
+                  "settings": {
+                    "number": "03",
+                    "title": "Listo",
+                    "description": "<p>Pasa el cabezal de micro-infusión por el cuero cabelludo. Sin dolor, sin marcas.</p>",
+                    "use_global_ritual_style": true,
+                    "number_font_size": 14,
+                    "number_color": "#9aa5b1",
+                    "title_font_size": "1.25rem",
+                    "title_color": "#14344b",
+                    "description_font_size": "1rem",
+                    "description_color": "#586779",
+                    "row_gap": 16,
+                    "text_gap": 4,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "ritual_step_01",
+                "ritual_step_02",
+                "ritual_step_03"
+              ]
+            },
+            "button_cta01": {
+              "type": "button",
+              "settings": {
+                "label": "Quiero Probarlo",
+                "link": "shopify://collections/all",
+                "open_in_new_tab": false,
+                "style_class": "button",
+                "custom_button_background": "{{ settings.color_palette.foreground }}",
+                "custom_button_text": "{{ settings.color_palette.background }}",
+                "custom_button_border": "{{ settings.color_palette.background }}",
+                "link_text_color": "",
+                "width": "custom_px",
+                "custom_width": 100,
+                "custom_width_px": 200,
+                "custom_width_vw": 30,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100,
+                "custom_width_mobile_px": 200,
+                "custom_width_mobile_vw": 60,
+                "height": "fit-content",
+                "custom_height": 100,
+                "custom_height_px": 57,
+                "custom_height_vw": 8,
+                "font_size": 16,
+                "line_height": "normal",
+                "font": "",
+                "letter_spacing": "normal",
+                "case": "",
+                "use_global_button_padding": false,
+                "padding-block-start": 8,
+                "padding-block-end": 8,
+                "padding-inline-start": 24,
+                "padding-inline-end": 24,
+                "hover_effect": "none"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_h3ad1ng",
+            "group_st3ps",
+            "button_cta01"
+          ]
+        }
+      },
+      "block_order": [
+        "group_m3diA1",
+        "group_c0nt3nt"
+      ],
+      "name": "Ritual",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 64,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "gradient_angle": 180,
+        "overlay_color_end": "",
+        "gradient_color_stop": 0,
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 64,
+        "padding-block-end": 64
+      }
+    },
+    "section_reviews": {
+      "type": "section",
+      "blocks": {
+        "content_col": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "flex-start",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "gap": 32,
+            "width": "custom",
+            "custom_width": 40,
+            "custom_width_px": 300,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "custom_width_mobile_px": 300,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "gradient_angle": 180,
+            "overlay_color_end": "",
+            "gradient_color_stop": 0,
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "text_heading": {
+              "type": "text",
+              "settings": {
+                "text": "<p>+[X.000] hombres.<br>Una rutina honesta.</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "custom_max_width_px": 600,
+                "alignment": "left",
+                "type_preset": "h2",
+                "font_family": "",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#13324f",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "testimonial_slider": {
+              "type": "testimonial-slider",
+              "settings": {},
+              "blocks": {
+                "quote_01": {
+                  "type": "_testimonial-quote",
+                  "settings": {
+                    "quote": "<p>“Lo que más valoro es tener una rutina clara. Sin complicarme y sin sumar mil pasos a mi día.”</p>",
+                    "author_name": "Álvaro M.",
+                    "use_global_testimonial_style": true,
+                    "quote_font_size": "1.125rem",
+                    "quote_padding-block-start": 0,
+                    "quote_padding-block-end": 0,
+                    "quote_padding-inline-start": 0,
+                    "quote_padding-inline-end": 0,
+                    "author_name_font_size": "1rem",
+                    "author_padding-block-start": 0,
+                    "author_padding-block-end": 0,
+                    "author_padding-inline-start": 0,
+                    "author_padding-inline-end": 0,
+                    "background_color": "#e9ecf1",
+                    "text_color": "#0a1628",
+                    "avatar_background_color": "#315568",
+                    "avatar_text_color": "#ffffff",
+                    "border": "none",
+                    "border_width": 1,
+                    "border_opacity": 100,
+                    "border_color": "",
+                    "border_radius": 24,
+                    "padding-block-start": 32,
+                    "padding-block-end": 32,
+                    "padding-inline-start": 32,
+                    "padding-inline-end": 32
+                  },
+                  "blocks": {}
+                },
+                "quote_02": {
+                  "type": "_testimonial-quote",
+                  "settings": {
+                    "quote": "<p>“Antes probé de todo. Esto es lo primero que mantengo en mi rutina sin esfuerzo.”</p>",
+                    "author_name": "Javier R.",
+                    "use_global_testimonial_style": true,
+                    "quote_font_size": "1.25rem",
+                    "quote_padding-block-start": 0,
+                    "quote_padding-block-end": 0,
+                    "quote_padding-inline-start": 0,
+                    "quote_padding-inline-end": 0,
+                    "author_name_font_size": "1rem",
+                    "author_padding-block-start": 0,
+                    "author_padding-block-end": 0,
+                    "author_padding-inline-start": 0,
+                    "author_padding-inline-end": 0,
+                    "background_color": "#e7ebee",
+                    "text_color": "#13324f",
+                    "avatar_background_color": "#13324f",
+                    "avatar_text_color": "#ffffff",
+                    "border": "none",
+                    "border_width": 1,
+                    "border_opacity": 100,
+                    "border_color": "",
+                    "border_radius": 24,
+                    "padding-block-start": 32,
+                    "padding-block-end": 32,
+                    "padding-inline-start": 32,
+                    "padding-inline-end": 32
+                  },
+                  "blocks": {}
+                },
+                "quote_03": {
+                  "type": "_testimonial-quote",
+                  "settings": {
+                    "quote": "<p>“Simple, rápido y sin excusas. Cinco minutos y listo.”</p>",
+                    "author_name": "Diego S.",
+                    "use_global_testimonial_style": true,
+                    "quote_font_size": "1.25rem",
+                    "quote_padding-block-start": 0,
+                    "quote_padding-block-end": 0,
+                    "quote_padding-inline-start": 0,
+                    "quote_padding-inline-end": 0,
+                    "author_name_font_size": "1rem",
+                    "author_padding-block-start": 0,
+                    "author_padding-block-end": 0,
+                    "author_padding-inline-start": 0,
+                    "author_padding-inline-end": 0,
+                    "background_color": "#e7ebee",
+                    "text_color": "#13324f",
+                    "avatar_background_color": "#13324f",
+                    "avatar_text_color": "#ffffff",
+                    "border": "none",
+                    "border_width": 1,
+                    "border_opacity": 100,
+                    "border_color": "",
+                    "border_radius": 24,
+                    "padding-block-start": 32,
+                    "padding-block-end": 32,
+                    "padding-inline-start": 32,
+                    "padding-inline-end": 32
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "quote_01",
+                "quote_02",
+                "quote_03"
+              ]
+            }
+          },
+          "block_order": [
+            "text_heading",
+            "testimonial_slider"
+          ]
+        },
+        "image_block": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/testimonial-img.webp",
+            "link": "",
+            "image_ratio": "adapt",
+            "width": "custom",
+            "custom_width": 60,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 24,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "content_col",
+        "image_block"
+      ],
+      "name": "Testimonials",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "flex-start",
+        "gap": 80,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "#ffffff",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "gradient_angle": 180,
+        "overlay_color_end": "",
+        "gradient_color_stop": 0,
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 80,
+        "padding-block-end": 80
+      }
+    },
+    "section_faq": {
+      "type": "section",
+      "blocks": {
+        "text_eyeb0w": {
+          "type": "text",
+          "settings": {
+            "text": "<p>07 / RESPUESTAS SIN LETRA PEQUEÑA</p>",
+            "width": "100%",
+            "max_width": "normal",
+            "custom_max_width_px": 600,
+            "alignment": "center",
+            "type_preset": "h6",
+            "font_family": "",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "#c3d0de",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "text_h3ad1ng": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Preguntas frecuentes</h2>",
+            "width": "100%",
+            "max_width": "normal",
+            "custom_max_width_px": 600,
+            "alignment": "center",
+            "type_preset": "h1",
+            "font_family": "",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "#ffffff",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 40,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "faq_row_01": {
+          "type": "accordion",
+          "settings": {
+            "icon": "plus",
+            "dividers": false,
+            "divider_color": "",
+            "type_preset": "h6",
+            "use_global_faq_style": true,
+            "background_color": "#0b182680",
+            "text_color": "#ffffff",
+            "glass_blur": true,
+            "glass_blur_amount": 20,
+            "border": "solid",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "#ffffff26",
+            "border_radius": 16,
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 24,
+            "padding-inline-end": 24
+          },
+          "blocks": {
+            "row_01": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "¿En qué se diferencia de un derma roller de Amazon?",
+                "open_by_default": true,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "ans_01": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Un derma roller solo hace micro-perforaciones. Vitalis combina un dispositivo de precisión de 0,5 mm con un sérum formulado y testado en laboratorio. Es el sérum, llegando a la raíz, lo que reactiva el folículo.</p>",
+                    "width": "100%",
+                    "max_width": "none",
+                    "custom_max_width_px": 600,
+                    "alignment": "left",
+                    "type_preset": "paragraph",
+                    "font_family": "",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 10,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "ans_01"
+              ]
+            }
+          },
+          "block_order": [
+            "row_01"
+          ]
+        },
+        "faq_row_02": {
+          "type": "accordion",
+          "settings": {
+            "icon": "plus",
+            "dividers": false,
+            "divider_color": "",
+            "type_preset": "h6",
+            "use_global_faq_style": true,
+            "background_color": "#0b182680",
+            "text_color": "#ffffff",
+            "glass_blur": true,
+            "glass_blur_amount": 20,
+            "border": "solid",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "#ffffff26",
+            "border_radius": 16,
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 24,
+            "padding-inline-end": 24
+          },
+          "blocks": {
+            "row_02": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "¿Cuándo veré resultados?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "ans_02": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "custom_max_width_px": 600,
+                    "alignment": "left",
+                    "type_preset": "paragraph",
+                    "font_family": "",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "ans_02"
+              ]
+            }
+          },
+          "block_order": [
+            "row_02"
+          ]
+        },
+        "faq_row_03": {
+          "type": "accordion",
+          "settings": {
+            "icon": "plus",
+            "dividers": false,
+            "divider_color": "",
+            "type_preset": "h6",
+            "use_global_faq_style": true,
+            "background_color": "#0b182680",
+            "text_color": "#ffffff",
+            "glass_blur": true,
+            "glass_blur_amount": 20,
+            "border": "solid",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "#ffffff26",
+            "border_radius": 16,
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 24,
+            "padding-inline-end": 24
+          },
+          "blocks": {
+            "row_03": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "¿Duele?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "ans_03": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "custom_max_width_px": 600,
+                    "alignment": "left",
+                    "type_preset": "paragraph",
+                    "font_family": "",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "ans_03"
+              ]
+            }
+          },
+          "block_order": [
+            "row_03"
+          ]
+        },
+        "faq_row_04": {
+          "type": "accordion",
+          "settings": {
+            "icon": "plus",
+            "dividers": false,
+            "divider_color": "",
+            "type_preset": "h6",
+            "use_global_faq_style": true,
+            "background_color": "#0b182680",
+            "text_color": "#ffffff",
+            "glass_blur": true,
+            "glass_blur_amount": 20,
+            "border": "solid",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "#ffffff26",
+            "border_radius": 16,
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 24,
+            "padding-inline-end": 24
+          },
+          "blocks": {
+            "row_04": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "¿Funciona si el minoxidil no me funcionó?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "ans_04": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "custom_max_width_px": 600,
+                    "alignment": "left",
+                    "type_preset": "paragraph",
+                    "font_family": "",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "ans_04"
+              ]
+            }
+          },
+          "block_order": [
+            "row_04"
+          ]
+        },
+        "faq_row_05": {
+          "type": "accordion",
+          "settings": {
+            "icon": "plus",
+            "dividers": false,
+            "divider_color": "",
+            "type_preset": "h6",
+            "use_global_faq_style": true,
+            "background_color": "#0b182680",
+            "text_color": "#ffffff",
+            "glass_blur": true,
+            "glass_blur_amount": 20,
+            "border": "solid",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "#ffffff26",
+            "border_radius": 16,
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 24,
+            "padding-inline-end": 24
+          },
+          "blocks": {
+            "row_05": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "¿Afecta a mis hormonas?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "ans_05": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "custom_max_width_px": 600,
+                    "alignment": "left",
+                    "type_preset": "paragraph",
+                    "font_family": "",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "ans_05"
+              ]
+            }
+          },
+          "block_order": [
+            "row_05"
+          ]
+        },
+        "faq_row_06": {
+          "type": "accordion",
+          "settings": {
+            "icon": "plus",
+            "dividers": false,
+            "divider_color": "",
+            "type_preset": "h6",
+            "use_global_faq_style": true,
+            "background_color": "#0b182680",
+            "text_color": "#ffffff",
+            "glass_blur": true,
+            "glass_blur_amount": 20,
+            "border": "solid",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "#ffffff26",
+            "border_radius": 16,
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 24,
+            "padding-inline-end": 24
+          },
+          "blocks": {
+            "row_06": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "¿Cada cuánto se usa?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "ans_06": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "custom_max_width_px": 600,
+                    "alignment": "left",
+                    "type_preset": "paragraph",
+                    "font_family": "",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "ans_06"
+              ]
+            }
+          },
+          "block_order": [
+            "row_06"
+          ]
+        },
+        "faq_row_07": {
+          "type": "accordion",
+          "settings": {
+            "icon": "plus",
+            "dividers": false,
+            "divider_color": "",
+            "type_preset": "h6",
+            "use_global_faq_style": true,
+            "background_color": "#0b182680",
+            "text_color": "#ffffff",
+            "glass_blur": true,
+            "glass_blur_amount": 20,
+            "border": "solid",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "#ffffff26",
+            "border_radius": 16,
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 24,
+            "padding-inline-end": 24
+          },
+          "blocks": {
+            "row_07": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Tengo el cuero cabelludo sensible, ¿puedo usarlo?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "ans_07": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "custom_max_width_px": 600,
+                    "alignment": "left",
+                    "type_preset": "paragraph",
+                    "font_family": "",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "ans_07"
+              ]
+            }
+          },
+          "block_order": [
+            "row_07"
+          ]
+        },
+        "faq_row_08": {
+          "type": "accordion",
+          "settings": {
+            "icon": "plus",
+            "dividers": false,
+            "divider_color": "",
+            "type_preset": "h6",
+            "use_global_faq_style": true,
+            "background_color": "#0b182680",
+            "text_color": "#ffffff",
+            "glass_blur": true,
+            "glass_blur_amount": 20,
+            "border": "solid",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "#ffffff26",
+            "border_radius": 16,
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 24,
+            "padding-inline-end": 24
+          },
+          "blocks": {
+            "row_08": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "¿La garantía es real?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "ans_08": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "custom_max_width_px": 600,
+                    "alignment": "left",
+                    "type_preset": "paragraph",
+                    "font_family": "",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "ans_08"
+              ]
+            }
+          },
+          "block_order": [
+            "row_08"
+          ]
+        },
+        "faq_row_09": {
+          "type": "accordion",
+          "settings": {
+            "icon": "plus",
+            "dividers": false,
+            "divider_color": "",
+            "type_preset": "h6",
+            "use_global_faq_style": true,
+            "background_color": "#0b182680",
+            "text_color": "#ffffff",
+            "glass_blur": true,
+            "glass_blur_amount": 20,
+            "border": "solid",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "#ffffff26",
+            "border_radius": 16,
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 24,
+            "padding-inline-end": 24
+          },
+          "blocks": {
+            "row_09": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "¿Puedo usarlo con mi champú habitual?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "ans_09": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "custom_max_width_px": 600,
+                    "alignment": "left",
+                    "type_preset": "paragraph",
+                    "font_family": "",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "ans_09"
+              ]
+            }
+          },
+          "block_order": [
+            "row_09"
+          ]
+        },
+        "faq_row_10": {
+          "type": "accordion",
+          "settings": {
+            "icon": "plus",
+            "dividers": false,
+            "divider_color": "",
+            "type_preset": "h6",
+            "use_global_faq_style": true,
+            "background_color": "#0b182680",
+            "text_color": "#ffffff",
+            "glass_blur": true,
+            "glass_blur_amount": 20,
+            "border": "solid",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "#ffffff26",
+            "border_radius": 16,
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 24,
+            "padding-inline-end": 24
+          },
+          "blocks": {
+            "row_10": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "¿Qué incluye la caja?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "ans_10": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "custom_max_width_px": 600,
+                    "alignment": "left",
+                    "type_preset": "paragraph",
+                    "font_family": "",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "ans_10"
+              ]
+            }
+          },
+          "block_order": [
+            "row_10"
+          ]
+        },
+        "faq_row_11": {
+          "type": "accordion",
+          "settings": {
+            "icon": "plus",
+            "dividers": false,
+            "divider_color": "",
+            "type_preset": "h6",
+            "use_global_faq_style": true,
+            "background_color": "#0b182680",
+            "text_color": "#ffffff",
+            "glass_blur": true,
+            "glass_blur_amount": 20,
+            "border": "solid",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "#ffffff26",
+            "border_radius": 16,
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 24,
+            "padding-inline-end": 24
+          },
+          "blocks": {
+            "row_11": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "¿Es seguro a largo plazo?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "ans_11": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "custom_max_width_px": 600,
+                    "alignment": "left",
+                    "type_preset": "paragraph",
+                    "font_family": "",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "ans_11"
+              ]
+            }
+          },
+          "block_order": [
+            "row_11"
+          ]
+        },
+        "faq_row_12": {
+          "type": "accordion",
+          "settings": {
+            "icon": "plus",
+            "dividers": false,
+            "divider_color": "",
+            "type_preset": "h6",
+            "use_global_faq_style": true,
+            "background_color": "#0b182680",
+            "text_color": "#ffffff",
+            "glass_blur": true,
+            "glass_blur_amount": 20,
+            "border": "solid",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "#ffffff26",
+            "border_radius": 16,
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 24,
+            "padding-inline-end": 24
+          },
+          "blocks": {
+            "row_12": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "¿Cómo funciona la suscripción?",
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
+              },
+              "blocks": {
+                "ans_12": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "custom_max_width_px": 600,
+                    "alignment": "left",
+                    "type_preset": "paragraph",
+                    "font_family": "",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "ans_12"
+              ]
+            }
+          },
+          "block_order": [
+            "row_12"
+          ]
+        }
+      },
+      "block_order": [
+        "text_eyeb0w",
+        "text_h3ad1ng",
+        "faq_row_01",
+        "faq_row_02",
+        "faq_row_03",
+        "faq_row_04",
+        "faq_row_05",
+        "faq_row_06",
+        "faq_row_07",
+        "faq_row_08",
+        "faq_row_09",
+        "faq_row_10",
+        "faq_row_11",
+        "faq_row_12"
+      ],
+      "name": "FAQ",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "image",
+        "background_color": "#081525",
+        "video_position": "cover",
+        "background_image": "shopify://shop_images/faq-bg.webp",
+        "background_image_position": "cover",
+        "toggle_overlay": true,
+        "overlay_color": "rgba(0,0,0,0)",
+        "overlay_style": "gradient",
+        "gradient_direction": "to bottom",
+        "gradient_angle": 160,
+        "overlay_color_end": "#081525",
+        "gradient_color_stop": 0,
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 96,
+        "padding-block-end": 96
+      }
+    },
+    "section_c13rre": {
+      "type": "section",
+      "blocks": {
+        "text_eyeb0w": {
+          "type": "text",
+          "settings": {
+            "text": "<p>TU CUIDADO, A TU MANERA</p>",
+            "width": "100%",
+            "max_width": "normal",
+            "custom_max_width_px": 600,
+            "alignment": "center",
+            "type_preset": "h6",
+            "font_family": "",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "text_h3ro": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Un nuevo espacio para cuidar de ti.</h2>",
+            "width": "100%",
+            "max_width": "normal",
+            "custom_max_width_px": 600,
+            "alignment": "center",
+            "type_preset": "h1",
+            "font_family": "",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "text_sub01": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Información clara. Un ritual propio. El siguiente paso lo eliges tú.</p>",
+            "width": "100%",
+            "max_width": "normal",
+            "custom_max_width_px": 600,
+            "alignment": "center",
+            "type_preset": "paragraph",
+            "font_family": "",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "#c3d0de",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "button_c13rre": {
+          "type": "button",
+          "settings": {
+            "label": "Quiero Probarlo",
+            "link": "shopify://collections/all",
+            "open_in_new_tab": false,
+            "style_class": "button-secondary",
+            "custom_button_background": "{{ settings.color_palette.foreground }}",
+            "custom_button_text": "{{ settings.color_palette.background }}",
+            "custom_button_border": "{{ settings.color_palette.background }}",
+            "link_text_color": "",
+            "width": "custom_px",
+            "custom_width": 20,
+            "custom_width_px": 310,
+            "custom_width_vw": 30,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100,
+            "custom_width_mobile_px": 200,
+            "custom_width_mobile_vw": 60,
+            "height": "fit-content",
+            "custom_height": 100,
+            "custom_height_px": 57,
+            "custom_height_vw": 8,
+            "font_size": 16,
+            "line_height": "tight",
+            "font": "subheading",
+            "letter_spacing": "normal",
+            "case": "",
+            "use_global_button_padding": false,
+            "padding-block-start": 15,
+            "padding-block-end": 15,
+            "padding-inline-start": 24,
+            "padding-inline-end": 24,
+            "hover_effect": "none"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_eyeb0w",
+        "text_h3ro",
+        "text_sub01",
+        "button_c13rre"
+      ],
+      "name": "Cierre",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 24,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "#081525",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "gradient_angle": 180,
+        "overlay_color_end": "",
+        "gradient_color_stop": 0,
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 100,
+        "padding-block-end": 100
+      }
+    }
+  },
+  "order": [
+    "hero_jVaWmY",
+    "section_trustbar",
+    "section_necesidad",
+    "section_tecnologia",
+    "section_formula",
+    "section_comparison",
+    "section_results",
+    "product_list_fa6P9H",
+    "section_hbUde8",
+    "section_reviews",
+    "section_faq",
+    "section_c13rre"
+  ]
+}

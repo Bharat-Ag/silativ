@@ -1,0 +1,175 @@
+{%- doc -%}
+  A single accordion row for the tech-tabs block: title + description, with a
+  circular +/× toggle icon. Its paired image is nested here too but shown
+  absolutely-positioned in the tech-tabs image column (via CSS, keyed off the
+  native `[open]` state) so it can live visually in a different column than
+  the row itself. Intended as a child of the `tech-tabs` block only.
+
+  Title/description typography (size, color, padding) either come from this
+  block's own settings or, when "Use shared style" is on, from the parent
+  tech-tabs section's "Tech tabs" theme settings - so a row of tabs doesn't
+  need the same text styling repeated on every tab.
+{%- enddoc -%}
+
+{% liquid
+  assign block_settings = block.settings
+  assign use_global = block_settings.use_global_tech_tab_style
+
+  assign effective_title_font_size = block_settings.title_font_size
+  assign effective_title_color = block_settings.title_color
+  assign effective_description_font_size = block_settings.description_font_size
+  assign effective_description_color = block_settings.description_color
+  assign effective_description_max_width_px = block_settings.description_max_width_px
+
+  if use_global
+    assign effective_title_font_size = settings.tech_tab_title_font_size
+    assign effective_title_color = settings.tech_tab_title_color
+    assign effective_description_font_size = settings.tech_tab_description_font_size
+    assign effective_description_color = settings.tech_tab_description_color
+    assign effective_description_max_width_px = settings.tech_tab_description_max_width_px
+  endif
+%}
+
+<details
+  class="tech-tab"
+  ref="tabs[]"
+  {% if block_settings.open_by_default %}open{% endif %}
+  {{ block.shopify_attributes }}
+>
+  <summary class="tech-tab__summary">
+    <span
+      class="tech-tab__title"
+      style="
+        {% if effective_title_font_size != blank %}font-size: {{ effective_title_font_size }}px;{% endif %}
+        {% if effective_title_color != blank %}color: {{ effective_title_color }};{% endif %}
+      "
+    >
+      {{- block_settings.title -}}
+    </span>
+    <span
+      class="tech-tab__icon"
+      aria-hidden="true"
+    >
+      {{- 'icon-plus.svg' | inline_asset_content -}}
+    </span>
+  </summary>
+
+  {% if block_settings.description != blank %}
+    <div
+      class="tech-tab__description rte"
+      style="
+        {% if effective_description_font_size != blank %}font-size: {{ effective_description_font_size }}px;{% endif %}
+        {% if effective_description_color != blank %}color: {{ effective_description_color }};{% endif %}
+        {% if effective_description_max_width_px != blank and effective_description_max_width_px > 0 %}max-width: {{ effective_description_max_width_px }}px;{% endif %}
+      "
+    >
+      {{ block_settings.description }}
+    </div>
+  {% endif %}
+
+  {% if block_settings.image != blank %}
+    <div class="tech-tab__image">
+      {{
+        block_settings.image
+        | image_url: width: 1200
+        | image_tag:
+          widths: '400, 600, 900, 1200',
+          sizes: '(min-width: 750px) 40vw, 100vw',
+          loading: 'lazy',
+          class: 'tech-tab__image-tag'
+      }}
+    </div>
+  {% endif %}
+</details>
+
+{% schema %}
+{
+  "name": "t:names.tech_tab",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:settings.title"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:settings.description"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_by_default",
+      "label": "t:settings.open_row_by_default",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "use_global_tech_tab_style",
+      "label": "t:settings.use_global_tech_tab_style",
+      "default": true,
+      "info": "t:info.edit_global_tech_tab_style_in_theme_settings"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.title",
+      "visible_if": "{{ block.settings.use_global_tech_tab_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "title_font_size",
+      "label": "t:settings.size",
+      "default": 18,
+      "visible_if": "{{ block.settings.use_global_tech_tab_style == false }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "title_color",
+      "label": "t:settings.text_color",
+      "default": "#14344b",
+      "visible_if": "{{ block.settings.use_global_tech_tab_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.description",
+      "visible_if": "{{ block.settings.use_global_tech_tab_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "description_font_size",
+      "label": "t:settings.size",
+      "default": 15,
+      "visible_if": "{{ block.settings.use_global_tech_tab_style == false }}"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "description_color",
+      "label": "t:settings.text_color",
+      "default": "#586779",
+      "visible_if": "{{ block.settings.use_global_tech_tab_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "description_max_width_px",
+      "label": "t:settings.custom_max_width_px",
+      "default": 0,
+      "visible_if": "{{ block.settings.use_global_tech_tab_style == false }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.tech_tab",
+      "settings": {
+        "title": "t:text_defaults.accordion_heading"
+      }
+    }
+  ]
+}
+{% endschema %}

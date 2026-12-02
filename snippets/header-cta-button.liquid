@@ -1,0 +1,163 @@
+{%- doc -%}
+  Renders the header's optional CTA button, with the same width/height/typography/
+  padding/hover-effect customization as the button block, read from the header
+  section's `cta_button_*` settings.
+
+  @param {object} settings - The header section's settings object
+{%- enddoc -%}
+
+{%- if settings.show_cta_button and settings.cta_button_label != blank -%}
+  {% liquid
+    assign style_class = settings.cta_button_style_class
+    assign scale_min = 20
+  %}
+
+  {% if style_class == 'button-unstyled' and settings.cta_button_link_text_color != blank %}
+    {% style %}
+      .header-cta-button.button-unstyled {
+        color: rgb({{ settings.cta_button_link_text_color.rgba }});
+      }
+
+      .header-cta-button.button-unstyled:hover {
+        color: rgb({{ settings.cta_button_link_text_color.rgb }} / var(--opacity-70));
+      }
+    {% endstyle %}
+  {% endif %}
+
+  {% if style_class == 'button-custom' %}
+    {%- assign effective_background_color = settings.cta_button_custom_button_background
+      | default: settings.palette_primary_button_background
+    -%}
+    {%- assign effective_text_color = settings.cta_button_custom_button_text
+      | default: settings.palette_primary_button_text
+    -%}
+    {%- assign effective_border_color = settings.cta_button_custom_button_border
+      | default: settings.palette_primary_button_border
+    -%}
+    {%- if effective_background_color.alpha == 0 -%}
+      {%- assign effective_focus_outline_color = effective_text_color -%}
+    {%- else -%}
+      {%- assign effective_focus_outline_color = effective_background_color -%}
+    {%- endif -%}
+    {%- capture hover_resolved -%}
+      {% render 'resolve-custom-hover',
+        base_bg: effective_background_color,
+        base_text: effective_text_color,
+        base_border: effective_border_color
+      %}
+    {%- endcapture -%}
+    {%- assign hover_parts = hover_resolved | strip | split: '||' -%}
+    {% style %}
+      .header-cta-button.button-custom {
+        --button-background-color: rgb({{ effective_background_color.rgba }});
+        --button-color: rgb({{ effective_text_color.rgba }});
+        --button-border-color: rgb({{ effective_border_color.rgba }});
+        --button-focus-outline-color: rgb({{ effective_focus_outline_color.rgb }});
+      }
+      .header-cta-button.button-custom:hover {
+        --button-background-color: {{ hover_parts[0] }};
+        --button-color: {{ hover_parts[1] }};
+        --button-border-color: {{ hover_parts[2] }};
+      }
+    {% endstyle %}
+  {% endif %}
+
+  <a
+    href="{{ settings.cta_button_link }}"
+    class="
+      header-cta-button
+      size-style
+      spacing-style
+      {{ style_class }}
+    "
+    style="
+      {%- case settings.cta_button_width -%}
+        {%- when 'custom' -%}
+          --size-style-width: {{ settings.cta_button_custom_width }}%;
+        {%- when 'custom_px' -%}
+          --size-style-width: {{ settings.cta_button_custom_width_px }}px;
+        {%- when 'custom_vw' -%}
+          --size-style-width: {{ settings.cta_button_custom_width_vw }}vw;
+        {%- when 'fill' -%}
+          --size-style-width: 100%;
+        {%- else -%}
+          --size-style-width: {{ settings.cta_button_width }};
+      {%- endcase -%}
+
+      {%- case settings.cta_button_height -%}
+        {%- when 'custom' -%}
+          --size-style-height: {{ settings.cta_button_custom_height }}%;
+        {%- when 'custom_px' -%}
+          --size-style-height: {{ settings.cta_button_custom_height_px }}px;
+        {%- when 'custom_vw' -%}
+          --size-style-height: {{ settings.cta_button_custom_height_vw }}vw;
+        {%- when 'fill' -%}
+          --size-style-height: 100%;
+        {%- else -%}
+          --size-style-height: {{ settings.cta_button_height }};
+      {%- endcase -%}
+
+      {%- case settings.cta_button_width_mobile -%}
+        {%- when 'custom' -%}
+          --size-style-width-mobile: {{ settings.cta_button_custom_width_mobile }}%;
+        {%- when 'custom_px' -%}
+          --size-style-width-mobile: {{ settings.cta_button_custom_width_mobile_px }}px;
+        {%- when 'custom_vw' -%}
+          --size-style-width-mobile: {{ settings.cta_button_custom_width_mobile_vw }}vw;
+        {%- when 'fill' -%}
+          --size-style-width-mobile: 100%;
+        {%- when 'fit-content' -%}
+          --size-style-width-mobile: {{ settings.cta_button_width_mobile }};
+      {%- endcase -%}
+
+      {%- if settings.cta_button_font_size != blank %}
+        --button-font-size: {{ settings.cta_button_font_size }}px;
+      {%- endif %}
+      {%- case settings.cta_button_line_height -%}
+        {%- when 'tight' -%}
+          --button-line-height: 1.1;
+        {%- when 'loose' -%}
+          --button-line-height: 1.8;
+        {%- else -%}
+          --button-line-height: 1.5;
+      {%- endcase -%}
+      --button-letter-spacing: var(--letter-spacing--body-{{ settings.cta_button_letter_spacing | default: 'normal' }});
+      {%- if settings.cta_button_font != blank %}
+        --button-font-family-override: var(--font-{{ settings.cta_button_font }}--family);
+        --button-font-style-override: var(--font-{{ settings.cta_button_font }}--style);
+        --button-font-weight-override: var(--font-{{ settings.cta_button_font }}--weight);
+      {%- endif %}
+      {%- if settings.cta_button_case != blank %}
+        --button-text-case-override: {{ settings.cta_button_case }};
+      {%- endif %}
+
+      {%- if settings['cta_button_padding-block-start'] != blank %}
+        --padding-block-start: {% if settings['cta_button_padding-block-start'] > scale_min %}max({{ scale_min }}px, calc(var(--spacing-scale) * {{ settings['cta_button_padding-block-start'] }}px)){% else %}{{ settings['cta_button_padding-block-start'] }}px{% endif %};
+      {%- endif %}
+      {%- if settings['cta_button_padding-block-end'] != blank %}
+        --padding-block-end: {% if settings['cta_button_padding-block-end'] > scale_min %}max({{ scale_min }}px, calc(var(--spacing-scale) * {{ settings['cta_button_padding-block-end'] }}px)){% else %}{{ settings['cta_button_padding-block-end'] }}px{% endif %};
+      {%- endif %}
+      {%- if settings['cta_button_padding-inline-start'] != blank %}
+        --padding-inline-start: {% if settings['cta_button_padding-inline-start'] > scale_min %}max({{ scale_min }}px, calc(var(--spacing-scale) * {{ settings['cta_button_padding-inline-start'] }}px)){% else %}{{ settings['cta_button_padding-inline-start'] }}px{% endif %};
+      {%- endif %}
+      {%- if settings['cta_button_padding-inline-end'] != blank %}
+        --padding-inline-end: {% if settings['cta_button_padding-inline-end'] > scale_min %}max({{ scale_min }}px, calc(var(--spacing-scale) * {{ settings['cta_button_padding-inline-end'] }}px)){% else %}{{ settings['cta_button_padding-inline-end'] }}px{% endif %};
+      {%- endif %}
+    "
+    {%- if settings.cta_button_hover_effect != blank and settings.cta_button_hover_effect != 'none' %}
+      data-hover-effect="{{ settings.cta_button_hover_effect }}"
+    {%- endif %}
+    {%- if settings.cta_button_open_in_new_tab %}
+      target="_blank"
+      rel="noopener noreferrer"
+    {%- endif %}
+  >
+    {{- settings.cta_button_label -}}
+  </a>
+{%- endif -%}
+
+{% stylesheet %}
+  .header-cta-button {
+    flex-shrink: 0;
+  }
+{% endstylesheet %}

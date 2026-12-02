@@ -1,0 +1,68 @@
+{%- doc -%}
+  Renders a full-bleed overlay.
+
+  @param {object} settings - Block or section settings, expecting `overlay_color`, `overlay_style`, and `gradient_direction`.
+  @param {string} [layer] - The z-index layer for the overlay, defaults to `var(--layer-flat)`.
+  @param {number} [opacity] - Overlay opacity as a 0-100 number, applied on top of `overlay_color`/`overlay_color_end`.
+    Lets merchants dial in transparency with a plain number field instead of typing an alpha value
+    into the color picker's hex field (which the picker silently truncates). Falls back to
+    `settings.overlay_opacity` when not passed explicitly, so most callers never need to pass it.
+    Omit both to use each color's own alpha untouched.
+
+  @example
+  {% render 'overlay', settings: section.settings, layer: 'var(--layer-raised)' %}
+{%- enddoc -%}
+
+{% liquid
+  assign overlay_color = settings.overlay_color
+  assign overlay_color_end = settings.overlay_color_end
+  assign opacity = opacity | default: settings.overlay_opacity
+
+  if opacity != blank
+    assign opacity_decimal = opacity | times: 1.0 | divided_by: 100.0
+    if overlay_color != blank
+      assign overlay_color = overlay_color | color_modify: 'alpha', opacity_decimal
+    endif
+    if overlay_color_end != blank
+      assign overlay_color_end = overlay_color_end | color_modify: 'alpha', opacity_decimal
+    endif
+  endif
+%}
+
+<div
+  class="overlay overlay--{{ settings.overlay_style | default: 'gradient' }}"
+  style="
+    --overlay-layer: {{ layer | default: 'var(--layer-flat)' }};
+    --overlay-color: {{ overlay_color | default: 'rgb(0 0 0 / var(--opacity-25))' }};
+    {%- if overlay_color_end != blank -%}
+      --overlay-color--end: {{ overlay_color_end }};
+    {%- else -%}
+      --overlay-color--end: {{ overlay_color | color_modify: 'alpha', 0 | default: 'rgb(0 0 0 / 0)' }};
+    {%- endif -%}
+    --overlay-color-stop: {{ settings.gradient_color_stop | default: 0 }}%;
+    {%- if settings.gradient_direction == 'custom' -%}
+      --overlay-direction: {{ settings.gradient_angle | default: 180 }}deg;
+    {%- else -%}
+      --overlay-direction: {{ settings.gradient_direction | default: 'to top' }};
+    {%- endif -%}
+    {%- if settings.border_radius %} --overlay-border-radius: {{ settings.border_radius | default: '0' }}px;{% endif -%}
+  "
+></div>
+
+{% stylesheet %}
+  .overlay {
+    position: absolute;
+    inset: 0;
+    z-index: var(--overlay-layer);
+    pointer-events: none;
+    border-radius: var(--overlay-border-radius, 0);
+  }
+
+  .overlay--solid {
+    background: var(--overlay-color);
+  }
+
+  .overlay--gradient {
+    background: linear-gradient(var(--overlay-direction), var(--overlay-color) var(--overlay-color-stop, 0%), var(--overlay-color--end) 100%);
+  }
+{% endstylesheet %}

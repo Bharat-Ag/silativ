@@ -1,0 +1,689 @@
+{% comment %}
+  Section contract.
+  Full-bleed autoplaying background (image or Shopify-hosted video) hero with
+  a staircase of frosted-glass "formula" info cards on the left, a centered
+  product image overlay, and an eyebrow/heading/paragraph text block on the
+  right. Background and product image are the same asset on every breakpoint
+  (only their position/size changes via CSS). The desktop layout scales
+  continuously between ~1024-1920px via container query units; at 1023px and
+  below it switches to a stacked column (content, then product, then cards),
+  with the background becoming a min-height-reserved cover image/video
+  instead of a locked aspect-ratio box.
+  @example
+  <!-- Added as a full-width hero section. Background type defaults to
+       "Image"; switch it to "Video" and upload a Shopify-hosted video to
+       autoplay a looping background instead. The product image overlay and
+       its position/size are set separately under "Product image". -->
+{% endcomment %}
+
+{% liquid
+  assign s = section.settings
+
+  assign bg_mode = 'placeholder'
+  if s.bg_type == 'video' and s.bg_video != blank
+    assign bg_mode = 'video'
+  elsif s.bg_image != blank
+    assign bg_mode = 'image'
+  endif
+
+  assign img_widths = '750, 1100, 1500, 1920, 2560, 3840'
+%}
+
+<section
+  class="fv"
+  style="
+    --fv-text-color: {{ s.text_color | default: '#ffffff' }};
+    --fv-glass-bg: {{ s.glass_color | default: '#ffffff' }};
+    --fv-glass-opacity: {{ s.glass_opacity | default: 18 }}%;
+    --fv-glass-border: {{ s.glass_border_color | default: '#ffffff' }};
+    --fv-glass-blur: {{ s.glass_blur | default: 12 }}px;
+    --fv-overlay-color: {{ s.overlay_color | default: '#0b2740' }};
+    --fv-overlay-opacity: {{ s.overlay_opacity | default: 15 | divided_by: 100.0 }};
+    --fv-gradient-start: {{ s.placeholder_gradient_start | default: '#0d3049' }};
+    --fv-gradient-end: {{ s.placeholder_gradient_end | default: '#1c5273' }};
+    --fv-product-width: {{ s.product_width_pct | default: 34 }}%;
+    --fv-product-left: {{ s.product_left_pct | default: 55 }}%;
+    --fv-product-top: {{ s.product_top_pct | default: 50 }}%;
+    --fv-product-mobile-height: {{ s.product_mobile_height_px | default: 220 }}px;
+    --fv-card-padding-top: {{ s.card_padding_top_px | default: 20 }}px;
+    --fv-card-padding-bottom: {{ s.card_padding_bottom_px | default: 20 }}px;
+    --fv-card-padding-left: {{ s.card_padding_left_px | default: 20 }}px;
+    --fv-card-padding-right: {{ s.card_padding_right_px | default: 20 }}px;
+    --fv-card-radius: {{ s.card_border_radius_px | default: 14 }}px;
+    --fv-card-border-style: {{ s.card_border_style | default: 'solid' }};
+    --fv-card-border-width: {{ s.card_border_width_px | default: 1 }}px;
+    --fv-card-border-opacity: {{ s.card_border_opacity_pct | default: 28 }}%;
+  "
+>
+  <div class="fv__media" aria-hidden="true">
+    {% if bg_mode == 'video' %}
+      <formula-video-media class="fv__media-inner">
+        {{
+          s.bg_video
+          | video_tag:
+            image_size: '1920x',
+            autoplay: false,
+            loop: s.video_loop,
+            muted: s.video_muted,
+            controls: s.video_controls,
+            playsinline: true,
+            class: 'fv__media-el fv__video',
+            ref: 'videos[]',
+            data-autoplay: s.video_autoplay
+        }}
+      </formula-video-media>
+    {% elsif bg_mode == 'image' %}
+      {{
+        s.bg_image
+        | image_url: width: 3840
+        | image_tag:
+          widths: img_widths,
+          sizes: '100vw',
+          loading: 'eager',
+          fetchpriority: 'high',
+          alt: '',
+          class: 'fv__media-el'
+      }}
+    {% else %}
+      <div class="fv__media-el fv__placeholder"></div>
+    {% endif %}
+
+    <div class="fv__overlay"></div>
+  </div>
+
+  {% if s.product_image != blank %}
+    <div class="fv__product" aria-hidden="true">
+      {{
+        s.product_image
+        | image_url: width: 1600
+        | image_tag:
+          widths: '300, 450, 600, 900, 1200, 1600',
+          sizes: '(min-width: 1024px) 35vw, 220px',
+          loading: 'eager',
+          alt: '',
+          class: 'fv__product-img'
+      }}
+    </div>
+  {% endif %}
+
+  {% capture cards_content %}
+    {% content_for 'blocks' %}
+  {% endcapture %}
+  {% if cards_content != blank %}
+    <div class="fv__cards" role="list">
+      {{ cards_content }}
+    </div>
+  {% endif %}
+
+  <div class="fv__content">
+    {% if s.eyebrow != blank %}
+      <p class="fv__eyebrow">{{ s.eyebrow | escape }}</p>
+    {% endif %}
+    {% if s.heading != blank %}
+      <h2 class="fv__heading">{{ s.heading | escape }}</h2>
+    {% endif %}
+    {% if s.paragraph != blank %}
+      <div class="fv__paragraph">{{ s.paragraph }}</div>
+    {% endif %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .fv {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    color: var(--fv-text-color, #fff);
+  }
+
+  .fv__media,
+  .fv__overlay,
+  .fv__media-inner {
+    position: absolute;
+    inset: 0;
+  }
+
+  .fv__media {
+    z-index: var(--layer-base);
+  }
+
+  .fv__overlay {
+    z-index: var(--layer-flat);
+    background-color: var(--fv-overlay-color, #0b2740);
+    opacity: var(--fv-overlay-opacity, 0.15);
+    pointer-events: none;
+  }
+
+  .fv__media-el {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .fv__placeholder {
+    background: linear-gradient(135deg, var(--fv-gradient-start, #0d3049), var(--fv-gradient-end, #1c5273));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fv__video {
+      display: none;
+    }
+  }
+
+  .fv__product {
+    position: relative;
+    z-index: var(--layer-flat);
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    margin-block: 16px;
+  }
+
+  .fv__product-img {
+    display: block;
+    height: var(--fv-product-mobile-height, 220px);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .fv__cards,
+  .fv__content {
+    position: relative;
+    z-index: var(--layer-raised);
+  }
+
+  .fv__eyebrow {
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 14px;
+    opacity: var(--opacity-80, 0.8);
+  }
+
+  .fv__heading {
+    margin: 16px 0 0;
+    font-size: 34px;
+    line-height: 1.12;
+    font-weight: 500;
+  }
+
+  .fv__paragraph {
+    margin-block-start: 24px;
+    font-size: 15px;
+    line-height: 1.4;
+    opacity: var(--opacity-85, 0.85);
+  }
+
+  .fv__content {
+    padding-inline: 24px;
+    padding-block-start: 55px;
+  }
+
+  .fv__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-inline: 24px;
+    padding-block: 24px 40px;
+  }
+
+  @media screen and (max-width: 1023px) {
+    .fv {
+      min-height: 60rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fv__content {
+      order: 1;
+    }
+
+    .fv__product {
+      order: 2;
+    }
+
+    .fv__cards {
+      order: 3;
+    }
+  }
+
+  @media screen and (min-width: 768px) and (max-width: 1023px) {
+    .fv__content,
+    .fv__product,
+    .fv__cards {
+      max-width: 700px;
+      margin-inline: auto;
+      width: 100%;
+      box-sizing: border-box;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .fv {
+      aspect-ratio: 1920 / 990.83;
+      container-type: inline-size;
+    }
+
+    .fv__product {
+      position: absolute;
+      inset-inline-start: var(--fv-product-left, 55%);
+      top: var(--fv-product-top, 50%);
+      width: var(--fv-product-width, 34%);
+      width: 100%;
+      margin-block: 0;
+      transform: translate(-50%, -50%);
+    }
+
+    .fv__product-img {
+      width: 100%;
+      height: auto;
+      max-width: none;
+    }
+
+    .fv__cards {
+      position: absolute;
+      inset: 0;
+      display: block;
+      padding: 0;
+      gap: 0;
+      pointer-events: none;
+    }
+
+    .fv__cards > * {
+      pointer-events: auto;
+      position: absolute;
+      inset-inline-start: 12.6%;
+      top: 27.35%;
+      width: 25.1%;
+      height: 16.65%;
+    }
+
+    .fv__cards > *:nth-child(2) {
+      inset-inline-start: 17.13%;
+      top: 45.82%;
+    }
+
+    .fv__cards > *:nth-child(3) {
+      inset-inline-start: 21.66%;
+      top: 64.29%;
+    }
+
+    .fv__cards > *:nth-child(4) {
+      inset-inline-start: 26.19%;
+      top: 82.76%;
+    }
+
+    .fv__content {
+      position: absolute;
+      inset-inline-start: 63%;
+      top: 18.27%;
+      max-width: 24.5%;
+      padding: 0;
+    }
+
+    .fv__eyebrow {
+      font-size: calc(14 / 1920 * 100cqw);
+    }
+
+    .fv__heading {
+      margin-block-start: calc(25 / 1920 * 100cqw);
+      font-size: calc(52 / 1920 * 100cqw);
+      line-height: 1.1;
+    }
+
+    .fv__paragraph {
+      margin-block-start: calc(55 / 1920 * 100cqw);
+      font-size: calc(18 / 1920 * 100cqw);
+      line-height: 1.5;
+      max-width: calc(400 / 1920 * 100cqw);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.formula_video",
+  "tag": "section",
+  "class": "shopify-section--full-width",
+  "blocks": [
+    {
+      "type": "_formula-info-card"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:settings.content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:settings.eyebrow_text",
+      "default": "NUESTRA FÓRMULA"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "La fórmula estudiada. A concentración completa."
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph",
+      "label": "t:content.paragraph",
+      "default": "Muchas marcas ponen activos \"de adorno\". Nosotros usamos cada activo a la concentración que se ha probado eficaz en estudios."
+    },
+    {
+      "type": "header",
+      "content": "t:content.background"
+    },
+    {
+      "type": "select",
+      "id": "bg_type",
+      "label": "t:settings.media_type",
+      "options": [
+        {
+          "value": "image",
+          "label": "t:options.image"
+        },
+        {
+          "value": "video",
+          "label": "t:options.video"
+        }
+      ],
+      "default": "image"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "video",
+      "id": "bg_video",
+      "label": "t:settings.video",
+      "visible_if": "{{ section.settings.bg_type == 'video' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "video_autoplay",
+      "label": "t:settings.video_autoplay",
+      "default": true,
+      "info": "t:info.video_autoplay",
+      "visible_if": "{{ section.settings.bg_type == 'video' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "video_loop",
+      "label": "t:settings.video_loop",
+      "default": true,
+      "visible_if": "{{ section.settings.bg_type == 'video' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "video_muted",
+      "label": "t:settings.video_muted",
+      "default": true,
+      "visible_if": "{{ section.settings.bg_type == 'video' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "video_controls",
+      "label": "t:settings.video_controls",
+      "default": false,
+      "visible_if": "{{ section.settings.bg_type == 'video' }}"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "t:settings.overlay_opacity",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "t:content.product_image"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "range",
+      "id": "product_width_pct",
+      "label": "t:settings.width",
+      "min": 10,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "product_left_pct",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 55
+    },
+    {
+      "type": "range",
+      "id": "product_top_pct",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "number",
+      "id": "product_mobile_height_px",
+      "label": "t:settings.height",
+      "default": 220
+    },
+    {
+      "type": "header",
+      "content": "t:content.glass_cards"
+    },
+    {
+      "type": "range",
+      "id": "glass_opacity",
+      "label": "t:settings.opacity",
+      "min": 5,
+      "max": 40,
+      "step": 1,
+      "unit": "%",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "glass_blur",
+      "label": "t:settings.glass_blur_amount",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "card_padding_top_px",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_padding_bottom_px",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_padding_left_px",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_padding_right_px",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius_px",
+      "label": "t:settings.border_radius",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "card_border_style",
+      "label": "t:settings.style",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.none"
+        },
+        {
+          "value": "solid",
+          "label": "t:options.solid"
+        }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "range",
+      "id": "card_border_width_px",
+      "label": "t:settings.thickness",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 1,
+      "visible_if": "{{ section.settings.card_border_style != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "card_border_opacity_pct",
+      "label": "t:settings.border_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 28,
+      "visible_if": "{{ section.settings.card_border_style != 'none' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.colors"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "text_color",
+      "label": "t:settings.text_color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "glass_color",
+      "label": "t:settings.background_color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "glass_border_color",
+      "label": "t:settings.border_color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "overlay_color",
+      "label": "t:settings.overlay_color",
+      "default": "#0b2740"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "placeholder_gradient_start",
+      "label": "t:settings.gradient_start_color",
+      "default": "#0d3049"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "placeholder_gradient_end",
+      "label": "t:settings.gradient_end_color",
+      "default": "#1c5273"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.formula_video",
+      "category": "t:categories.storytelling",
+      "blocks": {
+        "card_1": {
+          "type": "_formula-info-card",
+          "settings": {
+            "title": "Niacinamida — [X]%",
+            "description": "Qué hace: [ej. estimula la fase de crecimiento del folículo] · Dato: [resultado del test]"
+          }
+        },
+        "card_2": {
+          "type": "_formula-info-card",
+          "settings": {
+            "title": "Pantenol — [X]%",
+            "description": "Qué hace: [ej. estimula la fase de crecimiento del folículo] · Dato: [resultado del test]"
+          }
+        },
+        "card_3": {
+          "type": "_formula-info-card",
+          "settings": {
+            "title": "Ácido hialurónico — [X]%",
+            "description": "Qué hace: [ej. estimula la fase de crecimiento del folículo] · Dato: [resultado del test]"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ]
+    }
+  ]
+}
+{% endschema %}

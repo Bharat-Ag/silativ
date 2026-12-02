@@ -1,0 +1,75 @@
+{%- doc -%}
+  Intended for use in a block similar to the button block.
+
+  @param {string} link - link to render
+  @param {object} [block] - The block
+
+  @example
+  {% render 'button', link: '/collections/all' %}
+{%- enddoc -%}
+
+{% assign block_settings = block.settings %}
+{% render 'button-custom-styles', block_settings: block_settings, block_id: block.id %}
+
+<a
+  {% if link == blank %}
+    role="link"
+    aria-disabled="true"
+  {% else %}
+    href="{{ link }}"
+  {% endif %}
+  class="
+    size-style
+    spacing-style
+    {{ block_settings.style_class }}
+    {{ block_settings.style_class }}--{{ block.id }}
+  "
+  style="
+    {% render 'size-style', settings: block_settings %}
+    {% if block_settings.use_global_button_padding %}
+      {% liquid
+        assign scale_min = 20
+        assign pad_top = settings.global_button_padding_top
+        assign pad_bottom = settings.global_button_padding_bottom
+        assign pad_left = settings.global_button_padding_left
+        assign pad_right = settings.global_button_padding_right
+      %}
+      --padding-block-start: {% if pad_top > scale_min %}max({{ scale_min }}px, calc(var(--spacing-scale) * {{ pad_top }}px)){% else %}{{ pad_top }}px{% endif %};
+      --padding-block-end: {% if pad_bottom > scale_min %}max({{ scale_min }}px, calc(var(--spacing-scale) * {{ pad_bottom }}px)){% else %}{{ pad_bottom }}px{% endif %};
+      --padding-inline-start: {% if pad_left > scale_min %}max({{ scale_min }}px, calc(var(--spacing-scale) * {{ pad_left }}px)){% else %}{{ pad_left }}px{% endif %};
+      --padding-inline-end: {% if pad_right > scale_min %}max({{ scale_min }}px, calc(var(--spacing-scale) * {{ pad_right }}px)){% else %}{{ pad_right }}px{% endif %};
+    {% else %}
+      {% render 'spacing-style', settings: block_settings %}
+    {% endif %}
+    {% if block_settings.font_size != blank %}
+      --button-font-size: {{ block_settings.font_size }}px;
+    {% endif %}
+    {% case block_settings.line_height %}
+      {% when 'tight' %}
+        --button-line-height: 1.1;
+      {% when 'loose' %}
+        --button-line-height: 1.8;
+      {% else %}
+        --button-line-height: 1.5;
+    {% endcase %}
+    --button-letter-spacing: var(--letter-spacing--body-{{ block_settings.letter_spacing | default: 'normal' }});
+    {% if block_settings.font != blank %}
+      --button-font-family-override: var(--font-{{ block_settings.font }}--family);
+      --button-font-style-override: var(--font-{{ block_settings.font }}--style);
+      --button-font-weight-override: var(--font-{{ block_settings.font }}--weight);
+    {% endif %}
+    {% if block_settings.case != blank %}
+      --button-text-case-override: {{ block_settings.case }};
+    {% endif %}
+  "
+  {% if block_settings.hover_effect != blank and block_settings.hover_effect != 'none' %}
+    data-hover-effect="{{ block_settings.hover_effect }}"
+  {% endif %}
+  {%- if block_settings.open_in_new_tab -%}
+    target="_blank"
+    rel="noopener noreferrer"
+  {%- endif -%}
+  {{ block.shopify_attributes }}
+>
+  {{ block_settings.label }}
+</a>
