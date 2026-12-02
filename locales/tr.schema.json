@@ -187,6 +187,7 @@
     "disclosures": "Bildirimler"
   },
   "settings": {
+    "font_size_mobile": "Mobile font size",
     "gap_tablet": "Tablet gap",
     "gap_mobile": "Mobile gap",
     "wrap_mobile": "Wrap on mobile",

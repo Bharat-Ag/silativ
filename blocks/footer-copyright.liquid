@@ -9,6 +9,7 @@
   style="
     {% render 'typography-style', preset: 'custom', settings: block_settings %}
     {% if block_settings.text_color != blank %}--color-utilities: {{ block_settings.text_color }};{% endif %}
+    {% if block_settings.font_size_mobile != blank %}--font-size-mobile: {{ block_settings.font_size_mobile }}px;{% endif %}
   "
   {{ block.shopify_attributes }}
 >
@@ -24,6 +25,12 @@
 {% stylesheet %}
   .footer-utilities__group-copyright {
     color: var(--color-utilities, var(--color-foreground-muted));
+  }
+
+  @media screen and (max-width: 749px) {
+    .footer-utilities__group-copyright.custom-font-size {
+      font-size: var(--font-size-mobile, var(--font-size));
+    }
   }
 {% endstylesheet %}
 
@@ -80,6 +87,15 @@
         }
       ],
       "default": "0.75rem"
+    },
+    {
+      "type": "header",
+      "content": "t:content.mobile"
+    },
+    {
+      "type": "number",
+      "id": "font_size_mobile",
+      "label": "t:settings.size"
     },
     {
       "type": "select",

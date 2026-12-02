@@ -18,6 +18,11 @@
     assign vertical_alignment = settings.vertical_alignment_flex_direction_column
   endunless
 
+  assign horizontal_alignment_mobile = horizontal_alignment
+  if settings.horizontal_alignment_mobile != blank
+    assign horizontal_alignment_mobile = settings.horizontal_alignment_mobile
+  endif
+
   assign vertical_alignment_mobile = vertical_alignment
 
   if settings.vertical_on_mobile and vertical_alignment == 'last baseline'
@@ -37,4 +42,5 @@
 {% render 'gap-style', value: settings.gap_mobile, name: 'gap-mobile', disable_scaling: true %}
 
 --horizontal-alignment: {{ horizontal_alignment }}; --vertical-alignment: {{ vertical_alignment }};
+--horizontal-alignment-mobile: {{ horizontal_alignment_mobile }};
 --vertical-alignment-mobile: {{ vertical_alignment_mobile }};

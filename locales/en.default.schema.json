@@ -941,6 +941,7 @@
     "gap": "Gap",
     "gap_tablet": "Tablet gap",
     "gap_mobile": "Mobile gap",
+    "font_size_mobile": "Mobile font size",
     "wrap_mobile": "Wrap on mobile",
     // CSS Y-axis transform setting for vertical positioning (legacy/unused)
     "geometric_translate_y": "Geometric translate Y",

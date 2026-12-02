@@ -1292,7 +1292,7 @@ summary:hover {
 @media screen and (max-width: 749px) {
   .mobile-column {
     flex-flow: column nowrap;
-    align-items: var(--horizontal-alignment);
+    align-items: var(--horizontal-alignment-mobile, var(--horizontal-alignment));
     justify-content: var(--vertical-alignment-mobile);
   }
 

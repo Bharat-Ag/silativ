@@ -75,6 +75,12 @@
       "visible_if": "{{ block.settings.width == '100%' }}"
     },
     {
+      "type": "text_alignment",
+      "id": "alignment_mobile",
+      "label": "t:settings.alignment_mobile",
+      "visible_if": "{{ block.settings.width == '100%' }}"
+    },
+    {
       "type": "header",
       "content": "t:content.typography"
     },
@@ -252,6 +258,12 @@
         }
       ],
       "default": "1rem",
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}"
+    },
+    {
+      "type": "number",
+      "id": "font_size_mobile",
+      "label": "t:settings.font_size_mobile",
       "visible_if": "{{ block.settings.type_preset == 'custom' }}"
     },
     {

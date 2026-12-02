@@ -30,6 +30,26 @@
     margin-inline-start: auto;
   }
 
+  /* Mobile alignment override - explicitly resets whichever desktop margin
+     rule above would otherwise still apply below 750px. */
+  @media screen and (max-width: 749px) {
+    .text-block.text-block--align-mobile-left,
+    .text-block.text-block--align-mobile-left > * {
+      margin-inline: 0;
+    }
+
+    .text-block.text-block--align-mobile-center,
+    .text-block.text-block--align-mobile-center > * {
+      margin-inline: auto;
+    }
+
+    .text-block.text-block--align-mobile-right,
+    .text-block.text-block--align-mobile-right > * {
+      margin-inline: 0;
+      margin-inline-start: auto;
+    }
+  }
+
   .text-block--background {
     background-color: var(--text-background-color);
     border-radius: var(--text-corner-radius);

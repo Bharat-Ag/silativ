@@ -15,7 +15,18 @@
 >
   <div
     class="utilities utilities--blocks-{{ section.blocks.size }} spacing-style"
-    style="{% render 'spacing-style', settings: section.settings %} --border-width: {{ section.settings.divider_thickness }}px;{% if section.settings.divider_color != blank %} --divider-color: {{ section.settings.divider_color }};{% endif %} --gap: {{ section.settings.gap }}px;"
+    style="
+      {% render 'spacing-style', settings: section.settings %}
+      --border-width: {{ section.settings.divider_thickness }}px;
+      {% if section.settings.divider_color != blank %}--divider-color: {{ section.settings.divider_color }};{% endif %}
+      --gap: {{ section.settings.gap }}px;
+      {% if section.settings.gap_tablet != blank %}--gap-tablet: {{ section.settings.gap_tablet }}px;{% endif %}
+      {% if section.settings.gap_mobile != blank %}--gap-mobile: {{ section.settings.gap_mobile }}px;{% endif %}
+      {% if section.settings['padding-block-start-tablet'] != blank %}--utilities-padding-start-tablet: {{ section.settings['padding-block-start-tablet'] }}px;{% endif %}
+      {% if section.settings['padding-block-end-tablet'] != blank %}--utilities-padding-end-tablet: {{ section.settings['padding-block-end-tablet'] }}px;{% endif %}
+      {% if section.settings['padding-block-start-mobile'] != blank %}--utilities-padding-start-mobile: {{ section.settings['padding-block-start-mobile'] }}px;{% endif %}
+      {% if section.settings['padding-block-end-mobile'] != blank %}--utilities-padding-end-mobile: {{ section.settings['padding-block-end-mobile'] }}px;{% endif %}
+    "
     data-testid="footer-utilities"
   >
     {% content_for 'blocks' %}
@@ -28,18 +39,38 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--gap);
+    gap: var(--gap-mobile, var(--gap));
     text-wrap: nowrap;
     border-top: var(--border-width) solid var(--divider-color, var(--color-border));
     color: var(--color-foreground-muted);
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      gap: var(--gap-tablet, var(--gap));
+    }
 
     @media screen and (min-width: 750px) {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       justify-content: center;
-      gap: var(--gap);
       align-items: center;
       text-align: start;
+    }
+
+    @media screen and (min-width: 990px) {
+      gap: var(--gap);
+    }
+  }
+
+  /* Explicit tablet/mobile padding overrides, scoped to this section only. */
+  @media screen and (max-width: 749px) {
+    .utilities.spacing-style {
+      padding-block: var(--utilities-padding-start-mobile, var(--padding-block-start)) var(--utilities-padding-end-mobile, var(--padding-block-end));
+    }
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .utilities.spacing-style {
+      padding-block: var(--utilities-padding-start-tablet, var(--padding-block-start)) var(--utilities-padding-end-tablet, var(--padding-block-end));
     }
   }
 
@@ -136,6 +167,16 @@
       "default": 24
     },
     {
+      "type": "number",
+      "id": "gap_tablet",
+      "label": "t:settings.gap_tablet"
+    },
+    {
+      "type": "number",
+      "id": "gap_mobile",
+      "label": "t:settings.gap_mobile"
+    },
+    {
       "type": "color",
       "alpha": true,
       "id": "background_color",
@@ -182,6 +223,34 @@
       "step": 1,
       "unit": "px",
       "default": 20
+    },
+    {
+      "type": "header",
+      "content": "t:content.tablet"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-start-tablet",
+      "label": "t:settings.top"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-end-tablet",
+      "label": "t:settings.bottom"
+    },
+    {
+      "type": "header",
+      "content": "t:content.mobile"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-start-mobile",
+      "label": "t:settings.top"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-end-mobile",
+      "label": "t:settings.bottom"
     }
   ],
   "blocks": [

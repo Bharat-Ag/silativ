@@ -393,6 +393,7 @@
             "font_family": "",
             "font": "var(--font-body--family)",
             "font_size": "1rem",
+            "font_size_mobile": 13,
             "line_height": "normal",
             "letter_spacing": "normal",
             "case": "none",
