@@ -124,29 +124,19 @@
     );
     transform: scale(1);
     transform-origin: center center;
+    border-radius: 28px;
+    border-inline-end: 1px solid var(--cmp-divider-color, #e3e6eb);
     transition: transform var(--animation-speed) var(--animation-easing),
       background var(--animation-speed) var(--animation-easing),
-      border-radius var(--animation-speed) var(--animation-easing);
+      border-radius var(--animation-speed) var(--animation-easing),
+      border-color var(--animation-speed) var(--animation-easing);
   }
 
   /* Divider: only between two plain cards (never beside the highlighted/dark
-     card, never after the last card). A rounded-cap line inset from the
-     table's bottom edge, not a full-height border. */
-  .comparison-card:not(:last-child):not(.is-default-highlighted)::after {
-    content: '';
-    position: absolute;
-    inset-inline-end: 0;
-    top: 0;
-    bottom: var(--cmp-divider-bottom-inset, 32px);
-    width: 1px;
-    border-radius: 28px;
-    background-color: var(--cmp-divider-color, #e3e6eb);
-    transition: opacity var(--animation-speed) var(--animation-easing);
-  }
-
-  .comparison-card:hover::after,
-  .comparison-card:focus-within::after {
-    opacity: 0;
+     card, never after the last card). */
+  .comparison-card:last-child,
+  .comparison-card.is-default-highlighted {
+    border-inline-end: none;
   }
 
   .comparison-card__image-box {
@@ -187,6 +177,7 @@
     align-items: flex-start;
     font-weight: 700;
     color: var(--cmp-name-color, inherit);
+    line-height: 1.2;
   }
 
   .comparison-card__values {
@@ -264,6 +255,7 @@
     transform: scale(var(--cmp-hover-scale, 1.05));
     background: linear-gradient(180deg, var(--cmp-hover-from, #1b4467), var(--cmp-hover-to, #2b6a9a));
     border-radius: var(--cmp-hover-radius, 30px);
+    border-color: transparent;
     z-index: var(--layer-raised);
   }
 

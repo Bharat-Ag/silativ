@@ -56,7 +56,6 @@
     --cmp-hover-text: {{ block_settings.hover_text_color | default: '#ffffff' }};
     --cmp-hover-image-box: {{ block_settings.hover_image_box_color | default: '#c9d6e4' }};
     --cmp-hover-radius: {{ block_settings.hover_border_radius | default: 30 }}px;
-    --cmp-hover-pop: {{ block_settings.hover_pop_px | default: 24 }}px;
     --cmp-hover-scale: {{ block_settings.hover_scale_percent | default: 105 | divided_by: 100.0 }};
     --cmp-button-bg: {{ block_settings.button_background_color | default: '#ffffff' }};
     --cmp-button-text: {{ block_settings.button_text_color | default: '#16405f' }};
@@ -168,6 +167,17 @@
   .comparison-table__card {
     background-color: var(--cmp-card-bg, #fff);
     border-radius: var(--cmp-table-radius, 28px);
+    overflow: hidden;
+  }
+
+  /* Contain cards at rest, but let the hovered/featured card's scale pop
+     escape the table's own bounds instead of clipping it. The
+     default-highlighted card is permanently "featured" even when nothing is
+     hovered, so it needs the same allowance at rest. */
+  .comparison-table__card:has(.comparison-card.is-default-highlighted),
+  .comparison-table__card:has(.comparison-card:hover),
+  .comparison-table__card:has(.comparison-card:focus-within) {
+    overflow: visible;
   }
 
   .comparison-table__body {
@@ -180,7 +190,6 @@
     position: relative;
     flex: 0 0 var(--cmp-labels-width, 295px);
     width: var(--cmp-labels-width, 295px);
-    padding-block: var(--cmp-hover-pop, 24px);
     padding-inline-start: var(--cmp-label-padding-start, 50px);
     box-sizing: border-box;
   }
@@ -189,7 +198,7 @@
     display: block;
     position: absolute;
     inset-inline-start: var(--cmp-label-padding-start, 50px);
-    top: calc(var(--cmp-hover-pop, 36px) + var(--cmp-image-height, 245px) - 6px);
+    top: calc(var(--cmp-image-height, 245px) - 6px);
     width: 147px;
     height: 1px;
     background-color: var(--cmp-divider-color, #e3e6eb);
@@ -217,10 +226,18 @@
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
-    padding-block: var(--cmp-hover-pop, 24px);
-    padding-inline: var(--cmp-hover-pop, 24px);
     scrollbar-width: none;
     --cmp-card-width: calc(100% / var(--cmp-cards-mobile, 1.5));
+  }
+
+  /* Matches the outer card's overflow toggle: release the scrollport's own
+     clipping while a card is actively hovered/focused, or while a
+     default-highlighted card is present (it's "featured" at rest too), so
+     the scale pop has room without needing persistent buffer padding. */
+  .comparison-table__track:has(.comparison-card.is-default-highlighted),
+  .comparison-table__track:has(.comparison-card:hover),
+  .comparison-table__track:has(.comparison-card:focus-within) {
+    overflow: visible;
   }
 
   @media screen and (min-width: 768px) {
@@ -670,16 +687,6 @@
       "step": 1,
       "unit": "px",
       "default": 30
-    },
-    {
-      "type": "range",
-      "id": "hover_pop_px",
-      "label": "t:settings.size",
-      "min": 0,
-      "max": 50,
-      "step": 1,
-      "unit": "px",
-      "default": 24
     },
     {
       "type": "number",
