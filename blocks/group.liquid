@@ -165,6 +165,23 @@
       "default": 12
     },
     {
+      "type": "number",
+      "id": "gap_tablet",
+      "label": "t:settings.gap_tablet"
+    },
+    {
+      "type": "number",
+      "id": "gap_mobile",
+      "label": "t:settings.gap_mobile"
+    },
+    {
+      "type": "checkbox",
+      "id": "wrap_mobile",
+      "label": "t:settings.wrap_mobile",
+      "default": true,
+      "visible_if": "{{ block.settings.content_direction == 'row' }}"
+    },
+    {
       "type": "header",
       "content": "t:content.size"
     },

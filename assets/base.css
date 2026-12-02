@@ -1261,8 +1261,16 @@ summary:hover {
 
 .layout-panel-flex {
   display: flex;
-  gap: var(--gap);
+  gap: var(--gap-mobile, var(--gap));
   height: 100%;
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    gap: var(--gap-tablet, var(--gap));
+  }
+
+  @media screen and (min-width: 990px) {
+    gap: var(--gap);
+  }
 }
 
 .shopify-block:has(> [shopify-block-empty]) {

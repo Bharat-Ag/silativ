@@ -23,11 +23,18 @@
   if settings.vertical_on_mobile and vertical_alignment == 'last baseline'
     assign vertical_alignment_mobile = 'flex-end'
   endif
+
+  assign flex_wrap_mobile = 'wrap'
+  if settings.wrap_mobile == false
+    assign flex_wrap_mobile = 'nowrap'
+  endif
 -%}
 
---flex-direction: {{ settings.content_direction | default: 'column' }}; --flex-wrap: nowrap; --flex-wrap-mobile: wrap;
+--flex-direction: {{ settings.content_direction | default: 'column' }}; --flex-wrap: nowrap; --flex-wrap-mobile: {{ flex_wrap_mobile }};
 
 {% render 'gap-style', value: settings.gap %}
+{% render 'gap-style', value: settings.gap_tablet, name: 'gap-tablet', disable_scaling: true %}
+{% render 'gap-style', value: settings.gap_mobile, name: 'gap-mobile', disable_scaling: true %}
 
 --horizontal-alignment: {{ horizontal_alignment }}; --vertical-alignment: {{ vertical_alignment }};
 --vertical-alignment-mobile: {{ vertical_alignment_mobile }};

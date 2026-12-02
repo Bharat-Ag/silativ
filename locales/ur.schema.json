@@ -30,6 +30,7 @@
     "text": "ٹیکسٹ"
   },
   "content": {
+    "tablet": "Tablet",
     "product_image": "Product image",
     "glass_cards": "Glass cards",
     "mobile": "Mobile",
@@ -727,6 +728,9 @@
     "below_media": "میڈیا کے نیچے"
   },
   "settings": {
+    "gap_tablet": "Tablet gap",
+    "gap_mobile": "Mobile gap",
+    "wrap_mobile": "Wrap on mobile",
     "width_tablet": "Tablet width",
     "use_global_formula_card_style": "Use global formula card style",
     "video_controls": "Show controls",

@@ -59,6 +59,7 @@
     "colors": "Colors",
     "glass_cards": "Glass cards",
     "mobile": "Mobile",
+    "tablet": "Tablet",
     "product_image": "Product image",
     "page_text_color_contrast_info": "Sections with a custom background color will use this text color only when there is sufficient color contrast.",
     "collection_page": "Collection page",
@@ -938,6 +939,9 @@
     "full_width_first_image": "Full width first image",
     "full_width_on_mobile": "Full width on mobile",
     "gap": "Gap",
+    "gap_tablet": "Tablet gap",
+    "gap_mobile": "Mobile gap",
+    "wrap_mobile": "Wrap on mobile",
     // CSS Y-axis transform setting for vertical positioning (legacy/unused)
     "geometric_translate_y": "Geometric translate Y",
     "gift_card_form": "Gift card form",
