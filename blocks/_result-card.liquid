@@ -160,8 +160,16 @@
     position: relative;
     flex: 1 1 0;
     min-width: 0;
-    height: var(--results-slider-image-height, 380px);
+    height: var(--results-slider-image-height-mobile, var(--results-slider-image-height, 380px));
     overflow: hidden;
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      height: var(--results-slider-image-height-tablet, var(--results-slider-image-height, 380px));
+    }
+
+    @media screen and (min-width: 990px) {
+      height: var(--results-slider-image-height, 380px);
+    }
   }
 
   .result-card__image {

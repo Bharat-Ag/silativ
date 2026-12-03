@@ -1247,15 +1247,20 @@ summary:hover {
 
   width: var(--size-style-width-mobile, var(--size-style-width));
   height: var(--size-style-height-mobile, var(--size-style-height));
+  /* Guards against flex-basis: 0 (from a row-authored width:fill rule) collapsing
+     this element once .mobile-column flips its parent's main axis to vertical. */
+  min-height: var(--size-style-height-mobile, var(--size-style-height));
 
   @media screen and (min-width: 750px) and (max-width: 989px) {
     width: var(--size-style-width-tablet, var(--size-style-width));
     height: var(--size-style-height-tablet, var(--size-style-height));
+    min-height: var(--size-style-height-tablet, var(--size-style-height));
   }
 
   @media screen and (min-width: 990px) {
     width: var(--size-style-width);
     height: var(--size-style-height);
+    min-height: unset;
   }
 
   /* Opt-in: lets a block interleave with its siblings on mobile via an
@@ -1943,11 +1948,7 @@ slideshow-component:focus-within > slideshow-container[animate-arrows] > slidesh
   height: auto;
 }
 
-.group-block--height-custom,
-.group-block--height-fill {
-  /* height itself comes from .size-style's own responsive var chain;
-     this rule only needs to exist for the flex-basis variants below. */
-}
+/* height itself comes from .size-style's own responsive var chain. */
 
 /* Flex behavior for height variants */
 .layout-panel-flex--column > .group-block--height-fit {
