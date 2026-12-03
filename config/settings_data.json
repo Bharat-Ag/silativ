@@ -57,6 +57,8 @@
     "comparison_card_value_font_size": 15,
     "formula_card_title_font_size": 17,
     "formula_card_description_font_size": 14,
+    "checklist_item_font_size_mobile": 14,
+    "checklist_item_gap_mobile": 0,
     "feature_card_font_size": 16,
     "feature_card_border_width_left": 7,
     "feature_card_border_color": "#FFFFFF80",

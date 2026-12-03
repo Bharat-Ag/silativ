@@ -15,8 +15,8 @@
         "text_heading": {
           "type": "text",
           "settings": {
-            "text": "<p>Detén la caída.<br>Reactiva el folículo.<br>Vuelve a ser tú.</p>",
-            "width": "fit-content",
+            "text": "<p>Detén la caída.<br/>Reactiva el folículo.<br/>Vuelve a ser tú.</p>",
+            "width": "100%",
             "max_width": "normal",
             "custom_max_width_px": 600,
             "alignment": "left",
@@ -36,7 +36,41 @@
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-inline-end": 0,
+            "padding-block-start-mobile": 0,
+            "padding-block-end-mobile": 30
+          },
+          "blocks": {}
+        },
+        "hero_image_mobile": {
+          "type": "image",
+          "name": "Imagen (solo móvil)",
+          "settings": {
+            "image": "shopify://shop_images/hero-bg.webp",
+            "link": "",
+            "image_ratio": "square",
+            "image_ratio_tablet": "adapt",
+            "image_ratio_mobile": "square",
+            "image_position": "center center",
+            "image_position_tablet": "left top",
+            "image_position_mobile": "right top",
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 24,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "hide_on_desktop": true,
+            "hide_on_tablet": true,
+            "hide_on_mobile": false
           },
           "blocks": {}
         },
@@ -53,6 +87,7 @@
             "horizontal_alignment_mobile": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
             "gap": 4,
+            "gap_mobile": 10,
             "wrap_mobile": true,
             "width": "fit-content",
             "custom_width": 100,
@@ -60,7 +95,7 @@
             "width_tablet": "fit-content",
             "custom_width_tablet": 100,
             "custom_width_tablet_px": 300,
-            "width_mobile": "fit-content",
+            "width_mobile": "fill",
             "custom_width_mobile": 100,
             "custom_width_mobile_px": 300,
             "height": "fit",
@@ -179,7 +214,7 @@
             "custom_width": 100,
             "custom_width_px": 210,
             "custom_width_vw": 30,
-            "width_mobile": "fit-content",
+            "width_mobile": "fill",
             "custom_width_mobile": 100,
             "custom_width_mobile_px": 200,
             "custom_width_mobile_vw": 60,
@@ -201,35 +236,9 @@
             "padding-block-end": 8,
             "padding-inline-start": 32,
             "padding-inline-end": 32,
+            "padding-block-start-mobile": 12,
+            "padding-block-end-mobile": 12,
             "hover_effect": "scale"
-          },
-          "blocks": {}
-        },
-        "hero_image_mobile": {
-          "type": "image",
-          "name": "Imagen (solo móvil)",
-          "settings": {
-            "image": "shopify://shop_images/hero-bg.webp",
-            "image_ratio": "square",
-            "image_ratio_mobile": "square",
-            "image_position": "center center",
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 24,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0,
-            "hide_on_desktop": true,
-            "hide_on_tablet": true,
-            "hide_on_mobile": false
           },
           "blocks": {}
         }
@@ -262,7 +271,11 @@
         "section_width": "page-width",
         "section_height": "large",
         "section_height_custom": 50,
+        "section_height_tablet": "auto",
+        "section_height_mobile": "auto",
         "background_color": "rgba(0,0,0,0)",
+        "background_tablet": "",
+        "background_mobile": "#081525",
         "toggle_overlay": false,
         "overlay_color": "#081525a8",
         "overlay_style": "solid",
@@ -274,8 +287,6 @@
         "reflection_opacity": 75,
         "padding-block-start": 100,
         "padding-block-end": 100,
-        "background_mobile": "#081525",
-        "section_height_mobile": "auto",
         "padding-block-start-mobile": 40,
         "padding-block-end-mobile": 40
       }
@@ -337,7 +348,9 @@
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-inline-end": 0,
+            "padding-inline-start-mobile": 20,
+            "padding-inline-end-mobile": 20
           },
           "blocks": {
             "text_stars": {
@@ -416,6 +429,7 @@
             "horizontal_alignment_mobile": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
             "gap": 32,
+            "gap_mobile": 16,
             "wrap_mobile": true,
             "width": "fit-content",
             "custom_width": 100,
@@ -458,13 +472,14 @@
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0,
-            "gap_mobile": 16
+            "padding-inline-start-mobile": 20,
+            "padding-inline-end-mobile": 20
           },
           "blocks": {
             "text_trust_02": {
               "type": "text",
               "settings": {
-                "text": "<p>&middot;&nbsp;&nbsp;Envío Gratis</p>",
+                "text": "<p>·&nbsp;&nbsp;Envío Gratis</p>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "custom_max_width_px": 600,
@@ -492,7 +507,7 @@
             "text_trust_03": {
               "type": "text",
               "settings": {
-                "text": "<p>&middot;&nbsp;&nbsp;Garantía De 120 Días</p>",
+                "text": "<p>·&nbsp;&nbsp;Garantía De 120 Días</p>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "custom_max_width_px": 600,
@@ -568,6 +583,7 @@
         "horizontal_alignment_mobile": "flex-start",
         "vertical_alignment_flex_direction_column": "center",
         "gap": 32,
+        "gap_mobile": 12,
         "section_width": "full-width",
         "section_height": "",
         "section_height_custom": 50,
@@ -591,8 +607,7 @@
         "border_radius": 0,
         "padding-block-start": 20,
         "padding-block-end": 20,
-        "custom_class": "",
-        "gap_mobile": 12
+        "custom_class": ""
       }
     },
     "section_necesidad": {

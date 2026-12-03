@@ -51,6 +51,15 @@
     if block_settings.background
       echo ' text-block--background '
     endif
+    if block_settings.font_size_desktop != blank
+      echo ' text-block--fs-d '
+    endif
+    if block_settings.font_size_tablet != blank
+      echo ' text-block--fs-t '
+    endif
+    if block_settings.font_size_mobile != blank
+      echo ' text-block--fs-m '
+    endif
     if is_rte
       echo ' rte '
     endif
@@ -65,6 +74,7 @@
   style="
     {% render 'spacing-padding', settings: block_settings %}
     {% render 'typography-style', settings: block_settings %}
+    {% if block_settings.font_size_desktop != blank %}--font-size-desktop: {{ block_settings.font_size_desktop }}px;{% endif %}
     {% if block_settings.font_size_tablet != blank %}--font-size-tablet: {{ block_settings.font_size_tablet }}px;{% endif %}
     {% if block_settings.font_size_mobile != blank %}--font-size-mobile: {{ block_settings.font_size_mobile }}px;{% endif %}
     {% if block_settings.mobile_order != blank %}--mobile-order: {{ block_settings.mobile_order }};{% endif %}
@@ -170,5 +180,32 @@
     max-inline-size: min(100%, var(--max-width, 100%));
     text-align: var(--text-align, var(--text-align-default));
     text-wrap: var(--text-wrap);
+  }
+  /* Size overrides that work on any type preset. Doubled classes beat the preset
+     heading/paragraph rules, which also target the rich text's own h1-h6/p tags. */
+  @media screen and (min-width: 990px) {
+    :is(.text-block.text-block--fs-d.text-block--fs-d, .text-block.text-block--fs-d.text-block--fs-d > *, .text-block.text-block--fs-d.text-block--fs-d :is(h1, h2, h3, h4, h5, h6, p)) {
+      font-size: var(--font-size-desktop);
+    }
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    :is(.text-block.text-block--fs-d.text-block--fs-d, .text-block.text-block--fs-d.text-block--fs-d > *, .text-block.text-block--fs-d.text-block--fs-d :is(h1, h2, h3, h4, h5, h6, p)) {
+      font-size: var(--font-size-desktop);
+    }
+
+    :is(.text-block.text-block--fs-t.text-block--fs-t, .text-block.text-block--fs-t.text-block--fs-t > *, .text-block.text-block--fs-t.text-block--fs-t :is(h1, h2, h3, h4, h5, h6, p)) {
+      font-size: var(--font-size-tablet);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    :is(.text-block.text-block--fs-d.text-block--fs-d, .text-block.text-block--fs-d.text-block--fs-d > *, .text-block.text-block--fs-d.text-block--fs-d :is(h1, h2, h3, h4, h5, h6, p)) {
+      font-size: var(--font-size-desktop);
+    }
+
+    :is(.text-block.text-block--fs-m.text-block--fs-m, .text-block.text-block--fs-m.text-block--fs-m > *, .text-block.text-block--fs-m.text-block--fs-m :is(h1, h2, h3, h4, h5, h6, p)) {
+      font-size: var(--font-size-mobile);
+    }
   }
 {% endstylesheet %}

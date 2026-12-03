@@ -62,9 +62,23 @@
   --ratio: {{ ratio }};
   {% if ratio_tablet != blank %}--ratio-tablet: {{ ratio_tablet }};{% endif %}
   {% if ratio_mobile != blank %}--ratio-mobile: {{ ratio_mobile }};{% endif %}
-  --image-position: {{ block_settings.image_position | default: 'center center' }};
-  {% if block_settings.image_position_tablet != blank %}--image-position-tablet: {{ block_settings.image_position_tablet }};{% endif %}
-  {% if block_settings.image_position_mobile != blank %}--image-position-mobile: {{ block_settings.image_position_mobile }};{% endif %}
+  {%- liquid
+    assign pos_d = block_settings.image_position | default: 'center center'
+    if pos_d == 'custom'
+      assign pos_d = block_settings.image_position_custom | default: 'center center'
+    endif
+    assign pos_t = block_settings.image_position_tablet
+    if pos_t == 'custom'
+      assign pos_t = block_settings.image_position_custom_tablet
+    endif
+    assign pos_m = block_settings.image_position_mobile
+    if pos_m == 'custom'
+      assign pos_m = block_settings.image_position_custom_mobile
+    endif
+  -%}
+  --image-position: {{ pos_d | escape }};
+  {% if pos_t != blank %}--image-position-tablet: {{ pos_t | escape }};{% endif %}
+  {% if pos_m != blank %}--image-position-mobile: {{ pos_m | escape }};{% endif %}
   {% render 'border-override', settings: block_settings %}
 {% endcapture %}
 
@@ -313,9 +327,21 @@
         {
           "value": "right bottom",
           "label": "t:options.bottom_right"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.custom"
         }
       ],
       "default": "center center"
+    },
+    {
+      "type": "text",
+      "id": "image_position_custom",
+      "label": "t:settings.custom_position",
+      "info": "t:info.custom_position_help",
+      "placeholder": "t:settings.custom_position_placeholder",
+      "visible_if": "{{ block.settings.image_position == 'custom' }}"
     },
     {
       "type": "select",
@@ -357,8 +383,20 @@
         {
           "value": "right bottom",
           "label": "t:options.bottom_right"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.custom"
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "image_position_custom_tablet",
+      "label": "t:settings.custom_position",
+      "info": "t:info.custom_position_help",
+      "placeholder": "t:settings.custom_position_placeholder",
+      "visible_if": "{{ block.settings.image_position_tablet == 'custom' }}"
     },
     {
       "type": "select",
@@ -400,8 +438,20 @@
         {
           "value": "right bottom",
           "label": "t:options.bottom_right"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.custom"
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "image_position_custom_mobile",
+      "label": "t:settings.custom_position",
+      "info": "t:info.custom_position_help",
+      "placeholder": "t:settings.custom_position_placeholder",
+      "visible_if": "{{ block.settings.image_position_mobile == 'custom' }}"
     },
     {
       "type": "select",
