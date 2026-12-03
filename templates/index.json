@@ -1654,6 +1654,11 @@
           "type": "group",
           "name": "Imagen / video",
           "settings": {
+        "border_radius_mobile": 30,
+        "border_radius_tablet": 30,
+        "custom_height_mobile_vw": 68,
+        "height_mobile": "custom_vw",
+        "mobile_order": 2,
             "content_direction": "column",
             "vertical_on_mobile": true,
             "horizontal_alignment": "flex-start",
@@ -1704,6 +1709,8 @@
             "icon_play01": {
               "type": "text",
               "settings": {
+        "font_size_mobile": 28,
+        "font_size_tablet": 32,
                 "text": "<p>▷</p>",
                 "width": "fit-content",
                 "max_width": "normal",
@@ -1767,6 +1774,7 @@
           "type": "group",
           "name": "Contenido",
           "settings": {
+        "flatten_on_mobile": true,
             "content_direction": "column",
             "vertical_on_mobile": true,
             "horizontal_alignment": "flex-start",
@@ -1816,6 +1824,7 @@
             "text_h3ad1ng": {
               "type": "text",
               "settings": {
+        "mobile_order": 1,
                 "text": "<h2>5 minutos. Una vez por semana.</h2>",
                 "width": "fit-content",
                 "max_width": "normal",
@@ -1845,6 +1854,7 @@
               "type": "group",
               "name": "Pasos",
               "settings": {
+        "mobile_order": 3,
                 "content_direction": "column",
                 "vertical_on_mobile": true,
                 "horizontal_alignment": "flex-start",
@@ -1967,6 +1977,7 @@
             "button_cta01": {
               "type": "button",
               "settings": {
+        "mobile_order": 4,
                 "label": "Quiero Probarlo",
                 "link": "shopify://collections/all",
                 "open_in_new_tab": false,

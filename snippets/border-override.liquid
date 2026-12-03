@@ -13,4 +13,7 @@
 {%- else -%}
   rgb(var(--color-border-rgb) / {{ settings.border_opacity | divided_by: 100.0 }})
 {%- endif -%}
-; --border-radius: {{ settings.border_radius }}px; {% if settings.border_radius > 0 %} overflow: clip; {% endif %}
+; --border-radius: {{ settings.border_radius }}px;
+{%- if settings.border_radius_tablet != blank %} --border-radius-tablet: {{ settings.border_radius_tablet }}px;{% endif -%}
+{%- if settings.border_radius_mobile != blank %} --border-radius-mobile: {{ settings.border_radius_mobile }}px;{% endif -%}
+{% if settings.border_radius > 0 or settings.border_radius_tablet > 0 or settings.border_radius_mobile > 0 %} overflow: clip; {% endif %}

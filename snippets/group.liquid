@@ -37,6 +37,7 @@
     {% render 'border-override', settings: settings %}
     {% render 'spacing-style', settings: settings %}
     {% render 'size-style', settings: settings %}
+    {% if settings.mobile_order != blank %}--mobile-order: {{ settings.mobile_order }};{% endif %}
     {{ style }}
   "
   {{ shopify_attributes }}
@@ -114,6 +115,10 @@
 
     .group-block--flatten-mobile > .group-block-content {
       display: contents;
+    }
+
+    .group-block {
+      order: var(--mobile-order, 0);
     }
   }
 {% endstylesheet %}

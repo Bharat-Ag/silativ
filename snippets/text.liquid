@@ -65,7 +65,9 @@
   style="
     {% render 'spacing-padding', settings: block_settings %}
     {% render 'typography-style', settings: block_settings %}
+    {% if block_settings.font_size_tablet != blank %}--font-size-tablet: {{ block_settings.font_size_tablet }}px;{% endif %}
     {% if block_settings.font_size_mobile != blank %}--font-size-mobile: {{ block_settings.font_size_mobile }}px;{% endif %}
+    {% if block_settings.mobile_order != blank %}--mobile-order: {{ block_settings.mobile_order }};{% endif %}
     {% if block_settings.text_color != blank %}
       --color: {{ block_settings.text_color }};
       --color-rgb: {{ block_settings.text_color.rgb }};
@@ -123,6 +125,10 @@
     flex-direction: column;
     align-items: var(--horizontal-alignment);
     color: var(--color, var(--color-foreground));
+
+    @media screen and (max-width: 749px) {
+      order: var(--mobile-order, 0);
+    }
   }
 
   [style*='--horizontal-alignment: center'] .text-block {
@@ -139,6 +145,12 @@
 
   [style*='--horizontal-alignment: center'] > .text-block {
     --text-align-default: center;
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .text-block.custom-font-size {
+      font-size: var(--font-size-tablet, var(--font-size));
+    }
   }
 
   @media screen and (max-width: 749px) {

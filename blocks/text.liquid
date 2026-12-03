@@ -81,6 +81,12 @@
       "visible_if": "{{ block.settings.width == '100%' }}"
     },
     {
+      "type": "number",
+      "id": "mobile_order",
+      "label": "t:settings.mobile_order",
+      "info": "t:info.mobile_order_help"
+    },
+    {
       "type": "header",
       "content": "t:content.typography"
     },
@@ -258,6 +264,12 @@
         }
       ],
       "default": "1rem",
+      "visible_if": "{{ block.settings.type_preset == 'custom' }}"
+    },
+    {
+      "type": "number",
+      "id": "font_size_tablet",
+      "label": "t:settings.font_size_tablet",
       "visible_if": "{{ block.settings.type_preset == 'custom' }}"
     },
     {

@@ -63,6 +63,12 @@
       "info": "t:info.flatten_on_mobile_help"
     },
     {
+      "type": "number",
+      "id": "mobile_order",
+      "label": "t:settings.mobile_order",
+      "info": "t:info.mobile_order_help"
+    },
+    {
       "type": "select",
       "id": "horizontal_alignment",
       "label": "t:settings.alignment",
@@ -380,6 +386,111 @@
       "visible_if": "{{ block.settings.height == 'custom' }}"
     },
     {
+      "type": "select",
+      "id": "height_tablet",
+      "label": "t:settings.height_tablet",
+      "options": [
+        {
+          "value": "fit",
+          "label": "t:options.fit_content"
+        },
+        {
+          "value": "fill",
+          "label": "t:options.fill"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.custom"
+        },
+        {
+          "value": "custom_px",
+          "label": "t:options.custom_px"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "custom_height_tablet",
+      "label": "t:settings.custom_height",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ block.settings.height_tablet == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_height_tablet_px",
+      "label": "t:settings.custom_height_px",
+      "min": 0,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "default": 300,
+      "visible_if": "{{ block.settings.height_tablet == 'custom_px' }}"
+    },
+    {
+      "type": "select",
+      "id": "height_mobile",
+      "label": "t:settings.height_mobile",
+      "options": [
+        {
+          "value": "fit",
+          "label": "t:options.fit_content"
+        },
+        {
+          "value": "fill",
+          "label": "t:options.fill"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.custom"
+        },
+        {
+          "value": "custom_px",
+          "label": "t:options.custom_px"
+        },
+        {
+          "value": "custom_vw",
+          "label": "t:options.custom_vw"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "custom_height_mobile",
+      "label": "t:settings.custom_height",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ block.settings.height_mobile == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_height_mobile_px",
+      "label": "t:settings.custom_height_px",
+      "min": 0,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "default": 300,
+      "visible_if": "{{ block.settings.height_mobile == 'custom_px' }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_height_mobile_vw",
+      "label": "t:settings.custom_height_vw",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "vw",
+      "default": 40,
+      "visible_if": "{{ block.settings.height_mobile == 'custom_vw' }}"
+    },
+    {
       "type": "header",
       "content": "t:content.appearance"
     },
@@ -596,6 +707,16 @@
       "step": 1,
       "unit": "px",
       "default": 0
+    },
+    {
+      "type": "number",
+      "id": "border_radius_tablet",
+      "label": "t:settings.border_radius_tablet"
+    },
+    {
+      "type": "number",
+      "id": "border_radius_mobile",
+      "label": "t:settings.border_radius_mobile"
     },
     {
       "type": "header",

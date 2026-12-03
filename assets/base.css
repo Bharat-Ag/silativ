@@ -847,6 +847,16 @@ button.shopify-payment-button__button--unbranded {
   padding-inline-end: var(--padding-inline-end, var(--button-padding-inline));
 }
 
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .button,
+  .button-secondary,
+  .button-tertiary,
+  .button-custom,
+  button.shopify-payment-button__button--unbranded {
+    font-size: var(--button-font-size-tablet, var(--button-font-size, var(--font-paragraph--size)));
+  }
+}
+
 @media screen and (max-width: 749px) {
   .button,
   .button-secondary,
@@ -1246,6 +1256,12 @@ summary:hover {
   @media screen and (min-width: 990px) {
     width: var(--size-style-width);
     height: var(--size-style-height);
+  }
+
+  /* Opt-in: lets a block interleave with its siblings on mobile via an
+     explicit mobile_order setting, without affecting desktop layout. */
+  @media screen and (max-width: 749px) {
+    order: var(--mobile-order, 0);
   }
 }
 
@@ -1929,7 +1945,8 @@ slideshow-component:focus-within > slideshow-container[animate-arrows] > slidesh
 
 .group-block--height-custom,
 .group-block--height-fill {
-  height: var(--size-style-height);
+  /* height itself comes from .size-style's own responsive var chain;
+     this rule only needs to exist for the flex-basis variants below. */
 }
 
 /* Flex behavior for height variants */

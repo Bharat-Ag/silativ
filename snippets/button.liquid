@@ -44,8 +44,14 @@
     {% if block_settings.font_size != blank %}
       --button-font-size: {{ block_settings.font_size }}px;
     {% endif %}
+    {% if block_settings.font_size_tablet != blank %}
+      --button-font-size-tablet: {{ block_settings.font_size_tablet }}px;
+    {% endif %}
     {% if block_settings.font_size_mobile != blank %}
       --button-font-size-mobile: {{ block_settings.font_size_mobile }}px;
+    {% endif %}
+    {% if block_settings.mobile_order != blank %}
+      --mobile-order: {{ block_settings.mobile_order }};
     {% endif %}
     {% case block_settings.line_height %}
       {% when 'tight' %}
