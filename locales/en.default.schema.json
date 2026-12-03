@@ -1267,6 +1267,7 @@
     "width_desktop": "Desktop width",
     "width_mobile": "Mobile width",
     "height_mobile": "Mobile height",
+    "rotation": "Rotation",
     "height_tablet": "Tablet height",
     "width_tablet": "Tablet width",
     "wrap": "Wrap",
