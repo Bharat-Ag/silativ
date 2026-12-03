@@ -18,8 +18,18 @@
   assign effective_padding_block_end = block_settings['padding-block-end']
   assign effective_padding_inline_start = block_settings['padding-inline-start']
   assign effective_padding_inline_end = block_settings['padding-inline-end']
+  assign effective_padding_block_start_tablet = block_settings['padding-block-start-tablet']
+  assign effective_padding_block_end_tablet = block_settings['padding-block-end-tablet']
+  assign effective_padding_inline_start_tablet = block_settings['padding-inline-start-tablet']
+  assign effective_padding_inline_end_tablet = block_settings['padding-inline-end-tablet']
+  assign effective_padding_block_start_mobile = block_settings['padding-block-start-mobile']
+  assign effective_padding_block_end_mobile = block_settings['padding-block-end-mobile']
+  assign effective_padding_inline_start_mobile = block_settings['padding-inline-start-mobile']
+  assign effective_padding_inline_end_mobile = block_settings['padding-inline-end-mobile']
   assign effective_type_preset = block_settings.type_preset
-  assign effective_heading_font_size = blank
+  assign effective_heading_font_size = block_settings.heading_font_size
+  assign effective_heading_font_size_tablet = block_settings.heading_font_size_tablet
+  assign effective_heading_font_size_mobile = block_settings.heading_font_size_mobile
   assign effective_answer_font_size = blank
   assign effective_answer_width = blank
   assign effective_answer_padding_top = blank
@@ -32,6 +42,8 @@
     assign effective_text_color = settings.faq_accordion_text_color
     assign effective_type_preset = settings.faq_accordion_heading_preset
     assign effective_heading_font_size = settings.faq_accordion_heading_font_size
+    assign effective_heading_font_size_tablet = settings.faq_accordion_heading_font_size_tablet
+    assign effective_heading_font_size_mobile = settings.faq_accordion_heading_font_size_mobile
     assign effective_answer_font_size = settings.faq_accordion_answer_font_size
     assign effective_answer_width = settings.faq_accordion_answer_width
     assign effective_answer_padding_top = settings.faq_accordion_answer_padding_top
@@ -49,6 +61,14 @@
     assign effective_padding_block_end = settings.faq_accordion_padding_bottom
     assign effective_padding_inline_start = settings.faq_accordion_padding_left
     assign effective_padding_inline_end = settings.faq_accordion_padding_right
+    assign effective_padding_block_start_tablet = settings.faq_accordion_padding_top_tablet
+    assign effective_padding_block_end_tablet = settings.faq_accordion_padding_bottom_tablet
+    assign effective_padding_inline_start_tablet = settings.faq_accordion_padding_left_tablet
+    assign effective_padding_inline_end_tablet = settings.faq_accordion_padding_right_tablet
+    assign effective_padding_block_start_mobile = settings.faq_accordion_padding_top_mobile
+    assign effective_padding_block_end_mobile = settings.faq_accordion_padding_bottom_mobile
+    assign effective_padding_inline_start_mobile = settings.faq_accordion_padding_left_mobile
+    assign effective_padding_inline_end_mobile = settings.faq_accordion_padding_right_mobile
   endif
 
   assign scale_min = 20
@@ -67,6 +87,12 @@
      --summary-font-style: var(--font-{{ effective_type_preset }}--style);
      --summary-font-weight: var(--font-{{ effective_type_preset }}--weight);
      --summary-font-size: {% if effective_heading_font_size != blank %}{{ effective_heading_font_size }}{% else %}var(--font-{{ effective_type_preset }}--size){% endif %};
+    {% if effective_heading_font_size_tablet != blank %}
+      --summary-font-size-tablet: {{ effective_heading_font_size_tablet }}px;
+    {% endif %}
+    {% if effective_heading_font_size_mobile != blank %}
+      --summary-font-size-mobile: {{ effective_heading_font_size_mobile }}px;
+    {% endif %}
      --summary-font-line-height: var(--font-{{ effective_type_preset }}--line-height);
      --summary-font-case: var(--font-{{ effective_type_preset }}--case);
     {% if effective_padding_block_start != blank %}
@@ -81,6 +107,14 @@
     {% if effective_padding_inline_end != blank %}
       --padding-inline-end: {% if effective_padding_inline_end > scale_min %}max({{ scale_min }}px, calc(var(--spacing-scale) * {{ effective_padding_inline_end }}px)){% else %}{{ effective_padding_inline_end }}px{% endif %};
     {% endif %}
+    {% if effective_padding_block_start_tablet != blank %}--padding-block-start-tablet: {{ effective_padding_block_start_tablet }}px;{% endif %}
+    {% if effective_padding_block_end_tablet != blank %}--padding-block-end-tablet: {{ effective_padding_block_end_tablet }}px;{% endif %}
+    {% if effective_padding_inline_start_tablet != blank %}--padding-inline-start-tablet: {{ effective_padding_inline_start_tablet }}px;{% endif %}
+    {% if effective_padding_inline_end_tablet != blank %}--padding-inline-end-tablet: {{ effective_padding_inline_end_tablet }}px;{% endif %}
+    {% if effective_padding_block_start_mobile != blank %}--padding-block-start-mobile: {{ effective_padding_block_start_mobile }}px;{% endif %}
+    {% if effective_padding_block_end_mobile != blank %}--padding-block-end-mobile: {{ effective_padding_block_end_mobile }}px;{% endif %}
+    {% if effective_padding_inline_start_mobile != blank %}--padding-inline-start-mobile: {{ effective_padding_inline_start_mobile }}px;{% endif %}
+    {% if effective_padding_inline_end_mobile != blank %}--padding-inline-end-mobile: {{ effective_padding_inline_end_mobile }}px;{% endif %}
     --border-width: {{ effective_border_width }}px;
     --border-style: {{ effective_border }};
     --border-color: {% if effective_border_color != blank %}rgb({{ effective_border_color.rgba }}){% else %}rgb(var(--color-border-rgb) / {{ effective_border_opacity | divided_by: 100.0 }}){% endif %};
@@ -183,6 +217,71 @@
       ],
       "default": "h6",
       "info": "t:info.edit_presets_in_theme_settings",
+      "visible_if": "{{ block.settings.use_global_faq_style == false }}"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_size",
+      "label": "t:settings.heading_size",
+      "options": [
+        {
+          "value": "",
+          "label": "t:options.default"
+        },
+        {
+          "value": "0.625rem",
+          "label": "10px"
+        },
+        {
+          "value": "0.75rem",
+          "label": "12px"
+        },
+        {
+          "value": "0.875rem",
+          "label": "14px"
+        },
+        {
+          "value": "1rem",
+          "label": "16px"
+        },
+        {
+          "value": "1.125rem",
+          "label": "18px"
+        },
+        {
+          "value": "1.25rem",
+          "label": "20px"
+        },
+        {
+          "value": "1.5rem",
+          "label": "24px"
+        },
+        {
+          "value": "2rem",
+          "label": "32px"
+        },
+        {
+          "value": "2.5rem",
+          "label": "40px"
+        },
+        {
+          "value": "3rem",
+          "label": "48px"
+        }
+      ],
+      "default": "",
+      "visible_if": "{{ block.settings.use_global_faq_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "heading_font_size_tablet",
+      "label": "t:settings.font_size_tablet",
+      "visible_if": "{{ block.settings.use_global_faq_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "heading_font_size_mobile",
+      "label": "t:settings.font_size_mobile",
       "visible_if": "{{ block.settings.use_global_faq_style == false }}"
     },
     {
@@ -340,6 +439,64 @@
       "step": 1,
       "unit": "px",
       "default": 0,
+      "visible_if": "{{ block.settings.use_global_faq_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.tablet",
+      "visible_if": "{{ block.settings.use_global_faq_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-start-tablet",
+      "label": "t:settings.top",
+      "visible_if": "{{ block.settings.use_global_faq_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-end-tablet",
+      "label": "t:settings.bottom",
+      "visible_if": "{{ block.settings.use_global_faq_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-inline-start-tablet",
+      "label": "t:settings.left",
+      "visible_if": "{{ block.settings.use_global_faq_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-inline-end-tablet",
+      "label": "t:settings.right",
+      "visible_if": "{{ block.settings.use_global_faq_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.mobile",
+      "visible_if": "{{ block.settings.use_global_faq_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-start-mobile",
+      "label": "t:settings.top",
+      "visible_if": "{{ block.settings.use_global_faq_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-end-mobile",
+      "label": "t:settings.bottom",
+      "visible_if": "{{ block.settings.use_global_faq_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-inline-start-mobile",
+      "label": "t:settings.left",
+      "visible_if": "{{ block.settings.use_global_faq_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-inline-end-mobile",
+      "label": "t:settings.right",
       "visible_if": "{{ block.settings.use_global_faq_style == false }}"
     }
   ],

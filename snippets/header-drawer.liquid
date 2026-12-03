@@ -726,10 +726,7 @@
       </div>
 
       {% if data_header_drawer_type == 'mobile-drawer' and section.settings.show_cta_button %}
-        <div
-          class="menu-drawer__cta menu-drawer__animated-element"
-          style="--menu-drawer-animation-index: {{ linklist.links.size | plus: 1 }};"
-        >
+        <div class="menu-drawer__cta">
           {% render 'header-cta-button', settings: section.settings %}
         </div>
       {% endif %}

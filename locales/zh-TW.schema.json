@@ -191,6 +191,7 @@
     "badge_color": "Badge color",
     "height_mobile": "Mobile height",
     "font_size_mobile": "Mobile font size",
+    "font_size_tablet": "Tablet font size",
     "gap_tablet": "Tablet gap",
     "gap_mobile": "Mobile gap",
     "wrap_mobile": "Wrap on mobile",

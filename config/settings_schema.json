@@ -2413,6 +2413,16 @@
         "default": ""
       },
       {
+        "type": "number",
+        "id": "faq_accordion_heading_font_size_tablet",
+        "label": "t:settings.font_size_tablet"
+      },
+      {
+        "type": "number",
+        "id": "faq_accordion_heading_font_size_mobile",
+        "label": "t:settings.font_size_mobile"
+      },
+      {
         "type": "select",
         "id": "faq_accordion_answer_font_size",
         "label": "t:settings.body_size",
@@ -2578,6 +2588,54 @@
         "step": 1,
         "unit": "px",
         "default": 24
+      },
+      {
+        "type": "header",
+        "content": "t:content.tablet"
+      },
+      {
+        "type": "number",
+        "id": "faq_accordion_padding_top_tablet",
+        "label": "t:settings.top"
+      },
+      {
+        "type": "number",
+        "id": "faq_accordion_padding_bottom_tablet",
+        "label": "t:settings.bottom"
+      },
+      {
+        "type": "number",
+        "id": "faq_accordion_padding_left_tablet",
+        "label": "t:settings.left"
+      },
+      {
+        "type": "number",
+        "id": "faq_accordion_padding_right_tablet",
+        "label": "t:settings.right"
+      },
+      {
+        "type": "header",
+        "content": "t:content.mobile"
+      },
+      {
+        "type": "number",
+        "id": "faq_accordion_padding_top_mobile",
+        "label": "t:settings.top"
+      },
+      {
+        "type": "number",
+        "id": "faq_accordion_padding_bottom_mobile",
+        "label": "t:settings.bottom"
+      },
+      {
+        "type": "number",
+        "id": "faq_accordion_padding_left_mobile",
+        "label": "t:settings.left"
+      },
+      {
+        "type": "number",
+        "id": "faq_accordion_padding_right_mobile",
+        "label": "t:settings.right"
       },
       {
         "type": "checkbox",

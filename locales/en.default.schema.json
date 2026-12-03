@@ -942,6 +942,7 @@
     "gap_tablet": "Tablet gap",
     "gap_mobile": "Mobile gap",
     "font_size_mobile": "Mobile font size",
+    "font_size_tablet": "Tablet font size",
     "menu_label": "Menu label",
     "badge_color": "Badge color",
     "wrap_mobile": "Wrap on mobile",

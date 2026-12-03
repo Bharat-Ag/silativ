@@ -9,6 +9,8 @@
   .accordion {
     flex: 1;
     width: 100%;
+    --summary-font-size-tablet: initial;
+    --summary-font-size-mobile: initial;
   }
 
   .accordion--dividers accordion-custom:not(:first-child) .details {
@@ -48,10 +50,21 @@
     font-family: var(--summary-font-family);
     font-style: var(--summary-font-style);
     font-weight: var(--summary-font-weight);
-    font-size: var(--summary-font-size);
+    font-size: var(--summary-font-size-mobile, var(--summary-font-size));
     line-height: var(--summary-font-line-height);
     text-transform: var(--summary-font-case);
     min-height: var(--minimum-touch-target);
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-size: var(--summary-font-size-tablet, var(--summary-font-size));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-size: var(--summary-font-size);
+    }
+    @media screen and (max-width: 990px) {
+      line-height: 1.4;
+    }
   }
 
   .details__icon {

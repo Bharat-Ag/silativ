@@ -12,3 +12,11 @@
 px; --padding-inline-start:{{ settings['padding-inline-start'] | default: 0 }}px; --padding-inline-end:
 {{- settings['padding-inline-end'] | default: 0 -}}
 px;
+{%- if settings['padding-block-start-tablet'] != blank %}--padding-block-start-tablet: {{ settings['padding-block-start-tablet'] }}px;{% endif -%}
+{%- if settings['padding-block-end-tablet'] != blank %}--padding-block-end-tablet: {{ settings['padding-block-end-tablet'] }}px;{% endif -%}
+{%- if settings['padding-inline-start-tablet'] != blank %}--padding-inline-start-tablet: {{ settings['padding-inline-start-tablet'] }}px;{% endif -%}
+{%- if settings['padding-inline-end-tablet'] != blank %}--padding-inline-end-tablet: {{ settings['padding-inline-end-tablet'] }}px;{% endif -%}
+{%- if settings['padding-block-start-mobile'] != blank %}--padding-block-start-mobile: {{ settings['padding-block-start-mobile'] }}px;{% endif -%}
+{%- if settings['padding-block-end-mobile'] != blank %}--padding-block-end-mobile: {{ settings['padding-block-end-mobile'] }}px;{% endif -%}
+{%- if settings['padding-inline-start-mobile'] != blank %}--padding-inline-start-mobile: {{ settings['padding-inline-start-mobile'] }}px;{% endif -%}
+{%- if settings['padding-inline-end-mobile'] != blank %}--padding-inline-end-mobile: {{ settings['padding-inline-end-mobile'] }}px;{% endif -%}

@@ -838,8 +838,7 @@
     align-items: center;
   }
 
-  #header-component[data-menu-style=drawer] .header__column.header__column--left{
-    /* on mobile, header__column nodes are ignored to create a new grid-template-area based on all visible content */
+  .header__column--left.header__column{
     @media screen and (max-width: 749px) {
       display: flex; flex-grow: 1; flex-direction: row-reverse; padding-right: 14px;
     }
