@@ -44,6 +44,9 @@
     {% if block_settings.font_size != blank %}
       --button-font-size: {{ block_settings.font_size }}px;
     {% endif %}
+    {% if block_settings.font_size_mobile != blank %}
+      --button-font-size-mobile: {{ block_settings.font_size_mobile }}px;
+    {% endif %}
     {% case block_settings.line_height %}
       {% when 'tight' %}
         --button-line-height: 1.1;

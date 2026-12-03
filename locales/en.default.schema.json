@@ -942,6 +942,8 @@
     "gap_tablet": "Tablet gap",
     "gap_mobile": "Mobile gap",
     "font_size_mobile": "Mobile font size",
+    "menu_label": "Menu label",
+    "badge_color": "Badge color",
     "wrap_mobile": "Wrap on mobile",
     // CSS Y-axis transform setting for vertical positioning (legacy/unused)
     "geometric_translate_y": "Geometric translate Y",
@@ -1253,6 +1255,7 @@
     "width": "Width",
     "width_desktop": "Desktop width",
     "width_mobile": "Mobile width",
+    "height_mobile": "Mobile height",
     "width_tablet": "Tablet width",
     "wrap": "Wrap",
     "z_index": "Z-index",

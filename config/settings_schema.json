@@ -185,6 +185,11 @@
         "default": "14"
       },
       {
+        "type": "number",
+        "id": "type_size_paragraph_mobile",
+        "label": "t:settings.font_size_mobile"
+      },
+      {
         "type": "select",
         "id": "type_line_height_paragraph",
         "label": "t:settings.line_height",
@@ -323,6 +328,11 @@
           }
         ],
         "default": "72"
+      },
+      {
+        "type": "number",
+        "id": "type_size_h1_mobile",
+        "label": "t:settings.font_size_mobile"
       },
       {
         "type": "select",
@@ -499,6 +509,11 @@
           }
         ],
         "default": "48"
+      },
+      {
+        "type": "number",
+        "id": "type_size_h2_mobile",
+        "label": "t:settings.font_size_mobile"
       },
       {
         "type": "select",
@@ -685,6 +700,11 @@
         "default": "32"
       },
       {
+        "type": "number",
+        "id": "type_size_h3_mobile",
+        "label": "t:settings.font_size_mobile"
+      },
+      {
         "type": "select",
         "id": "type_line_height_h3",
         "label": "t:settings.line_height",
@@ -867,6 +887,11 @@
           }
         ],
         "default": "24"
+      },
+      {
+        "type": "number",
+        "id": "type_size_h4_mobile",
+        "label": "t:settings.font_size_mobile"
       },
       {
         "type": "select",
@@ -1053,6 +1078,11 @@
         "default": "18"
       },
       {
+        "type": "number",
+        "id": "type_size_h5_mobile",
+        "label": "t:settings.font_size_mobile"
+      },
+      {
         "type": "select",
         "id": "type_line_height_h5",
         "label": "t:settings.line_height",
@@ -1235,6 +1265,11 @@
           }
         ],
         "default": "16"
+      },
+      {
+        "type": "number",
+        "id": "type_size_h6_mobile",
+        "label": "t:settings.font_size_mobile"
       },
       {
         "type": "select",

@@ -847,6 +847,16 @@ button.shopify-payment-button__button--unbranded {
   padding-inline-end: var(--padding-inline-end, var(--button-padding-inline));
 }
 
+@media screen and (max-width: 749px) {
+  .button,
+  .button-secondary,
+  .button-tertiary,
+  .button-custom,
+  button.shopify-payment-button__button--unbranded {
+    font-size: var(--button-font-size-mobile, var(--button-font-size, var(--font-paragraph--size)));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .button,
   .button-secondary,
@@ -1183,19 +1193,54 @@ summary:hover {
   --margin-inline-start: var(--margin-inline, 0px);
   --margin-inline-end: var(--margin-inline, 0px);
 
-  padding-block: calc(var(--padding-block-start) + var(--section-top-offset, 0px)) var(--padding-block-end);
-  padding-inline: var(--padding-inline-start) var(--padding-inline-end);
+  /* Reset so a tablet/mobile override set on an ancestor .spacing-style element
+     (e.g. a section) never leaks via inheritance into nested ones (e.g. its
+     blocks) that haven't set their own. */
+  --padding-block-start-tablet: initial;
+  --padding-block-end-tablet: initial;
+  --padding-inline-start-tablet: initial;
+  --padding-inline-end-tablet: initial;
+  --padding-block-start-mobile: initial;
+  --padding-block-end-mobile: initial;
+  --padding-inline-start-mobile: initial;
+  --padding-inline-end-mobile: initial;
+
+  padding-block: calc(var(--padding-block-start-mobile, var(--padding-block-start)) + var(--section-top-offset, 0px))
+    var(--padding-block-end-mobile, var(--padding-block-end));
+  padding-inline: var(--padding-inline-start-mobile, var(--padding-inline-start))
+    var(--padding-inline-end-mobile, var(--padding-inline-end));
   margin-block: var(--margin-block-start) var(--margin-block-end);
   margin-inline: var(--margin-inline-start) var(--margin-inline-end);
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    padding-block: calc(var(--padding-block-start-tablet, var(--padding-block-start)) + var(--section-top-offset, 0px))
+      var(--padding-block-end-tablet, var(--padding-block-end));
+    padding-inline: var(--padding-inline-start-tablet, var(--padding-inline-start))
+      var(--padding-inline-end-tablet, var(--padding-inline-end));
+  }
+
+  @media screen and (min-width: 990px) {
+    padding-block: calc(var(--padding-block-start) + var(--section-top-offset, 0px)) var(--padding-block-end);
+    padding-inline: var(--padding-inline-start) var(--padding-inline-end);
+  }
 }
 
 /* Size style */
 .size-style {
+  /* Reset so a tablet/mobile override set on an ancestor .size-style element
+     never leaks via inheritance into nested ones that haven't set their own. */
+  --size-style-width-tablet: initial;
+  --size-style-width-mobile: initial;
+  --size-style-width-mobile-min: initial;
+  --size-style-height-tablet: initial;
+  --size-style-height-mobile: initial;
+
   width: var(--size-style-width-mobile, var(--size-style-width));
   height: var(--size-style-height-mobile, var(--size-style-height));
 
   @media screen and (min-width: 750px) and (max-width: 989px) {
     width: var(--size-style-width-tablet, var(--size-style-width));
+    height: var(--size-style-height-tablet, var(--size-style-height));
   }
 
   @media screen and (min-width: 990px) {
@@ -1260,6 +1305,12 @@ summary:hover {
 }
 
 .layout-panel-flex {
+  /* Reset so a tablet/mobile override set on an ancestor .layout-panel-flex
+     element never leaks via inheritance into nested ones that haven't set
+     their own. */
+  --gap-tablet: initial;
+  --gap-mobile: initial;
+
   display: flex;
   gap: var(--gap-mobile, var(--gap));
   height: 100%;

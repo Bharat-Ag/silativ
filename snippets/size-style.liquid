@@ -63,3 +63,30 @@
 {%- elsif settings.width_mobile == 'fit-content' -%}
   --size-style-width-mobile: {{ settings.width_mobile }}; --size-style-width-mobile-min: {{ settings.width_mobile }};
 {%- endif -%}
+
+{% if settings.height_tablet == 'custom' %}
+  --size-style-height-tablet:
+  {{- settings.custom_height_tablet }}%;
+{%- elsif settings.height_tablet == 'custom_px' -%}
+  --size-style-height-tablet:
+  {{- settings.custom_height_tablet_px }}px;
+{%- elsif settings.height_tablet == 'fill' -%}
+  --size-style-height-tablet: 100%;
+{%- elsif settings.height_tablet == 'fit-content' -%}
+  --size-style-height-tablet: {{ settings.height_tablet }};
+{%- endif -%}
+
+{% if settings.height_mobile == 'custom' %}
+  --size-style-height-mobile:
+  {{- settings.custom_height_mobile }}%;
+{%- elsif settings.height_mobile == 'custom_px' -%}
+  --size-style-height-mobile:
+  {{- settings.custom_height_mobile_px }}px;
+{%- elsif settings.height_mobile == 'custom_vw' -%}
+  --size-style-height-mobile:
+  {{- settings.custom_height_mobile_vw }}vw;
+{%- elsif settings.height_mobile == 'fill' -%}
+  --size-style-height-mobile: 100%;
+{%- elsif settings.height_mobile == 'fit-content' -%}
+  --size-style-height-mobile: {{ settings.height_mobile }};
+{%- endif -%}

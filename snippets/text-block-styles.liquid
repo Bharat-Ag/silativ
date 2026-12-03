@@ -31,22 +31,27 @@
   }
 
   /* Mobile alignment override - explicitly resets whichever desktop margin
-     rule above would otherwise still apply below 750px. */
+     and text-align rules would otherwise still apply below 750px. The
+     compound .text-block.text-block--align-mobile-* > * selector outranks
+     the plain .text-block > * rule below regardless of source order. */
   @media screen and (max-width: 749px) {
     .text-block.text-block--align-mobile-left,
     .text-block.text-block--align-mobile-left > * {
       margin-inline: 0;
+      text-align: left;
     }
 
     .text-block.text-block--align-mobile-center,
     .text-block.text-block--align-mobile-center > * {
       margin-inline: auto;
+      text-align: center;
     }
 
     .text-block.text-block--align-mobile-right,
     .text-block.text-block--align-mobile-right > * {
       margin-inline: 0;
       margin-inline-start: auto;
+      text-align: right;
     }
   }
 

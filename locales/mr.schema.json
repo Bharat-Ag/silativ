@@ -728,6 +728,9 @@
     "below_media": "मीडियाच्या खाली"
   },
   "settings": {
+    "menu_label": "Menu label",
+    "badge_color": "Badge color",
+    "height_mobile": "Mobile height",
     "font_size_mobile": "Mobile font size",
     "gap_tablet": "Tablet gap",
     "gap_mobile": "Mobile gap",

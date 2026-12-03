@@ -32,5 +32,25 @@
 
       echo ';'
     endif
+
+    assign tablet_key = key | append: '-tablet'
+    assign tablet_value = settings[tablet_key]
+    if tablet_value != blank
+      echo '--'
+      echo key
+      echo '-tablet: '
+      echo tablet_value
+      echo 'px;'
+    endif
+
+    assign mobile_key = key | append: '-mobile'
+    assign mobile_value = settings[mobile_key]
+    if mobile_value != blank
+      echo '--'
+      echo key
+      echo '-mobile: '
+      echo mobile_value
+      echo 'px;'
+    endif
   endfor
 -%}

@@ -386,6 +386,7 @@
       --header-actions-font-weight: var(--font-{{ section.settings.actions_font | default: 'heading' }}--weight);
       --header-actions-text-case: {{ section.settings.actions_text_case | default: 'none' }};
     {% endif %}
+    --badge-color-mobile: {{ section.settings.badge_color | default: '#8EF6D4' }};
   "
 >
   <script>
@@ -835,10 +836,12 @@
   .header__column {
     display: flex;
     align-items: center;
+  }
 
+  #header-component[data-menu-style=drawer] .header__column.header__column--left{
     /* on mobile, header__column nodes are ignored to create a new grid-template-area based on all visible content */
     @media screen and (max-width: 749px) {
-      display: contents;
+      display: flex; flex-grow: 1; flex-direction: row-reverse; padding-right: 14px;
     }
   }
 
@@ -1278,6 +1281,70 @@
   .dropdown-localization:not(dropdown-localization-component) .language-selector {
     font-family: var(--menu-localization-font);
     font-size: var(--menu-localization-font-size);
+  }
+
+  /* Mobile header layout: a plain logo-left / menu+cart-right row, overriding
+     the grid used at this breakpoint for search/account bookend slots. Only
+     takes effect when those are hidden, which is this store's current setup. */
+  @media screen and (max-width: 767px) {
+    .header__columns,
+    #header-component[data-menu-style='drawer'] .header__columns {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+      padding-block: 16px;
+      padding-inline: 24px;
+      background-color: var(--color-background-top-row);
+    }
+
+    .header__columns .header-logo {
+      margin-inline-end: auto;
+    }
+
+    .header-logo__image {
+      width: 115px;
+      height: 33px;
+    }
+
+    header-actions {
+      margin-inline-start: 0;
+    }
+
+    .header-actions__action.action__cart,
+    .header-actions__action[aria-haspopup='dialog'] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: transparent;
+    }
+
+    .header-actions__cart-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .header-actions__cart-icon {
+      --cart-bubble-background: var(--badge-color-mobile, #8ef6d4);
+      --cart-bubble-text: #000000;
+      --cart-bubble-size: 13px;
+      --cart-bubble-top: 8px;
+      --cart-bubble-right: 6px;
+    }
+
+    .header-actions__cart-icon .cart-bubble {
+      border-radius: 6px;
+      min-width: 13px;
+      height: 12px;
+    }
+
+    .header-actions__cart-icon .cart-bubble__text {
+      font-size: 6.8px;
+      font-weight: 700;
+    }
   }
 {% endstylesheet %}
 
@@ -2346,6 +2413,23 @@
       "label": "t:settings.text_color_transparent",
       "placeholder": "t:settings.default",
       "visible_if": "{{ section.settings.enable_transparent_header_collection }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.mobile"
+    },
+    {
+      "type": "text",
+      "id": "menu_label",
+      "label": "t:settings.menu_label",
+      "default": "Menú"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "badge_color",
+      "label": "t:settings.badge_color",
+      "default": "#8EF6D4"
     }
   ],
   "presets": []

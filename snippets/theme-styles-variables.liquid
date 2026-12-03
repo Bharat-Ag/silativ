@@ -686,6 +686,24 @@
     --cart-secondary-font-weight: var(--font-{{ settings.cart_price_font }}--weight);
   }
 
+  {%- liquid
+    assign mobile_type_overrides = ''
+    for preset_name in type_presets
+      assign mobile_size_id = 'type_size_[preset_name]_mobile' | replace: '[preset_name]', preset_name
+      assign mobile_size_value = settings[mobile_size_id]
+      if mobile_size_value != blank
+        assign mobile_type_overrides = mobile_type_overrides | append: '--font-' | append: preset_name | append: '--size: ' | append: mobile_size_value | append: 'px; '
+      endif
+    endfor
+  -%}
+  {%- if mobile_type_overrides != blank -%}
+    @media screen and (max-width: 749px) {
+      :root {
+        {{ mobile_type_overrides }}
+      }
+    }
+  {%- endif -%}
+
   .custom-color-quick-add {
     --quick-add-background: {{ settings.quick_add_background }};
     --quick-add-foreground: {{ settings.quick_add_text }};

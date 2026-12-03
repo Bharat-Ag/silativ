@@ -65,6 +65,9 @@
       aria-label="{{ 'accessibility.menu' | t }}"
       on:click="/toggle"
     >
+      {% if section.settings.menu_label != blank %}
+        <span class="header__icon--menu-label">{{ section.settings.menu_label | escape }}</span>
+      {% endif %}
       <span class="svg-wrapper header-drawer-icon header-drawer-icon--open">
         {{- 'icon-menu.svg' | inline_asset_content -}}
       </span>
@@ -827,6 +830,30 @@
     margin: auto;
     width: var(--icon-size-xs);
     height: var(--icon-size-xs);
+  }
+
+  .header__icon--menu-label {
+    display: none;
+  }
+
+  @media screen and (max-width: 767px) {
+    .header__icon--menu-label {
+      display: block;
+      font-family: var(--font-body--family);
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--color-foreground);
+      white-space: nowrap;
+    }
+
+    .menu-drawer-container .header__icon--summary .header-drawer-icon {
+      display: none;
+    }
+
+    .menu-drawer-container .header__icon--summary {
+      padding: 0;
+    }
   }
 
   .menu-drawer__featured-content {
