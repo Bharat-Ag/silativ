@@ -1288,10 +1288,24 @@ summary:hover {
 
 /* Border override style */
 .border-style {
+  /* Reset so a tablet/mobile override set on an ancestor .border-style
+     element never leaks via inheritance into nested ones that haven't set
+     their own. */
+  --border-radius-tablet: initial;
+  --border-radius-mobile: initial;
+
   border-width: var(--border-width);
   border-style: var(--border-style);
   border-color: var(--border-color);
-  border-radius: var(--border-radius);
+  border-radius: var(--border-radius-mobile, var(--border-radius));
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    border-radius: var(--border-radius-tablet, var(--border-radius));
+  }
+
+  @media screen and (min-width: 990px) {
+    border-radius: var(--border-radius);
+  }
 }
 
 /* Gap scaling style */

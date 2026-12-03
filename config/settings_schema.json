@@ -2550,6 +2550,16 @@
         "default": 16
       },
       {
+        "type": "number",
+        "id": "faq_accordion_border_radius_tablet",
+        "label": "t:settings.border_radius_tablet"
+      },
+      {
+        "type": "number",
+        "id": "faq_accordion_border_radius_mobile",
+        "label": "t:settings.border_radius_mobile"
+      },
+      {
         "type": "range",
         "id": "faq_accordion_padding_top",
         "label": "t:settings.top",

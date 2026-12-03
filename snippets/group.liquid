@@ -31,6 +31,7 @@
     size-style
     {{ class }}
     {% if background_color != blank %} color-custom-{{ block_id }}{% endif %}
+    {% if settings.flatten_on_mobile %} group-block--flatten-mobile{% endif %}
   "
   style="
     {% render 'border-override', settings: settings %}
@@ -96,5 +97,23 @@
   /* Needs the .group-block__link ~ to be specific enough to take effect. */
   .group-block__link ~ .group-block-content--design-mode {
     pointer-events: auto;
+  }
+
+  /* Opt-in: lets this group's direct children become real flex items of the
+     section's own flex container on mobile, so they can be interleaved (via
+     each child's own mobile order setting) with the section's other
+     top-level blocks instead of always moving together as one unit. */
+  @media screen and (max-width: 749px) {
+    .group-block--flatten-mobile {
+      display: contents;
+    }
+
+    .group-block--flatten-mobile > .group-block__media-wrapper {
+      display: none;
+    }
+
+    .group-block--flatten-mobile > .group-block-content {
+      display: contents;
+    }
   }
 {% endstylesheet %}

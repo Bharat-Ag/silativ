@@ -14,6 +14,8 @@
   assign effective_border_opacity = block_settings.border_opacity
   assign effective_border_color = block_settings.border_color
   assign effective_border_radius = block_settings.border_radius
+  assign effective_border_radius_tablet = block_settings.border_radius_tablet
+  assign effective_border_radius_mobile = block_settings.border_radius_mobile
   assign effective_padding_block_start = block_settings['padding-block-start']
   assign effective_padding_block_end = block_settings['padding-block-end']
   assign effective_padding_inline_start = block_settings['padding-inline-start']
@@ -57,6 +59,8 @@
     assign effective_border_opacity = 100
     assign effective_border_color = settings.faq_accordion_border_color
     assign effective_border_radius = settings.faq_accordion_border_radius
+    assign effective_border_radius_tablet = settings.faq_accordion_border_radius_tablet
+    assign effective_border_radius_mobile = settings.faq_accordion_border_radius_mobile
     assign effective_padding_block_start = settings.faq_accordion_padding_top
     assign effective_padding_block_end = settings.faq_accordion_padding_bottom
     assign effective_padding_inline_start = settings.faq_accordion_padding_left
@@ -119,7 +123,9 @@
     --border-style: {{ effective_border }};
     --border-color: {% if effective_border_color != blank %}rgb({{ effective_border_color.rgba }}){% else %}rgb(var(--color-border-rgb) / {{ effective_border_opacity | divided_by: 100.0 }}){% endif %};
     --border-radius: {{ effective_border_radius }}px;
-    {% if effective_border_radius > 0 %} overflow: clip; {% endif %}
+    {% if effective_border_radius_tablet != blank %}--border-radius-tablet: {{ effective_border_radius_tablet }}px;{% endif %}
+    {% if effective_border_radius_mobile != blank %}--border-radius-mobile: {{ effective_border_radius_mobile }}px;{% endif %}
+    {% if effective_border_radius > 0 or effective_border_radius_tablet > 0 or effective_border_radius_mobile > 0 %} overflow: clip; {% endif %}
     {% if block_settings.divider_color != blank %} --color-border: {{ block_settings.divider_color }};{% endif %}
     {% if effective_glass_blur %} --accordion-glass-blur: {{ effective_glass_blur_amount | default: 16 }}px;{% endif %}
     {% if effective_answer_font_size != blank %} --faq-answer-font-size: {{ effective_answer_font_size }};{% endif %}
@@ -390,6 +396,18 @@
       "step": 1,
       "unit": "px",
       "default": 0,
+      "visible_if": "{{ block.settings.use_global_faq_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "border_radius_tablet",
+      "label": "t:settings.border_radius_tablet",
+      "visible_if": "{{ block.settings.use_global_faq_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "border_radius_mobile",
+      "label": "t:settings.border_radius_mobile",
       "visible_if": "{{ block.settings.use_global_faq_style == false }}"
     },
     {

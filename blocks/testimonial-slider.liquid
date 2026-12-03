@@ -8,7 +8,10 @@
   {% content_for 'blocks' %}
 {% endcapture %}
 
-<testimonial-slider class="testimonial-slider">
+<testimonial-slider
+  class="testimonial-slider"
+  style="{% if block.settings.mobile_order != blank %}--mobile-order: {{ block.settings.mobile_order }};{% endif %}"
+>
   <div
     class="testimonial-slider__track"
     ref="track"
@@ -58,6 +61,14 @@
       "type": "_testimonial-quote"
     }
   ],
+  "settings": [
+    {
+      "type": "number",
+      "id": "mobile_order",
+      "label": "t:settings.mobile_order",
+      "info": "t:info.mobile_order_help"
+    }
+  ],
   "presets": [
     {
       "name": "t:names.testimonial_slider",
@@ -83,6 +94,10 @@
     gap: var(--gap-sm);
     width: 100%;
     min-width: 0;
+
+    @media screen and (max-width: 749px) {
+      order: var(--mobile-order, 0);
+    }
   }
 
   /* All slides stack in the same grid cell so swapping the active one
@@ -167,5 +182,24 @@
   .testimonial-slider__arrow svg {
     width: 72%;
     height: 72%;
+  }
+
+  @media screen and (max-width: 749px) {
+    .testimonial-slider__counter {
+      /* Kept in the accessibility tree (not display:none) so its aria-live
+         region still announces slide changes to screen readers. */
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      clip: rect(0 0 0 0);
+    }
+
+    .testimonial-slider__controls {
+      justify-content: center;
+    }
   }
 {% endstylesheet %}

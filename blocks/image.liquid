@@ -26,6 +26,7 @@
   --ratio: {{ ratio }};
   {% render 'size-style', settings: block_settings %}
   {% render 'spacing-style', settings: block_settings %}
+  {% if block_settings.mobile_order != blank %}--mobile-order: {{ block_settings.mobile_order }};{% endif %}
 {% endcapture %}
 
 {% capture image_border_style %}
@@ -104,6 +105,10 @@
 
     /* When the image is nested in a group, section, etc, respect the parent's horizontal alignment */
     justify-content: var(--horizontal-alignment, 'inline-start');
+
+    @media screen and (max-width: 749px) {
+      order: var(--mobile-order, 0);
+    }
   }
 
   .image-block--height-fill .image-block__image {
@@ -220,6 +225,12 @@
       "unit": "%",
       "default": 100,
       "visible_if": "{{ block.settings.width_mobile == 'custom' }}"
+    },
+    {
+      "type": "number",
+      "id": "mobile_order",
+      "label": "t:settings.mobile_order",
+      "info": "t:info.mobile_order_help"
     },
     {
       "type": "select",

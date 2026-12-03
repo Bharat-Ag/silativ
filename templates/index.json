@@ -2055,6 +2055,7 @@
           "settings": {
             "content_direction": "column",
             "vertical_on_mobile": true,
+            "flatten_on_mobile": true,
             "horizontal_alignment": "flex-start",
             "vertical_alignment": "flex-start",
             "align_baseline": false,
@@ -2129,7 +2130,9 @@
             },
             "testimonial_slider": {
               "type": "testimonial-slider",
-              "settings": {},
+              "settings": {
+                "mobile_order": 2
+              },
               "blocks": {
                 "quote_01": {
                   "type": "_testimonial-quote",
@@ -2250,6 +2253,7 @@
             "custom_width": 60,
             "width_mobile": "fill",
             "custom_width_mobile": 100,
+            "mobile_order": 1,
             "height": "fit",
             "border": "none",
             "border_width": 1,
@@ -2279,6 +2283,7 @@
         "horizontal_alignment_mobile": "flex-start",
         "vertical_alignment_flex_direction_column": "flex-start",
         "gap": 80,
+        "gap_mobile": 32,
         "section_width": "page-width",
         "section_height": "",
         "section_height_custom": 50,
