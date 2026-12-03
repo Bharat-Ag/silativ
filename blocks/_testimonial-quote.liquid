@@ -133,8 +133,9 @@
 %}
 
 <div
-  class="testimonial-quote spacing-style border-style{% if effective_background_color != blank or effective_text_color != blank %} color-custom-{{ block.id }}{% endif %}"
+  class="testimonial-quote spacing-style border-style size-style{% if effective_background_color != blank or effective_text_color != blank %} color-custom-{{ block.id }}{% endif %}"
   style="
+    {% render 'size-style', settings: block_settings %}
     {% if effective_padding_block_start != blank %}--padding-block-start: {{ effective_padding_block_start }}px;{% endif %}
     {% if effective_padding_block_end != blank %}--padding-block-end: {{ effective_padding_block_end }}px;{% endif %}
     {% if effective_padding_inline_start != blank %}--padding-inline-start: {{ effective_padding_inline_start }}px;{% endif %}
@@ -275,6 +276,52 @@
       "info": "t:info.edit_global_testimonial_style_in_theme_settings"
     },
     {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "t:settings.height",
+      "options": [
+        {
+          "value": "fit-content",
+          "label": "t:options.fit_content"
+        },
+        {
+          "value": "custom_px",
+          "label": "t:options.custom_px"
+        },
+        {
+          "value": "custom_vw",
+          "label": "t:options.custom_vw"
+        }
+      ],
+      "default": "custom_px"
+    },
+    {
+      "type": "range",
+      "id": "custom_height_px",
+      "label": "t:settings.custom_height",
+      "min": 200,
+      "max": 800,
+      "step": 6,
+      "unit": "px",
+      "default": 434,
+      "visible_if": "{{ block.settings.height == 'custom_px' }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_height_vw",
+      "label": "t:settings.custom_height",
+      "min": 5,
+      "max": 100,
+      "step": 1,
+      "unit": "vw",
+      "default": 40,
+      "visible_if": "{{ block.settings.height == 'custom_vw' }}"
+    },
+    {
       "type": "select",
       "id": "quote_font_size",
       "label": "t:settings.size",
@@ -370,6 +417,64 @@
     },
     {
       "type": "header",
+      "content": "t:content.tablet",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "quote_padding-block-start-tablet",
+      "label": "t:settings.top",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "quote_padding-block-end-tablet",
+      "label": "t:settings.bottom",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "quote_padding-inline-start-tablet",
+      "label": "t:settings.left",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "quote_padding-inline-end-tablet",
+      "label": "t:settings.right",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.mobile",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "quote_padding-block-start-mobile",
+      "label": "t:settings.top",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "quote_padding-block-end-mobile",
+      "label": "t:settings.bottom",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "quote_padding-inline-start-mobile",
+      "label": "t:settings.left",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "quote_padding-inline-end-mobile",
+      "label": "t:settings.right",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "header",
       "content": "t:settings.name",
       "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
     },
@@ -400,6 +505,18 @@
         }
       ],
       "default": "1rem",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "author_name_font_size_tablet",
+      "label": "t:settings.font_size_tablet",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "author_name_font_size_mobile",
+      "label": "t:settings.font_size_mobile",
       "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
     },
     {
@@ -444,6 +561,64 @@
       "step": 1,
       "unit": "px",
       "default": 0,
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.tablet",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "author_padding-block-start-tablet",
+      "label": "t:settings.top",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "author_padding-block-end-tablet",
+      "label": "t:settings.bottom",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "author_padding-inline-start-tablet",
+      "label": "t:settings.left",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "author_padding-inline-end-tablet",
+      "label": "t:settings.right",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.mobile",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "author_padding-block-start-mobile",
+      "label": "t:settings.top",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "author_padding-block-end-mobile",
+      "label": "t:settings.bottom",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "author_padding-inline-start-mobile",
+      "label": "t:settings.left",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "author_padding-inline-end-mobile",
+      "label": "t:settings.right",
       "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
     },
     {
@@ -546,6 +721,18 @@
       "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
     },
     {
+      "type": "number",
+      "id": "border_radius_tablet",
+      "label": "t:settings.border_radius_tablet",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "border_radius_mobile",
+      "label": "t:settings.border_radius_mobile",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
       "type": "header",
       "content": "t:content.padding",
       "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
@@ -593,6 +780,64 @@
       "unit": "px",
       "default": 32,
       "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.tablet",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-start-tablet",
+      "label": "t:settings.top",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-end-tablet",
+      "label": "t:settings.bottom",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-inline-start-tablet",
+      "label": "t:settings.left",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-inline-end-tablet",
+      "label": "t:settings.right",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.mobile",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-start-mobile",
+      "label": "t:settings.top",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-end-mobile",
+      "label": "t:settings.bottom",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-inline-start-mobile",
+      "label": "t:settings.left",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-inline-end-mobile",
+      "label": "t:settings.right",
+      "visible_if": "{{ block.settings.use_global_testimonial_style == false }}"
     }
   ],
   "presets": [
@@ -611,25 +856,11 @@
     display: flex;
     flex-direction: column;
     gap: var(--gap-md);
-    min-height: 434px;
     color: var(--color, var(--color-foreground));
     background-color: var(--color-background, transparent);
   }
 
   .testimonial-quote__text.testimonial-quote__text {
-    /* Reset so a tablet/mobile override set on an ancestor testimonial card
-       never leaks via inheritance into a nested one that hasn't set its own. */
-    --testimonial-quote-font-size-tablet: initial;
-    --testimonial-quote-font-size-mobile: initial;
-    --testimonial-quote-padding-block-start-tablet: initial;
-    --testimonial-quote-padding-block-end-tablet: initial;
-    --testimonial-quote-padding-inline-start-tablet: initial;
-    --testimonial-quote-padding-inline-end-tablet: initial;
-    --testimonial-quote-padding-block-start-mobile: initial;
-    --testimonial-quote-padding-block-end-mobile: initial;
-    --testimonial-quote-padding-inline-start-mobile: initial;
-    --testimonial-quote-padding-inline-end-mobile: initial;
-
     display: flex;
     align-items: center;
     flex: 1;
@@ -663,16 +894,6 @@
   }
 
   .testimonial-quote__author {
-    /* Reset so a tablet/mobile override set on an ancestor testimonial card
-       never leaks via inheritance into a nested one that hasn't set its own. */
-    --testimonial-author-padding-block-start-tablet: initial;
-    --testimonial-author-padding-block-end-tablet: initial;
-    --testimonial-author-padding-inline-start-tablet: initial;
-    --testimonial-author-padding-inline-end-tablet: initial;
-    --testimonial-author-padding-block-start-mobile: initial;
-    --testimonial-author-padding-block-end-mobile: initial;
-    --testimonial-author-padding-inline-start-mobile: initial;
-    --testimonial-author-padding-inline-end-mobile: initial;
 
     display: flex;
     align-items: center;
@@ -721,9 +942,6 @@
   }
 
   .testimonial-quote__author-name.testimonial-quote__author-name {
-    --testimonial-author-name-font-size-tablet: initial;
-    --testimonial-author-name-font-size-mobile: initial;
-
     font-weight: 600;
     font-size: var(--testimonial-author-name-font-size-mobile, var(--testimonial-author-name-font-size, 1rem));
 

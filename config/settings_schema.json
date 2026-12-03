@@ -2083,6 +2083,16 @@
         "default": "1.25rem"
       },
       {
+        "type": "number",
+        "id": "testimonial_quote_font_size_tablet",
+        "label": "t:settings.font_size_tablet"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_quote_font_size_mobile",
+        "label": "t:settings.font_size_mobile"
+      },
+      {
         "type": "select",
         "id": "testimonial_author_name_font_size",
         "label": "t:settings.name",
@@ -2109,6 +2119,16 @@
           }
         ],
         "default": "1rem"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_author_name_font_size_tablet",
+        "label": "t:settings.font_size_tablet"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_author_name_font_size_mobile",
+        "label": "t:settings.font_size_mobile"
       },
       {
         "type": "header",
@@ -2170,6 +2190,16 @@
         "default": 16
       },
       {
+        "type": "number",
+        "id": "testimonial_border_radius_tablet",
+        "label": "t:settings.border_radius_tablet"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_border_radius_mobile",
+        "label": "t:settings.border_radius_mobile"
+      },
+      {
         "type": "header",
         "content": "t:content.padding"
       },
@@ -2212,6 +2242,54 @@
         "step": 1,
         "unit": "px",
         "default": 32
+      },
+      {
+        "type": "header",
+        "content": "t:content.tablet"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_padding_top_tablet",
+        "label": "t:settings.top"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_padding_bottom_tablet",
+        "label": "t:settings.bottom"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_padding_left_tablet",
+        "label": "t:settings.left"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_padding_right_tablet",
+        "label": "t:settings.right"
+      },
+      {
+        "type": "header",
+        "content": "t:content.mobile"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_padding_top_mobile",
+        "label": "t:settings.top"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_padding_bottom_mobile",
+        "label": "t:settings.bottom"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_padding_left_mobile",
+        "label": "t:settings.left"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_padding_right_mobile",
+        "label": "t:settings.right"
       },
       {
         "type": "header",
@@ -2259,6 +2337,54 @@
       },
       {
         "type": "header",
+        "content": "t:content.tablet"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_quote_padding_top_tablet",
+        "label": "t:settings.top"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_quote_padding_bottom_tablet",
+        "label": "t:settings.bottom"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_quote_padding_left_tablet",
+        "label": "t:settings.left"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_quote_padding_right_tablet",
+        "label": "t:settings.right"
+      },
+      {
+        "type": "header",
+        "content": "t:content.mobile"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_quote_padding_top_mobile",
+        "label": "t:settings.top"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_quote_padding_bottom_mobile",
+        "label": "t:settings.bottom"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_quote_padding_left_mobile",
+        "label": "t:settings.left"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_quote_padding_right_mobile",
+        "label": "t:settings.right"
+      },
+      {
+        "type": "header",
         "content": "t:settings.name"
       },
       {
@@ -2300,6 +2426,54 @@
         "step": 1,
         "unit": "px",
         "default": 0
+      },
+      {
+        "type": "header",
+        "content": "t:content.tablet"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_author_padding_top_tablet",
+        "label": "t:settings.top"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_author_padding_bottom_tablet",
+        "label": "t:settings.bottom"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_author_padding_left_tablet",
+        "label": "t:settings.left"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_author_padding_right_tablet",
+        "label": "t:settings.right"
+      },
+      {
+        "type": "header",
+        "content": "t:content.mobile"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_author_padding_top_mobile",
+        "label": "t:settings.top"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_author_padding_bottom_mobile",
+        "label": "t:settings.bottom"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_author_padding_left_mobile",
+        "label": "t:settings.left"
+      },
+      {
+        "type": "number",
+        "id": "testimonial_author_padding_right_mobile",
+        "label": "t:settings.right"
       }
     ]
   },

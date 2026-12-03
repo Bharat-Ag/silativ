@@ -118,6 +118,11 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--animation-speed) var(--animation-easing);
+
+    @media screen and (max-width: 749px) {
+      height: auto;
+      min-height: 210px;
+    }
   }
 
   /* Default (no-JS) state: only the first slide shows. Scoped to :not(--active)
