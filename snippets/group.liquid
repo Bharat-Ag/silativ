@@ -32,12 +32,15 @@
     {{ class }}
     {% if background_color != blank %} color-custom-{{ block_id }}{% endif %}
     {% if settings.flatten_on_mobile %} group-block--flatten-mobile{% endif %}
+    {% if settings.separator != blank %} group-block--separated{% if settings.separator_leading %} group-block--separated-leading{% endif %}{% if settings.separator_hide_tablet %} group-block--separator-hide-tablet{% endif %}{% if settings.separator_hide_mobile %} group-block--separator-hide-mobile{% endif %}{% endif %}
   "
   style="
     {% render 'border-override', settings: settings %}
     {% render 'spacing-style', settings: settings %}
     {% render 'size-style', settings: settings %}
     {% if settings.mobile_order != blank %}--mobile-order: {{ settings.mobile_order }};{% endif %}
+    {% if settings.separator != blank %}--group-separator: '{{ settings.separator | replace: "\\", "" | replace: "'", "" | escape }}';{% endif %}
+    {% if settings.separator_color != blank %}--group-separator-color: {{ settings.separator_color }};{% endif %}
     {{ style }}
   "
   {{ shopify_attributes }}
@@ -119,6 +122,44 @@
 
     .group-block {
       order: var(--mobile-order, 0);
+    }
+  }
+
+  /* Optional separator drawn between children, centred in the gap so it never affects layout.
+     "Leading" also draws one before the first child, in the gap before this group. */
+  .group-block--separated > .group-block-content > :not(style) {
+    position: relative;
+  }
+
+  .group-block--separated > .group-block-content > :not(style) + :not(style)::before,
+  .group-block--separated-leading > .group-block-content > :not(style):first-child::before {
+    content: var(--group-separator);
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: calc(var(--gap-mobile, var(--gap, 0px)) / -2);
+    transform: translate(-50%, -50%);
+    color: var(--group-separator-color, currentColor);
+    pointer-events: none;
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      inset-inline-start: calc(var(--gap-tablet, var(--gap, 0px)) / -2);
+    }
+
+    @media screen and (min-width: 990px) {
+      inset-inline-start: calc(var(--gap, 0px) / -2);
+    }
+  }
+
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .group-block--separator-hide-tablet > .group-block-content > :not(style)::before {
+      content: none;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .group-block--separator-hide-mobile > .group-block-content > :not(style)::before {
+      content: none;
     }
   }
 {% endstylesheet %}

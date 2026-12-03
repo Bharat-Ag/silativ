@@ -52,8 +52,11 @@
             "image_ratio_tablet": "adapt",
             "image_ratio_mobile": "square",
             "image_position": "center center",
+            "image_position_custom": "",
             "image_position_tablet": "left top",
-            "image_position_mobile": "right top",
+            "image_position_custom_tablet": "",
+            "image_position_mobile": "custom",
+            "image_position_custom_mobile": "80%",
             "width": "fill",
             "custom_width": 100,
             "width_mobile": "fill",
@@ -473,13 +476,17 @@
             "padding-inline-start": 0,
             "padding-inline-end": 0,
             "padding-inline-start-mobile": 20,
-            "padding-inline-end-mobile": 20
+            "padding-inline-end-mobile": 20,
+            "separator": "·",
+            "separator_leading": true,
+            "separator_hide_tablet": false,
+            "separator_hide_mobile": true
           },
           "blocks": {
             "text_trust_02": {
               "type": "text",
               "settings": {
-                "text": "<p>·&nbsp;&nbsp;Envío Gratis</p>",
+                "text": "<p>Envío Gratis</p>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "custom_max_width_px": 600,
@@ -507,7 +514,7 @@
             "text_trust_03": {
               "type": "text",
               "settings": {
-                "text": "<p>·&nbsp;&nbsp;Garantía De 120 Días</p>",
+                "text": "<p>Garantía De 120 Días</p>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "custom_max_width_px": 600,
@@ -535,7 +542,7 @@
             "text_trust_04": {
               "type": "text",
               "settings": {
-                "text": "<p>&middot;&nbsp;&nbsp;Pago Seguro</p>",
+                "text": "<p>Pago Seguro</p>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "custom_max_width_px": 600,
@@ -711,8 +718,11 @@
                 "image_ratio_tablet": "adapt",
                 "image_ratio_mobile": "square",
                 "image_position": "left center",
+                "image_position_custom": "",
                 "image_position_tablet": "left top",
+                "image_position_custom_tablet": "",
                 "image_position_mobile": "left top",
+                "image_position_custom_mobile": "",
                 "width": "fill",
                 "custom_width": 100,
                 "width_mobile": "fill",
@@ -2532,8 +2542,11 @@
             "image_ratio_tablet": "adapt",
             "image_ratio_mobile": "adapt",
             "image_position": "center center",
+            "image_position_custom": "",
             "image_position_tablet": "left top",
+            "image_position_custom_tablet": "",
             "image_position_mobile": "left top",
+            "image_position_custom_mobile": "",
             "width": "custom",
             "custom_width": 50,
             "width_mobile": "fill",

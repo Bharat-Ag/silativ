@@ -492,6 +492,44 @@
     },
     {
       "type": "header",
+      "content": "t:content.separator"
+    },
+    {
+      "type": "text",
+      "id": "separator",
+      "label": "t:settings.separator",
+      "info": "t:info.separator_help"
+    },
+    {
+      "type": "color",
+      "id": "separator_color",
+      "label": "t:settings.color",
+      "alpha": true,
+      "visible_if": "{{ block.settings.separator != blank }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "separator_leading",
+      "label": "t:settings.separator_leading",
+      "default": false,
+      "visible_if": "{{ block.settings.separator != blank }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "separator_hide_tablet",
+      "label": "t:settings.hide_on_tablet",
+      "default": false,
+      "visible_if": "{{ block.settings.separator != blank }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "separator_hide_mobile",
+      "label": "t:settings.hide_on_mobile",
+      "default": true,
+      "visible_if": "{{ block.settings.separator != blank }}"
+    },
+    {
+      "type": "header",
       "content": "t:content.appearance"
     },
     {
