@@ -11,6 +11,7 @@
 {% liquid
   assign block_settings = block.settings
   assign use_global = block_settings.use_global_checklist_item_style
+  assign tiers = 'tablet,mobile' | split: ','
 
   assign effective_font_size = block_settings.font_size
   assign effective_text_color = block_settings.text_color
@@ -38,22 +39,53 @@
 <div
   class="checklist-item"
   style="
-    gap: {{ effective_gap | default: 8 }}px;
-    {% if effective_font_size != blank %}font-size: {{ effective_font_size }}px;{% endif %}
+    --ci-gap: {{ effective_gap | default: 8 }}px;
+    {% if effective_font_size != blank %}--ci-fs: {{ effective_font_size }}px;{% endif %}
     {% if effective_text_color != blank %}color: {{ effective_text_color }};{% endif %}
-    {% if block_settings.max_width_px != blank and block_settings.max_width_px > 0 %}max-width: {{ block_settings.max_width_px }}px;{% endif %}
-    padding-block-start: {{ effective_padding_block_start }}px;
-    padding-block-end: {{ effective_padding_block_end }}px;
-    padding-inline-start: {{ effective_padding_inline_start }}px;
-    padding-inline-end: {{ effective_padding_inline_end }}px;
+    {% if block_settings.max_width_px != blank and block_settings.max_width_px > 0 %}--ci-mw: {{ block_settings.max_width_px }}px;{% endif %}
+    --ci-is: {{ effective_icon_size | default: 20 }}px;
+    --ci-pbs: {{ effective_padding_block_start }}px;
+    --ci-pbe: {{ effective_padding_block_end }}px;
+    --ci-pis: {{ effective_padding_inline_start }}px;
+    --ci-pie: {{ effective_padding_inline_end }}px;
+    {%- for tier in tiers -%}
+      {%- if use_global and 'checklist_item_font_size' != '' -%}{%- assign key = 'checklist_item_font_size_' | append: tier -%}{%- assign val = settings[key] -%}{%- else -%}{%- assign key = 'font_size_' | append: tier -%}{%- assign val = block_settings[key] -%}{%- endif -%}
+      {%- if val != blank %} --ci-fs-{{ tier }}: {{ val }}px;{% endif -%}
+    {%- endfor %}
+    {%- for tier in tiers -%}
+      {%- if use_global and 'checklist_item_icon_size' != '' -%}{%- assign key = 'checklist_item_icon_size_' | append: tier -%}{%- assign val = settings[key] -%}{%- else -%}{%- assign key = 'icon_size_px_' | append: tier -%}{%- assign val = block_settings[key] -%}{%- endif -%}
+      {%- if val != blank %} --ci-is-{{ tier }}: {{ val }}px;{% endif -%}
+    {%- endfor %}
+    {%- for tier in tiers -%}
+      {%- if use_global and 'checklist_item_gap' != '' -%}{%- assign key = 'checklist_item_gap_' | append: tier -%}{%- assign val = settings[key] -%}{%- else -%}{%- assign key = 'gap_px_' | append: tier -%}{%- assign val = block_settings[key] -%}{%- endif -%}
+      {%- if val != blank %} --ci-gap-{{ tier }}: {{ val }}px;{% endif -%}
+    {%- endfor %}
+    {%- for tier in tiers -%}
+      {%- if false -%}{%- else -%}{%- assign key = 'max_width_px_' | append: tier -%}{%- assign val = block_settings[key] -%}{%- endif -%}
+      {%- if val != blank %} --ci-mw-{{ tier }}: {{ val }}px;{% endif -%}
+    {%- endfor %}
+    {%- for tier in tiers -%}
+      {%- if use_global and 'checklist_item_padding_top' != '' -%}{%- assign key = 'checklist_item_padding_top_' | append: tier -%}{%- assign val = settings[key] -%}{%- else -%}{%- assign key = 'padding-block-start-' | append: tier -%}{%- assign val = block_settings[key] -%}{%- endif -%}
+      {%- if val != blank %} --ci-pbs-{{ tier }}: {{ val }}px;{% endif -%}
+    {%- endfor %}
+    {%- for tier in tiers -%}
+      {%- if use_global and 'checklist_item_padding_bottom' != '' -%}{%- assign key = 'checklist_item_padding_bottom_' | append: tier -%}{%- assign val = settings[key] -%}{%- else -%}{%- assign key = 'padding-block-end-' | append: tier -%}{%- assign val = block_settings[key] -%}{%- endif -%}
+      {%- if val != blank %} --ci-pbe-{{ tier }}: {{ val }}px;{% endif -%}
+    {%- endfor %}
+    {%- for tier in tiers -%}
+      {%- if use_global and 'checklist_item_padding_left' != '' -%}{%- assign key = 'checklist_item_padding_left_' | append: tier -%}{%- assign val = settings[key] -%}{%- else -%}{%- assign key = 'padding-inline-start-' | append: tier -%}{%- assign val = block_settings[key] -%}{%- endif -%}
+      {%- if val != blank %} --ci-pis-{{ tier }}: {{ val }}px;{% endif -%}
+    {%- endfor %}
+    {%- for tier in tiers -%}
+      {%- if use_global and 'checklist_item_padding_right' != '' -%}{%- assign key = 'checklist_item_padding_right_' | append: tier -%}{%- assign val = settings[key] -%}{%- else -%}{%- assign key = 'padding-inline-end-' | append: tier -%}{%- assign val = block_settings[key] -%}{%- endif -%}
+      {%- if val != blank %} --ci-pie-{{ tier }}: {{ val }}px;{% endif -%}
+    {%- endfor %}
   "
   {{ block.shopify_attributes }}
 >
   <span
     class="checklist-item__icon{% if block_settings.custom_icon_url == blank %} checklist-item__icon--default{% endif %}"
     style="
-      width: {{ effective_icon_size | default: 20 }}px;
-      height: {{ effective_icon_size | default: 20 }}px;
       {% if effective_icon_color != blank %}color: {{ effective_icon_color }};{% endif %}
       {% if block_settings.custom_icon_url != blank %}
         background-image: url('{{ block_settings.custom_icon_url }}');
@@ -72,10 +104,65 @@
     display: flex;
     align-items: center;
     line-height: var(--line-height--body-normal);
+    --ci-fs-tablet: initial;
+    --ci-fs-mobile: initial;
+    --ci-is-tablet: initial;
+    --ci-is-mobile: initial;
+    --ci-gap-tablet: initial;
+    --ci-gap-mobile: initial;
+    --ci-mw-tablet: initial;
+    --ci-mw-mobile: initial;
+    --ci-pbs-tablet: initial;
+    --ci-pbs-mobile: initial;
+    --ci-pbe-tablet: initial;
+    --ci-pbe-mobile: initial;
+    --ci-pis-tablet: initial;
+    --ci-pis-mobile: initial;
+    --ci-pie-tablet: initial;
+    --ci-pie-mobile: initial;
+    gap: var(--ci-gap-mobile, var(--ci-gap));
+    font-size: var(--ci-fs-mobile, var(--ci-fs));
+    max-width: var(--ci-mw-mobile, var(--ci-mw));
+    padding-block-start: var(--ci-pbs-mobile, var(--ci-pbs));
+    padding-block-end: var(--ci-pbe-mobile, var(--ci-pbe));
+    padding-inline-start: var(--ci-pis-mobile, var(--ci-pis));
+    padding-inline-end: var(--ci-pie-mobile, var(--ci-pie));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      gap: var(--ci-gap-tablet, var(--ci-gap));
+      font-size: var(--ci-fs-tablet, var(--ci-fs));
+      max-width: var(--ci-mw-tablet, var(--ci-mw));
+      padding-block-start: var(--ci-pbs-tablet, var(--ci-pbs));
+      padding-block-end: var(--ci-pbe-tablet, var(--ci-pbe));
+      padding-inline-start: var(--ci-pis-tablet, var(--ci-pis));
+      padding-inline-end: var(--ci-pie-tablet, var(--ci-pie));
+    }
+
+    @media screen and (min-width: 990px) {
+      gap: var(--ci-gap);
+      font-size: var(--ci-fs);
+      max-width: var(--ci-mw);
+      padding-block-start: var(--ci-pbs);
+      padding-block-end: var(--ci-pbe);
+      padding-inline-start: var(--ci-pis);
+      padding-inline-end: var(--ci-pie);
+    }
   }
 
   .checklist-item__icon {
     flex-shrink: 0;
+    width: var(--ci-is-mobile, var(--ci-is));
+    height: var(--ci-is-mobile, var(--ci-is));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      width: var(--ci-is-tablet, var(--ci-is));
+      height: var(--ci-is-tablet, var(--ci-is));
+    }
+
+    @media screen and (min-width: 990px) {
+      width: var(--ci-is);
+      height: var(--ci-is);
+    }
     display: flex;
     align-items: center;
     justify-content: center;
@@ -147,6 +234,18 @@
       "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
     },
     {
+      "type": "number",
+      "id": "font_size_tablet",
+      "label": "t:settings.font_size_tablet",
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "font_size_mobile",
+      "label": "t:settings.font_size_mobile",
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
       "type": "color",
       "alpha": true,
       "id": "text_color",
@@ -162,6 +261,18 @@
       "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
     },
     {
+      "type": "number",
+      "id": "max_width_px_tablet",
+      "label": "t:settings.max_width_tablet",
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "max_width_px_mobile",
+      "label": "t:settings.max_width_mobile",
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
       "type": "header",
       "content": "t:settings.icons",
       "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
@@ -171,6 +282,18 @@
       "id": "icon_size_px",
       "label": "t:settings.size",
       "default": 20,
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "icon_size_px_tablet",
+      "label": "t:settings.icon_size_tablet",
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "icon_size_px_mobile",
+      "label": "t:settings.icon_size_mobile",
       "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
     },
     {
@@ -186,6 +309,18 @@
       "id": "gap_px",
       "label": "t:settings.gap",
       "default": 8,
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "gap_px_tablet",
+      "label": "t:settings.gap_tablet",
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "gap_px_mobile",
+      "label": "t:settings.gap_mobile",
       "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
     },
     {
@@ -205,6 +340,18 @@
       "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
     },
     {
+      "type": "number",
+      "id": "padding-block-start-tablet",
+      "label": "t:settings.top_tablet",
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-start-mobile",
+      "label": "t:settings.top_mobile",
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
       "type": "range",
       "id": "padding-block-end",
       "label": "t:settings.bottom",
@@ -213,6 +360,18 @@
       "step": 1,
       "unit": "px",
       "default": 0,
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-end-tablet",
+      "label": "t:settings.bottom_tablet",
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-end-mobile",
+      "label": "t:settings.bottom_mobile",
       "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
     },
     {
@@ -227,6 +386,18 @@
       "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
     },
     {
+      "type": "number",
+      "id": "padding-inline-start-tablet",
+      "label": "t:settings.left_tablet",
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-inline-start-mobile",
+      "label": "t:settings.left_mobile",
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
       "type": "range",
       "id": "padding-inline-end",
       "label": "t:settings.right",
@@ -235,6 +406,18 @@
       "step": 1,
       "unit": "px",
       "default": 0,
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-inline-end-tablet",
+      "label": "t:settings.right_tablet",
+      "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-inline-end-mobile",
+      "label": "t:settings.right_mobile",
       "visible_if": "{{ block.settings.use_global_checklist_item_style == false }}"
     }
   ],

@@ -18,6 +18,10 @@
   assign effective_description_font_size = block_settings.description_font_size
   assign effective_description_color = block_settings.description_color
   assign effective_description_max_width_px = block_settings.description_max_width_px
+  assign effective_title_font_size_tablet = block_settings.title_font_size_tablet
+  assign effective_title_font_size_mobile = block_settings.title_font_size_mobile
+  assign effective_description_font_size_tablet = block_settings.description_font_size_tablet
+  assign effective_description_font_size_mobile = block_settings.description_font_size_mobile
 
   if use_global
     assign effective_title_font_size = settings.formula_card_title_font_size
@@ -25,6 +29,10 @@
     assign effective_description_font_size = settings.formula_card_description_font_size
     assign effective_description_color = settings.formula_card_description_color
     assign effective_description_max_width_px = settings.formula_card_description_max_width_px
+    assign effective_title_font_size_tablet = settings.formula_card_title_font_size_tablet
+    assign effective_title_font_size_mobile = settings.formula_card_title_font_size_mobile
+    assign effective_description_font_size_tablet = settings.formula_card_description_font_size_tablet
+    assign effective_description_font_size_mobile = settings.formula_card_description_font_size_mobile
   endif
 %}
 
@@ -37,7 +45,9 @@
     <p
       class="fv__card-title"
       style="
-        {% if effective_title_font_size != blank %}font-size: {{ effective_title_font_size }}px;{% endif %}
+        {% if effective_title_font_size != blank %}--fv-card-title-size: {{ effective_title_font_size }}px;{% endif %}
+        {% if effective_title_font_size_tablet != blank %}--fv-card-title-size-tablet: {{ effective_title_font_size_tablet }}px;{% endif %}
+        {% if effective_title_font_size_mobile != blank %}--fv-card-title-size-mobile: {{ effective_title_font_size_mobile }}px;{% endif %}
         {% if effective_title_color != blank %}color: {{ effective_title_color }};{% endif %}
       "
     >
@@ -48,7 +58,9 @@
     <p
       class="fv__card-description"
       style="
-        {% if effective_description_font_size != blank %}font-size: {{ effective_description_font_size }}px;{% endif %}
+        {% if effective_description_font_size != blank %}--fv-card-description-size: {{ effective_description_font_size }}px;{% endif %}
+        {% if effective_description_font_size_tablet != blank %}--fv-card-description-size-tablet: {{ effective_description_font_size_tablet }}px;{% endif %}
+        {% if effective_description_font_size_mobile != blank %}--fv-card-description-size-mobile: {{ effective_description_font_size_mobile }}px;{% endif %}
         {% if effective_description_color != blank %}color: {{ effective_description_color }};{% endif %}
         {% if effective_description_max_width_px != blank and effective_description_max_width_px > 0 %}max-width: {{ effective_description_max_width_px }}px;{% endif %}
       "
@@ -82,12 +94,34 @@
   .fv__card-title {
     margin: 0;
     font-weight: 500;
+    font-size: var(--fv-card-title-size-mobile, var(--fv-card-title-size));
   }
 
   .fv__card-description {
     margin: 0;
     line-height: 1.25;
     opacity: var(--opacity-80, 0.8);
+    font-size: var(--fv-card-description-size-mobile, var(--fv-card-description-size));
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 1023px) {
+    .fv__card-title {
+      font-size: var(--fv-card-title-size-tablet, var(--fv-card-title-size));
+    }
+
+    .fv__card-description {
+      font-size: var(--fv-card-description-size-tablet, var(--fv-card-description-size));
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .fv__card-title {
+      font-size: var(--fv-card-title-size);
+    }
+
+    .fv__card-description {
+      font-size: var(--fv-card-description-size);
+    }
   }
 
   @media screen and (min-width: 1024px) {
@@ -132,6 +166,18 @@
       "visible_if": "{{ block.settings.use_global_formula_card_style == false }}"
     },
     {
+      "type": "number",
+      "id": "title_font_size_tablet",
+      "label": "t:settings.font_size_tablet",
+      "visible_if": "{{ block.settings.use_global_formula_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "title_font_size_mobile",
+      "label": "t:settings.font_size_mobile",
+      "visible_if": "{{ block.settings.use_global_formula_card_style == false }}"
+    },
+    {
       "type": "color",
       "alpha": true,
       "id": "title_color",
@@ -149,6 +195,18 @@
       "id": "description_font_size",
       "label": "t:settings.size",
       "default": 16,
+      "visible_if": "{{ block.settings.use_global_formula_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "description_font_size_tablet",
+      "label": "t:settings.font_size_tablet",
+      "visible_if": "{{ block.settings.use_global_formula_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "description_font_size_mobile",
+      "label": "t:settings.font_size_mobile",
       "visible_if": "{{ block.settings.use_global_formula_card_style == false }}"
     },
     {

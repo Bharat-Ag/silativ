@@ -27,6 +27,7 @@
   endif
 
   assign img_widths = '750, 1100, 1500, 1920, 2560, 3840'
+  assign fv_tiers = 't:tablet,m:mobile' | split: ','
 %}
 
 <section
@@ -34,26 +35,43 @@
   style="
     --fv-text-color: {{ s.text_color | default: '#ffffff' }};
     --fv-glass-bg: {{ s.glass_color | default: '#ffffff' }};
-    --fv-glass-opacity: {{ s.glass_opacity | default: 18 }}%;
     --fv-glass-border: {{ s.glass_border_color | default: '#ffffff' }};
-    --fv-glass-blur: {{ s.glass_blur | default: 12 }}px;
     --fv-overlay-color: {{ s.overlay_color | default: '#0b2740' }};
-    --fv-overlay-opacity: {{ s.overlay_opacity | default: 15 | divided_by: 100.0 }};
     --fv-gradient-start: {{ s.placeholder_gradient_start | default: '#0d3049' }};
     --fv-gradient-end: {{ s.placeholder_gradient_end | default: '#1c5273' }};
     --fv-product-width: {{ s.product_width_pct | default: 34 }}%;
     --fv-product-left: {{ s.product_left_pct | default: 55 }}%;
     --fv-product-top: {{ s.product_top_pct | default: 50 }}%;
-    --fv-product-mobile-height: {{ s.product_mobile_height_px | default: 220 }}px;
-    --fv-product-rotation: {{ s.product_rotation_deg | default: -25 }}deg;
-    --fv-card-padding-top: {{ s.card_padding_top_px | default: 20 }}px;
-    --fv-card-padding-bottom: {{ s.card_padding_bottom_px | default: 20 }}px;
-    --fv-card-padding-left: {{ s.card_padding_left_px | default: 20 }}px;
-    --fv-card-padding-right: {{ s.card_padding_right_px | default: 20 }}px;
-    --fv-card-radius: {{ s.card_border_radius_px | default: 14 }}px;
     --fv-card-border-style: {{ s.card_border_style | default: 'solid' }};
-    --fv-card-border-width: {{ s.card_border_width_px | default: 1 }}px;
-    --fv-card-border-opacity: {{ s.card_border_opacity_pct | default: 28 }}%;
+    --fv-glass-opacity-d: {{ s.glass_opacity | default: 18 }}%;
+    --fv-glass-blur-d: {{ s.glass_blur | default: 12 }}px;
+    --fv-overlay-opacity-d: {{ s.overlay_opacity | default: 15 | divided_by: 100.0 }};
+    --fv-product-mobile-height-d: {{ s.product_mobile_height_px | default: 220 }}px;
+    --fv-product-rotation-d: {{ s.product_rotation_deg | default: -25 }}deg;
+    --fv-card-padding-top-d: {{ s.card_padding_top_px | default: 20 }}px;
+    --fv-card-padding-bottom-d: {{ s.card_padding_bottom_px | default: 20 }}px;
+    --fv-card-padding-left-d: {{ s.card_padding_left_px | default: 20 }}px;
+    --fv-card-padding-right-d: {{ s.card_padding_right_px | default: 20 }}px;
+    --fv-card-radius-d: {{ s.card_border_radius_px | default: 14 }}px;
+    --fv-card-border-width-d: {{ s.card_border_width_px | default: 1 }}px;
+    --fv-card-border-opacity-d: {{ s.card_border_opacity_pct | default: 28 }}%;
+    {%- for tier in fv_tiers -%}
+      {%- assign t = tier | split: ':' | first -%}
+      {%- assign suffix = tier | split: ':' | last -%}
+      {%- assign key = 'glass_opacity_' | append: suffix -%}{%- if s[key] != blank %} --fv-glass-opacity-{{ t }}: {{ s[key] }}%;{% endif -%}
+      {%- assign key = 'glass_blur_' | append: suffix -%}{%- if s[key] != blank %} --fv-glass-blur-{{ t }}: {{ s[key] }}px;{% endif -%}
+      {%- assign key = 'overlay_opacity_' | append: suffix -%}{%- if s[key] != blank %} --fv-overlay-opacity-{{ t }}: {{ s[key] | divided_by: 100.0 }};{% endif -%}
+      {%- assign key = 'product_height_' | append: suffix -%}{%- if s[key] != blank %} --fv-product-mobile-height-{{ t }}: {{ s[key] }}px;{% endif -%}
+      {%- assign key = 'product_width_pct_' | append: suffix -%}{%- if s[key] != blank %} --fv-product-stacked-width-{{ t }}: {{ s[key] }}%; --fv-product-mobile-height-{{ t }}: auto;{% endif -%}
+      {%- assign key = 'product_rotation_deg_' | append: suffix -%}{%- if s[key] != blank %} --fv-product-rotation-{{ t }}: {{ s[key] }}deg;{% endif -%}
+      {%- assign key = 'card_padding_top_px_' | append: suffix -%}{%- if s[key] != blank %} --fv-card-padding-top-{{ t }}: {{ s[key] }}px;{% endif -%}
+      {%- assign key = 'card_padding_bottom_px_' | append: suffix -%}{%- if s[key] != blank %} --fv-card-padding-bottom-{{ t }}: {{ s[key] }}px;{% endif -%}
+      {%- assign key = 'card_padding_left_px_' | append: suffix -%}{%- if s[key] != blank %} --fv-card-padding-left-{{ t }}: {{ s[key] }}px;{% endif -%}
+      {%- assign key = 'card_padding_right_px_' | append: suffix -%}{%- if s[key] != blank %} --fv-card-padding-right-{{ t }}: {{ s[key] }}px;{% endif -%}
+      {%- assign key = 'card_border_radius_px_' | append: suffix -%}{%- if s[key] != blank %} --fv-card-radius-{{ t }}: {{ s[key] }}px;{% endif -%}
+      {%- assign key = 'card_border_width_px_' | append: suffix -%}{%- if s[key] != blank %} --fv-card-border-width-{{ t }}: {{ s[key] }}px;{% endif -%}
+      {%- assign key = 'card_border_opacity_pct_' | append: suffix -%}{%- if s[key] != blank %} --fv-card-border-opacity-{{ t }}: {{ s[key] }}%;{% endif -%}
+    {%- endfor %}
   "
 >
   <div class="fv__media" aria-hidden="true">
@@ -135,6 +153,53 @@
     width: 100%;
     overflow: hidden;
     color: var(--fv-text-color, #fff);
+
+    /* Active values per breakpoint: inline style sets -d/-t/-m, consumers read the unsuffixed name.
+       Tablet is 750-1023px here because the section's own layout switch is at 1024px. */
+    --fv-glass-opacity: var(--fv-glass-opacity-m, var(--fv-glass-opacity-d));
+    --fv-glass-blur: var(--fv-glass-blur-m, var(--fv-glass-blur-d));
+    --fv-overlay-opacity: var(--fv-overlay-opacity-m, var(--fv-overlay-opacity-d));
+    --fv-product-mobile-height: var(--fv-product-mobile-height-m, var(--fv-product-mobile-height-d));
+    --fv-product-rotation: var(--fv-product-rotation-m, var(--fv-product-rotation-d));
+    --fv-product-stacked-width: var(--fv-product-stacked-width-m, auto);
+    --fv-card-padding-top: var(--fv-card-padding-top-m, var(--fv-card-padding-top-d));
+    --fv-card-padding-bottom: var(--fv-card-padding-bottom-m, var(--fv-card-padding-bottom-d));
+    --fv-card-padding-left: var(--fv-card-padding-left-m, var(--fv-card-padding-left-d));
+    --fv-card-padding-right: var(--fv-card-padding-right-m, var(--fv-card-padding-right-d));
+    --fv-card-radius: var(--fv-card-radius-m, var(--fv-card-radius-d));
+    --fv-card-border-width: var(--fv-card-border-width-m, var(--fv-card-border-width-d));
+    --fv-card-border-opacity: var(--fv-card-border-opacity-m, var(--fv-card-border-opacity-d));
+
+    @media screen and (min-width: 750px) and (max-width: 1023px) {
+      --fv-glass-opacity: var(--fv-glass-opacity-t, var(--fv-glass-opacity-d));
+      --fv-glass-blur: var(--fv-glass-blur-t, var(--fv-glass-blur-d));
+      --fv-overlay-opacity: var(--fv-overlay-opacity-t, var(--fv-overlay-opacity-d));
+      --fv-product-mobile-height: var(--fv-product-mobile-height-t, var(--fv-product-mobile-height-d));
+      --fv-product-rotation: var(--fv-product-rotation-t, var(--fv-product-rotation-d));
+      --fv-product-stacked-width: var(--fv-product-stacked-width-t, auto);
+      --fv-card-padding-top: var(--fv-card-padding-top-t, var(--fv-card-padding-top-d));
+      --fv-card-padding-bottom: var(--fv-card-padding-bottom-t, var(--fv-card-padding-bottom-d));
+      --fv-card-padding-left: var(--fv-card-padding-left-t, var(--fv-card-padding-left-d));
+      --fv-card-padding-right: var(--fv-card-padding-right-t, var(--fv-card-padding-right-d));
+      --fv-card-radius: var(--fv-card-radius-t, var(--fv-card-radius-d));
+      --fv-card-border-width: var(--fv-card-border-width-t, var(--fv-card-border-width-d));
+      --fv-card-border-opacity: var(--fv-card-border-opacity-t, var(--fv-card-border-opacity-d));
+    }
+
+    @media screen and (min-width: 1024px) {
+      --fv-glass-opacity: var(--fv-glass-opacity-d);
+      --fv-glass-blur: var(--fv-glass-blur-d);
+      --fv-overlay-opacity: var(--fv-overlay-opacity-d);
+      --fv-product-mobile-height: var(--fv-product-mobile-height-d);
+      --fv-product-rotation: var(--fv-product-rotation-d);
+      --fv-card-padding-top: var(--fv-card-padding-top-d);
+      --fv-card-padding-bottom: var(--fv-card-padding-bottom-d);
+      --fv-card-padding-left: var(--fv-card-padding-left-d);
+      --fv-card-padding-right: var(--fv-card-padding-right-d);
+      --fv-card-radius: var(--fv-card-radius-d);
+      --fv-card-border-width: var(--fv-card-border-width-d);
+      --fv-card-border-opacity: var(--fv-card-border-opacity-d);
+    }
   }
 
   .fv__media,
@@ -186,7 +251,7 @@
   .fv__product-img {
     display: block;
     height: var(--fv-product-mobile-height, 220px);
-    width: auto;
+    width: var(--fv-product-stacked-width, auto);
     max-width: 100%;
     object-fit: contain;
     transform: rotate(var(--fv-product-rotation, -25deg));
@@ -449,6 +514,16 @@
       "default": 15
     },
     {
+      "type": "number",
+      "id": "overlay_opacity_tablet",
+      "label": "t:settings.opacity_tablet"
+    },
+    {
+      "type": "number",
+      "id": "overlay_opacity_mobile",
+      "label": "t:settings.opacity_mobile"
+    },
+    {
       "type": "header",
       "content": "t:content.product_image"
     },
@@ -466,6 +541,18 @@
       "step": 1,
       "unit": "%",
       "default": 34
+    },
+    {
+      "type": "number",
+      "id": "product_width_pct_tablet",
+      "label": "t:settings.width_tablet",
+      "info": "t:info.fv_stacked_width_help"
+    },
+    {
+      "type": "number",
+      "id": "product_width_pct_mobile",
+      "label": "t:settings.width_mobile",
+      "info": "t:info.fv_stacked_width_help"
     },
     {
       "type": "range",
@@ -489,8 +576,13 @@
     },
     {
       "type": "number",
+      "id": "product_height_tablet",
+      "label": "t:settings.height_tablet"
+    },
+    {
+      "type": "number",
       "id": "product_mobile_height_px",
-      "label": "t:settings.height",
+      "label": "t:settings.height_mobile",
       "default": 220
     },
     {
@@ -502,6 +594,16 @@
       "step": 1,
       "unit": "°",
       "default": -25
+    },
+    {
+      "type": "number",
+      "id": "product_rotation_deg_tablet",
+      "label": "t:settings.rotation_tablet"
+    },
+    {
+      "type": "number",
+      "id": "product_rotation_deg_mobile",
+      "label": "t:settings.rotation_mobile"
     },
     {
       "type": "header",
@@ -518,6 +620,16 @@
       "default": 18
     },
     {
+      "type": "number",
+      "id": "glass_opacity_tablet",
+      "label": "t:settings.opacity_tablet"
+    },
+    {
+      "type": "number",
+      "id": "glass_opacity_mobile",
+      "label": "t:settings.opacity_mobile"
+    },
+    {
       "type": "range",
       "id": "glass_blur",
       "label": "t:settings.glass_blur_amount",
@@ -526,6 +638,16 @@
       "step": 1,
       "unit": "px",
       "default": 12
+    },
+    {
+      "type": "number",
+      "id": "glass_blur_tablet",
+      "label": "t:settings.blur_tablet"
+    },
+    {
+      "type": "number",
+      "id": "glass_blur_mobile",
+      "label": "t:settings.blur_mobile"
     },
     {
       "type": "range",
@@ -538,6 +660,16 @@
       "default": 20
     },
     {
+      "type": "number",
+      "id": "card_padding_top_px_tablet",
+      "label": "t:settings.top_tablet"
+    },
+    {
+      "type": "number",
+      "id": "card_padding_top_px_mobile",
+      "label": "t:settings.top_mobile"
+    },
+    {
       "type": "range",
       "id": "card_padding_bottom_px",
       "label": "t:settings.bottom",
@@ -546,6 +678,16 @@
       "step": 1,
       "unit": "px",
       "default": 20
+    },
+    {
+      "type": "number",
+      "id": "card_padding_bottom_px_tablet",
+      "label": "t:settings.bottom_tablet"
+    },
+    {
+      "type": "number",
+      "id": "card_padding_bottom_px_mobile",
+      "label": "t:settings.bottom_mobile"
     },
     {
       "type": "range",
@@ -558,6 +700,16 @@
       "default": 20
     },
     {
+      "type": "number",
+      "id": "card_padding_left_px_tablet",
+      "label": "t:settings.left_tablet"
+    },
+    {
+      "type": "number",
+      "id": "card_padding_left_px_mobile",
+      "label": "t:settings.left_mobile"
+    },
+    {
       "type": "range",
       "id": "card_padding_right_px",
       "label": "t:settings.right",
@@ -568,6 +720,16 @@
       "default": 20
     },
     {
+      "type": "number",
+      "id": "card_padding_right_px_tablet",
+      "label": "t:settings.right_tablet"
+    },
+    {
+      "type": "number",
+      "id": "card_padding_right_px_mobile",
+      "label": "t:settings.right_mobile"
+    },
+    {
       "type": "range",
       "id": "card_border_radius_px",
       "label": "t:settings.border_radius",
@@ -576,6 +738,16 @@
       "step": 1,
       "unit": "px",
       "default": 14
+    },
+    {
+      "type": "number",
+      "id": "card_border_radius_px_tablet",
+      "label": "t:settings.border_radius_tablet"
+    },
+    {
+      "type": "number",
+      "id": "card_border_radius_px_mobile",
+      "label": "t:settings.border_radius_mobile"
     },
     {
       "type": "select",
@@ -605,6 +777,16 @@
       "visible_if": "{{ section.settings.card_border_style != 'none' }}"
     },
     {
+      "type": "number",
+      "id": "card_border_width_px_tablet",
+      "label": "t:settings.border_width_tablet"
+    },
+    {
+      "type": "number",
+      "id": "card_border_width_px_mobile",
+      "label": "t:settings.border_width_mobile"
+    },
+    {
       "type": "range",
       "id": "card_border_opacity_pct",
       "label": "t:settings.border_opacity",
@@ -614,6 +796,16 @@
       "unit": "%",
       "default": 28,
       "visible_if": "{{ section.settings.card_border_style != 'none' }}"
+    },
+    {
+      "type": "number",
+      "id": "card_border_opacity_pct_tablet",
+      "label": "t:settings.opacity_tablet"
+    },
+    {
+      "type": "number",
+      "id": "card_border_opacity_pct_mobile",
+      "label": "t:settings.opacity_mobile"
     },
     {
       "type": "header",

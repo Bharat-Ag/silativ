@@ -19,9 +19,18 @@
   skip_contrast: skip_contrast
 %}
 
-<div class="section-background color-custom-{{ section_id }}"></div>
+{%- liquid
+  assign bg_tablet = section.settings.background_gradient_tablet
+  assign bg_mobile = section.settings.background_gradient_mobile
+-%}
 <div
-  class="section section--{{ section.settings.section_width }} color-custom-{{ section_id }} {{ section.settings.custom_class | escape }}"
+  class="section-background color-custom-{{ section_id }}{% if bg_tablet != blank %} section-background--tablet{% endif %}{% if bg_mobile != blank %} section-background--mobile{% endif %}"
+  {% if bg_tablet != blank or bg_mobile != blank %}
+    style="{% if bg_tablet != blank %}--section-bg-tablet: {{ bg_tablet }};{% endif %}{% if bg_mobile != blank %}--section-bg-mobile: {{ bg_mobile }};{% endif %}"
+  {% endif %}
+></div>
+<div
+  class="section section--{{ section.settings.section_width }} color-custom-{{ section_id }}{% if bg_tablet != blank %} section--bg-tablet{% endif %}{% if bg_mobile != blank %} section--bg-mobile{% endif %} {{ section.settings.custom_class | escape }}"
   data-testid="ui-test-section"
 
   {% if request.visual_preview_mode %}
@@ -107,5 +116,26 @@
 
   .custom-section-content {
     z-index: var(--layer-flat);
+  }
+
+  /* Optional tablet/mobile background that replaces the section's background media and color. */
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .shopify-section:not(.header-section) .section-background.section-background--tablet {
+      background: var(--section-bg-tablet);
+    }
+
+    .section--bg-tablet > .custom-section-background {
+      display: none;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .shopify-section:not(.header-section) .section-background.section-background--mobile {
+      background: var(--section-bg-mobile);
+    }
+
+    .section--bg-mobile > .custom-section-background {
+      display: none;
+    }
   }
 {% endstylesheet %}

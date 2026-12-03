@@ -51,6 +51,8 @@
     "page_transition_enabled": false,
     "transition_to_main_product": false,
     "card_hover_effect": "none",
+    "tech_tab_title_font_size_mobile": 16,
+    "tech_tab_description_font_size_mobile": 14,
     "comparison_card_name_font_size": 19,
     "comparison_card_value_font_size": 15,
     "formula_card_title_font_size": 17,

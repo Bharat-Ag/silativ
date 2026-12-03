@@ -459,9 +459,38 @@
 {% # A first-section hero consumes `--header-group-height` at first paint (`.hero-wrapper:first-child` rule below) %}
 {% render 'measure-header-heights', only_when_first_section: true %}
 
+{%- liquid
+  assign hero_bg_tablet = section.settings.background_tablet
+  assign hero_bg_mobile = section.settings.background_mobile
+  capture hero_tier_heights
+    for tier in (1..2)
+      if tier == 1
+        assign tier_name = 'tablet'
+        assign tier_height = section.settings.section_height_tablet
+        assign tier_custom = section.settings.section_height_custom_tablet
+      else
+        assign tier_name = 'mobile'
+        assign tier_height = section.settings.section_height_mobile
+        assign tier_custom = section.settings.section_height_custom_mobile
+      endif
+      case tier_height
+        when 'custom'
+          if tier_custom != blank
+            echo '--hero-min-height-' | append: tier_name | append: ': ' | append: tier_custom | append: 'svh;'
+          endif
+        when 'full-screen'
+          echo '--hero-min-height-' | append: tier_name | append: ': 100svh;'
+        when blank
+        else
+          echo '--hero-min-height-' | append: tier_name | append: ': var(--section-height-' | append: tier_height | append: ');'
+      endcase
+    endfor
+  endcapture
+-%}
+
 <div
   id="Hero-{{ section.id }}"
-  class="hero{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}{% if section.blocks.size == 0 and section.settings.section_height == 'auto' %} hero--no-blocks-auto-height{% endif %}{% if section.settings.stack_media_on_mobile %} hero--stack-mobile{% endif %}"
+  class="hero{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}{% if hero_bg_tablet != blank %} hero--bg-tablet{% endif %}{% if hero_bg_mobile != blank %} hero--bg-mobile{% endif %}{% if section.blocks.size == 0 and section.settings.section_height == 'auto' %} hero--no-blocks-auto-height{% endif %}{% if section.settings.stack_media_on_mobile %} hero--stack-mobile{% endif %}"
   style="
     --hero-border-style: {{ section.settings.border }};
     --hero-border-width: {{ section.settings.border_width }}px;
@@ -474,6 +503,9 @@
     {% else %}
       --hero-min-height: var(--section-height-{{ section.settings.section_height }});
     {% endif %}
+    {{ hero_tier_heights }}
+    {% if hero_bg_tablet != blank %}--hero-bg-tablet: {{ hero_bg_tablet }};{% endif %}
+    {% if hero_bg_mobile != blank %}--hero-bg-mobile: {{ hero_bg_mobile }};{% endif %}
   "
   {% if request.visual_preview_mode %}
     data-shopify-visual-preview
@@ -566,7 +598,36 @@
 
   .hero {
     position: relative;
-    min-height: calc(var(--hero-min-height) - var(--hero-height-offset));
+    min-height: calc(var(--hero-min-height-mobile, var(--hero-min-height)) - var(--hero-height-offset));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      min-height: calc(var(--hero-min-height-tablet, var(--hero-min-height)) - var(--hero-height-offset));
+    }
+
+    @media screen and (min-width: 990px) {
+      min-height: calc(var(--hero-min-height) - var(--hero-height-offset));
+    }
+  }
+
+  /* Optional tablet/mobile background that replaces the hero media. */
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .hero--bg-tablet {
+      background: var(--hero-bg-tablet);
+    }
+
+    .hero--bg-tablet :is(.hero__media-grid, .hero__blurred-image) {
+      display: none;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .hero--bg-mobile {
+      background: var(--hero-bg-mobile);
+    }
+
+    .hero--bg-mobile :is(.hero__media-grid, .hero__blurred-image) {
+      display: none;
+    }
   }
 
   .hero[data-shopify-visual-preview] {
@@ -1107,6 +1168,16 @@
       "default": 12
     },
     {
+      "type": "number",
+      "id": "gap_tablet",
+      "label": "t:settings.gap_tablet"
+    },
+    {
+      "type": "number",
+      "id": "gap_mobile",
+      "label": "t:settings.gap_mobile"
+    },
+    {
       "type": "select",
       "id": "section_width",
       "label": "t:settings.width",
@@ -1166,6 +1237,80 @@
       "visible_if": "{{ section.settings.section_height == 'custom' }}"
     },
     {
+      "type": "select",
+      "id": "section_height_tablet",
+      "label": "t:settings.section_height_tablet",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:options.auto"
+        },
+        {
+          "value": "small",
+          "label": "t:options.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:options.large"
+        },
+        {
+          "value": "full-screen",
+          "label": "t:options.full_screen"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.custom"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "id": "section_height_custom_tablet",
+      "label": "t:settings.custom_height_tablet_svh",
+      "visible_if": "{{ section.settings.section_height_tablet == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "section_height_mobile",
+      "label": "t:settings.section_height_mobile",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:options.auto"
+        },
+        {
+          "value": "small",
+          "label": "t:options.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:options.large"
+        },
+        {
+          "value": "full-screen",
+          "label": "t:options.full_screen"
+        },
+        {
+          "value": "custom",
+          "label": "t:options.custom"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "id": "section_height_custom_mobile",
+      "label": "t:settings.custom_height_mobile_svh",
+      "visible_if": "{{ section.settings.section_height_mobile == 'custom' }}"
+    },
+    {
       "type": "header",
       "content": "t:content.appearance"
     },
@@ -1175,6 +1320,18 @@
       "id": "background_color",
       "label": "t:settings.background_color",
       "placeholder": "t:settings.default"
+    },
+    {
+      "type": "color_background",
+      "id": "background_tablet",
+      "label": "t:settings.background_tablet",
+      "info": "t:info.background_override_help"
+    },
+    {
+      "type": "color_background",
+      "id": "background_mobile",
+      "label": "t:settings.background_mobile",
+      "info": "t:info.background_override_help"
     },
     {
       "type": "checkbox",
@@ -1298,6 +1455,34 @@
       "step": 1,
       "unit": "px",
       "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:content.tablet"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-start-tablet",
+      "label": "t:settings.top"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-end-tablet",
+      "label": "t:settings.bottom"
+    },
+    {
+      "type": "header",
+      "content": "t:content.mobile"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-start-mobile",
+      "label": "t:settings.top"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-end-mobile",
+      "label": "t:settings.bottom"
     }
   ],
   "presets": [

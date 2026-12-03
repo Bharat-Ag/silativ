@@ -1419,6 +1419,16 @@
         "default": 18
       },
       {
+        "type": "number",
+        "id": "tech_tab_title_font_size_tablet",
+        "label": "t:settings.font_size_tablet"
+      },
+      {
+        "type": "number",
+        "id": "tech_tab_title_font_size_mobile",
+        "label": "t:settings.font_size_mobile"
+      },
+      {
         "type": "color",
         "alpha": true,
         "id": "tech_tab_title_color",
@@ -1430,6 +1440,16 @@
         "id": "tech_tab_description_font_size",
         "label": "t:settings.description",
         "default": 15
+      },
+      {
+        "type": "number",
+        "id": "tech_tab_description_font_size_tablet",
+        "label": "t:settings.font_size_tablet"
+      },
+      {
+        "type": "number",
+        "id": "tech_tab_description_font_size_mobile",
+        "label": "t:settings.font_size_mobile"
       },
       {
         "type": "color",
@@ -1487,6 +1507,16 @@
         "default": 24
       },
       {
+        "type": "number",
+        "id": "formula_card_title_font_size_tablet",
+        "label": "t:settings.font_size_tablet"
+      },
+      {
+        "type": "number",
+        "id": "formula_card_title_font_size_mobile",
+        "label": "t:settings.font_size_mobile"
+      },
+      {
         "type": "color",
         "alpha": true,
         "id": "formula_card_title_color",
@@ -1498,6 +1528,16 @@
         "id": "formula_card_description_font_size",
         "label": "t:settings.size",
         "default": 16
+      },
+      {
+        "type": "number",
+        "id": "formula_card_description_font_size_tablet",
+        "label": "t:settings.font_size_tablet"
+      },
+      {
+        "type": "number",
+        "id": "formula_card_description_font_size_mobile",
+        "label": "t:settings.font_size_mobile"
       },
       {
         "type": "color",
@@ -1524,6 +1564,16 @@
         "default": 16
       },
       {
+        "type": "number",
+        "id": "checklist_item_font_size_tablet",
+        "label": "t:settings.font_size_tablet"
+      },
+      {
+        "type": "number",
+        "id": "checklist_item_font_size_mobile",
+        "label": "t:settings.font_size_mobile"
+      },
+      {
         "type": "color",
         "alpha": true,
         "id": "checklist_item_text_color",
@@ -1541,6 +1591,16 @@
         "default": 20
       },
       {
+        "type": "number",
+        "id": "checklist_item_icon_size_tablet",
+        "label": "t:settings.icon_size_tablet"
+      },
+      {
+        "type": "number",
+        "id": "checklist_item_icon_size_mobile",
+        "label": "t:settings.icon_size_mobile"
+      },
+      {
         "type": "color",
         "alpha": true,
         "id": "checklist_item_icon_color",
@@ -1552,6 +1612,16 @@
         "id": "checklist_item_gap",
         "label": "t:settings.gap",
         "default": 8
+      },
+      {
+        "type": "number",
+        "id": "checklist_item_gap_tablet",
+        "label": "t:settings.gap_tablet"
+      },
+      {
+        "type": "number",
+        "id": "checklist_item_gap_mobile",
+        "label": "t:settings.gap_mobile"
       },
       {
         "type": "header",
@@ -1568,6 +1638,16 @@
         "default": 0
       },
       {
+        "type": "number",
+        "id": "checklist_item_padding_top_tablet",
+        "label": "t:settings.top_tablet"
+      },
+      {
+        "type": "number",
+        "id": "checklist_item_padding_top_mobile",
+        "label": "t:settings.top_mobile"
+      },
+      {
         "type": "range",
         "id": "checklist_item_padding_bottom",
         "label": "t:settings.bottom",
@@ -1578,6 +1658,16 @@
         "default": 0
       },
       {
+        "type": "number",
+        "id": "checklist_item_padding_bottom_tablet",
+        "label": "t:settings.bottom_tablet"
+      },
+      {
+        "type": "number",
+        "id": "checklist_item_padding_bottom_mobile",
+        "label": "t:settings.bottom_mobile"
+      },
+      {
         "type": "range",
         "id": "checklist_item_padding_left",
         "label": "t:settings.left",
@@ -1586,6 +1676,16 @@
         "step": 1,
         "unit": "px",
         "default": 0
+      },
+      {
+        "type": "number",
+        "id": "checklist_item_padding_left_tablet",
+        "label": "t:settings.left_tablet"
+      },
+      {
+        "type": "number",
+        "id": "checklist_item_padding_left_mobile",
+        "label": "t:settings.left_mobile"
       },
       {
         "type": "range",
@@ -1607,6 +1707,16 @@
         "id": "result_card_name_font_size",
         "label": "t:settings.size",
         "default": 16
+      },
+      {
+        "type": "number",
+        "id": "checklist_item_padding_right_tablet",
+        "label": "t:settings.right_tablet"
+      },
+      {
+        "type": "number",
+        "id": "checklist_item_padding_right_mobile",
+        "label": "t:settings.right_mobile"
       },
       {
         "type": "color",
@@ -1755,6 +1865,16 @@
         "default": 16
       },
       {
+        "type": "number",
+        "id": "feature_card_font_size_tablet",
+        "label": "t:settings.font_size_tablet"
+      },
+      {
+        "type": "number",
+        "id": "feature_card_font_size_mobile",
+        "label": "t:settings.font_size_mobile"
+      },
+      {
         "type": "color",
         "alpha": true,
         "id": "feature_card_background_color",
@@ -1800,6 +1920,16 @@
         "visible_if": "{{ settings.feature_card_border != 'none' }}"
       },
       {
+        "type": "number",
+        "id": "feature_card_border_width_top_tablet",
+        "label": "t:settings.top_tablet"
+      },
+      {
+        "type": "number",
+        "id": "feature_card_border_width_top_mobile",
+        "label": "t:settings.top_mobile"
+      },
+      {
         "type": "range",
         "id": "feature_card_border_width_right",
         "label": "t:settings.right",
@@ -1809,6 +1939,16 @@
         "unit": "px",
         "default": 1,
         "visible_if": "{{ settings.feature_card_border != 'none' }}"
+      },
+      {
+        "type": "number",
+        "id": "feature_card_border_width_right_tablet",
+        "label": "t:settings.right_tablet"
+      },
+      {
+        "type": "number",
+        "id": "feature_card_border_width_right_mobile",
+        "label": "t:settings.right_mobile"
       },
       {
         "type": "range",
@@ -1822,6 +1962,16 @@
         "visible_if": "{{ settings.feature_card_border != 'none' }}"
       },
       {
+        "type": "number",
+        "id": "feature_card_border_width_bottom_tablet",
+        "label": "t:settings.bottom_tablet"
+      },
+      {
+        "type": "number",
+        "id": "feature_card_border_width_bottom_mobile",
+        "label": "t:settings.bottom_mobile"
+      },
+      {
         "type": "range",
         "id": "feature_card_border_width_left",
         "label": "t:settings.left",
@@ -1831,6 +1981,16 @@
         "unit": "px",
         "default": 1,
         "visible_if": "{{ settings.feature_card_border != 'none' }}"
+      },
+      {
+        "type": "number",
+        "id": "feature_card_border_width_left_tablet",
+        "label": "t:settings.left_tablet"
+      },
+      {
+        "type": "number",
+        "id": "feature_card_border_width_left_mobile",
+        "label": "t:settings.left_mobile"
       },
       {
         "type": "range",
@@ -1862,6 +2022,16 @@
         "default": 16
       },
       {
+        "type": "number",
+        "id": "feature_card_border_radius_tablet",
+        "label": "t:settings.border_radius_tablet"
+      },
+      {
+        "type": "number",
+        "id": "feature_card_border_radius_mobile",
+        "label": "t:settings.border_radius_mobile"
+      },
+      {
         "type": "header",
         "content": "t:content.padding"
       },
@@ -1876,6 +2046,16 @@
         "default": 28
       },
       {
+        "type": "number",
+        "id": "feature_card_padding_top_tablet",
+        "label": "t:settings.top_tablet"
+      },
+      {
+        "type": "number",
+        "id": "feature_card_padding_top_mobile",
+        "label": "t:settings.top_mobile"
+      },
+      {
         "type": "range",
         "id": "feature_card_padding_bottom",
         "label": "t:settings.bottom",
@@ -1886,6 +2066,16 @@
         "default": 28
       },
       {
+        "type": "number",
+        "id": "feature_card_padding_bottom_tablet",
+        "label": "t:settings.bottom_tablet"
+      },
+      {
+        "type": "number",
+        "id": "feature_card_padding_bottom_mobile",
+        "label": "t:settings.bottom_mobile"
+      },
+      {
         "type": "range",
         "id": "feature_card_padding_left",
         "label": "t:settings.left",
@@ -1894,6 +2084,16 @@
         "step": 1,
         "unit": "px",
         "default": 20
+      },
+      {
+        "type": "number",
+        "id": "feature_card_padding_left_tablet",
+        "label": "t:settings.left_tablet"
+      },
+      {
+        "type": "number",
+        "id": "feature_card_padding_left_mobile",
+        "label": "t:settings.left_mobile"
       },
       {
         "type": "range",
@@ -1915,6 +2115,16 @@
         "id": "ritual_number_font_size",
         "label": "t:settings.number",
         "default": 14
+      },
+      {
+        "type": "number",
+        "id": "feature_card_padding_right_tablet",
+        "label": "t:settings.right_tablet"
+      },
+      {
+        "type": "number",
+        "id": "feature_card_padding_right_mobile",
+        "label": "t:settings.right_mobile"
       },
       {
         "type": "color",

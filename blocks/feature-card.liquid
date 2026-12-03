@@ -9,6 +9,7 @@
 {% liquid
   assign block_settings = block.settings
   assign use_global = block_settings.use_global_feature_card_style
+  assign tiers = 'tablet,mobile' | split: ','
 
   assign effective_background_color = block_settings.background_color
   assign effective_text_color = block_settings.text_color
@@ -59,15 +60,65 @@
     {% if effective_padding_inline_start != blank %}--padding-inline-start: {{ effective_padding_inline_start }}px;{% endif %}
     {% if effective_padding_inline_end != blank %}--padding-inline-end: {{ effective_padding_inline_end }}px;{% endif %}
     border-style: {{ effective_border }};
-    border-top-width: {{ effective_border_width_top }}px;
-    border-right-width: {{ effective_border_width_right }}px;
-    border-bottom-width: {{ effective_border_width_bottom }}px;
-    border-left-width: {{ effective_border_width_left }}px;
+    --fc-bwt: {{ effective_border_width_top }}px;
+    --fc-bwr: {{ effective_border_width_right }}px;
+    --fc-bwb: {{ effective_border_width_bottom }}px;
+    --fc-bwl: {{ effective_border_width_left }}px;
     --border-color: {% if effective_border_color != blank %}rgb({{ effective_border_color.rgba }}){% else %}rgb(var(--color-border-rgb) / {{ effective_border_opacity | divided_by: 100.0 }}){% endif %};
     border-color: var(--border-color);
     --border-radius: {{ effective_border_radius }}px;
     {% if effective_border_radius > 0 %} overflow: clip; {% endif %}
-    {% if effective_font_size != blank %}font-size: {{ effective_font_size }}px;{% endif %}
+    {% if effective_font_size != blank %}--fc-fs: {{ effective_font_size }}px;{% endif %}
+    {%- for tier in tiers -%}
+      {%- if use_global -%}{%- assign key = 'feature_card_padding_top_' | append: tier -%}{%- assign val = settings[key] -%}
+      {%- else -%}{%- assign key = 'padding-block-start-' | append: tier -%}{%- assign val = block_settings[key] -%}{%- endif -%}
+      {%- if val != blank %} --padding-block-start-{{ tier }}: {{ val }}px;{% endif -%}
+    {%- endfor %}
+    {%- for tier in tiers -%}
+      {%- if use_global -%}{%- assign key = 'feature_card_padding_bottom_' | append: tier -%}{%- assign val = settings[key] -%}
+      {%- else -%}{%- assign key = 'padding-block-end-' | append: tier -%}{%- assign val = block_settings[key] -%}{%- endif -%}
+      {%- if val != blank %} --padding-block-end-{{ tier }}: {{ val }}px;{% endif -%}
+    {%- endfor %}
+    {%- for tier in tiers -%}
+      {%- if use_global -%}{%- assign key = 'feature_card_padding_left_' | append: tier -%}{%- assign val = settings[key] -%}
+      {%- else -%}{%- assign key = 'padding-inline-start-' | append: tier -%}{%- assign val = block_settings[key] -%}{%- endif -%}
+      {%- if val != blank %} --padding-inline-start-{{ tier }}: {{ val }}px;{% endif -%}
+    {%- endfor %}
+    {%- for tier in tiers -%}
+      {%- if use_global -%}{%- assign key = 'feature_card_padding_right_' | append: tier -%}{%- assign val = settings[key] -%}
+      {%- else -%}{%- assign key = 'padding-inline-end-' | append: tier -%}{%- assign val = block_settings[key] -%}{%- endif -%}
+      {%- if val != blank %} --padding-inline-end-{{ tier }}: {{ val }}px;{% endif -%}
+    {%- endfor %}
+    {%- for tier in tiers -%}
+      {%- if use_global -%}{%- assign key = 'feature_card_border_radius_' | append: tier -%}{%- assign val = settings[key] -%}
+      {%- else -%}{%- assign key = 'border_radius_' | append: tier -%}{%- assign val = block_settings[key] -%}{%- endif -%}
+      {%- if val != blank %} --border-radius-{{ tier }}: {{ val }}px;{% endif -%}
+    {%- endfor %}
+    {%- for tier in tiers -%}
+      {%- if use_global -%}{%- assign key = 'feature_card_font_size_' | append: tier -%}{%- assign val = settings[key] -%}
+      {%- else -%}{%- assign key = 'font_size_' | append: tier -%}{%- assign val = block_settings[key] -%}{%- endif -%}
+      {%- if val != blank %} --fc-fs-{{ tier }}: {{ val }}px;{% endif -%}
+    {%- endfor %}
+    {%- for tier in tiers -%}
+      {%- if use_global -%}{%- assign key = 'feature_card_border_width_top_' | append: tier -%}{%- assign val = settings[key] -%}
+      {%- else -%}{%- assign key = 'border_width_top_' | append: tier -%}{%- assign val = block_settings[key] -%}{%- endif -%}
+      {%- if val != blank %} --fc-bwt-{{ tier }}: {{ val }}px;{% endif -%}
+    {%- endfor %}
+    {%- for tier in tiers -%}
+      {%- if use_global -%}{%- assign key = 'feature_card_border_width_right_' | append: tier -%}{%- assign val = settings[key] -%}
+      {%- else -%}{%- assign key = 'border_width_right_' | append: tier -%}{%- assign val = block_settings[key] -%}{%- endif -%}
+      {%- if val != blank %} --fc-bwr-{{ tier }}: {{ val }}px;{% endif -%}
+    {%- endfor %}
+    {%- for tier in tiers -%}
+      {%- if use_global -%}{%- assign key = 'feature_card_border_width_bottom_' | append: tier -%}{%- assign val = settings[key] -%}
+      {%- else -%}{%- assign key = 'border_width_bottom_' | append: tier -%}{%- assign val = block_settings[key] -%}{%- endif -%}
+      {%- if val != blank %} --fc-bwb-{{ tier }}: {{ val }}px;{% endif -%}
+    {%- endfor %}
+    {%- for tier in tiers -%}
+      {%- if use_global -%}{%- assign key = 'feature_card_border_width_left_' | append: tier -%}{%- assign val = settings[key] -%}
+      {%- else -%}{%- assign key = 'border_width_left_' | append: tier -%}{%- assign val = block_settings[key] -%}{%- endif -%}
+      {%- if val != blank %} --fc-bwl-{{ tier }}: {{ val }}px;{% endif -%}
+    {%- endfor %}
   "
   {{ block.shopify_attributes }}
 >
@@ -98,6 +149,18 @@
       "id": "font_size",
       "label": "t:settings.size",
       "default": 16,
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "font_size_tablet",
+      "label": "t:settings.font_size_tablet",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "font_size_mobile",
+      "label": "t:settings.font_size_mobile",
       "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
     },
     {
@@ -155,6 +218,18 @@
       "visible_if": "{{ block.settings.use_global_feature_card_style == false and block.settings.border != 'none' }}"
     },
     {
+      "type": "number",
+      "id": "border_width_top_tablet",
+      "label": "t:settings.top_tablet",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false and block.settings.border != 'none' }}"
+    },
+    {
+      "type": "number",
+      "id": "border_width_top_mobile",
+      "label": "t:settings.top_mobile",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false and block.settings.border != 'none' }}"
+    },
+    {
       "type": "range",
       "id": "border_width_right",
       "label": "t:settings.right",
@@ -163,6 +238,18 @@
       "step": 1,
       "unit": "px",
       "default": 1,
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false and block.settings.border != 'none' }}"
+    },
+    {
+      "type": "number",
+      "id": "border_width_right_tablet",
+      "label": "t:settings.right_tablet",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false and block.settings.border != 'none' }}"
+    },
+    {
+      "type": "number",
+      "id": "border_width_right_mobile",
+      "label": "t:settings.right_mobile",
       "visible_if": "{{ block.settings.use_global_feature_card_style == false and block.settings.border != 'none' }}"
     },
     {
@@ -177,6 +264,18 @@
       "visible_if": "{{ block.settings.use_global_feature_card_style == false and block.settings.border != 'none' }}"
     },
     {
+      "type": "number",
+      "id": "border_width_bottom_tablet",
+      "label": "t:settings.bottom_tablet",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false and block.settings.border != 'none' }}"
+    },
+    {
+      "type": "number",
+      "id": "border_width_bottom_mobile",
+      "label": "t:settings.bottom_mobile",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false and block.settings.border != 'none' }}"
+    },
+    {
       "type": "range",
       "id": "border_width_left",
       "label": "t:settings.left",
@@ -185,6 +284,18 @@
       "step": 1,
       "unit": "px",
       "default": 1,
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false and block.settings.border != 'none' }}"
+    },
+    {
+      "type": "number",
+      "id": "border_width_left_tablet",
+      "label": "t:settings.left_tablet",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false and block.settings.border != 'none' }}"
+    },
+    {
+      "type": "number",
+      "id": "border_width_left_mobile",
+      "label": "t:settings.left_mobile",
       "visible_if": "{{ block.settings.use_global_feature_card_style == false and block.settings.border != 'none' }}"
     },
     {
@@ -218,6 +329,18 @@
       "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
     },
     {
+      "type": "number",
+      "id": "border_radius_tablet",
+      "label": "t:settings.border_radius_tablet",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "border_radius_mobile",
+      "label": "t:settings.border_radius_mobile",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
       "type": "header",
       "content": "t:content.padding",
       "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
@@ -234,6 +357,18 @@
       "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
     },
     {
+      "type": "number",
+      "id": "padding-block-start-tablet",
+      "label": "t:settings.top_tablet",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-start-mobile",
+      "label": "t:settings.top_mobile",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
       "type": "range",
       "id": "padding-block-end",
       "label": "t:settings.bottom",
@@ -242,6 +377,18 @@
       "step": 1,
       "unit": "px",
       "default": 28,
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-end-tablet",
+      "label": "t:settings.bottom_tablet",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-end-mobile",
+      "label": "t:settings.bottom_mobile",
       "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
     },
     {
@@ -256,6 +403,18 @@
       "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
     },
     {
+      "type": "number",
+      "id": "padding-inline-start-tablet",
+      "label": "t:settings.left_tablet",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-inline-start-mobile",
+      "label": "t:settings.left_mobile",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
       "type": "range",
       "id": "padding-inline-end",
       "label": "t:settings.right",
@@ -264,6 +423,18 @@
       "step": 1,
       "unit": "px",
       "default": 20,
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-inline-end-tablet",
+      "label": "t:settings.right_tablet",
+      "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "padding-inline-end-mobile",
+      "label": "t:settings.right_mobile",
       "visible_if": "{{ block.settings.use_global_feature_card_style == false }}"
     }
   ],
@@ -289,6 +460,28 @@
     color: var(--color, var(--color-foreground));
     background-color: var(--color-background, transparent);
     line-height: var(--line-height--body-normal);
+    --fc-fs-tablet: initial;
+    --fc-fs-mobile: initial;
+    --fc-bwt-tablet: initial;
+    --fc-bwt-mobile: initial;
+    --fc-bwr-tablet: initial;
+    --fc-bwr-mobile: initial;
+    --fc-bwb-tablet: initial;
+    --fc-bwb-mobile: initial;
+    --fc-bwl-tablet: initial;
+    --fc-bwl-mobile: initial;
+    font-size: var(--fc-fs-mobile, var(--fc-fs));
+    border-width: var(--fc-bwt-mobile, var(--fc-bwt)) var(--fc-bwr-mobile, var(--fc-bwr)) var(--fc-bwb-mobile, var(--fc-bwb)) var(--fc-bwl-mobile, var(--fc-bwl));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-size: var(--fc-fs-tablet, var(--fc-fs));
+      border-width: var(--fc-bwt-tablet, var(--fc-bwt)) var(--fc-bwr-tablet, var(--fc-bwr)) var(--fc-bwb-tablet, var(--fc-bwb)) var(--fc-bwl-tablet, var(--fc-bwl));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-size: var(--fc-fs);
+      border-width: var(--fc-bwt) var(--fc-bwr) var(--fc-bwb) var(--fc-bwl);
+    }
   }
 
   .feature-card :is(p) {

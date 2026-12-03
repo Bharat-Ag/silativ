@@ -16,10 +16,39 @@
   if ratio == 0 or ratio == null
     assign ratio = 1
   endif
+
+  assign ratio_tablet = blank
+  assign ratio_mobile = blank
+  for tier in (1..2)
+    if tier == 1
+      assign tier_ratio = block_settings.image_ratio_tablet
+    else
+      assign tier_ratio = block_settings.image_ratio_mobile
+    endif
+    assign tier_value = blank
+    case tier_ratio
+      when 'landscape'
+        assign tier_value = '16 / 9'
+      when 'portrait'
+        assign tier_value = '4 / 5'
+      when 'square'
+        assign tier_value = 1
+      when 'adapt'
+        assign tier_value = ratio
+    endcase
+    if tier == 1
+      assign ratio_tablet = tier_value
+    else
+      assign ratio_mobile = tier_value
+    endif
+  endfor
 %}
 
 {% capture class %}
   image-block image-block--{{ block.id }} image-block--height-{{ block_settings.height }} spacing-style size-style
+  {%- if block_settings.hide_on_desktop %} image-block--hide-desktop{% endif -%}
+  {%- if block_settings.hide_on_tablet %} image-block--hide-tablet{% endif -%}
+  {%- if block_settings.hide_on_mobile %} image-block--hide-mobile{% endif -%}
 {% endcapture %}
 
 {% capture style %}
@@ -31,6 +60,11 @@
 
 {% capture image_border_style %}
   --ratio: {{ ratio }};
+  {% if ratio_tablet != blank %}--ratio-tablet: {{ ratio_tablet }};{% endif %}
+  {% if ratio_mobile != blank %}--ratio-mobile: {{ ratio_mobile }};{% endif %}
+  --image-position: {{ block_settings.image_position | default: 'center center' }};
+  {% if block_settings.image_position_tablet != blank %}--image-position-tablet: {{ block_settings.image_position_tablet }};{% endif %}
+  {% if block_settings.image_position_mobile != blank %}--image-position-mobile: {{ block_settings.image_position_mobile }};{% endif %}
   {% render 'border-override', settings: block_settings %}
 {% endcapture %}
 
@@ -117,7 +151,36 @@
 
   .image-block__image {
     object-fit: cover;
-    aspect-ratio: var(--ratio);
+    aspect-ratio: var(--ratio-mobile, var(--ratio));
+    object-position: var(--image-position-mobile, var(--image-position, center center));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      aspect-ratio: var(--ratio-tablet, var(--ratio));
+      object-position: var(--image-position-tablet, var(--image-position, center center));
+    }
+
+    @media screen and (min-width: 990px) {
+      aspect-ratio: var(--ratio);
+      object-position: var(--image-position, center center);
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .image-block--hide-desktop {
+      display: none;
+    }
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .image-block--hide-tablet {
+      display: none;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .image-block--hide-mobile {
+      display: none;
+    }
   }
 {% endstylesheet %}
 
@@ -163,6 +226,182 @@
         }
       ],
       "default": "adapt"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio_tablet",
+      "label": "t:settings.aspect_ratio_tablet",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:options.auto"
+        },
+        {
+          "value": "portrait",
+          "label": "t:options.portrait"
+        },
+        {
+          "value": "square",
+          "label": "t:options.square"
+        },
+        {
+          "value": "landscape",
+          "label": "t:options.landscape"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_ratio_mobile",
+      "label": "t:settings.aspect_ratio_mobile",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:options.auto"
+        },
+        {
+          "value": "portrait",
+          "label": "t:options.portrait"
+        },
+        {
+          "value": "square",
+          "label": "t:options.square"
+        },
+        {
+          "value": "landscape",
+          "label": "t:options.landscape"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:settings.image_position",
+      "options": [
+        {
+          "value": "left top",
+          "label": "t:options.top_left"
+        },
+        {
+          "value": "center top",
+          "label": "t:options.top_center"
+        },
+        {
+          "value": "right top",
+          "label": "t:options.top_right"
+        },
+        {
+          "value": "left center",
+          "label": "t:options.middle_left"
+        },
+        {
+          "value": "center center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "right center",
+          "label": "t:options.middle_right"
+        },
+        {
+          "value": "left bottom",
+          "label": "t:options.bottom_left"
+        },
+        {
+          "value": "center bottom",
+          "label": "t:options.bottom_center"
+        },
+        {
+          "value": "right bottom",
+          "label": "t:options.bottom_right"
+        }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "select",
+      "id": "image_position_tablet",
+      "label": "t:settings.image_position_tablet",
+      "options": [
+        {
+          "value": "left top",
+          "label": "t:options.top_left"
+        },
+        {
+          "value": "center top",
+          "label": "t:options.top_center"
+        },
+        {
+          "value": "right top",
+          "label": "t:options.top_right"
+        },
+        {
+          "value": "left center",
+          "label": "t:options.middle_left"
+        },
+        {
+          "value": "center center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "right center",
+          "label": "t:options.middle_right"
+        },
+        {
+          "value": "left bottom",
+          "label": "t:options.bottom_left"
+        },
+        {
+          "value": "center bottom",
+          "label": "t:options.bottom_center"
+        },
+        {
+          "value": "right bottom",
+          "label": "t:options.bottom_right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_position_mobile",
+      "label": "t:settings.image_position_mobile",
+      "options": [
+        {
+          "value": "left top",
+          "label": "t:options.top_left"
+        },
+        {
+          "value": "center top",
+          "label": "t:options.top_center"
+        },
+        {
+          "value": "right top",
+          "label": "t:options.top_right"
+        },
+        {
+          "value": "left center",
+          "label": "t:options.middle_left"
+        },
+        {
+          "value": "center center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "right center",
+          "label": "t:options.middle_right"
+        },
+        {
+          "value": "left bottom",
+          "label": "t:options.bottom_left"
+        },
+        {
+          "value": "center bottom",
+          "label": "t:options.bottom_center"
+        },
+        {
+          "value": "right bottom",
+          "label": "t:options.bottom_right"
+        }
+      ]
     },
     {
       "type": "select",
@@ -310,6 +549,16 @@
       "default": 0
     },
     {
+      "type": "number",
+      "id": "border_radius_tablet",
+      "label": "t:settings.border_radius_tablet"
+    },
+    {
+      "type": "number",
+      "id": "border_radius_mobile",
+      "label": "t:settings.border_radius_mobile"
+    },
+    {
       "type": "header",
       "content": "t:content.padding"
     },
@@ -352,6 +601,76 @@
       "step": 1,
       "unit": "px",
       "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:content.tablet"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-start-tablet",
+      "label": "t:settings.top"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-end-tablet",
+      "label": "t:settings.bottom"
+    },
+    {
+      "type": "number",
+      "id": "padding-inline-start-tablet",
+      "label": "t:settings.left"
+    },
+    {
+      "type": "number",
+      "id": "padding-inline-end-tablet",
+      "label": "t:settings.right"
+    },
+    {
+      "type": "header",
+      "content": "t:content.mobile"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-start-mobile",
+      "label": "t:settings.top"
+    },
+    {
+      "type": "number",
+      "id": "padding-block-end-mobile",
+      "label": "t:settings.bottom"
+    },
+    {
+      "type": "number",
+      "id": "padding-inline-start-mobile",
+      "label": "t:settings.left"
+    },
+    {
+      "type": "number",
+      "id": "padding-inline-end-mobile",
+      "label": "t:settings.right"
+    },
+    {
+      "type": "header",
+      "content": "t:content.visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_desktop",
+      "label": "t:settings.hide_on_desktop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_tablet",
+      "label": "t:settings.hide_on_tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "t:settings.hide_on_mobile",
+      "default": false
     }
   ],
   "presets": [

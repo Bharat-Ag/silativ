@@ -27,13 +27,26 @@
       <p
         class="results-slider__caption"
         style="
-          {% if block_settings.caption_font_size != blank %}font-size: {{ block_settings.caption_font_size }}px;{% endif %}
+          --rs-caption-font-size: {{ block_settings.caption_font_size | default: 14 }}px;
+          {% if block_settings.caption_font_size_tablet != blank %}--rs-caption-font-size-tablet: {{ block_settings.caption_font_size_tablet }}px;{% endif %}
+          {% if block_settings.caption_font_size_mobile != blank %}--rs-caption-font-size-mobile: {{ block_settings.caption_font_size_mobile }}px;{% endif %}
+          --rs-caption-align: {{ block_settings.caption_alignment | default: 'left' }};
+          {% if block_settings.caption_alignment_tablet != blank %}--rs-caption-align-tablet: {{ block_settings.caption_alignment_tablet }};{% endif %}
+          {% if block_settings.caption_alignment_mobile != blank %}--rs-caption-align-mobile: {{ block_settings.caption_alignment_mobile }};{% endif %}
           {% if block_settings.caption_color != blank %}color: {{ block_settings.caption_color }};{% endif %}
           {% if block_settings.caption_max_width_px != blank and block_settings.caption_max_width_px > 0 %}max-width: {{ block_settings.caption_max_width_px }}px;{% endif %}
-          padding-block-start: {{ block_settings['caption_padding-block-start'] }}px;
-          padding-block-end: {{ block_settings['caption_padding-block-end'] }}px;
-          padding-inline-start: {{ block_settings['caption_padding-inline-start'] }}px;
-          padding-inline-end: {{ block_settings['caption_padding-inline-end'] }}px;
+          --rs-caption-pbs: {{ block_settings['caption_padding-block-start'] }}px;
+          --rs-caption-pbe: {{ block_settings['caption_padding-block-end'] }}px;
+          --rs-caption-pis: {{ block_settings['caption_padding-inline-start'] }}px;
+          --rs-caption-pie: {{ block_settings['caption_padding-inline-end'] }}px;
+          {% if block_settings['caption_padding-block-start-tablet'] != blank %}--rs-caption-pbs-tablet: {{ block_settings['caption_padding-block-start-tablet'] }}px;{% endif %}
+          {% if block_settings['caption_padding-block-end-tablet'] != blank %}--rs-caption-pbe-tablet: {{ block_settings['caption_padding-block-end-tablet'] }}px;{% endif %}
+          {% if block_settings['caption_padding-inline-start-tablet'] != blank %}--rs-caption-pis-tablet: {{ block_settings['caption_padding-inline-start-tablet'] }}px;{% endif %}
+          {% if block_settings['caption_padding-inline-end-tablet'] != blank %}--rs-caption-pie-tablet: {{ block_settings['caption_padding-inline-end-tablet'] }}px;{% endif %}
+          {% if block_settings['caption_padding-block-start-mobile'] != blank %}--rs-caption-pbs-mobile: {{ block_settings['caption_padding-block-start-mobile'] }}px;{% endif %}
+          {% if block_settings['caption_padding-block-end-mobile'] != blank %}--rs-caption-pbe-mobile: {{ block_settings['caption_padding-block-end-mobile'] }}px;{% endif %}
+          {% if block_settings['caption_padding-inline-start-mobile'] != blank %}--rs-caption-pis-mobile: {{ block_settings['caption_padding-inline-start-mobile'] }}px;{% endif %}
+          {% if block_settings['caption_padding-inline-end-mobile'] != blank %}--rs-caption-pie-mobile: {{ block_settings['caption_padding-inline-end-mobile'] }}px;{% endif %}
         "
       >
         {{- block_settings.caption -}}
@@ -273,6 +286,28 @@
   .results-slider__caption {
     margin: 0;
     min-width: 0;
+    font-size: var(--rs-caption-font-size-mobile, var(--rs-caption-font-size));
+    text-align: var(--rs-caption-align-mobile, var(--rs-caption-align));
+    padding-block: var(--rs-caption-pbs-mobile, var(--rs-caption-pbs)) var(--rs-caption-pbe-mobile, var(--rs-caption-pbe));
+    padding-inline: var(--rs-caption-pis-mobile, var(--rs-caption-pis)) var(--rs-caption-pie-mobile, var(--rs-caption-pie));
+
+    @media screen and (max-width: 749px) {
+      width: 100%;
+    }
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-size: var(--rs-caption-font-size-tablet, var(--rs-caption-font-size));
+      text-align: var(--rs-caption-align-tablet, var(--rs-caption-align));
+      padding-block: var(--rs-caption-pbs-tablet, var(--rs-caption-pbs)) var(--rs-caption-pbe-tablet, var(--rs-caption-pbe));
+      padding-inline: var(--rs-caption-pis-tablet, var(--rs-caption-pis)) var(--rs-caption-pie-tablet, var(--rs-caption-pie));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-size: var(--rs-caption-font-size);
+      text-align: var(--rs-caption-align);
+      padding-block: var(--rs-caption-pbs) var(--rs-caption-pbe);
+      padding-inline: var(--rs-caption-pis) var(--rs-caption-pie);
+    }
   }
 
   .results-slider__arrows-wrap {
@@ -679,6 +714,33 @@
       "default": 14
     },
     {
+      "type": "number",
+      "id": "caption_font_size_tablet",
+      "label": "t:settings.font_size_tablet"
+    },
+    {
+      "type": "number",
+      "id": "caption_font_size_mobile",
+      "label": "t:settings.font_size_mobile"
+    },
+    {
+      "type": "text_alignment",
+      "id": "caption_alignment",
+      "label": "t:settings.alignment",
+      "default": "left"
+    },
+    {
+      "type": "text_alignment",
+      "id": "caption_alignment_tablet",
+      "label": "t:settings.alignment_tablet"
+    },
+    {
+      "type": "text_alignment",
+      "id": "caption_alignment_mobile",
+      "label": "t:settings.alignment_mobile",
+      "default": "center"
+    },
+    {
       "type": "color",
       "alpha": true,
       "id": "caption_color",
@@ -730,6 +792,54 @@
       "step": 1,
       "unit": "px",
       "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:content.tablet"
+    },
+    {
+      "type": "number",
+      "id": "caption_padding-block-start-tablet",
+      "label": "t:settings.top"
+    },
+    {
+      "type": "number",
+      "id": "caption_padding-block-end-tablet",
+      "label": "t:settings.bottom"
+    },
+    {
+      "type": "number",
+      "id": "caption_padding-inline-start-tablet",
+      "label": "t:settings.left"
+    },
+    {
+      "type": "number",
+      "id": "caption_padding-inline-end-tablet",
+      "label": "t:settings.right"
+    },
+    {
+      "type": "header",
+      "content": "t:content.mobile"
+    },
+    {
+      "type": "number",
+      "id": "caption_padding-block-start-mobile",
+      "label": "t:settings.top"
+    },
+    {
+      "type": "number",
+      "id": "caption_padding-block-end-mobile",
+      "label": "t:settings.bottom"
+    },
+    {
+      "type": "number",
+      "id": "caption_padding-inline-start-mobile",
+      "label": "t:settings.left"
+    },
+    {
+      "type": "number",
+      "id": "caption_padding-inline-end-mobile",
+      "label": "t:settings.right"
     },
     {
       "type": "header",

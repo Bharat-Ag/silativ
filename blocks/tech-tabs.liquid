@@ -15,6 +15,7 @@
   assign block_settings = block.settings
   assign content_width = block_settings.content_width | default: 60
   assign image_width = 100 | minus: content_width
+  assign tiers = 'tablet,mobile' | split: ','
 %}
 
 <tech-tabs
@@ -31,15 +32,22 @@
     --tech-tabs-row-padding-block-end: {{ block_settings['row_padding-block-end'] }}px;
     --tech-tabs-row-padding-inline-start: {{ block_settings['row_padding-inline-start'] }}px;
     --tech-tabs-row-padding-inline-end: {{ block_settings['row_padding-inline-end'] }}px;
+    {%- if block_settings.image_border_radius != blank %} --tech-tabs-image-radius: {{ block_settings.image_border_radius }}px;{% endif -%}
+    {%- for tier in tiers -%}
+      {%- assign key = 'image_border_radius_' | append: tier -%}{%- if block_settings[key] != blank %} --tech-tabs-image-radius-{{ tier }}: {{ block_settings[key] }}px;{% endif -%}
+      {%- assign key = 'image_padding-inline-start-' | append: tier -%}{%- if block_settings[key] != blank %} --tech-tabs-image-pis-{{ tier }}: {{ block_settings[key] }}px;{% endif -%}
+      {%- assign key = 'image_padding-inline-end-' | append: tier -%}{%- if block_settings[key] != blank %} --tech-tabs-image-pie-{{ tier }}: {{ block_settings[key] }}px;{% endif -%}
+      {%- assign key = 'image_padding-block-end-' | append: tier -%}{%- if block_settings[key] != blank %} --tech-tabs-image-pbe-{{ tier }}: {{ block_settings[key] }}px;{% endif -%}
+    {%- endfor %}
   "
   {{ block.shopify_attributes }}
 >
   <div class="tech-tabs__content">
     {% if block_settings.eyebrow != blank %}
       <p
-        class="tech-tabs__eyebrow"
+        class="{% if block_settings.eyebrow_font_size != blank %}tt-rfs {% endif %}tech-tabs__eyebrow"
         style="
-          {% if block_settings.eyebrow_font_size != blank %}font-size: {{ block_settings.eyebrow_font_size }}px;{% endif %}
+          {% if block_settings.eyebrow_font_size != blank %}--tt-fs: {{ block_settings.eyebrow_font_size }}px;{% endif %}{% if block_settings.eyebrow_font_size_tablet != blank %} --tt-fs-tablet: {{ block_settings.eyebrow_font_size_tablet }}px;{% endif %}{% if block_settings.eyebrow_font_size_mobile != blank %} --tt-fs-mobile: {{ block_settings.eyebrow_font_size_mobile }}px;{% endif %}
           {% if block_settings.eyebrow_color != blank %}color: {{ block_settings.eyebrow_color }};{% endif %}
           {% if block_settings.eyebrow_max_width_px != blank and block_settings.eyebrow_max_width_px > 0 %}max-width: {{ block_settings.eyebrow_max_width_px }}px;{% endif %}
           padding-block-start: {{ block_settings['eyebrow_padding-block-start'] }}px;
@@ -54,9 +62,9 @@
 
     {% if block_settings.heading != blank %}
       <h2
-        class="tech-tabs__heading"
+        class="{% if block_settings.heading_font_size != blank %}tt-rfs {% endif %}tech-tabs__heading"
         style="
-          {% if block_settings.heading_font_size != blank %}font-size: {{ block_settings.heading_font_size }}px;{% endif %}
+          {% if block_settings.heading_font_size != blank %}--tt-fs: {{ block_settings.heading_font_size }}px;{% endif %}{% if block_settings.heading_font_size_tablet != blank %} --tt-fs-tablet: {{ block_settings.heading_font_size_tablet }}px;{% endif %}{% if block_settings.heading_font_size_mobile != blank %} --tt-fs-mobile: {{ block_settings.heading_font_size_mobile }}px;{% endif %}
           {% if block_settings.heading_color != blank %}color: {{ block_settings.heading_color }};{% endif %}
           {% if block_settings.heading_max_width_px != blank and block_settings.heading_max_width_px > 0 %}max-width: {{ block_settings.heading_max_width_px }}px;{% endif %}
           padding-block-start: {{ block_settings['heading_padding-block-start'] }}px;
@@ -71,9 +79,9 @@
 
     {% if block_settings.paragraph != blank %}
       <div
-        class="tech-tabs__paragraph rte"
+        class="{% if block_settings.paragraph_font_size != blank %}tt-rfs {% endif %}tech-tabs__paragraph rte"
         style="
-          {% if block_settings.paragraph_font_size != blank %}font-size: {{ block_settings.paragraph_font_size }}px;{% endif %}
+          {% if block_settings.paragraph_font_size != blank %}--tt-fs: {{ block_settings.paragraph_font_size }}px;{% endif %}{% if block_settings.paragraph_font_size_tablet != blank %} --tt-fs-tablet: {{ block_settings.paragraph_font_size_tablet }}px;{% endif %}{% if block_settings.paragraph_font_size_mobile != blank %} --tt-fs-mobile: {{ block_settings.paragraph_font_size_mobile }}px;{% endif %}
           {% if block_settings.paragraph_color != blank %}color: {{ block_settings.paragraph_color }};{% endif %}
           {% if block_settings.paragraph_max_width_px != blank and block_settings.paragraph_max_width_px > 0 %}max-width: {{ block_settings.paragraph_max_width_px }}px;{% endif %}
           padding-block-start: {{ block_settings['paragraph_padding-block-start'] }}px;
@@ -100,22 +108,33 @@
     {% if block_settings.button_label != blank %}
       <a
         href="{{ block_settings.button_link }}"
-        class="tech-tabs__button {{ block_settings.button_style_class }}"
+        class="{% if block_settings.button_font_size != blank %}tt-rfs {% endif %}tech-tabs__button {{ block_settings.button_style_class }}"
         style="
-          margin-block-start: {{ block_settings.button_margin_top }}px;
-          {% if block_settings.button_font_size != blank %}font-size: {{ block_settings.button_font_size }}px;{% endif %}
-          padding-block-start: {{ block_settings['button_padding-block-start'] }}px;
-          padding-block-end: {{ block_settings['button_padding-block-end'] }}px;
-          padding-inline-start: {{ block_settings['button_padding-inline-start'] }}px;
-          padding-inline-end: {{ block_settings['button_padding-inline-end'] }}px;
+          --ttb-mt: {{ block_settings.button_margin_top }}px;
+          {% if block_settings.button_font_size != blank %}--tt-fs: {{ block_settings.button_font_size }}px;{% endif %}{% if block_settings.button_font_size_tablet != blank %} --tt-fs-tablet: {{ block_settings.button_font_size_tablet }}px;{% endif %}{% if block_settings.button_font_size_mobile != blank %} --tt-fs-mobile: {{ block_settings.button_font_size_mobile }}px;{% endif %}
+          --ttb-pbs: {{ block_settings['button_padding-block-start'] }}px;
+          --ttb-pbe: {{ block_settings['button_padding-block-end'] }}px;
+          --ttb-pis: {{ block_settings['button_padding-inline-start'] }}px;
+          --ttb-pie: {{ block_settings['button_padding-inline-end'] }}px;
           {% case block_settings.button_width %}
-            {% when 'fill' %}
-              width: 100%;
-            {% when 'custom_px' %}
-              width: {{ block_settings.button_custom_width_px }}px;
-            {% else %}
-              width: fit-content;
+            {% when 'fill' %}--ttb-w: 100%;
+            {% when 'custom_px' %}--ttb-w: {{ block_settings.button_custom_width_px }}px;
+            {% else %}--ttb-w: fit-content;
           {% endcase %}
+          {%- for tier in tiers -%}
+            {%- assign key = 'button_width_' | append: tier -%}
+            {%- assign px_key = 'button_custom_width_px_' | append: tier -%}
+            {%- case block_settings[key] -%}
+              {%- when 'fill' %} --ttb-w-{{ tier }}: 100%;
+              {%- when 'fit-content' %} --ttb-w-{{ tier }}: fit-content;
+              {%- when 'custom_px' -%}{%- if block_settings[px_key] != blank %} --ttb-w-{{ tier }}: {{ block_settings[px_key] }}px;{% endif -%}
+            {%- endcase -%}
+            {%- assign key = 'button_margin_top_' | append: tier -%}{%- if block_settings[key] != blank %} --ttb-mt-{{ tier }}: {{ block_settings[key] }}px;{% endif -%}
+            {%- assign key = 'button_padding-block-start-' | append: tier -%}{%- if block_settings[key] != blank %} --ttb-pbs-{{ tier }}: {{ block_settings[key] }}px;{% endif -%}
+            {%- assign key = 'button_padding-block-end-' | append: tier -%}{%- if block_settings[key] != blank %} --ttb-pbe-{{ tier }}: {{ block_settings[key] }}px;{% endif -%}
+            {%- assign key = 'button_padding-inline-start-' | append: tier -%}{%- if block_settings[key] != blank %} --ttb-pis-{{ tier }}: {{ block_settings[key] }}px;{% endif -%}
+            {%- assign key = 'button_padding-inline-end-' | append: tier -%}{%- if block_settings[key] != blank %} --ttb-pie-{{ tier }}: {{ block_settings[key] }}px;{% endif -%}
+          {%- endfor %}
         "
         {% if block_settings.button_open_in_new_tab %}
           target="_blank"
@@ -159,6 +178,59 @@
       "default": 712
     },
     {
+      "type": "number",
+      "id": "image_border_radius",
+      "label": "t:settings.border_radius"
+    },
+    {
+      "type": "number",
+      "id": "image_border_radius_tablet",
+      "label": "t:settings.border_radius_tablet"
+    },
+    {
+      "type": "number",
+      "id": "image_border_radius_mobile",
+      "label": "t:settings.border_radius_mobile"
+    },
+    {
+      "type": "header",
+      "content": "t:content.tablet"
+    },
+    {
+      "type": "number",
+      "id": "image_padding-inline-start-tablet",
+      "label": "t:settings.left"
+    },
+    {
+      "type": "number",
+      "id": "image_padding-inline-end-tablet",
+      "label": "t:settings.right"
+    },
+    {
+      "type": "number",
+      "id": "image_padding-block-end-tablet",
+      "label": "t:settings.bottom"
+    },
+    {
+      "type": "header",
+      "content": "t:content.mobile"
+    },
+    {
+      "type": "number",
+      "id": "image_padding-inline-start-mobile",
+      "label": "t:settings.left"
+    },
+    {
+      "type": "number",
+      "id": "image_padding-inline-end-mobile",
+      "label": "t:settings.right"
+    },
+    {
+      "type": "number",
+      "id": "image_padding-block-end-mobile",
+      "label": "t:settings.bottom"
+    },
+    {
       "type": "header",
       "content": "t:settings.eyebrow_text"
     },
@@ -172,6 +244,16 @@
       "id": "eyebrow_font_size",
       "label": "t:settings.size",
       "default": 13
+    },
+    {
+      "type": "number",
+      "id": "eyebrow_font_size_tablet",
+      "label": "t:settings.font_size_tablet"
+    },
+    {
+      "type": "number",
+      "id": "eyebrow_font_size_mobile",
+      "label": "t:settings.font_size_mobile"
     },
     {
       "type": "color",
@@ -242,6 +324,16 @@
       "default": 40
     },
     {
+      "type": "number",
+      "id": "heading_font_size_tablet",
+      "label": "t:settings.font_size_tablet"
+    },
+    {
+      "type": "number",
+      "id": "heading_font_size_mobile",
+      "label": "t:settings.font_size_mobile"
+    },
+    {
       "type": "color",
       "alpha": true,
       "id": "heading_color",
@@ -308,6 +400,16 @@
       "id": "paragraph_font_size",
       "label": "t:settings.size",
       "default": 16
+    },
+    {
+      "type": "number",
+      "id": "paragraph_font_size_tablet",
+      "label": "t:settings.font_size_tablet"
+    },
+    {
+      "type": "number",
+      "id": "paragraph_font_size_mobile",
+      "label": "t:settings.font_size_mobile"
     },
     {
       "type": "color",
@@ -507,6 +609,16 @@
       "default": 16
     },
     {
+      "type": "number",
+      "id": "button_font_size_tablet",
+      "label": "t:settings.font_size_tablet"
+    },
+    {
+      "type": "number",
+      "id": "button_font_size_mobile",
+      "label": "t:settings.font_size_mobile"
+    },
+    {
       "type": "select",
       "id": "button_width",
       "label": "t:settings.width_desktop",
@@ -538,6 +650,56 @@
       "visible_if": "{{ block.settings.button_width == 'custom_px' }}"
     },
     {
+      "type": "select",
+      "id": "button_width_tablet",
+      "label": "t:settings.width_tablet",
+      "options": [
+        {
+          "value": "fit-content",
+          "label": "t:options.fit_content"
+        },
+        {
+          "value": "fill",
+          "label": "t:options.fill"
+        },
+        {
+          "value": "custom_px",
+          "label": "t:options.custom_px"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "id": "button_custom_width_px_tablet",
+      "label": "t:settings.custom_width_px",
+      "visible_if": "{{ block.settings.button_width_tablet == 'custom_px' }}"
+    },
+    {
+      "type": "select",
+      "id": "button_width_mobile",
+      "label": "t:settings.width_mobile",
+      "options": [
+        {
+          "value": "fit-content",
+          "label": "t:options.fit_content"
+        },
+        {
+          "value": "fill",
+          "label": "t:options.fill"
+        },
+        {
+          "value": "custom_px",
+          "label": "t:options.custom_px"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "id": "button_custom_width_px_mobile",
+      "label": "t:settings.custom_width_px",
+      "visible_if": "{{ block.settings.button_width_mobile == 'custom_px' }}"
+    },
+    {
       "type": "range",
       "id": "button_margin_top",
       "label": "t:settings.top",
@@ -546,6 +708,16 @@
       "step": 1,
       "unit": "px",
       "default": 16
+    },
+    {
+      "type": "number",
+      "id": "button_margin_top_tablet",
+      "label": "t:settings.top_tablet"
+    },
+    {
+      "type": "number",
+      "id": "button_margin_top_mobile",
+      "label": "t:settings.top_mobile"
     },
     {
       "type": "range",
@@ -586,6 +758,54 @@
       "step": 1,
       "unit": "px",
       "default": 28
+    },
+    {
+      "type": "header",
+      "content": "t:content.tablet"
+    },
+    {
+      "type": "number",
+      "id": "button_padding-block-start-tablet",
+      "label": "t:settings.top"
+    },
+    {
+      "type": "number",
+      "id": "button_padding-block-end-tablet",
+      "label": "t:settings.bottom"
+    },
+    {
+      "type": "number",
+      "id": "button_padding-inline-start-tablet",
+      "label": "t:settings.left"
+    },
+    {
+      "type": "number",
+      "id": "button_padding-inline-end-tablet",
+      "label": "t:settings.right"
+    },
+    {
+      "type": "header",
+      "content": "t:content.mobile"
+    },
+    {
+      "type": "number",
+      "id": "button_padding-block-start-mobile",
+      "label": "t:settings.top"
+    },
+    {
+      "type": "number",
+      "id": "button_padding-block-end-mobile",
+      "label": "t:settings.bottom"
+    },
+    {
+      "type": "number",
+      "id": "button_padding-inline-start-mobile",
+      "label": "t:settings.left"
+    },
+    {
+      "type": "number",
+      "id": "button_padding-inline-end-mobile",
+      "label": "t:settings.right"
     }
   ],
   "presets": [
@@ -610,6 +830,22 @@
 {% endschema %}
 
 {% stylesheet %}
+  /* Responsive font size used by every text element in this block and its tabs.
+     Resets sit on the same element as the inline values, so they never leak. */
+  .tt-rfs.tt-rfs {
+    --tt-fs-tablet: initial;
+    --tt-fs-mobile: initial;
+    font-size: var(--tt-fs-mobile, var(--tt-fs));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-size: var(--tt-fs-tablet, var(--tt-fs));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-size: var(--tt-fs);
+    }
+  }
+
   .tech-tabs {
     position: relative;
     width: 100%;
@@ -705,6 +941,25 @@
   }
 
   .tech-tabs__button.tech-tabs__button {
+    width: var(--ttb-w-mobile, var(--ttb-w));
+    margin-block-start: var(--ttb-mt-mobile, var(--ttb-mt));
+    padding-block: var(--ttb-pbs-mobile, var(--ttb-pbs)) var(--ttb-pbe-mobile, var(--ttb-pbe));
+    padding-inline: var(--ttb-pis-mobile, var(--ttb-pis)) var(--ttb-pie-mobile, var(--ttb-pie));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      width: var(--ttb-w-tablet, var(--ttb-w));
+      margin-block-start: var(--ttb-mt-tablet, var(--ttb-mt));
+      padding-block: var(--ttb-pbs-tablet, var(--ttb-pbs)) var(--ttb-pbe-tablet, var(--ttb-pbe));
+      padding-inline: var(--ttb-pis-tablet, var(--ttb-pis)) var(--ttb-pie-tablet, var(--ttb-pie));
+    }
+
+    @media screen and (min-width: 990px) {
+      width: var(--ttb-w);
+      margin-block-start: var(--ttb-mt);
+      padding-block: var(--ttb-pbs) var(--ttb-pbe);
+      padding-inline: var(--ttb-pis) var(--ttb-pie);
+    }
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -729,7 +984,15 @@
     height: 100%;
     display: block;
     object-fit: cover;
-    border-radius: var(--style-border-radius-buttons-primary, 24px);
+    border-radius: var(--tech-tabs-image-radius-mobile, var(--tech-tabs-image-radius, var(--style-border-radius-buttons-primary, 24px)));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      border-radius: var(--tech-tabs-image-radius-tablet, var(--tech-tabs-image-radius, var(--style-border-radius-buttons-primary, 24px)));
+    }
+
+    @media screen and (min-width: 990px) {
+      border-radius: var(--tech-tabs-image-radius, var(--style-border-radius-buttons-primary, 24px));
+    }
   }
 
   @media screen and (max-width: 989px) {
@@ -744,10 +1007,22 @@
 
     .tech-tab__image {
       position: static;
+      box-sizing: border-box;
       width: 100%;
       height: auto;
       aspect-ratio: 4 / 3;
       margin-block-start: var(--margin-sm, 16px);
+      padding-inline-start: var(--tech-tabs-image-pis-tablet, var(--tech-tabs-row-padding-inline-start, 1.25rem));
+      padding-inline-end: var(--tech-tabs-image-pie-tablet, var(--tech-tabs-row-padding-inline-end, 1.25rem));
+      padding-block-end: var(--tech-tabs-image-pbe-tablet, var(--tech-tabs-row-padding-block-end, 1.25rem));
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .tech-tab__image {
+      padding-inline-start: var(--tech-tabs-image-pis-mobile, var(--tech-tabs-row-padding-inline-start, 1.25rem));
+      padding-inline-end: var(--tech-tabs-image-pie-mobile, var(--tech-tabs-row-padding-inline-end, 1.25rem));
+      padding-block-end: var(--tech-tabs-image-pbe-mobile, var(--tech-tabs-row-padding-block-end, 1.25rem));
     }
   }
 {% endstylesheet %}
