@@ -960,6 +960,8 @@
     "media_width": "عرض الوسائط",
     "menu": "القائمة",
     "minimum_height": "الحد الأدنى للارتفاع",
+    "minimum_height_tablet": "Tablet minimum height",
+    "minimum_height_mobile": "Mobile minimum height",
     "mobile_card_size": "حجم البطاقة على الهاتف المحمول",
     "mobile_columns": "أعمدة الهاتف المحمول",
     "mobile_height": "ارتفاع الهاتف المحمول",

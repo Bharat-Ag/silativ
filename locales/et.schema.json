@@ -961,6 +961,8 @@
     "media_width": "Meedia laius",
     "menu": "Menüü",
     "minimum_height": "Minimaalne kõrgus",
+    "minimum_height_tablet": "Tablet minimum height",
+    "minimum_height_mobile": "Mobile minimum height",
     "mobile_card_size": "Kaardi suurus mobiilil",
     "mobile_columns": "Mobiiliveerud",
     "mobile_height": "Mobiilikõrgus",

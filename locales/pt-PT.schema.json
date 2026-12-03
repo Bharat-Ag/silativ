@@ -241,6 +241,8 @@
     "layout_gap": "Espaçamento do esquema",
     "make_section_full_width": "Tornar a secção de largura total",
     "minimum_height": "Altura mínima",
+    "minimum_height_tablet": "Tablet minimum height",
+    "minimum_height_mobile": "Mobile minimum height",
     "opacity": "Opacidade",
     "overlay_opacity": "Opacidade da sobreposição",
     "padding": "Preenchimento",

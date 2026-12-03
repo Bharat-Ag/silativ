@@ -961,6 +961,8 @@
     "media_width": "મીડિયાની પહોળાઈ",
     "menu": "મેનૂ",
     "minimum_height": "લઘુત્તમ ઊંચાઈ",
+    "minimum_height_tablet": "Tablet minimum height",
+    "minimum_height_mobile": "Mobile minimum height",
     "mobile_card_size": "મોબાઇલ કાર્ડનું માપ",
     "mobile_columns": "મોબાઇલ કૉલમ",
     "mobile_height": "મોબાઇલની ઊંચાઈ",

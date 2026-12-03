@@ -961,6 +961,8 @@
     "media_width": "मीडियाची रुंदी",
     "menu": "मेनू",
     "minimum_height": "किमान उंची",
+    "minimum_height_tablet": "Tablet minimum height",
+    "minimum_height_mobile": "Mobile minimum height",
     "mobile_card_size": "मोबाईल कार्डचा आकार",
     "mobile_columns": "मोबाईल कॉलम्स",
     "mobile_height": "मोबाईलची उंची",

@@ -241,6 +241,8 @@
     "layout_gap": "Mezera v rozvržení",
     "make_section_full_width": "Sekce přes celou šířku",
     "minimum_height": "Minimální výška",
+    "minimum_height_tablet": "Tablet minimum height",
+    "minimum_height_mobile": "Mobile minimum height",
     "opacity": "Neprůhlednost",
     "overlay_opacity": "Neprůhlednost překryvu",
     "padding": "Vnitřní okraj",

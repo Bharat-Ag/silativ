@@ -241,6 +241,8 @@
     "layout_gap": "Mellomrom i layout",
     "make_section_full_width": "Gjør seksjonen til full bredde",
     "minimum_height": "Minimumshøyde",
+    "minimum_height_tablet": "Tablet minimum height",
+    "minimum_height_mobile": "Mobile minimum height",
     "opacity": "Opasitet",
     "overlay_opacity": "Opasitet for overlegg",
     "padding": "Utfylling",

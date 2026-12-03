@@ -241,6 +241,8 @@
     "layout_gap": "ช่องว่างของเลย์เอาต์",
     "make_section_full_width": "ทำให้ส่วนเต็มความกว้าง",
     "minimum_height": "ความสูงขั้นต่ำ",
+    "minimum_height_tablet": "Tablet minimum height",
+    "minimum_height_mobile": "Mobile minimum height",
     "opacity": "ความทึบ",
     "overlay_opacity": "ความทึบของการวางซ้อน",
     "padding": "การเว้นขอบด้านใน",

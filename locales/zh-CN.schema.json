@@ -241,6 +241,8 @@
     "layout_gap": "布局间距",
     "make_section_full_width": "使分区全宽显示",
     "minimum_height": "最小高度",
+    "minimum_height_tablet": "Tablet minimum height",
+    "minimum_height_mobile": "Mobile minimum height",
     "opacity": "不透明度",
     "overlay_opacity": "叠加不透明度",
     "padding": "内边距",

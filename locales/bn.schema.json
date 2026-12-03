@@ -961,6 +961,8 @@
     "media_width": "মিডিয়ার প্রস্থ",
     "menu": "মেনু",
     "minimum_height": "সর্বনিম্ন উচ্চতা",
+    "minimum_height_tablet": "Tablet minimum height",
+    "minimum_height_mobile": "Mobile minimum height",
     "mobile_card_size": "মোবাইল কার্ডের সাইজ",
     "mobile_columns": "মোবাইলের কলাম",
     "mobile_height": "মোবাইলের উচ্চতা",

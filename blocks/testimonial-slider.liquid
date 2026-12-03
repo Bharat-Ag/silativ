@@ -10,7 +10,12 @@
 
 <testimonial-slider
   class="testimonial-slider"
-  style="{% if block.settings.mobile_order != blank %}--mobile-order: {{ block.settings.mobile_order }};{% endif %}"
+  style="
+    {% if block.settings.mobile_order != blank %}--mobile-order: {{ block.settings.mobile_order }};{% endif %}
+    --slide-min-height: {{ block.settings.slide_min_height }}px;
+    {% if block.settings.slide_min_height_tablet != blank %}--slide-min-height-tablet: {{ block.settings.slide_min_height_tablet }}px;{% endif %}
+    {% if block.settings.slide_min_height_mobile != blank %}--slide-min-height-mobile: {{ block.settings.slide_min_height_mobile }}px;{% endif %}
+  "
 >
   <div
     class="testimonial-slider__track"
@@ -63,6 +68,34 @@
   ],
   "settings": [
     {
+      "type": "header",
+      "content": "t:content.size"
+    },
+    {
+      "type": "range",
+      "id": "slide_min_height",
+      "label": "t:settings.minimum_height",
+      "min": 200,
+      "max": 800,
+      "step": 6,
+      "unit": "px",
+      "default": 434
+    },
+    {
+      "type": "number",
+      "id": "slide_min_height_tablet",
+      "label": "t:settings.minimum_height_tablet"
+    },
+    {
+      "type": "number",
+      "id": "slide_min_height_mobile",
+      "label": "t:settings.minimum_height_mobile"
+    },
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
       "type": "number",
       "id": "mobile_order",
       "label": "t:settings.mobile_order",
@@ -114,14 +147,20 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-    min-height: 434px;
+    min-height: var(--slide-min-height-mobile, var(--slide-min-height));
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--animation-speed) var(--animation-easing);
 
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      min-height: var(--slide-min-height-tablet, var(--slide-min-height));
+    }
+
+    @media screen and (min-width: 990px) {
+      min-height: var(--slide-min-height);
+    }
     @media screen and (max-width: 749px) {
-      height: auto;
-      min-height: 210px;
+      height:auto;
     }
   }
 

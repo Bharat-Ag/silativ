@@ -241,6 +241,8 @@
     "layout_gap": "Asettelun väli",
     "make_section_full_width": "Tee osiosta koko leveyden levyinen",
     "minimum_height": "Vähimmäiskorkeus",
+    "minimum_height_tablet": "Tablet minimum height",
+    "minimum_height_mobile": "Mobile minimum height",
     "opacity": "Peittävyys",
     "overlay_opacity": "Peittokuvan peittävyys",
     "padding": "Reunatäyte",

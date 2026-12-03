@@ -1034,6 +1034,8 @@
     "media_width": "Media width",
     "menu": "Menu",
     "minimum_height": "Minimum height",
+    "minimum_height_tablet": "Tablet minimum height",
+    "minimum_height_mobile": "Mobile minimum height",
     "mobile_card_size": "Mobile card size",
     "mobile_columns": "Mobile columns",
     "mobile_height": "Mobile height",

@@ -251,6 +251,8 @@
     "link": "링크",
     "layout_gap": "레이아웃 간격",
     "minimum_height": "최소 높이",
+    "minimum_height_tablet": "Tablet minimum height",
+    "minimum_height_mobile": "Mobile minimum height",
     "opacity": "불투명도",
     "primary_color": "링크",
     "section_width": "섹션 너비",

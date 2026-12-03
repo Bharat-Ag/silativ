@@ -241,6 +241,8 @@
     "layout_gap": "Layoutmellanrum",
     "make_section_full_width": "Gör avsnittet till full bredd",
     "minimum_height": "Minimihöjd",
+    "minimum_height_tablet": "Tablet minimum height",
+    "minimum_height_mobile": "Mobile minimum height",
     "opacity": "Opacitet",
     "overlay_opacity": "Överlagringsopacitet",
     "padding": "Utfyllnad",

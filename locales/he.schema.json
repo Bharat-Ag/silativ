@@ -960,6 +960,8 @@
     "media_width": "רוחב מדיה",
     "menu": "תפריט",
     "minimum_height": "גובה מינימלי",
+    "minimum_height_tablet": "Tablet minimum height",
+    "minimum_height_mobile": "Mobile minimum height",
     "mobile_card_size": "גודל כרטיס בנייד",
     "mobile_columns": "עמודות בנייד",
     "mobile_height": "גובה בנייד",

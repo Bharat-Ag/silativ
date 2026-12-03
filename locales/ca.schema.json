@@ -961,6 +961,8 @@
     "media_width": "Amplada dels elements multimèdia",
     "menu": "Menú",
     "minimum_height": "Alçada mínima",
+    "minimum_height_tablet": "Tablet minimum height",
+    "minimum_height_mobile": "Mobile minimum height",
     "mobile_card_size": "Mida de la targeta al mòbil",
     "mobile_columns": "Columnes al mòbil",
     "mobile_height": "Alçada al mòbil",

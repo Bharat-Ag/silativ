@@ -2131,7 +2131,8 @@
             "testimonial_slider": {
               "type": "testimonial-slider",
               "settings": {
-                "mobile_order": 2
+                "mobile_order": 2,
+                "slide_min_height_mobile": 210
               },
               "blocks": {
                 "quote_01": {

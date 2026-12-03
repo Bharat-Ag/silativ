@@ -961,6 +961,8 @@
     "media_width": "மீடியா அகலம்",
     "menu": "மெனு",
     "minimum_height": "குறைந்தபட்ச உயரம்",
+    "minimum_height_tablet": "Tablet minimum height",
+    "minimum_height_mobile": "Mobile minimum height",
     "mobile_card_size": "மொபைல் கார்டு அளவு",
     "mobile_columns": "மொபைல் நெடுவரிசைகள்",
     "mobile_height": "மொபைல் உயரம்",
