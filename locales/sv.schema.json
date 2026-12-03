@@ -191,6 +191,7 @@
     "badge_color": "Badge color",
     "height_mobile": "Mobile height",
     "rotation": "Rotation",
+    "separator": "Separator",
     "separator_leading": "Also show before first item",
     "custom_position": "Custom position",
     "custom_position_placeholder": "30% 50%",
