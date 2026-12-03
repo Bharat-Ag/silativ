@@ -154,6 +154,9 @@
     width: 100%;
     gap: var(--results-slider-image-gap, 1px);
     background-color: var(--results-slider-divider-color, #e2e5e9);
+    @media screen and (max-width: 749px) {
+    background-color:#F2F5F7
+    }
   }
 
   .result-card__image-wrap {
@@ -204,6 +207,37 @@
 
   .result-card__name {
     font-weight: 600;
+  }
+
+  /* On mobile the Before/After labels move from an overlay badge on each
+     image to a plain row underneath it, and the name/tag stack instead of
+     sitting side by side. */
+  @media screen and (max-width: 749px) {
+    .result-card__image-wrap {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      overflow: visible;
+    }
+
+    .result-card__image {
+      height: var(--results-slider-image-height-mobile, var(--results-slider-image-height, 380px));
+    }
+
+    .result-card__badge {
+      position: static;
+      width: 100%;
+      background-color:#E9ECF1;
+      color: var(--results-slider-badge-color, #1a1a1a);
+      text-align: center;
+      border-radius: 0;
+    }
+
+    .result-card__meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--gap-3xs, 4px);
+    }
   }
 {% endstylesheet %}
 

@@ -87,7 +87,9 @@
           <p
             class="results-slider__eyebrow"
             style="
-              {% if block_settings.eyebrow_font_size != blank %}font-size: {{ block_settings.eyebrow_font_size }}px;{% endif %}
+              --results-eyebrow-font-size: {{ block_settings.eyebrow_font_size | default: 13 }}px;
+              {% if block_settings.eyebrow_font_size_tablet != blank %}--results-eyebrow-font-size-tablet: {{ block_settings.eyebrow_font_size_tablet }}px;{% endif %}
+              {% if block_settings.eyebrow_font_size_mobile != blank %}--results-eyebrow-font-size-mobile: {{ block_settings.eyebrow_font_size_mobile }}px;{% endif %}
               {% if block_settings.eyebrow_color != blank %}color: {{ block_settings.eyebrow_color }};{% endif %}
               {% if block_settings.eyebrow_max_width_px != blank and block_settings.eyebrow_max_width_px > 0 %}max-width: {{ block_settings.eyebrow_max_width_px }}px;{% endif %}
               padding-block-start: {{ block_settings['eyebrow_padding-block-start'] }}px;
@@ -103,7 +105,9 @@
           <h2
             class="results-slider__heading"
             style="
-              {% if block_settings.heading_font_size != blank %}font-size: {{ block_settings.heading_font_size }}px;{% endif %}
+              --results-heading-font-size: {{ block_settings.heading_font_size | default: 40 }}px;
+              {% if block_settings.heading_font_size_tablet != blank %}--results-heading-font-size-tablet: {{ block_settings.heading_font_size_tablet }}px;{% endif %}
+              {% if block_settings.heading_font_size_mobile != blank %}--results-heading-font-size-mobile: {{ block_settings.heading_font_size_mobile }}px;{% endif %}
               {% if block_settings.heading_color != blank %}color: {{ block_settings.heading_color }};{% endif %}
               {% if block_settings.heading_max_width_px != blank and block_settings.heading_max_width_px > 0 %}max-width: {{ block_settings.heading_max_width_px }}px;{% endif %}
               padding-block-start: {{ block_settings['heading_padding-block-start'] }}px;
@@ -120,7 +124,9 @@
         <div
           class="results-slider__description rte"
           style="
-            {% if block_settings.description_font_size != blank %}font-size: {{ block_settings.description_font_size }}px;{% endif %}
+            --results-description-font-size: {{ block_settings.description_font_size | default: 16 }}px;
+            {% if block_settings.description_font_size_tablet != blank %}--results-description-font-size-tablet: {{ block_settings.description_font_size_tablet }}px;{% endif %}
+            {% if block_settings.description_font_size_mobile != blank %}--results-description-font-size-mobile: {{ block_settings.description_font_size_mobile }}px;{% endif %}
             {% if block_settings.description_color != blank %}color: {{ block_settings.description_color }};{% endif %}
             {% if block_settings.description_max_width_px != blank and block_settings.description_max_width_px > 0 %}max-width: {{ block_settings.description_max_width_px }}px;{% endif %}
             padding-block-start: {{ block_settings['description_padding-block-start'] }}px;
@@ -180,9 +186,46 @@
     margin: 0;
   }
 
+  .results-slider__eyebrow {
+    font-size: var(--results-eyebrow-font-size-mobile, var(--results-eyebrow-font-size));
+  }
+
+  .results-slider__heading {
+    font-size: var(--results-heading-font-size-mobile, var(--results-heading-font-size));
+  }
+
   .results-slider__description {
     min-width: 0;
     flex: 1 1 240px;
+    font-size: var(--results-description-font-size-mobile, var(--results-description-font-size));
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .results-slider__eyebrow {
+      font-size: var(--results-eyebrow-font-size-tablet, var(--results-eyebrow-font-size));
+    }
+
+    .results-slider__heading {
+      font-size: var(--results-heading-font-size-tablet, var(--results-heading-font-size));
+    }
+
+    .results-slider__description {
+      font-size: var(--results-description-font-size-tablet, var(--results-description-font-size));
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .results-slider__eyebrow {
+      font-size: var(--results-eyebrow-font-size);
+    }
+
+    .results-slider__heading {
+      font-size: var(--results-heading-font-size);
+    }
+
+    .results-slider__description {
+      font-size: var(--results-description-font-size);
+    }
   }
 
   .results-slider__description :is(p) {
@@ -221,6 +264,10 @@
     gap: var(--gap-md, 16px);
     flex-wrap: wrap;
     margin-block-start: var(--results-slider-footer-margin-top, 48px);
+
+    @media screen and (max-width: 749px) {
+      flex-direction: column-reverse;
+    }
   }
 
   .results-slider__caption {
@@ -231,6 +278,9 @@
   .results-slider__arrows-wrap {
     flex: 0 0 auto;
     margin-inline-start: auto;
+    @media screen and (max-width: 749px) {
+      margin-inline-start: unset;
+    }
   }
 
   .results-slider__arrows {
@@ -310,6 +360,16 @@
       "default": 13
     },
     {
+      "type": "number",
+      "id": "eyebrow_font_size_tablet",
+      "label": "t:settings.font_size_tablet"
+    },
+    {
+      "type": "number",
+      "id": "eyebrow_font_size_mobile",
+      "label": "t:settings.font_size_mobile"
+    },
+    {
       "type": "color",
       "alpha": true,
       "id": "eyebrow_color",
@@ -372,6 +432,16 @@
       "id": "heading_font_size",
       "label": "t:settings.size",
       "default": 40
+    },
+    {
+      "type": "number",
+      "id": "heading_font_size_tablet",
+      "label": "t:settings.font_size_tablet"
+    },
+    {
+      "type": "number",
+      "id": "heading_font_size_mobile",
+      "label": "t:settings.font_size_mobile"
     },
     {
       "type": "color",
@@ -456,6 +526,16 @@
       "id": "description_font_size",
       "label": "t:settings.size",
       "default": 16
+    },
+    {
+      "type": "number",
+      "id": "description_font_size_tablet",
+      "label": "t:settings.font_size_tablet"
+    },
+    {
+      "type": "number",
+      "id": "description_font_size_mobile",
+      "label": "t:settings.font_size_mobile"
     },
     {
       "type": "color",
