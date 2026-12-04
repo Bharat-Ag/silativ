@@ -2187,6 +2187,7 @@
           "settings": {
             "heading": "Por qué los hombres se pasan a Vitalis.",
             "heading_font_size": 56,
+            "heading_font_size_mobile": 32,
             "heading_color": "#14344b",
             "heading_max_width_px": 1090,
             "heading_margin_bottom_px": 90,
@@ -2212,7 +2213,7 @@
             "labels_column_width_px": 245,
             "labels_offset_px": 86,
             "labels_column_width_px_tablet": 220,
-            "labels_column_width_px_mobile": 150,
+            "labels_column_width_px_mobile": 180,
             "card_image_height_px": 245,
             "card_image_height_px_mobile": 180,
             "card_image_radius_px": 20,
@@ -2448,6 +2449,8 @@
         "border_radius": 0,
         "padding-block-start": 100,
         "padding-block-end": 100,
+        "padding-block-start-mobile": 50,
+        "padding-block-end-mobile": 50,
         "custom_class": ""
       }
     },
