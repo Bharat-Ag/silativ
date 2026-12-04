@@ -1,0 +1,639 @@
+{% comment %}
+  Section contract.
+  Inner-page hero: full-bleed background image (separate tablet/mobile images
+  optional) with a heading, text, a button and a short caption. Every page
+  only sets its content; sizes, colors, overlay and spacing come from the
+  shared "Page hero" theme settings unless "Use shared style" is turned off.
+  On mobile the image sits at the top and fades into a solid background,
+  with the text flowing below it.
+  @example
+  <!-- Add "Page hero" as the first section of a page template, pick the
+       background image(s) and fill in the heading, text, button and caption. -->
+{% endcomment %}
+
+{%- liquid
+  assign s = section.settings
+  assign own = false
+  if s.use_global_page_hero_style == false
+    assign own = true
+  endif
+-%}
+
+{%- liquid
+  assign image_desktop = s.image
+  assign image_tablet = s.image_tablet | default: s.image
+  assign image_mobile = s.image_mobile | default: image_tablet
+  assign loading = 'lazy'
+  assign priority = 'auto'
+  if section.index == 1
+    assign loading = 'eager'
+    assign priority = 'high'
+  endif
+  assign label_desktop = s.button_label
+  assign label_mobile = s.button_label_mobile | default: s.button_label
+-%}
+
+<div
+  class="page-hero{% if settings.ph_button_full_width_mobile %} page-hero--button-full-mobile{% endif %} {{ s.custom_class | escape }}"
+  style="
+    {%- if own and s['min_height'] != blank -%}{%- assign val = s['min_height'] -%}{%- else -%}{%- assign val = settings['ph_min_height'] -%}{%- endif -%}{%- if val != blank %} --ph-min-h-d: {{ val }}px;{% endif -%}
+    {%- if own and s['min_height_tablet'] != blank -%}{%- assign val = s['min_height_tablet'] -%}{%- else -%}{%- assign val = settings['ph_min_height_tablet'] -%}{%- endif -%}{%- if val != blank %} --ph-min-h-t: {{ val }}px;{% endif -%}
+    {%- if own and s['min_height_mobile'] != blank -%}{%- assign val = s['min_height_mobile'] -%}{%- else -%}{%- assign val = settings['ph_min_height_mobile'] -%}{%- endif -%}{%- if val != blank %} --ph-min-h-m: {{ val }}px;{% endif -%}
+    {%- if settings['ph_padding_top'] != blank %} --ph-pt-d: {{ settings['ph_padding_top'] }}px;{% endif -%}
+    {%- if settings['ph_padding_top_tablet'] != blank %} --ph-pt-t: {{ settings['ph_padding_top_tablet'] }}px;{% endif -%}
+    {%- if settings['ph_padding_top_mobile'] != blank %} --ph-pt-m: {{ settings['ph_padding_top_mobile'] }}px;{% endif -%}
+    {%- if settings['ph_padding_bottom'] != blank %} --ph-pb-d: {{ settings['ph_padding_bottom'] }}px;{% endif -%}
+    {%- if settings['ph_padding_bottom_tablet'] != blank %} --ph-pb-t: {{ settings['ph_padding_bottom_tablet'] }}px;{% endif -%}
+    {%- if settings['ph_padding_bottom_mobile'] != blank %} --ph-pb-m: {{ settings['ph_padding_bottom_mobile'] }}px;{% endif -%}
+    {%- if settings['ph_content_max_width'] != blank %} --ph-content-mw-d: {{ settings['ph_content_max_width'] }}px;{% endif -%}
+    {%- if settings['ph_content_max_width_tablet'] != blank %} --ph-content-mw-t: {{ settings['ph_content_max_width_tablet'] }}px;{% endif -%}
+    {%- if settings['ph_content_max_width_mobile'] != blank %} --ph-content-mw-m: {{ settings['ph_content_max_width_mobile'] }}px;{% endif -%}
+    {%- if settings['ph_heading_font_size'] != blank %} --ph-h-fs-d: {{ settings['ph_heading_font_size'] }}px;{% endif -%}
+    {%- if settings['ph_heading_font_size_tablet'] != blank %} --ph-h-fs-t: {{ settings['ph_heading_font_size_tablet'] }}px;{% endif -%}
+    {%- if settings['ph_heading_font_size_mobile'] != blank %} --ph-h-fs-m: {{ settings['ph_heading_font_size_mobile'] }}px;{% endif -%}
+    {%- if settings['ph_text_font_size'] != blank %} --ph-t-fs-d: {{ settings['ph_text_font_size'] }}px;{% endif -%}
+    {%- if settings['ph_text_font_size_tablet'] != blank %} --ph-t-fs-t: {{ settings['ph_text_font_size_tablet'] }}px;{% endif -%}
+    {%- if settings['ph_text_font_size_mobile'] != blank %} --ph-t-fs-m: {{ settings['ph_text_font_size_mobile'] }}px;{% endif -%}
+    {%- if settings['ph_text_max_width'] != blank %} --ph-t-mw-d: {{ settings['ph_text_max_width'] }}px;{% endif -%}
+    {%- if settings['ph_text_max_width_tablet'] != blank %} --ph-t-mw-t: {{ settings['ph_text_max_width_tablet'] }}px;{% endif -%}
+    {%- if settings['ph_text_max_width_mobile'] != blank %} --ph-t-mw-m: {{ settings['ph_text_max_width_mobile'] }}px;{% endif -%}
+    {%- if settings['ph_gap_heading_text'] != blank %} --ph-gap-ht-d: {{ settings['ph_gap_heading_text'] }}px;{% endif -%}
+    {%- if settings['ph_gap_heading_text_tablet'] != blank %} --ph-gap-ht-t: {{ settings['ph_gap_heading_text_tablet'] }}px;{% endif -%}
+    {%- if settings['ph_gap_heading_text_mobile'] != blank %} --ph-gap-ht-m: {{ settings['ph_gap_heading_text_mobile'] }}px;{% endif -%}
+    {%- if settings['ph_gap_text_button'] != blank %} --ph-gap-tb-d: {{ settings['ph_gap_text_button'] }}px;{% endif -%}
+    {%- if settings['ph_gap_text_button_tablet'] != blank %} --ph-gap-tb-t: {{ settings['ph_gap_text_button_tablet'] }}px;{% endif -%}
+    {%- if settings['ph_gap_text_button_mobile'] != blank %} --ph-gap-tb-m: {{ settings['ph_gap_text_button_mobile'] }}px;{% endif -%}
+    {%- if settings['ph_gap_button_caption'] != blank %} --ph-gap-bc-d: {{ settings['ph_gap_button_caption'] }}px;{% endif -%}
+    {%- if settings['ph_gap_button_caption_tablet'] != blank %} --ph-gap-bc-t: {{ settings['ph_gap_button_caption_tablet'] }}px;{% endif -%}
+    {%- if settings['ph_gap_button_caption_mobile'] != blank %} --ph-gap-bc-m: {{ settings['ph_gap_button_caption_mobile'] }}px;{% endif -%}
+    {%- if settings['ph_caption_font_size'] != blank %} --ph-c-fs-d: {{ settings['ph_caption_font_size'] }}px;{% endif -%}
+    {%- if settings['ph_caption_font_size_tablet'] != blank %} --ph-c-fs-t: {{ settings['ph_caption_font_size_tablet'] }}px;{% endif -%}
+    {%- if settings['ph_caption_font_size_mobile'] != blank %} --ph-c-fs-m: {{ settings['ph_caption_font_size_mobile'] }}px;{% endif -%}
+    {%- if settings['ph_button_font_size'] != blank %} --ph-b-fs-d: {{ settings['ph_button_font_size'] }}px;{% endif -%}
+    {%- if settings['ph_button_font_size_tablet'] != blank %} --ph-b-fs-t: {{ settings['ph_button_font_size_tablet'] }}px;{% endif -%}
+    {%- if settings['ph_button_font_size_mobile'] != blank %} --ph-b-fs-m: {{ settings['ph_button_font_size_mobile'] }}px;{% endif -%}
+    {%- if settings['ph_button_height'] != blank %} --ph-b-h-d: {{ settings['ph_button_height'] }}px;{% endif -%}
+    {%- if settings['ph_button_height_tablet'] != blank %} --ph-b-h-t: {{ settings['ph_button_height_tablet'] }}px;{% endif -%}
+    {%- if settings['ph_button_height_mobile'] != blank %} --ph-b-h-m: {{ settings['ph_button_height_mobile'] }}px;{% endif -%}
+    {%- if settings['ph_button_padding_inline'] != blank %} --ph-b-pi-d: {{ settings['ph_button_padding_inline'] }}px;{% endif -%}
+    {%- if settings['ph_button_padding_inline_tablet'] != blank %} --ph-b-pi-t: {{ settings['ph_button_padding_inline_tablet'] }}px;{% endif -%}
+    {%- if settings['ph_button_padding_inline_mobile'] != blank %} --ph-b-pi-m: {{ settings['ph_button_padding_inline_mobile'] }}px;{% endif -%}
+    {%- if settings['ph_media_height_mobile'] != blank %} --ph-media-h-m: {{ settings['ph_media_height_mobile'] }}px;{% endif -%}
+    {%- if settings['ph_content_offset_mobile'] != blank %} --ph-content-offset-m: {{ settings['ph_content_offset_mobile'] }}px;{% endif -%}
+    {%- if own and s.heading_color != blank -%}{%- assign val = s.heading_color -%}{%- else -%}{%- assign val = settings.ph_heading_color -%}{%- endif -%}{%- if val != blank %} --ph-h-color: {{ val }};{% endif -%}
+    {%- if own and s.text_color != blank -%}{%- assign val = s.text_color -%}{%- else -%}{%- assign val = settings.ph_text_color -%}{%- endif -%}{%- if val != blank %} --ph-t-color: {{ val }};{% endif -%}
+    {%- if own and s.caption_color != blank -%}{%- assign val = s.caption_color -%}{%- else -%}{%- assign val = settings.ph_caption_color -%}{%- endif -%}{%- if val != blank %} --ph-c-color: {{ val }};{% endif -%}
+    {%- if settings.ph_button_bg != blank %} --ph-b-bg: {{ settings.ph_button_bg }};{% endif -%}
+    {%- if settings.ph_button_text != blank %} --ph-b-color: {{ settings.ph_button_text }};{% endif -%}
+    {%- if settings.ph_bg_color != blank %} --ph-bg: {{ settings.ph_bg_color }};{% endif -%}
+    {%- if own and s.overlay != blank -%}{%- assign val = s.overlay -%}{%- else -%}{%- assign val = settings.ph_overlay -%}{%- endif -%}{%- if val != blank %} --ph-overlay: {{ val }};{% endif -%}
+    {%- if own and s.overlay_tablet != blank -%}{%- assign val = s.overlay_tablet -%}{%- else -%}{%- assign val = settings.ph_overlay_tablet -%}{%- endif -%}{%- if val != blank %} --ph-overlay-t: {{ val }};{% endif -%}
+    {%- if own and s.overlay_mobile != blank -%}{%- assign val = s.overlay_mobile -%}{%- else -%}{%- assign val = settings.ph_overlay_mobile -%}{%- endif -%}{%- if val != blank %} --ph-overlay-m: {{ val }};{% endif -%}
+    --ph-b-radius: {{ settings.ph_button_radius | default: 999 }}px;
+    --ph-v-align: {{ settings.ph_vertical_alignment | default: 'center' }};
+    --ph-pos-d: {{ s.image_position | default: 'right center' }};
+    {%- if s.image_position_tablet != blank %} --ph-pos-t: {{ s.image_position_tablet }};{% endif -%}
+    {%- if s.image_position_mobile != blank %} --ph-pos-m: {{ s.image_position_mobile }};{% endif %}
+  "
+>
+  <div class="page-hero__media" aria-hidden="true">
+    {%- if image_desktop != blank -%}
+      <picture>
+        <source media="(max-width: 749px)" srcset="{{ image_mobile | image_url: width: 750 }} 750w, {{ image_mobile | image_url: width: 1100 }} 1100w, {{ image_mobile | image_url: width: 1500 }} 1500w" sizes="100vw">
+        <source media="(max-width: 989px)" srcset="{{ image_tablet | image_url: width: 1100 }} 1100w, {{ image_tablet | image_url: width: 1500 }} 1500w, {{ image_tablet | image_url: width: 2000 }} 2000w" sizes="100vw">
+        {{
+          image_desktop
+          | image_url: width: 3840
+          | image_tag:
+            widths: '1200, 1600, 1920, 2560, 3840',
+            sizes: '100vw',
+            loading: loading,
+            fetchpriority: priority,
+            alt: '',
+            class: 'page-hero__image'
+        }}
+      </picture>
+    {%- else -%}
+      {{ 'hero-apparel-1' | placeholder_svg_tag: 'page-hero__image page-hero__image--placeholder' }}
+    {%- endif -%}
+    <span class="page-hero__overlay"></span>
+  </div>
+
+  <div class="page-hero__inner">
+    <div class="page-hero__content">
+      {%- if s.heading != blank -%}
+        <h1 class="page-hero__heading">{{ s.heading | escape | newline_to_br }}</h1>
+      {%- endif -%}
+      {%- if s.text != blank -%}
+        <div class="page-hero__text rte">{{ s.text }}</div>
+      {%- endif -%}
+      {%- if label_desktop != blank or label_mobile != blank -%}
+        <a
+          class="page-hero__button"
+          {% if s.button_link != blank %}href="{{ s.button_link }}"{% else %}role="link" aria-disabled="true"{% endif %}
+        >
+          <span class="page-hero__button-label page-hero__button-label--desktop">{{ label_desktop | escape }}</span>
+          <span class="page-hero__button-label page-hero__button-label--mobile">{{ label_mobile | escape }}</span>
+        </a>
+      {%- endif -%}
+      {%- if s.caption != blank -%}
+        <p class="page-hero__caption">{{ s.caption | escape }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .page-hero {
+    --ph-min-h: var(--ph-min-h-m, var(--ph-min-h-d));
+    --ph-pt: var(--ph-pt-m, var(--ph-pt-d));
+    --ph-pb: var(--ph-pb-m, var(--ph-pb-d));
+    --ph-content-mw: var(--ph-content-mw-m, var(--ph-content-mw-d));
+    --ph-h-fs: var(--ph-h-fs-m, var(--ph-h-fs-d));
+    --ph-t-fs: var(--ph-t-fs-m, var(--ph-t-fs-d));
+    --ph-t-mw: var(--ph-t-mw-m, var(--ph-t-mw-d));
+    --ph-gap-ht: var(--ph-gap-ht-m, var(--ph-gap-ht-d));
+    --ph-gap-tb: var(--ph-gap-tb-m, var(--ph-gap-tb-d));
+    --ph-gap-bc: var(--ph-gap-bc-m, var(--ph-gap-bc-d));
+    --ph-c-fs: var(--ph-c-fs-m, var(--ph-c-fs-d));
+    --ph-b-fs: var(--ph-b-fs-m, var(--ph-b-fs-d));
+    --ph-b-h: var(--ph-b-h-m, var(--ph-b-h-d));
+    --ph-b-pi: var(--ph-b-pi-m, var(--ph-b-pi-d));
+    --ph-media-h: var(--ph-media-h-m, var(--ph-media-h-d));
+    --ph-content-offset: var(--ph-content-offset-m, var(--ph-content-offset-d));
+    --ph-pos: var(--ph-pos-m, var(--ph-pos-d));
+
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    min-height: var(--ph-min-h, auto);
+    background-color: var(--ph-bg, #0b2740);
+    color: var(--ph-t-color, #fff);
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      --ph-min-h: var(--ph-min-h-t, var(--ph-min-h-d));
+      --ph-pt: var(--ph-pt-t, var(--ph-pt-d));
+      --ph-pb: var(--ph-pb-t, var(--ph-pb-d));
+      --ph-content-mw: var(--ph-content-mw-t, var(--ph-content-mw-d));
+      --ph-h-fs: var(--ph-h-fs-t, var(--ph-h-fs-d));
+      --ph-t-fs: var(--ph-t-fs-t, var(--ph-t-fs-d));
+      --ph-t-mw: var(--ph-t-mw-t, var(--ph-t-mw-d));
+      --ph-gap-ht: var(--ph-gap-ht-t, var(--ph-gap-ht-d));
+      --ph-gap-tb: var(--ph-gap-tb-t, var(--ph-gap-tb-d));
+      --ph-gap-bc: var(--ph-gap-bc-t, var(--ph-gap-bc-d));
+      --ph-c-fs: var(--ph-c-fs-t, var(--ph-c-fs-d));
+      --ph-b-fs: var(--ph-b-fs-t, var(--ph-b-fs-d));
+      --ph-b-h: var(--ph-b-h-t, var(--ph-b-h-d));
+      --ph-b-pi: var(--ph-b-pi-t, var(--ph-b-pi-d));
+      --ph-media-h: var(--ph-media-h-t, var(--ph-media-h-d));
+      --ph-content-offset: var(--ph-content-offset-t, var(--ph-content-offset-d));
+      --ph-pos: var(--ph-pos-t, var(--ph-pos-d));
+    }
+
+    @media screen and (min-width: 990px) {
+      --ph-min-h: var(--ph-min-h-d);
+      --ph-pt: var(--ph-pt-d);
+      --ph-pb: var(--ph-pb-d);
+      --ph-content-mw: var(--ph-content-mw-d);
+      --ph-h-fs: var(--ph-h-fs-d);
+      --ph-t-fs: var(--ph-t-fs-d);
+      --ph-t-mw: var(--ph-t-mw-d);
+      --ph-gap-ht: var(--ph-gap-ht-d);
+      --ph-gap-tb: var(--ph-gap-tb-d);
+      --ph-gap-bc: var(--ph-gap-bc-d);
+      --ph-c-fs: var(--ph-c-fs-d);
+      --ph-b-fs: var(--ph-b-fs-d);
+      --ph-b-h: var(--ph-b-h-d);
+      --ph-b-pi: var(--ph-b-pi-d);
+      --ph-media-h: var(--ph-media-h-d);
+      --ph-content-offset: var(--ph-content-offset-d);
+      --ph-pos: var(--ph-pos-d);
+    }
+  }
+
+  .page-hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .page-hero__media picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .page-hero__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--ph-pos, center);
+  }
+
+  .page-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--ph-overlay-m, none);
+    pointer-events: none;
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      background: var(--ph-overlay-t, var(--ph-overlay, none));
+    }
+
+    @media screen and (min-width: 990px) {
+      background: var(--ph-overlay, none);
+    }
+  }
+
+  .page-hero__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: var(--ph-v-align, center);
+    width: 100%;
+    max-width: var(--page-width, 100%);
+    margin-inline: auto;
+    box-sizing: border-box;
+    padding-block: var(--ph-pt, 0px) var(--ph-pb, 0px);
+    padding-inline: var(--page-margin, 16px);
+  }
+
+  .page-hero__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    max-width: var(--ph-content-mw, none);
+    min-width: 0;
+  }
+
+  .page-hero__heading {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-weight: var(--font-heading--weight);
+    font-size: var(--ph-h-fs, 72px);
+    line-height: 1.08;
+    color: var(--ph-h-color, #fff);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .page-hero__text {
+    margin-block-start: var(--ph-gap-ht, 40px);
+    max-width: var(--ph-t-mw, none);
+    font-size: var(--ph-t-fs, 22px);
+    line-height: 1.45;
+    color: var(--ph-t-color, #fff);
+  }
+
+  /* The theme's global paragraph styles would otherwise win over the hero's text color/size. */
+  .page-hero .page-hero__text :is(p, li, span, strong, em) {
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .page-hero__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    margin-block-start: var(--ph-gap-tb, 44px);
+    min-height: var(--ph-b-h, 58px);
+    padding-inline: var(--ph-b-pi, 52px);
+    border-radius: var(--ph-b-radius, 999px);
+    background-color: var(--ph-b-bg, #fff);
+    color: var(--ph-b-color, #14344b);
+    font-size: var(--ph-b-fs, 20px);
+    text-decoration: none;
+    transition: opacity var(--animation-speed) var(--animation-easing);
+  }
+
+  .page-hero__button:hover {
+    opacity: 0.9;
+  }
+
+  .page-hero__button-label--mobile {
+    display: none;
+  }
+
+  .page-hero__caption {
+    margin: var(--ph-gap-bc, 36px) 0 0;
+    font-size: var(--ph-c-fs, 18px);
+    color: var(--ph-c-color, rgb(255 255 255 / 0.8));
+  }
+
+  /* Mobile: image on top fading into the solid background, text flows below. */
+  @media screen and (max-width: 749px) {
+    .page-hero__media {
+      inset: 0 0 auto;
+      height: var(--ph-media-h, 520px);
+    }
+
+    .page-hero__inner {
+      padding-block-start: calc(var(--ph-content-offset, 280px) + var(--ph-pt, 0px));
+    }
+
+    .page-hero__button-label--desktop {
+      display: none;
+    }
+
+    .page-hero__button-label--mobile {
+      display: inline;
+    }
+
+    .page-hero--button-full-mobile .page-hero__button {
+      width: 100%;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.page_hero",
+  "tag": "section",
+  "class": "page-hero-wrapper",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:content.media"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_tablet",
+      "label": "t:settings.image_tablet",
+      "info": "t:info.falls_back_to_desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "t:settings.image_mobile",
+      "info": "t:info.falls_back_to_desktop"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:settings.image_position",
+      "options": [
+        {
+          "value": "left top",
+          "label": "t:options.top_left"
+        },
+        {
+          "value": "center top",
+          "label": "t:options.top_center"
+        },
+        {
+          "value": "right top",
+          "label": "t:options.top_right"
+        },
+        {
+          "value": "left center",
+          "label": "t:options.middle_left"
+        },
+        {
+          "value": "center center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "right center",
+          "label": "t:options.middle_right"
+        },
+        {
+          "value": "left bottom",
+          "label": "t:options.bottom_left"
+        },
+        {
+          "value": "center bottom",
+          "label": "t:options.bottom_center"
+        },
+        {
+          "value": "right bottom",
+          "label": "t:options.bottom_right"
+        }
+      ],
+      "default": "right center"
+    },
+    {
+      "type": "select",
+      "id": "image_position_tablet",
+      "label": "t:settings.image_position_tablet",
+      "options": [
+        {
+          "value": "left top",
+          "label": "t:options.top_left"
+        },
+        {
+          "value": "center top",
+          "label": "t:options.top_center"
+        },
+        {
+          "value": "right top",
+          "label": "t:options.top_right"
+        },
+        {
+          "value": "left center",
+          "label": "t:options.middle_left"
+        },
+        {
+          "value": "center center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "right center",
+          "label": "t:options.middle_right"
+        },
+        {
+          "value": "left bottom",
+          "label": "t:options.bottom_left"
+        },
+        {
+          "value": "center bottom",
+          "label": "t:options.bottom_center"
+        },
+        {
+          "value": "right bottom",
+          "label": "t:options.bottom_right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_position_mobile",
+      "label": "t:settings.image_position_mobile",
+      "options": [
+        {
+          "value": "left top",
+          "label": "t:options.top_left"
+        },
+        {
+          "value": "center top",
+          "label": "t:options.top_center"
+        },
+        {
+          "value": "right top",
+          "label": "t:options.top_right"
+        },
+        {
+          "value": "left center",
+          "label": "t:options.middle_left"
+        },
+        {
+          "value": "center center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "right center",
+          "label": "t:options.middle_right"
+        },
+        {
+          "value": "left bottom",
+          "label": "t:options.bottom_left"
+        },
+        {
+          "value": "center bottom",
+          "label": "t:options.bottom_center"
+        },
+        {
+          "value": "right bottom",
+          "label": "t:options.bottom_right"
+        }
+      ],
+      "default": "center top"
+    },
+    {
+      "type": "header",
+      "content": "t:content.text"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "info": "t:info.line_breaks_kept"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:settings.text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:settings.button_label"
+    },
+    {
+      "type": "text",
+      "id": "button_label_mobile",
+      "label": "t:settings.button_label_mobile",
+      "info": "t:info.falls_back_to_desktop"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:settings.link"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "t:settings.caption"
+    },
+    {
+      "type": "header",
+      "content": "t:content.appearance"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_global_page_hero_style",
+      "label": "t:settings.use_global_page_hero_style",
+      "default": true,
+      "info": "t:info.page_hero_global_help"
+    },
+    {
+      "type": "number",
+      "id": "min_height",
+      "label": "t:settings.minimum_height",
+      "visible_if": "{{ section.settings.use_global_page_hero_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "min_height_tablet",
+      "label": "t:settings.minimum_height_tablet",
+      "visible_if": "{{ section.settings.use_global_page_hero_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "min_height_mobile",
+      "label": "t:settings.minimum_height_mobile",
+      "visible_if": "{{ section.settings.use_global_page_hero_style == false }}"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "t:settings.heading_color",
+      "alpha": true,
+      "visible_if": "{{ section.settings.use_global_page_hero_style == false }}"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:settings.text_color",
+      "alpha": true,
+      "visible_if": "{{ section.settings.use_global_page_hero_style == false }}"
+    },
+    {
+      "type": "color",
+      "id": "caption_color",
+      "label": "t:settings.caption_color",
+      "alpha": true,
+      "visible_if": "{{ section.settings.use_global_page_hero_style == false }}"
+    },
+    {
+      "type": "color_background",
+      "id": "overlay",
+      "label": "t:settings.overlay",
+      "visible_if": "{{ section.settings.use_global_page_hero_style == false }}"
+    },
+    {
+      "type": "color_background",
+      "id": "overlay_tablet",
+      "label": "t:settings.overlay_tablet",
+      "visible_if": "{{ section.settings.use_global_page_hero_style == false }}"
+    },
+    {
+      "type": "color_background",
+      "id": "overlay_mobile",
+      "label": "t:settings.overlay_mobile",
+      "visible_if": "{{ section.settings.use_global_page_hero_style == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.advanced"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "t:settings.custom_class",
+      "info": "t:info.custom_class_help"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.page_hero",
+      "settings": {
+        "heading": "El cuidado empieza\nen la fórmula.",
+        "text": "<p>Niacinamida, pantenol y ácido hialurónico. Tres ingredientes para cuidar el cuero cabelludo y acompañar tu rutina Vitalis.</p>",
+        "button_label": "Descubrir el kit Vitalis",
+        "button_link": "shopify://collections/all",
+        "caption": "Sin fármacos. Sin hormonas."
+      }
+    }
+  ]
+}
+{% endschema %}
