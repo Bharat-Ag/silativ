@@ -18,12 +18,20 @@
   assign effective_name_color = block_settings.name_color
   assign effective_value_font_size = block_settings.value_font_size
   assign effective_value_color = block_settings.value_color
+  assign effective_name_font_size_tablet = block_settings.name_font_size_tablet
+  assign effective_name_font_size_mobile = block_settings.name_font_size_mobile
+  assign effective_value_font_size_tablet = block_settings.value_font_size_tablet
+  assign effective_value_font_size_mobile = block_settings.value_font_size_mobile
 
   if use_global
     assign effective_name_font_size = settings.comparison_card_name_font_size
     assign effective_name_color = settings.comparison_card_name_color
     assign effective_value_font_size = settings.comparison_card_value_font_size
     assign effective_value_color = settings.comparison_card_value_color
+    assign effective_name_font_size_tablet = settings.comparison_card_name_font_size_tablet
+    assign effective_name_font_size_mobile = settings.comparison_card_name_font_size_mobile
+    assign effective_value_font_size_tablet = settings.comparison_card_value_font_size_tablet
+    assign effective_value_font_size_mobile = settings.comparison_card_value_font_size_mobile
   endif
 %}
 
@@ -64,10 +72,10 @@
   >
     {% if block_settings.name != blank %}
       <p
-        class="comparison-card__name"
+        class="comparison-card__name cc-rfs{% if block_settings.name_max_width_px > 0 or block_settings.name_max_width_px_tablet != blank or block_settings.name_max_width_px_mobile != blank %} cc-rmw{% endif %}"
         style="
-          {% if effective_name_font_size != blank %}font-size: {{ effective_name_font_size }}px;{% endif %}
-          {% if block_settings.name_max_width_px != blank and block_settings.name_max_width_px > 0 %}max-width: {{ block_settings.name_max_width_px }}px;{% endif %}
+          {% if effective_name_font_size != blank %}--cc-fs: {{ effective_name_font_size }}px;{% endif %}{% if effective_name_font_size_tablet != blank %} --cc-fs-tablet: {{ effective_name_font_size_tablet }}px;{% endif %}{% if effective_name_font_size_mobile != blank %} --cc-fs-mobile: {{ effective_name_font_size_mobile }}px;{% endif %}
+          {% if block_settings.name_max_width_px != blank %}--cc-mw: {{ block_settings.name_max_width_px }}px;{% endif %}{% if block_settings.name_max_width_px_tablet != blank %} --cc-mw-tablet: {{ block_settings.name_max_width_px_tablet }}px;{% endif %}{% if block_settings.name_max_width_px_mobile != blank %} --cc-mw-mobile: {{ block_settings.name_max_width_px_mobile }}px;{% endif %}
           --cmp-name-color: {{ effective_name_color }};
         "
       >
@@ -78,9 +86,9 @@
     <div class="comparison-card__values">
       {% for value in values %}
         <div
-          class="comparison-card__value"
+          class="comparison-card__value cc-rfs"
           style="
-            {% if effective_value_font_size != blank %}font-size: {{ effective_value_font_size }}px;{% endif %}
+            {% if effective_value_font_size != blank %}--cc-fs: {{ effective_value_font_size }}px;{% endif %}{% if effective_value_font_size_tablet != blank %} --cc-fs-tablet: {{ effective_value_font_size_tablet }}px;{% endif %}{% if effective_value_font_size_mobile != blank %} --cc-fs-mobile: {{ effective_value_font_size_mobile }}px;{% endif %}
             --cmp-value-color: {{ effective_value_color }};
           "
         >
@@ -299,6 +307,34 @@
       transition: none;
     }
   }
+  /* Tablet/mobile font size and max width; resets sit on the same element as the inline values. */
+  .cc-rfs.cc-rfs {
+    --cc-fs-tablet: initial;
+    --cc-fs-mobile: initial;
+    font-size: var(--cc-fs-mobile, var(--cc-fs));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-size: var(--cc-fs-tablet, var(--cc-fs));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-size: var(--cc-fs);
+    }
+  }
+
+  .cc-rmw.cc-rmw {
+    --cc-mw-tablet: initial;
+    --cc-mw-mobile: initial;
+    max-width: var(--cc-mw-mobile, var(--cc-mw, none));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      max-width: var(--cc-mw-tablet, var(--cc-mw, none));
+    }
+
+    @media screen and (min-width: 990px) {
+      max-width: var(--cc-mw, none);
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -326,6 +362,16 @@
       "id": "name_max_width_px",
       "label": "t:settings.custom_max_width_px",
       "default": 0
+    },
+    {
+      "type": "number",
+      "id": "name_max_width_px_tablet",
+      "label": "t:settings.max_width_tablet"
+    },
+    {
+      "type": "number",
+      "id": "name_max_width_px_mobile",
+      "label": "t:settings.max_width_mobile"
     },
     {
       "type": "text",
@@ -403,6 +449,18 @@
       "visible_if": "{{ block.settings.use_global_comparison_card_style == false }}"
     },
     {
+      "type": "number",
+      "id": "name_font_size_tablet",
+      "label": "t:settings.font_size_tablet",
+      "visible_if": "{{ block.settings.use_global_comparison_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "name_font_size_mobile",
+      "label": "t:settings.font_size_mobile",
+      "visible_if": "{{ block.settings.use_global_comparison_card_style == false }}"
+    },
+    {
       "type": "color",
       "alpha": true,
       "id": "name_color",
@@ -420,6 +478,18 @@
       "id": "value_font_size",
       "label": "t:settings.size",
       "default": 18,
+      "visible_if": "{{ block.settings.use_global_comparison_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "value_font_size_tablet",
+      "label": "t:settings.font_size_tablet",
+      "visible_if": "{{ block.settings.use_global_comparison_card_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "value_font_size_mobile",
+      "label": "t:settings.font_size_mobile",
       "visible_if": "{{ block.settings.use_global_comparison_card_style == false }}"
     },
     {

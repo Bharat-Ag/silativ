@@ -1477,6 +1477,16 @@
       },
       {
         "type": "number",
+        "id": "comparison_card_name_font_size_tablet",
+        "label": "t:settings.font_size_tablet"
+      },
+      {
+        "type": "number",
+        "id": "comparison_card_name_font_size_mobile",
+        "label": "t:settings.font_size_mobile"
+      },
+      {
+        "type": "number",
         "id": "tech_tab_description_max_width_px_tablet",
         "label": "t:settings.max_width_tablet"
       },
@@ -1497,6 +1507,16 @@
         "id": "comparison_card_value_font_size",
         "label": "t:settings.size",
         "default": 18
+      },
+      {
+        "type": "number",
+        "id": "comparison_card_value_font_size_tablet",
+        "label": "t:settings.font_size_tablet"
+      },
+      {
+        "type": "number",
+        "id": "comparison_card_value_font_size_mobile",
+        "label": "t:settings.font_size_mobile"
       },
       {
         "type": "color",

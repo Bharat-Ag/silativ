@@ -60,6 +60,14 @@
       "visible_if": "{{ section.settings.content_direction == 'row' }}"
     },
     {
+      "type": "checkbox",
+      "id": "wrap_tablet",
+      "label": "t:settings.wrap_tablet",
+      "default": false,
+      "info": "t:info.wrap_tablet_help",
+      "visible_if": "{{ section.settings.content_direction == 'row' }}"
+    },
+    {
       "type": "select",
       "id": "horizontal_alignment",
       "label": "t:settings.alignment",

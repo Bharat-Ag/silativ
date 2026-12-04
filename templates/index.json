@@ -17,6 +17,8 @@
           "settings": {
             "text": "<p>Detén la caída.<br/>Reactiva el folículo.<br/>Vuelve a ser tú.</p>",
             "width": "100%",
+            "width_tablet": "fit-content",
+            "width_mobile": "fit-content",
             "max_width": "normal",
             "custom_max_width_px": 600,
             "alignment": "left",
@@ -61,6 +63,8 @@
             "image_position_custom_mobile": "80%",
             "width": "fill",
             "custom_width": 100,
+            "width_tablet": "fit-content",
+            "custom_width_tablet": 100,
             "width_mobile": "fill",
             "custom_width_mobile": 100,
             "height": "fit",
@@ -85,6 +89,7 @@
             "content_direction": "column",
             "vertical_on_mobile": true,
             "flatten_on_mobile": false,
+            "flatten_on_tablet": false,
             "horizontal_alignment": "flex-start",
             "vertical_alignment": "center",
             "align_baseline": false,
@@ -310,6 +315,7 @@
             "content_direction": "row",
             "vertical_on_mobile": true,
             "flatten_on_mobile": false,
+            "flatten_on_tablet": false,
             "horizontal_alignment": "center",
             "vertical_alignment": "center",
             "align_baseline": false,
@@ -374,6 +380,8 @@
               "settings": {
                 "text": "<p>&#9733;&#9733;&#9733;&#9733;&#9733;</p>",
                 "width": "fit-content",
+                "width_tablet": "fit-content",
+                "width_mobile": "fit-content",
                 "max_width": "normal",
                 "custom_max_width_px": 600,
                 "alignment": "center",
@@ -402,6 +410,8 @@
               "settings": {
                 "text": "<p>25,000+ Hombres Lo están usando</p>",
                 "width": "fit-content",
+                "width_tablet": "fit-content",
+                "width_mobile": "fit-content",
                 "max_width": "normal",
                 "custom_max_width_px": 600,
                 "alignment": "center",
@@ -439,6 +449,7 @@
             "content_direction": "row",
             "vertical_on_mobile": false,
             "flatten_on_mobile": false,
+            "flatten_on_tablet": false,
             "horizontal_alignment": "center",
             "vertical_alignment": "center",
             "align_baseline": false,
@@ -503,6 +514,8 @@
               "settings": {
                 "text": "<p>Envío Gratis</p>",
                 "width": "fit-content",
+                "width_tablet": "fit-content",
+                "width_mobile": "fit-content",
                 "max_width": "normal",
                 "custom_max_width_px": 600,
                 "alignment": "center",
@@ -532,6 +545,8 @@
               "settings": {
                 "text": "<p>Garantía De 120 Días</p>",
                 "width": "fit-content",
+                "width_tablet": "fit-content",
+                "width_mobile": "fit-content",
                 "max_width": "normal",
                 "custom_max_width_px": 600,
                 "alignment": "center",
@@ -561,6 +576,8 @@
               "settings": {
                 "text": "<p>Pago Seguro</p>",
                 "width": "fit-content",
+                "width_tablet": "fit-content",
+                "width_mobile": "fit-content",
                 "max_width": "normal",
                 "custom_max_width_px": 600,
                 "alignment": "center",
@@ -601,6 +618,7 @@
       "settings": {
         "content_direction": "row",
         "vertical_on_mobile": true,
+        "wrap_tablet": false,
         "horizontal_alignment": "center",
         "vertical_alignment": "center",
         "align_baseline": false,
@@ -610,6 +628,7 @@
         "gap": 32,
         "gap_mobile": 5,
         "section_width": "full-width",
+        "page_margin_small_screens": false,
         "section_height": "",
         "section_height_custom": 50,
         "background_media": "none",
@@ -645,6 +664,7 @@
             "content_direction": "column",
             "vertical_on_mobile": true,
             "flatten_on_mobile": false,
+            "flatten_on_tablet": false,
             "horizontal_alignment": "flex-start",
             "vertical_alignment": "center",
             "align_baseline": false,
@@ -710,6 +730,8 @@
               "settings": {
                 "text": "<p>Los hombres no hablan de su pelo. Nosotros sí.</p>",
                 "width": "fit-content",
+                "width_tablet": "fit-content",
+                "width_mobile": "fit-content",
                 "max_width": "custom_px",
                 "custom_max_width_px": 480,
                 "max_width_px_tablet": 1085,
@@ -751,6 +773,8 @@
                 "image_position_custom_mobile": "",
                 "width": "fill",
                 "custom_width": 100,
+                "width_tablet": "fill",
+                "custom_width_tablet": 100,
                 "width_mobile": "fill",
                 "custom_width_mobile": 100,
                 "height": "fit",
@@ -774,6 +798,8 @@
               "settings": {
                 "text": "<p>Champús anticaída, espumas, lociones, vitaminas. Todos tienen el mismo problema: se quedan en la superficie del cuero cabelludo. La barrera de la piel bloquea la mayoría de los activos antes de que lleguen a la raíz. Y la raíz es donde empieza el problema.</p>",
                 "width": "100%",
+                "width_tablet": "fit-content",
+                "width_mobile": "fit-content",
                 "max_width": "custom_px",
                 "custom_max_width_px": 620,
                 "max_width_px_tablet": 1370,
@@ -803,6 +829,8 @@
               "settings": {
                 "text": "<p>No es que tu pelo no tenga solución. Es que el tratamiento nunca llegaba al folículo.</p>",
                 "width": "100%",
+                "width_tablet": "fit-content",
+                "width_mobile": "fit-content",
                 "max_width": "custom_px",
                 "custom_max_width_px": 620,
                 "alignment": "left",
@@ -840,6 +868,7 @@
             "content_direction": "row",
             "vertical_on_mobile": true,
             "flatten_on_mobile": false,
+            "flatten_on_tablet": false,
             "horizontal_alignment": "flex-start",
             "vertical_alignment": "flex-start",
             "align_baseline": false,
@@ -985,6 +1014,7 @@
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
+        "wrap_tablet": false,
         "horizontal_alignment": "flex-end",
         "vertical_alignment": "center",
         "align_baseline": false,
@@ -993,6 +1023,7 @@
         "vertical_alignment_flex_direction_column": "center",
         "gap": 32,
         "section_width": "full-width",
+        "page_margin_small_screens": true,
         "section_height": "",
         "section_height_custom": 50,
         "background_media": "image",
@@ -1016,8 +1047,7 @@
         "border_radius": 0,
         "padding-block-start": 80,
         "padding-block-end": 80,
-        "custom_class": "",
-        "page_margin_small_screens": true
+        "custom_class": ""
       }
     },
     "section_tecnologia": {
@@ -1148,6 +1178,7 @@
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
+        "wrap_tablet": false,
         "horizontal_alignment": "flex-start",
         "vertical_alignment": "center",
         "align_baseline": false,
@@ -1156,6 +1187,7 @@
         "vertical_alignment_flex_direction_column": "center",
         "gap": 50,
         "section_width": "page-width",
+        "page_margin_small_screens": false,
         "section_height": "",
         "section_height_custom": 50,
         "background_media": "none",
@@ -1440,6 +1472,7 @@
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
+        "wrap_tablet": false,
         "horizontal_alignment": "flex-start",
         "vertical_alignment": "center",
         "align_baseline": false,
@@ -1448,6 +1481,7 @@
         "vertical_alignment_flex_direction_column": "center",
         "gap": 12,
         "section_width": "page-width",
+        "page_margin_small_screens": false,
         "section_height": "",
         "section_height_custom": 50,
         "background_media": "none",
@@ -1683,6 +1717,7 @@
             "content_direction": "column",
             "vertical_on_mobile": true,
             "flatten_on_mobile": false,
+            "flatten_on_tablet": false,
             "mobile_order": 2,
             "horizontal_alignment": "flex-start",
             "vertical_alignment": "center",
@@ -1703,7 +1738,7 @@
             "custom_width_mobile_px": 300,
             "height": "fill",
             "custom_height": 100,
-            "height_tablet": "fit",
+            "height_tablet": "fill",
             "custom_height_tablet": 100,
             "custom_height_tablet_px": 300,
             "height_mobile": "custom_vw",
@@ -1749,6 +1784,8 @@
               "settings": {
                 "text": "<p>▷</p>",
                 "width": "fit-content",
+                "width_tablet": "fit-content",
+                "width_mobile": "fit-content",
                 "max_width": "normal",
                 "custom_max_width_px": 600,
                 "alignment": "left",
@@ -1779,6 +1816,8 @@
               "settings": {
                 "text": "<h3>El ritual, de cerca.</h3>",
                 "width": "fit-content",
+                "width_tablet": "fit-content",
+                "width_mobile": "fit-content",
                 "max_width": "normal",
                 "custom_max_width_px": 600,
                 "alignment": "left",
@@ -1817,6 +1856,7 @@
             "content_direction": "column",
             "vertical_on_mobile": true,
             "flatten_on_mobile": true,
+            "flatten_on_tablet": false,
             "horizontal_alignment": "flex-start",
             "vertical_alignment": "center",
             "align_baseline": false,
@@ -1878,6 +1918,8 @@
               "settings": {
                 "text": "<h2>5 minutos. Una vez por semana.</h2>",
                 "width": "fit-content",
+                "width_tablet": "fit-content",
+                "width_mobile": "fit-content",
                 "max_width": "normal",
                 "custom_max_width_px": 600,
                 "alignment": "left",
@@ -1909,6 +1951,7 @@
                 "content_direction": "column",
                 "vertical_on_mobile": true,
                 "flatten_on_mobile": false,
+                "flatten_on_tablet": false,
                 "mobile_order": 3,
                 "horizontal_alignment": "flex-start",
                 "vertical_alignment": "center",
@@ -2101,6 +2144,7 @@
       "settings": {
         "content_direction": "row",
         "vertical_on_mobile": true,
+        "wrap_tablet": false,
         "horizontal_alignment": "flex-start",
         "vertical_alignment": "center",
         "align_baseline": false,
@@ -2109,6 +2153,7 @@
         "vertical_alignment_flex_direction_column": "center",
         "gap": 64,
         "section_width": "page-width",
+        "page_margin_small_screens": false,
         "section_height": "",
         "section_height_custom": 50,
         "background_media": "none",
@@ -2344,6 +2389,7 @@
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
+        "wrap_tablet": false,
         "horizontal_alignment": "flex-start",
         "vertical_alignment": "center",
         "align_baseline": false,
@@ -2352,6 +2398,7 @@
         "vertical_alignment_flex_direction_column": "center",
         "gap": 12,
         "section_width": "page-width",
+        "page_margin_small_screens": false,
         "section_height": "",
         "section_height_custom": 50,
         "background_media": "none",
@@ -2386,6 +2433,7 @@
             "content_direction": "column",
             "vertical_on_mobile": true,
             "flatten_on_mobile": true,
+            "flatten_on_tablet": true,
             "horizontal_alignment": "flex-start",
             "vertical_alignment": "flex-start",
             "align_baseline": false,
@@ -2445,8 +2493,10 @@
             "text_heading": {
               "type": "text",
               "settings": {
-                "text": "<p>+[X.000] hombres.<br/>Una rutina honesta.</p>",
+                "text": "<p>+[X.000] hombres. Una rutina honesta.</p>",
                 "width": "fit-content",
+                "width_tablet": "100%",
+                "width_mobile": "fit-content",
                 "max_width": "normal",
                 "custom_max_width_px": 600,
                 "alignment": "left",
@@ -2476,7 +2526,8 @@
                 "slide_min_height": 434,
                 "slide_min_height_tablet": 0,
                 "slide_min_height_mobile": 210,
-                "mobile_order": 2
+                "mobile_order": 2,
+                "width_pct_tablet": 50
               },
               "blocks": {
                 "quote_01": {
@@ -2613,6 +2664,8 @@
             "image_position_custom_mobile": "",
             "width": "custom",
             "custom_width": 50,
+            "width_tablet": "custom",
+            "custom_width_tablet": 45,
             "width_mobile": "fill",
             "custom_width_mobile": 100,
             "mobile_order": 1,
@@ -2641,6 +2694,7 @@
       "settings": {
         "content_direction": "row",
         "vertical_on_mobile": true,
+        "wrap_tablet": true,
         "horizontal_alignment": "space-between",
         "vertical_alignment": "center",
         "align_baseline": false,
@@ -2648,8 +2702,10 @@
         "horizontal_alignment_mobile": "flex-start",
         "vertical_alignment_flex_direction_column": "flex-start",
         "gap": 51,
+        "gap_tablet": 24,
         "gap_mobile": 32,
         "section_width": "page-width",
+        "page_margin_small_screens": false,
         "section_height": "",
         "section_height_custom": 50,
         "background_media": "none",
@@ -2683,6 +2739,8 @@
           "settings": {
             "text": "<p>RESPUESTAS SIN LETRA PEQUEÑA</p>",
             "width": "100%",
+            "width_tablet": "fit-content",
+            "width_mobile": "fit-content",
             "max_width": "normal",
             "custom_max_width_px": 600,
             "alignment": "center",
@@ -2711,6 +2769,8 @@
           "settings": {
             "text": "<h2>Preguntas frecuentes</h2>",
             "width": "100%",
+            "width_tablet": "fit-content",
+            "width_mobile": "fit-content",
             "max_width": "normal",
             "custom_max_width_px": 600,
             "alignment": "center",
@@ -2773,6 +2833,8 @@
                   "settings": {
                     "text": "<p>Un derma roller solo hace micro-perforaciones. Vitalis combina un dispositivo de precisión de 0,5 mm con un sérum formulado y testado en laboratorio. Es el sérum, llegando a la raíz, lo que reactiva el folículo.</p>",
                     "width": "100%",
+                    "width_tablet": "fit-content",
+                    "width_mobile": "fit-content",
                     "max_width": "none",
                     "custom_max_width_px": 600,
                     "alignment": "left",
@@ -2844,6 +2906,8 @@
                   "settings": {
                     "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
                     "width": "100%",
+                    "width_tablet": "fit-content",
+                    "width_mobile": "fit-content",
                     "max_width": "normal",
                     "custom_max_width_px": 600,
                     "alignment": "left",
@@ -2915,6 +2979,8 @@
                   "settings": {
                     "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
                     "width": "100%",
+                    "width_tablet": "fit-content",
+                    "width_mobile": "fit-content",
                     "max_width": "normal",
                     "custom_max_width_px": 600,
                     "alignment": "left",
@@ -2986,6 +3052,8 @@
                   "settings": {
                     "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
                     "width": "100%",
+                    "width_tablet": "fit-content",
+                    "width_mobile": "fit-content",
                     "max_width": "normal",
                     "custom_max_width_px": 600,
                     "alignment": "left",
@@ -3057,6 +3125,8 @@
                   "settings": {
                     "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
                     "width": "100%",
+                    "width_tablet": "fit-content",
+                    "width_mobile": "fit-content",
                     "max_width": "normal",
                     "custom_max_width_px": 600,
                     "alignment": "left",
@@ -3128,6 +3198,8 @@
                   "settings": {
                     "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
                     "width": "100%",
+                    "width_tablet": "fit-content",
+                    "width_mobile": "fit-content",
                     "max_width": "normal",
                     "custom_max_width_px": 600,
                     "alignment": "left",
@@ -3199,6 +3271,8 @@
                   "settings": {
                     "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
                     "width": "100%",
+                    "width_tablet": "fit-content",
+                    "width_mobile": "fit-content",
                     "max_width": "normal",
                     "custom_max_width_px": 600,
                     "alignment": "left",
@@ -3270,6 +3344,8 @@
                   "settings": {
                     "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
                     "width": "100%",
+                    "width_tablet": "fit-content",
+                    "width_mobile": "fit-content",
                     "max_width": "normal",
                     "custom_max_width_px": 600,
                     "alignment": "left",
@@ -3341,6 +3417,8 @@
                   "settings": {
                     "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
                     "width": "100%",
+                    "width_tablet": "fit-content",
+                    "width_mobile": "fit-content",
                     "max_width": "normal",
                     "custom_max_width_px": 600,
                     "alignment": "left",
@@ -3412,6 +3490,8 @@
                   "settings": {
                     "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
                     "width": "100%",
+                    "width_tablet": "fit-content",
+                    "width_mobile": "fit-content",
                     "max_width": "normal",
                     "custom_max_width_px": 600,
                     "alignment": "left",
@@ -3483,6 +3563,8 @@
                   "settings": {
                     "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
                     "width": "100%",
+                    "width_tablet": "fit-content",
+                    "width_mobile": "fit-content",
                     "max_width": "normal",
                     "custom_max_width_px": 600,
                     "alignment": "left",
@@ -3554,6 +3636,8 @@
                   "settings": {
                     "text": "<p>Añade aquí la respuesta a esta pregunta.</p>",
                     "width": "100%",
+                    "width_tablet": "fit-content",
+                    "width_mobile": "fit-content",
                     "max_width": "normal",
                     "custom_max_width_px": 600,
                     "alignment": "left",
@@ -3608,6 +3692,7 @@
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
+        "wrap_tablet": false,
         "horizontal_alignment": "flex-start",
         "vertical_alignment": "center",
         "align_baseline": false,
@@ -3616,6 +3701,7 @@
         "vertical_alignment_flex_direction_column": "center",
         "gap": 16,
         "section_width": "page-width",
+        "page_margin_small_screens": false,
         "section_height": "",
         "section_height_custom": 50,
         "background_media": "image",
@@ -3652,6 +3738,8 @@
           "settings": {
             "text": "<p>TU CUIDADO, A TU MANERA</p>",
             "width": "100%",
+            "width_tablet": "fit-content",
+            "width_mobile": "fit-content",
             "max_width": "normal",
             "custom_max_width_px": 600,
             "alignment": "center",
@@ -3680,6 +3768,8 @@
           "settings": {
             "text": "<h2>Un nuevo espacio para cuidar de ti.</h2>",
             "width": "100%",
+            "width_tablet": "fit-content",
+            "width_mobile": "fit-content",
             "max_width": "normal",
             "custom_max_width_px": 600,
             "alignment": "center",
@@ -3708,6 +3798,8 @@
           "settings": {
             "text": "<p>Información clara. Un ritual propio. El siguiente paso lo eliges tú.</p>",
             "width": "100%",
+            "width_tablet": "fit-content",
+            "width_mobile": "fit-content",
             "max_width": "normal",
             "custom_max_width_px": 600,
             "alignment": "center",
@@ -3783,6 +3875,7 @@
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
+        "wrap_tablet": false,
         "horizontal_alignment": "flex-start",
         "vertical_alignment": "center",
         "align_baseline": false,
@@ -3791,6 +3884,7 @@
         "vertical_alignment_flex_direction_column": "center",
         "gap": 24,
         "section_width": "page-width",
+        "page_margin_small_screens": false,
         "section_height": "",
         "section_height_custom": 50,
         "background_media": "none",
