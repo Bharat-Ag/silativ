@@ -20,6 +20,8 @@
   assign effective_description_font_size = block_settings.description_font_size
   assign effective_description_color = block_settings.description_color
   assign effective_description_max_width_px = block_settings.description_max_width_px
+  assign effective_description_max_width_px_tablet = block_settings.description_max_width_px_tablet
+  assign effective_description_max_width_px_mobile = block_settings.description_max_width_px_mobile
   assign effective_title_font_size_tablet = block_settings.title_font_size_tablet
   assign effective_title_font_size_mobile = block_settings.title_font_size_mobile
   assign effective_description_font_size_tablet = block_settings.description_font_size_tablet
@@ -31,6 +33,8 @@
     assign effective_description_font_size = settings.tech_tab_description_font_size
     assign effective_description_color = settings.tech_tab_description_color
     assign effective_description_max_width_px = settings.tech_tab_description_max_width_px
+    assign effective_description_max_width_px_tablet = settings.tech_tab_description_max_width_px_tablet
+    assign effective_description_max_width_px_mobile = settings.tech_tab_description_max_width_px_mobile
     assign effective_title_font_size_tablet = settings.tech_tab_title_font_size_tablet
     assign effective_title_font_size_mobile = settings.tech_tab_title_font_size_mobile
     assign effective_description_font_size_tablet = settings.tech_tab_description_font_size_tablet
@@ -64,11 +68,11 @@
 
   {% if block_settings.description != blank %}
     <div
-      class="{% if effective_description_font_size != blank %}tt-rfs {% endif %}tech-tab__description rte"
+      class="{% if effective_description_max_width_px > 0 or effective_description_max_width_px_tablet != blank or effective_description_max_width_px_mobile != blank %}tt-rmw {% endif %}{% if effective_description_font_size != blank %}tt-rfs {% endif %}tech-tab__description rte"
       style="
         {% if effective_description_font_size != blank %}--tt-fs: {{ effective_description_font_size }}px;{% endif %}{% if effective_description_font_size_tablet != blank %} --tt-fs-tablet: {{ effective_description_font_size_tablet }}px;{% endif %}{% if effective_description_font_size_mobile != blank %} --tt-fs-mobile: {{ effective_description_font_size_mobile }}px;{% endif %}
         {% if effective_description_color != blank %}color: {{ effective_description_color }};{% endif %}
-        {% if effective_description_max_width_px != blank and effective_description_max_width_px > 0 %}max-width: {{ effective_description_max_width_px }}px;{% endif %}
+        {% if effective_description_max_width_px != blank and effective_description_max_width_px > 0 %}--tt-mw: {{ effective_description_max_width_px }}px;{% endif %}{% if effective_description_max_width_px_tablet != blank %} --tt-mw-tablet: {{ effective_description_max_width_px_tablet }}px;{% endif %}{% if effective_description_max_width_px_mobile != blank %} --tt-mw-mobile: {{ effective_description_max_width_px_mobile }}px;{% endif %}
       "
     >
       {{ block_settings.description }}
@@ -192,6 +196,18 @@
       "id": "description_max_width_px",
       "label": "t:settings.custom_max_width_px",
       "default": 0,
+      "visible_if": "{{ block.settings.use_global_tech_tab_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "description_max_width_px_tablet",
+      "label": "t:settings.max_width_tablet",
+      "visible_if": "{{ block.settings.use_global_tech_tab_style == false }}"
+    },
+    {
+      "type": "number",
+      "id": "description_max_width_px_mobile",
+      "label": "t:settings.max_width_mobile",
       "visible_if": "{{ block.settings.use_global_tech_tab_style == false }}"
     }
   ],

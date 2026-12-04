@@ -1476,6 +1476,16 @@
         "default": 26
       },
       {
+        "type": "number",
+        "id": "tech_tab_description_max_width_px_tablet",
+        "label": "t:settings.max_width_tablet"
+      },
+      {
+        "type": "number",
+        "id": "tech_tab_description_max_width_px_mobile",
+        "label": "t:settings.max_width_mobile"
+      },
+      {
         "type": "color",
         "alpha": true,
         "id": "comparison_card_name_color",
