@@ -218,40 +218,41 @@
 
   /* Featured (hover) treatment: the default-highlighted card shows it at
      rest; whichever card is hovered/focused shows it instead, reverting the
-     default one. :has() lets the sibling revert react to any card's hover. */
-  .comparison-table__track:has(.comparison-card:hover) .comparison-card.is-default-highlighted:not(:hover),
-  .comparison-table__track:has(.comparison-card:focus-within) .comparison-card.is-default-highlighted:not(:focus-within) {
+     default one. :has() lets the sibling revert react to any card's hover.
+     Turning off the table's hover effect (--static) keeps only the default card featured. */
+  .comparison-table:not(.comparison-table--static) .comparison-table__track:has(.comparison-card:hover) .comparison-card.is-default-highlighted:not(:hover),
+  .comparison-table:not(.comparison-table--static) .comparison-table__track:has(.comparison-card:focus-within) .comparison-card.is-default-highlighted:not(:focus-within) {
     transform: scale(1);
     background: none;
     border-radius: 0;
   }
 
-  .comparison-table__track:has(.comparison-card:hover) .comparison-card.is-default-highlighted:not(:hover) .comparison-card__image-box,
-  .comparison-table__track:has(.comparison-card:focus-within) .comparison-card.is-default-highlighted:not(:focus-within) .comparison-card__image-box {
+  .comparison-table:not(.comparison-table--static) .comparison-table__track:has(.comparison-card:hover) .comparison-card.is-default-highlighted:not(:hover) .comparison-card__image-box,
+  .comparison-table:not(.comparison-table--static) .comparison-table__track:has(.comparison-card:focus-within) .comparison-card.is-default-highlighted:not(:focus-within) .comparison-card__image-box {
     background-color: transparent;
     padding: 0;
   }
 
-  .comparison-table__track:has(.comparison-card:hover) .comparison-card.is-default-highlighted:not(:hover) .comparison-card__name,
-  .comparison-table__track:has(.comparison-card:focus-within) .comparison-card.is-default-highlighted:not(:focus-within) .comparison-card__name {
+  .comparison-table:not(.comparison-table--static) .comparison-table__track:has(.comparison-card:hover) .comparison-card.is-default-highlighted:not(:hover) .comparison-card__name,
+  .comparison-table:not(.comparison-table--static) .comparison-table__track:has(.comparison-card:focus-within) .comparison-card.is-default-highlighted:not(:focus-within) .comparison-card__name {
     color: var(--cmp-name-color, inherit);
   }
 
-  .comparison-table__track:has(.comparison-card:hover) .comparison-card.is-default-highlighted:not(:hover) .comparison-card__value,
-  .comparison-table__track:has(.comparison-card:focus-within) .comparison-card.is-default-highlighted:not(:focus-within) .comparison-card__value {
+  .comparison-table:not(.comparison-table--static) .comparison-table__track:has(.comparison-card:hover) .comparison-card.is-default-highlighted:not(:hover) .comparison-card__value,
+  .comparison-table:not(.comparison-table--static) .comparison-table__track:has(.comparison-card:focus-within) .comparison-card.is-default-highlighted:not(:focus-within) .comparison-card__value {
     color: var(--cmp-value-color, inherit);
   }
 
-  .comparison-table__track:has(.comparison-card:hover) .comparison-card.is-default-highlighted:not(:hover) .comparison-card__button,
-  .comparison-table__track:has(.comparison-card:focus-within) .comparison-card.is-default-highlighted:not(:focus-within) .comparison-card__button {
+  .comparison-table:not(.comparison-table--static) .comparison-table__track:has(.comparison-card:hover) .comparison-card.is-default-highlighted:not(:hover) .comparison-card__button,
+  .comparison-table:not(.comparison-table--static) .comparison-table__track:has(.comparison-card:focus-within) .comparison-card.is-default-highlighted:not(:focus-within) .comparison-card__button {
     opacity: 0;
     visibility: hidden;
     transform: translateX(-50%) translateY(6px);
   }
 
   .comparison-card.is-default-highlighted,
-  .comparison-card:hover,
-  .comparison-card:focus-within {
+  .comparison-table:not(.comparison-table--static) .comparison-card:hover,
+  .comparison-table:not(.comparison-table--static) .comparison-card:focus-within {
     transform: scale(var(--cmp-hover-scale, 1.05));
     background: linear-gradient(180deg, var(--cmp-hover-from, #1b4467), var(--cmp-hover-to, #2b6a9a));
     border-radius: var(--cmp-hover-radius, 30px);
@@ -260,25 +261,25 @@
   }
 
   .comparison-card.is-default-highlighted .comparison-card__image-box,
-  .comparison-card:hover .comparison-card__image-box,
-  .comparison-card:focus-within .comparison-card__image-box {
+  .comparison-table:not(.comparison-table--static) .comparison-card:hover .comparison-card__image-box,
+  .comparison-table:not(.comparison-table--static) .comparison-card:focus-within .comparison-card__image-box {
     background-color: var(--cmp-hover-image-box, #c9d6e4);
     border-radius: 18px;
     padding-block-start: 15px;
   }
 
   .comparison-card.is-default-highlighted .comparison-card__name,
-  .comparison-card:hover .comparison-card__name,
-  .comparison-card:focus-within .comparison-card__name,
+  .comparison-table:not(.comparison-table--static) .comparison-card:hover .comparison-card__name,
+  .comparison-table:not(.comparison-table--static) .comparison-card:focus-within .comparison-card__name,
   .comparison-card.is-default-highlighted .comparison-card__value,
-  .comparison-card:hover .comparison-card__value,
-  .comparison-card:focus-within .comparison-card__value {
+  .comparison-table:not(.comparison-table--static) .comparison-card:hover .comparison-card__value,
+  .comparison-table:not(.comparison-table--static) .comparison-card:focus-within .comparison-card__value {
     color: var(--cmp-hover-text, #fff);
   }
 
   .comparison-card.is-default-highlighted .comparison-card__button,
-  .comparison-card:hover .comparison-card__button,
-  .comparison-card:focus-within .comparison-card__button {
+  .comparison-table:not(.comparison-table--static) .comparison-card:hover .comparison-card__button,
+  .comparison-table:not(.comparison-table--static) .comparison-card:focus-within .comparison-card__button {
     opacity: 1;
     visibility: visible;
     transform: translateX(-50%) translateY(0);

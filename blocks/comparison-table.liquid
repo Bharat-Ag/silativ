@@ -28,7 +28,7 @@
 {% endcapture %}
 
 <div
-  class="comparison-table"
+  class="comparison-table{% if block_settings.hover_effect == false %} comparison-table--static{% endif %}"
   style="
     --cmp-row-h: {{ block_settings.row_height_px | default: 51 }}px;
     --cmp-image-height: {{ block_settings.card_image_height_px | default: 245 }}px;
@@ -663,6 +663,13 @@
       "id": "hover_gradient_end_color",
       "label": "t:settings.gradient_end_color",
       "default": "#2b6a9a"
+    },
+    {
+      "type": "checkbox",
+      "id": "hover_effect",
+      "label": "t:settings.hover_effect_on_cards",
+      "info": "t:info.hover_effect_on_cards_help",
+      "default": true
     },
     {
       "type": "color",
