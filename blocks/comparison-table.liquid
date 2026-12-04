@@ -47,7 +47,7 @@
 %}
 
 <div
-  class="comparison-table{% if block_settings.hover_effect == false %} comparison-table--static{% endif %}"
+  class="comparison-table{% if block_settings.hover_effect == false %} comparison-table--static{% endif %}{% if block_settings.show_card_button_small %} comparison-table--button-small{% endif %}"
   style="
     --cmp-row-h-d: {{ block_settings.row_height_px | default: 51 }}px;
     --cmp-image-height-d: {{ block_settings.card_image_height_px | default: 245 }}px;
@@ -59,6 +59,11 @@
     --cmp-cards-tablet: {{ block_settings.cards_visible_tablet | default: 3 }};
     --cmp-cards-mobile: {{ block_settings.cards_visible_mobile | default: 1.5 }};
     --cmp-divider-color: {{ block_settings.divider_color | default: '#e3e6eb' }};
+    --cmp-labels-bg-small: {{ block_settings.labels_background_color_small | default: 'transparent' }};
+    --cmp-label-divider-color: {{ block_settings.label_divider_color_small | default: '#9fb3c8' }};
+    --cmp-arrow-color: {{ block_settings.arrow_color | default: '#0b1d2e' }};
+    --cmp-arrow-disabled-color: {{ block_settings.arrow_disabled_color | default: '#c3cad2' }};
+    --cmp-dot-color: {{ block_settings.dot_color | default: '#16405f' }};
     --cmp-divider-bottom-inset-d: {{ block_settings.divider_bottom_inset_px | default: 32 }}px;
     --cmp-value-padding-start-d: {{ block_settings.value_padding_start_px | default: 56 }}px;
     --cmp-value-padding-end-d: {{ block_settings.value_padding_end_px | default: 20 }}px;
@@ -96,6 +101,13 @@
     {% if block_settings['table_padding-block-end'] != blank %}--cmp-t-pbe-d: {{ block_settings['table_padding-block-end'] }}px;{% endif %}
     {% if block_settings['table_padding-inline-start'] != blank %}--cmp-t-pis-d: {{ block_settings['table_padding-inline-start'] }}px;{% endif %}
     {% if block_settings['table_padding-inline-end'] != blank %}--cmp-t-pie-d: {{ block_settings['table_padding-inline-end'] }}px;{% endif %}
+    {% if block_settings['labels_offset_px'] != blank %}--cmp-labels-offset-d: {{ block_settings['labels_offset_px'] }}px;{% endif %}
+    {% if block_settings['arrow_size_px'] != blank %}--cmp-arrow-size-d: {{ block_settings['arrow_size_px'] }}px;{% endif %}
+    {% if block_settings['arrows_top_px'] != blank %}--cmp-arrows-top-d: {{ block_settings['arrows_top_px'] }}px;{% endif %}
+    {% if block_settings['dot_size_px'] != blank %}--cmp-dot-size-d: {{ block_settings['dot_size_px'] }}px;{% endif %}
+    {% if block_settings['dots_gap_px'] != blank %}--cmp-dots-gap-d: {{ block_settings['dots_gap_px'] }}px;{% endif %}
+    {% if block_settings['dots_margin_top_px'] != blank %}--cmp-dots-mt-d: {{ block_settings['dots_margin_top_px'] }}px;{% endif %}
+    {% if block_settings['labels_radius_px'] != blank %}--cmp-labels-radius-d: {{ block_settings['labels_radius_px'] }}px;{% endif %}
     {%- for tier in cmp_tiers -%}
       {%- assign key = 'row_height_px_' | append: tier -%}{%- if block_settings[key] != blank %} --cmp-row-h-{{ tier | slice: 0 }}: {{ block_settings[key] }}px;{% endif -%}
       {%- assign key = 'card_image_height_px_' | append: tier -%}{%- if block_settings[key] != blank %} --cmp-image-height-{{ tier | slice: 0 }}: {{ block_settings[key] }}px;{% endif -%}
@@ -132,6 +144,13 @@
       {%- assign key = 'table_padding-block-end_' | append: tier -%}{%- if block_settings[key] != blank %} --cmp-t-pbe-{{ tier | slice: 0 }}: {{ block_settings[key] }}px;{% endif -%}
       {%- assign key = 'table_padding-inline-start_' | append: tier -%}{%- if block_settings[key] != blank %} --cmp-t-pis-{{ tier | slice: 0 }}: {{ block_settings[key] }}px;{% endif -%}
       {%- assign key = 'table_padding-inline-end_' | append: tier -%}{%- if block_settings[key] != blank %} --cmp-t-pie-{{ tier | slice: 0 }}: {{ block_settings[key] }}px;{% endif -%}
+      {%- assign key = 'labels_offset_px_' | append: tier -%}{%- if block_settings[key] != blank %} --cmp-labels-offset-{{ tier | slice: 0 }}: {{ block_settings[key] }}px;{% endif -%}
+      {%- assign key = 'arrow_size_px_' | append: tier -%}{%- if block_settings[key] != blank %} --cmp-arrow-size-{{ tier | slice: 0 }}: {{ block_settings[key] }}px;{% endif -%}
+      {%- assign key = 'arrows_top_px_' | append: tier -%}{%- if block_settings[key] != blank %} --cmp-arrows-top-{{ tier | slice: 0 }}: {{ block_settings[key] }}px;{% endif -%}
+      {%- assign key = 'dot_size_px_' | append: tier -%}{%- if block_settings[key] != blank %} --cmp-dot-size-{{ tier | slice: 0 }}: {{ block_settings[key] }}px;{% endif -%}
+      {%- assign key = 'dots_gap_px_' | append: tier -%}{%- if block_settings[key] != blank %} --cmp-dots-gap-{{ tier | slice: 0 }}: {{ block_settings[key] }}px;{% endif -%}
+      {%- assign key = 'dots_margin_top_px_' | append: tier -%}{%- if block_settings[key] != blank %} --cmp-dots-mt-{{ tier | slice: 0 }}: {{ block_settings[key] }}px;{% endif -%}
+      {%- assign key = 'labels_radius_px_' | append: tier -%}{%- if block_settings[key] != blank %} --cmp-labels-radius-{{ tier | slice: 0 }}: {{ block_settings[key] }}px;{% endif -%}
     {%- endfor %}
   "
   {{ block.shopify_attributes }}
@@ -164,6 +183,28 @@
               {{- label -}}
             </div>
           {% endfor %}
+          {% if block_settings.show_arrows %}
+            <div class="comparison-table__arrows comparison-table__arrows--in-labels{{ arrows_class }}">
+              <button
+                type="button"
+                class="comparison-table__arrow flip-x"
+                ref="prevButtons[]"
+                on:click="/prev"
+                aria-label="{{ 'accessibility.slideshow_previous' | t }}"
+              >
+                {{ 'icon-arrow.svg' | inline_asset_content }}
+              </button>
+              <button
+                type="button"
+                class="comparison-table__arrow"
+                ref="nextButtons[]"
+                on:click="/next"
+                aria-label="{{ 'accessibility.slideshow_next' | t }}"
+              >
+                {{ 'icon-arrow.svg' | inline_asset_content }}
+              </button>
+            </div>
+          {% endif %}
         </div>
 
         <div class="comparison-table__track-wrap">
@@ -180,10 +221,11 @@
     </div>
 
     {% if block_settings.show_arrows %}
-      <div class="comparison-table__arrows{{ arrows_class }}">
+      <div class="comparison-table__arrows comparison-table__arrows--below{{ arrows_class }}">
         <button
           type="button"
           class="comparison-table__arrow flip-x"
+          ref="prevButtons[]"
           on:click="/prev"
           aria-label="{{ 'accessibility.slideshow_previous' | t }}"
         >
@@ -192,11 +234,27 @@
         <button
           type="button"
           class="comparison-table__arrow"
+          ref="nextButtons[]"
           on:click="/next"
           aria-label="{{ 'accessibility.slideshow_next' | t }}"
         >
           {{ 'icon-arrow.svg' | inline_asset_content }}
         </button>
+      </div>
+    {% endif %}
+    {% if block_settings.show_dots and card_count > 1 %}
+      <div class="comparison-table__dots" role="group" aria-label="{{ 'accessibility.slideshow' | t }}">
+        {% for i in (1..card_count) %}
+          <button
+            type="button"
+            class="comparison-table__dot"
+            ref="dots[]"
+            data-index="{{ forloop.index0 }}"
+            on:click="/goTo"
+            aria-label="{{ 'accessibility.slide_status' | t: index: forloop.index, length: card_count }}"
+            {% if forloop.first %}aria-current="true"{% endif %}
+          ></button>
+        {% endfor %}
       </div>
     {% endif %}
   </comparison-table>
@@ -240,6 +298,13 @@
     --cmp-t-pbe: var(--cmp-t-pbe-m, var(--cmp-t-pbe-d));
     --cmp-t-pis: var(--cmp-t-pis-m, var(--cmp-t-pis-d));
     --cmp-t-pie: var(--cmp-t-pie-m, var(--cmp-t-pie-d));
+    --cmp-labels-offset: var(--cmp-labels-offset-m, var(--cmp-labels-offset-d));
+    --cmp-arrow-size: var(--cmp-arrow-size-m, var(--cmp-arrow-size-d));
+    --cmp-arrows-top: var(--cmp-arrows-top-m, var(--cmp-arrows-top-d));
+    --cmp-dot-size: var(--cmp-dot-size-m, var(--cmp-dot-size-d));
+    --cmp-dots-gap: var(--cmp-dots-gap-m, var(--cmp-dots-gap-d));
+    --cmp-dots-mt: var(--cmp-dots-mt-m, var(--cmp-dots-mt-d));
+    --cmp-labels-radius: var(--cmp-labels-radius-m, var(--cmp-labels-radius-d));
 
     @media screen and (min-width: 750px) and (max-width: 989px) {
       --cmp-row-h: var(--cmp-row-h-t, var(--cmp-row-h-d));
@@ -277,6 +342,13 @@
       --cmp-t-pbe: var(--cmp-t-pbe-t, var(--cmp-t-pbe-d));
       --cmp-t-pis: var(--cmp-t-pis-t, var(--cmp-t-pis-d));
       --cmp-t-pie: var(--cmp-t-pie-t, var(--cmp-t-pie-d));
+      --cmp-labels-offset: var(--cmp-labels-offset-t, var(--cmp-labels-offset-d));
+      --cmp-arrow-size: var(--cmp-arrow-size-t, var(--cmp-arrow-size-d));
+      --cmp-arrows-top: var(--cmp-arrows-top-t, var(--cmp-arrows-top-d));
+      --cmp-dot-size: var(--cmp-dot-size-t, var(--cmp-dot-size-d));
+      --cmp-dots-gap: var(--cmp-dots-gap-t, var(--cmp-dots-gap-d));
+      --cmp-dots-mt: var(--cmp-dots-mt-t, var(--cmp-dots-mt-d));
+      --cmp-labels-radius: var(--cmp-labels-radius-t, var(--cmp-labels-radius-d));
     }
 
     @media screen and (min-width: 990px) {
@@ -315,6 +387,13 @@
       --cmp-t-pbe: var(--cmp-t-pbe-d);
       --cmp-t-pis: var(--cmp-t-pis-d);
       --cmp-t-pie: var(--cmp-t-pie-d);
+      --cmp-labels-offset: var(--cmp-labels-offset-d);
+      --cmp-arrow-size: var(--cmp-arrow-size-d);
+      --cmp-arrows-top: var(--cmp-arrows-top-d);
+      --cmp-dot-size: var(--cmp-dot-size-d);
+      --cmp-dots-gap: var(--cmp-dots-gap-d);
+      --cmp-dots-mt: var(--cmp-dots-mt-d);
+      --cmp-labels-radius: var(--cmp-labels-radius-d);
     }
   }
 
@@ -404,7 +483,7 @@
   }
 
   .comparison-table__label-row:nth-child(2) {
-    margin-block-start: calc(var(--cmp-image-height, 245px) + 86px);
+    margin-block-start: calc(var(--cmp-image-height, 245px) + var(--cmp-labels-offset, 86px));
   }
 
   .comparison-table__track-wrap {
@@ -501,8 +580,101 @@
     height: 72%;
   }
 
+  /* Arrows render twice: below the table on desktop, inside the labels column on tablet/mobile. */
+  .comparison-table__arrows--in-labels,
+  .comparison-table__dots {
+    display: none;
+  }
+
+  .comparison-table__arrow:disabled {
+    cursor: default;
+  }
+
   @media screen and (max-width: 989px) {
+    .comparison-table__arrows--below {
+      display: none;
+    }
+
+    .comparison-table__card.comparison-table__card {
+      background-color: transparent;
+      border-radius: 0;
+      overflow: visible;
+    }
+
     .comparison-table__labels {
+      display: block;
+      background-color: var(--cmp-labels-bg-small, transparent);
+      border-start-start-radius: var(--cmp-labels-radius, var(--cmp-table-radius, 28px));
+      padding-inline-end: var(--padding-sm, 12px);
+    }
+
+    .comparison-table__labels-rule {
+      display: none;
+    }
+
+    .comparison-table__label-row {
+      line-height: 1.1;
+      border-block-end: 1px solid var(--cmp-label-divider-color, #9fb3c8);
+    }
+
+    .comparison-table__label-row:last-of-type {
+      border-block-end: 0;
+    }
+
+    .comparison-table__arrows--in-labels {
+      display: flex;
+      position: absolute;
+      inset-inline-start: var(--cmp-label-padding-start, 16px);
+      top: var(--cmp-arrows-top, calc(var(--cmp-card-padding-top, 0px) + var(--cmp-image-height, 245px) / 2));
+      transform: translateY(-50%);
+      gap: var(--gap-sm, 12px);
+      padding: 0;
+    }
+
+    .comparison-table__arrows--in-labels .comparison-table__arrow {
+      width: var(--cmp-arrow-size, 48px);
+      height: var(--cmp-arrow-size, 48px);
+      border-color: var(--cmp-arrow-color, #0b1d2e);
+      color: var(--cmp-arrow-color, #0b1d2e);
+    }
+
+    .comparison-table__arrows--in-labels .comparison-table__arrow:disabled {
+      border-color: var(--cmp-arrow-disabled-color, #c3cad2);
+      color: var(--cmp-arrow-disabled-color, #c3cad2);
+      background: transparent;
+    }
+
+    .comparison-table__dots {
+      display: flex;
+      justify-content: center;
+      gap: var(--cmp-dots-gap, 12px);
+      margin-block-start: var(--cmp-dots-mt, 24px);
+    }
+
+    .comparison-table__dot {
+      width: var(--cmp-dot-size, 14px);
+      height: var(--cmp-dot-size, 14px);
+      padding: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--cmp-dot-color, #16405f);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .comparison-table__dot[aria-current='true'] {
+      background-color: var(--cmp-dot-color, #16405f);
+    }
+  }
+
+  /* Re-apply the per-breakpoint hide rules after the in-labels display above. */
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .comparison-table__arrows--in-labels.comparison-table__arrows--hide-tablet {
+      display: none;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .comparison-table__arrows--in-labels.comparison-table__arrows--hide-mobile {
       display: none;
     }
   }
@@ -776,6 +948,23 @@
     },
     {
       "type": "number",
+      "id": "labels_offset_px",
+      "label": "t:settings.labels_offset",
+      "info": "t:info.labels_offset_help",
+      "default": 86
+    },
+    {
+      "type": "number",
+      "id": "labels_offset_px_tablet",
+      "label": "t:settings.top_tablet"
+    },
+    {
+      "type": "number",
+      "id": "labels_offset_px_mobile",
+      "label": "t:settings.top_mobile"
+    },
+    {
+      "type": "number",
       "id": "labels_column_width_px_tablet",
       "label": "t:settings.width_tablet"
     },
@@ -999,6 +1188,132 @@
       "default": true
     },
     {
+      "type": "number",
+      "id": "arrow_size_px",
+      "label": "t:settings.size",
+      "default": 48,
+      "visible_if": "{{ block.settings.show_arrows }}"
+    },
+    {
+      "type": "number",
+      "id": "arrow_size_px_tablet",
+      "label": "t:settings.icon_size_tablet",
+      "visible_if": "{{ block.settings.show_arrows }}"
+    },
+    {
+      "type": "number",
+      "id": "arrow_size_px_mobile",
+      "label": "t:settings.icon_size_mobile",
+      "visible_if": "{{ block.settings.show_arrows }}"
+    },
+    {
+      "type": "number",
+      "id": "arrows_top_px",
+      "label": "t:settings.top",
+      "info": "t:info.arrows_top_help",
+      "visible_if": "{{ block.settings.show_arrows }}"
+    },
+    {
+      "type": "number",
+      "id": "arrows_top_px_tablet",
+      "label": "t:settings.top_tablet",
+      "visible_if": "{{ block.settings.show_arrows }}"
+    },
+    {
+      "type": "number",
+      "id": "arrows_top_px_mobile",
+      "label": "t:settings.top_mobile",
+      "visible_if": "{{ block.settings.show_arrows }}"
+    },
+    {
+      "type": "color",
+      "id": "arrow_color",
+      "label": "t:settings.color",
+      "default": "#0b1d2e",
+      "visible_if": "{{ block.settings.show_arrows }}"
+    },
+    {
+      "type": "color",
+      "id": "arrow_disabled_color",
+      "label": "t:settings.disabled_color",
+      "default": "#c3cad2",
+      "visible_if": "{{ block.settings.show_arrows }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.progress_dots"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "t:settings.show_dots_small",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "dot_color",
+      "label": "t:settings.color",
+      "default": "#16405f",
+      "visible_if": "{{ block.settings.show_dots }}"
+    },
+    {
+      "type": "number",
+      "id": "dot_size_px",
+      "label": "t:settings.size",
+      "default": 14,
+      "visible_if": "{{ block.settings.show_dots }}"
+    },
+    {
+      "type": "number",
+      "id": "dot_size_px_tablet",
+      "label": "t:settings.icon_size_tablet",
+      "visible_if": "{{ block.settings.show_dots }}"
+    },
+    {
+      "type": "number",
+      "id": "dot_size_px_mobile",
+      "label": "t:settings.icon_size_mobile",
+      "visible_if": "{{ block.settings.show_dots }}"
+    },
+    {
+      "type": "number",
+      "id": "dots_gap_px",
+      "label": "t:settings.gap",
+      "default": 12,
+      "visible_if": "{{ block.settings.show_dots }}"
+    },
+    {
+      "type": "number",
+      "id": "dots_gap_px_tablet",
+      "label": "t:settings.gap_tablet",
+      "visible_if": "{{ block.settings.show_dots }}"
+    },
+    {
+      "type": "number",
+      "id": "dots_gap_px_mobile",
+      "label": "t:settings.gap_mobile",
+      "visible_if": "{{ block.settings.show_dots }}"
+    },
+    {
+      "type": "number",
+      "id": "dots_margin_top_px",
+      "label": "t:settings.top",
+      "default": 24,
+      "visible_if": "{{ block.settings.show_dots }}"
+    },
+    {
+      "type": "number",
+      "id": "dots_margin_top_px_tablet",
+      "label": "t:settings.top_tablet",
+      "visible_if": "{{ block.settings.show_dots }}"
+    },
+    {
+      "type": "number",
+      "id": "dots_margin_top_px_mobile",
+      "label": "t:settings.top_mobile",
+      "visible_if": "{{ block.settings.show_dots }}"
+    },
+    {
       "type": "header",
       "content": "t:content.appearance"
     },
@@ -1015,6 +1330,35 @@
       "id": "divider_color",
       "label": "t:settings.divider_color",
       "default": "#e3e6eb"
+    },
+    {
+      "type": "color",
+      "id": "labels_background_color_small",
+      "label": "t:settings.labels_background_small",
+      "info": "t:info.tablet_mobile_only"
+    },
+    {
+      "type": "color",
+      "id": "label_divider_color_small",
+      "label": "t:settings.label_divider_color_small",
+      "default": "#9fb3c8",
+      "info": "t:info.tablet_mobile_only"
+    },
+    {
+      "type": "number",
+      "id": "labels_radius_px",
+      "label": "t:settings.labels_corner_radius",
+      "info": "t:info.tablet_mobile_only"
+    },
+    {
+      "type": "number",
+      "id": "labels_radius_px_tablet",
+      "label": "t:settings.border_radius_tablet"
+    },
+    {
+      "type": "number",
+      "id": "labels_radius_px_mobile",
+      "label": "t:settings.border_radius_mobile"
     },
     {
       "type": "number",
@@ -1323,6 +1667,12 @@
       "id": "button_area_height_px",
       "label": "t:settings.height",
       "default": 110
+    },
+    {
+      "type": "checkbox",
+      "id": "show_card_button_small",
+      "label": "t:settings.show_card_button_small",
+      "default": false
     },
     {
       "type": "number",

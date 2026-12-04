@@ -2219,7 +2219,7 @@
             "content_padding_right_px": 0,
             "cards_visible_desktop": 5,
             "cards_visible_tablet": 3,
-            "cards_visible_mobile": 1.5,
+            "cards_visible_mobile": 1.1,
             "show_arrows": true,
             "card_background_color": "#ffffff",
             "divider_color": "#e3e6eb",
@@ -2244,7 +2244,25 @@
             "button_height_px": 40,
             "button_bottom_inset_px": 38,
             "button_margin_top_px": 20,
-            "button_area_height_px": 65
+            "button_area_height_px": 65,
+            "labels_background_color_small": "#e9ecf1",
+            "label_divider_color_small": "#9fb3c8",
+            "labels_column_width_px_tablet": 220,
+            "labels_column_width_px_mobile": 150,
+            "row_label_padding_start_px_tablet": 24,
+            "row_label_padding_start_px_mobile": 12,
+            "table_padding-block-start_tablet": 0,
+            "table_padding-block-end_tablet": 0,
+            "table_padding-inline-start_tablet": 0,
+            "table_padding-inline-end_tablet": 0,
+            "table_padding-block-start_mobile": 0,
+            "table_padding-block-end_mobile": 0,
+            "table_padding-inline-start_mobile": 0,
+            "table_padding-inline-end_mobile": 0,
+            "show_dots": true,
+            "show_card_button_small": false,
+            "row_height_px_mobile": 52,
+            "row_height_px_tablet": 48
           },
           "blocks": {
             "card_vitalis": {
@@ -2524,7 +2542,7 @@
               "type": "testimonial-slider",
               "settings": {
                 "slide_min_height": 434,
-                "slide_min_height_tablet": 0,
+                "slide_min_height_tablet": 351,
                 "slide_min_height_mobile": 210,
                 "mobile_order": 2,
                 "width_pct_tablet": 50

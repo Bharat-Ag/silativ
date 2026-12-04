@@ -335,6 +335,24 @@
       max-width: var(--cc-mw, none);
     }
   }
+  /* Tablet/mobile: flat cards on their own backgrounds, the featured card keeps its
+     gradient with only the leading top corner rounded, and no hover scale. */
+  @media screen and (max-width: 989px) {
+    .comparison-card.comparison-card {
+      background: var(--cmp-card-bg, #fff);
+      transform: none;
+      border-radius: 0;
+    }
+
+    .comparison-card.comparison-card.is-default-highlighted {
+      background: linear-gradient(180deg, var(--cmp-hover-from, #1b4467), var(--cmp-hover-to, #2b6a9a));
+      border-start-start-radius: var(--cmp-hover-radius, 30px);
+    }
+
+    .comparison-table:not(.comparison-table--button-small) .comparison-card .comparison-card__button {
+      display: none;
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}
