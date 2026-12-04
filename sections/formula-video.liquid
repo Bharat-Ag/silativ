@@ -255,6 +255,9 @@
     max-width: 100%;
     object-fit: contain;
     transform: rotate(var(--fv-product-rotation, -25deg));
+    @media screen and (min-width: 768px) and (max-width: 1023px) {
+      height: 326px;object-fit: cover;
+    }
   }
 
   .fv__cards,

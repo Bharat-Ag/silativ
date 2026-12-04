@@ -1234,12 +1234,13 @@
         "overlay_opacity": 15,
         "product_image": "shopify://shop_images/section-overlay-main-product.webp",
         "product_width_pct": 60,
-        "product_width_pct_tablet": 0,
+        "product_width_pct_tablet": 60,
         "product_width_pct_mobile": 80,
         "product_left_pct": 52,
         "product_top_pct": 50,
         "product_mobile_height_px": 220,
         "product_rotation_deg": -45,
+        "product_rotation_deg_tablet": 0,
         "product_rotation_deg_mobile": 0,
         "glass_opacity": 18,
         "glass_blur": 4,
@@ -1295,6 +1296,7 @@
             "cards_visible_mobile": 1,
             "cards_gap_px": 24,
             "card_image_height_px": 380,
+            "card_image_height_px_tablet": 250,
             "card_image_height_px_mobile": 180,
             "card_image_gap_px": 2,
             "image_divider_color": "#e2e5e9",
@@ -1311,6 +1313,7 @@
             "caption_padding-block-end": 0,
             "caption_padding-inline-start": 0,
             "caption_padding-inline-end": 0,
+            "caption_padding-block-start-tablet": 0,
             "badge_font_size": 12,
             "badge_background_color": "#ffffff",
             "badge_text_color": "#1a1a1a",
@@ -2380,7 +2383,7 @@
             "gap": 32,
             "wrap_mobile": true,
             "width": "custom",
-            "custom_width": 50,
+            "custom_width": 44,
             "custom_width_px": 300,
             "width_tablet": "fit-content",
             "custom_width_tablet": 100,
@@ -2459,6 +2462,7 @@
               "type": "testimonial-slider",
               "settings": {
                 "slide_min_height": 434,
+                "slide_min_height_tablet": 0,
                 "slide_min_height_mobile": 210,
                 "mobile_order": 2
               },
@@ -2845,7 +2849,7 @@
                     "background_color": "#00000026",
                     "corner_radius": 0,
                     "padding-block-start": 0,
-                    "padding-block-end": 0,
+                    "padding-block-end": 10,
                     "padding-inline-start": 0,
                     "padding-inline-end": 0
                   },
@@ -2916,7 +2920,7 @@
                     "background_color": "#00000026",
                     "corner_radius": 0,
                     "padding-block-start": 0,
-                    "padding-block-end": 0,
+                    "padding-block-end": 10,
                     "padding-inline-start": 0,
                     "padding-inline-end": 0
                   },
@@ -2987,7 +2991,7 @@
                     "background_color": "#00000026",
                     "corner_radius": 0,
                     "padding-block-start": 0,
-                    "padding-block-end": 0,
+                    "padding-block-end": 10,
                     "padding-inline-start": 0,
                     "padding-inline-end": 0
                   },
@@ -3058,7 +3062,7 @@
                     "background_color": "#00000026",
                     "corner_radius": 0,
                     "padding-block-start": 0,
-                    "padding-block-end": 0,
+                    "padding-block-end": 10,
                     "padding-inline-start": 0,
                     "padding-inline-end": 0
                   },
@@ -3129,7 +3133,7 @@
                     "background_color": "#00000026",
                     "corner_radius": 0,
                     "padding-block-start": 0,
-                    "padding-block-end": 0,
+                    "padding-block-end": 10,
                     "padding-inline-start": 0,
                     "padding-inline-end": 0
                   },
@@ -3200,7 +3204,7 @@
                     "background_color": "#00000026",
                     "corner_radius": 0,
                     "padding-block-start": 0,
-                    "padding-block-end": 0,
+                    "padding-block-end": 10,
                     "padding-inline-start": 0,
                     "padding-inline-end": 0
                   },
@@ -3271,7 +3275,7 @@
                     "background_color": "#00000026",
                     "corner_radius": 0,
                     "padding-block-start": 0,
-                    "padding-block-end": 0,
+                    "padding-block-end": 10,
                     "padding-inline-start": 0,
                     "padding-inline-end": 0
                   },
@@ -3342,7 +3346,7 @@
                     "background_color": "#00000026",
                     "corner_radius": 0,
                     "padding-block-start": 0,
-                    "padding-block-end": 0,
+                    "padding-block-end": 10,
                     "padding-inline-start": 0,
                     "padding-inline-end": 0
                   },
@@ -3413,7 +3417,7 @@
                     "background_color": "#00000026",
                     "corner_radius": 0,
                     "padding-block-start": 0,
-                    "padding-block-end": 0,
+                    "padding-block-end": 10,
                     "padding-inline-start": 0,
                     "padding-inline-end": 0
                   },
@@ -3484,7 +3488,7 @@
                     "background_color": "#00000026",
                     "corner_radius": 0,
                     "padding-block-start": 0,
-                    "padding-block-end": 0,
+                    "padding-block-end": 10,
                     "padding-inline-start": 0,
                     "padding-inline-end": 0
                   },
@@ -3555,7 +3559,7 @@
                     "background_color": "#00000026",
                     "corner_radius": 0,
                     "padding-block-start": 0,
-                    "padding-block-end": 0,
+                    "padding-block-end": 10,
                     "padding-inline-start": 0,
                     "padding-inline-end": 0
                   },

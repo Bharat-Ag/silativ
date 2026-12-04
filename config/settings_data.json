@@ -66,6 +66,7 @@
     "feature_card_padding_top": 20,
     "feature_card_padding_bottom": 20,
     "testimonial_quote_font_size": "2rem",
+    "testimonial_quote_font_size_tablet": 26,
     "testimonial_quote_font_size_mobile": 21,
     "faq_accordion_background_color": "#0B182600",
     "faq_accordion_heading_preset": "h1",
