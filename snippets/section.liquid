@@ -30,7 +30,7 @@
   {% endif %}
 ></div>
 <div
-  class="section section--{{ section.settings.section_width }} color-custom-{{ section_id }}{% if bg_tablet != blank %} section--bg-tablet{% endif %}{% if bg_mobile != blank %} section--bg-mobile{% endif %} {{ section.settings.custom_class | escape }}"
+  class="section section--{{ section.settings.section_width }} color-custom-{{ section_id }}{% if bg_tablet != blank %} section--bg-tablet{% endif %}{% if bg_mobile != blank %} section--bg-mobile{% endif %}{% if section.settings.section_width == 'full-width' and section.settings.page_margin_small_screens %} section--page-margin-small-screens{% endif %} {{ section.settings.custom_class | escape }}"
   data-testid="ui-test-section"
 
   {% if request.visual_preview_mode %}
@@ -116,6 +116,14 @@
 
   .custom-section-content {
     z-index: var(--layer-flat);
+  }
+
+  /* Full-width sections can keep their content inside the page margins below desktop,
+     like page-width sections, while the background still bleeds edge to edge. */
+  @media screen and (max-width: 989px) {
+    .section--page-margin-small-screens > .custom-section-content {
+      grid-column: 2;
+    }
   }
 
   /* Optional tablet/mobile background that replaces the section's background media and color. */

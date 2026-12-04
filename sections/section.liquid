@@ -218,6 +218,13 @@
       "default": "page-width"
     },
     {
+      "type": "checkbox",
+      "id": "page_margin_small_screens",
+      "label": "t:settings.page_margin_small_screens",
+      "default": false,
+      "visible_if": "{{ section.settings.section_width == 'full-width' }}"
+    },
+    {
       "type": "select",
       "id": "section_height",
       "label": "t:settings.height",

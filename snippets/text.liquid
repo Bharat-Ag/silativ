@@ -89,6 +89,8 @@
     {% else %}
       --max-width: var(--max-width--{{ type }}-{{ block_settings.max_width }});
     {% endif %}
+    {% if block_settings.max_width_px_tablet != blank %}--max-width-tablet: {{ block_settings.max_width_px_tablet }}px;{% endif %}
+    {% if block_settings.max_width_px_mobile != blank %}--max-width-mobile: {{ block_settings.max_width_px_mobile }}px;{% endif %}
     {% if text_width == "100%" %}
       --text-align: {{ block_settings.alignment | replace: 'left', 'start' | replace: 'right', 'end' }};
     {% endif %}
@@ -130,6 +132,8 @@
 
   /* Base text-block sizing, spacing, wrapping, and helper classes live in text-block-styles.liquid. */
   .text-block {
+    --max-width-tablet: initial;
+    --max-width-mobile: initial;
     max-width: 100%;
     display: flex;
     flex-direction: column;
@@ -177,7 +181,15 @@
 
   .text-block > * {
     width: var(--width, 100%);
-    max-inline-size: min(100%, var(--max-width, 100%));
+    max-inline-size: min(100%, var(--max-width-mobile, var(--max-width, 100%)));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      max-inline-size: min(100%, var(--max-width-tablet, var(--max-width, 100%)));
+    }
+
+    @media screen and (min-width: 990px) {
+      max-inline-size: min(100%, var(--max-width, 100%));
+    }
     text-align: var(--text-align, var(--text-align-default));
     text-wrap: var(--text-wrap);
   }

@@ -699,18 +699,20 @@
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 80,
-            "padding-inline-end-tablet": 24,
-            "padding-inline-start-mobile": 20,
-            "padding-inline-end-mobile": 20
+            "padding-inline-start-tablet": 0,
+            "padding-inline-end-tablet": 0,
+            "padding-inline-start-mobile": 0,
+            "padding-inline-end-mobile": 0
           },
           "blocks": {
             "heading": {
               "type": "text",
               "settings": {
-                "text": "<p>Los hombres no hablan<br/>de su pelo. Nosotros sí.</p>",
+                "text": "<p>Los hombres no hablan de su pelo. Nosotros sí.</p>",
                 "width": "fit-content",
                 "max_width": "custom_px",
                 "custom_max_width_px": 480,
+                "max_width_px_tablet": 1085,
                 "alignment": "left",
                 "alignment_mobile": "left",
                 "type_preset": "h3",
@@ -734,12 +736,12 @@
             },
             "need_image_mobile": {
               "type": "image",
-              "name": "Imagen (solo móvil)",
+              "name": "Imagen (tablet y móvil)",
               "settings": {
                 "image": "shopify://shop_images/need-section.webp",
                 "link": "",
                 "image_ratio": "square",
-                "image_ratio_tablet": "adapt",
+                "image_ratio_tablet": "landscape",
                 "image_ratio_mobile": "square",
                 "image_position": "left center",
                 "image_position_custom": "",
@@ -762,7 +764,7 @@
                 "padding-inline-start": 0,
                 "padding-inline-end": 0,
                 "hide_on_desktop": true,
-                "hide_on_tablet": true,
+                "hide_on_tablet": false,
                 "hide_on_mobile": false
               },
               "blocks": {}
@@ -774,6 +776,7 @@
                 "width": "100%",
                 "max_width": "custom_px",
                 "custom_max_width_px": 620,
+                "max_width_px_tablet": 1370,
                 "alignment": "left",
                 "alignment_mobile": "left",
                 "type_preset": "paragraph",
@@ -848,7 +851,7 @@
             "width": "custom",
             "custom_width": 60,
             "custom_width_px": 860,
-            "width_tablet": "fit-content",
+            "width_tablet": "fill",
             "custom_width_tablet": 100,
             "custom_width_tablet_px": 300,
             "width_mobile": "fill",
@@ -891,8 +894,10 @@
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 80,
-            "padding-inline-start-mobile": 20,
-            "padding-inline-end-mobile": 20
+            "padding-inline-start-tablet": 0,
+            "padding-inline-end-tablet": 0,
+            "padding-inline-start-mobile": 0,
+            "padding-inline-end-mobile": 0
           },
           "blocks": {
             "card_01": {
@@ -995,7 +1000,7 @@
         "video_position": "cover",
         "background_image": "shopify://shop_images/need-section.webp",
         "background_image_position": "cover",
-        "background_gradient_tablet": "",
+        "background_gradient_tablet": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(242, 245, 247, 1) 57%, rgba(188, 201, 214, 1) 100%)",
         "background_gradient_mobile": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(242, 245, 247, 1) 57%, rgba(188, 201, 214, 1) 100%)",
         "toggle_overlay": false,
         "overlay_color": "#00000026",
@@ -1011,7 +1016,8 @@
         "border_radius": 0,
         "padding-block-start": 80,
         "padding-block-end": 80,
-        "custom_class": ""
+        "custom_class": "",
+        "page_margin_small_screens": true
       }
     },
     "section_tecnologia": {

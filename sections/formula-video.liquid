@@ -289,7 +289,7 @@
   }
 
   .fv__content {
-    padding-inline: 24px;
+    padding-inline: var(--page-margin, 24px);
     padding-block-start: 55px;
   }
 
@@ -297,7 +297,7 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
-    padding-inline: 24px;
+    padding-inline: var(--page-margin, 24px);
     padding-block: 24px 40px;
   }
 
@@ -325,8 +325,6 @@
     .fv__content,
     .fv__product,
     .fv__cards {
-      max-width: 700px;
-      margin-inline: auto;
       width: 100%;
       box-sizing: border-box;
     }
