@@ -1239,6 +1239,7 @@
     "mobile_order_help": "Lower numbers appear first on mobile. Only takes effect next to a group with \"Reorder with surrounding blocks on mobile\" turned on.",
     "edit_button_style_in_theme_settings": "Birincil ve ikincil düğme stillerini [tema ayarlarında](/editor?context=theme&category=buttons) düzenleyin",
     "custom_class_help": "Adds this class to the section's wrapper for custom CSS targeting.",
+    "header_padding_help": "In px. Leave empty to use the spacing from the Height setting.",
     "hover_effect_on_cards_help": "When off, only the card marked \"Highlighted by default\" is featured.",
     "separator_help": "Character drawn between items, e.g. · or |. Leave empty for none.",
     "font_size_override_help": "In px. Works with any preset; tablet and mobile fall back to this when empty.",

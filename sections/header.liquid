@@ -346,6 +346,10 @@
   }
 </script>
 
+{%- liquid
+  assign header_pad_sides = 'top,bottom,left,right' | split: ','
+  assign header_pad_tiers = ',_tablet,_mobile' | split: ','
+-%}
 <header-component
   id="header-component"
   class="{{ class }}"
@@ -369,6 +373,12 @@
     data-header-rows="single"
   {% endif %}
   style="
+    {%- for side in header_pad_sides -%}
+      {%- for tier in header_pad_tiers -%}
+        {%- assign key = 'header_padding_' | append: side | append: tier -%}
+        {%- if section.settings[key] != blank %} --header-p-{{ side }}{{ tier | replace: '_', '-' }}: {{ section.settings[key] }}px;{% endif -%}
+      {%- endfor -%}
+    {%- endfor %}
     --color-background-top-row: rgba({{ section.settings.background_color_top.rgba | default: settings.page_background_color.rgba }});
     --color-background-bottom-row: rgba({{ section.settings.background_color_bottom.rgba | default: settings.page_background_color.rgba }});
     {% if transparent and text_color_transparent != blank %}
@@ -873,7 +883,7 @@
      snippets/header-drawer.liquid); only show the row's own copy at
      true desktop widths. */
   @media screen and (max-width: 989px) {
-    .header__column .header-cta-button {
+    .header__column .header-cta-button:not(.menu-drawer__cta .header-cta-button) {
       display: none;
     }
   }
@@ -929,11 +939,11 @@
       grid-column: span 3;
       column-gap: 0;
       align-items: center;
-      padding-block: 0;
+      padding-block: var(--header-p-top-tablet, 0px) var(--header-p-bottom-tablet, 0px);
 
       /* Match the page gutter so edge icons visually align with in-flow content.
          --page-margin already includes the larger safe-area inset at this breakpoint. */
-      padding-inline: var(--page-margin);
+      padding-inline: var(--header-p-left-tablet, var(--page-margin)) var(--header-p-right-tablet, var(--page-margin));
 
       .header-logo {
         grid-area: center;
@@ -973,11 +983,11 @@
     grid-column: span 3;
     column-gap: 0;
     align-items: center;
-    padding-block: 0;
+    padding-block: var(--header-p-top-tablet, 0px) var(--header-p-bottom-tablet, 0px);
 
     /* Match the page gutter so edge icons visually align with in-flow content.
        --page-margin already includes the larger safe-area inset at this breakpoint. */
-    padding-inline: var(--page-margin);
+    padding-inline: var(--header-p-left-tablet, var(--page-margin)) var(--header-p-right-tablet, var(--page-margin));
 
     .header-logo {
       grid-area: center;
@@ -1066,9 +1076,21 @@
     --header-padding: var(--padding-2xs);
   }
 
-  .header__columns {
-    --padding-block-start: var(--header-padding);
-    --padding-block-end: var(--header-padding);
+  /* Optional padding settings override the height-based defaults; tablet/mobile
+     fall back to desktop through spacing-style when left empty. */
+  .header .header__columns {
+    --padding-block-start: var(--header-p-top, var(--header-padding));
+    --padding-block-end: var(--header-p-bottom, var(--header-padding));
+    --padding-inline-start: var(--header-p-left, 0px);
+    --padding-inline-end: var(--header-p-right, 0px);
+    --padding-block-start-tablet: var(--header-p-top-tablet);
+    --padding-block-end-tablet: var(--header-p-bottom-tablet);
+    --padding-inline-start-tablet: var(--header-p-left-tablet);
+    --padding-inline-end-tablet: var(--header-p-right-tablet);
+    --padding-block-start-mobile: var(--header-p-top-mobile);
+    --padding-block-end-mobile: var(--header-p-bottom-mobile);
+    --padding-inline-start-mobile: var(--header-p-left-mobile);
+    --padding-inline-end-mobile: var(--header-p-right-mobile);
   }
 
   .header:not(.header--compact) .header__row--bottom {
@@ -1292,8 +1314,8 @@
       align-items: center;
       justify-content: flex-start;
       gap: 14px;
-      padding-block: 16px;
-      padding-inline: 24px;
+      padding-block: var(--header-p-top-mobile, 16px) var(--header-p-bottom-mobile, 16px);
+      padding-inline: var(--header-p-left-mobile, 24px) var(--header-p-right-mobile, 24px);
       background-color: var(--color-background-top-row);
     }
 
@@ -1636,6 +1658,79 @@
         }
       ],
       "default": "standard"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "number",
+      "id": "header_padding_top",
+      "label": "t:settings.top",
+      "info": "t:info.header_padding_help"
+    },
+    {
+      "type": "number",
+      "id": "header_padding_bottom",
+      "label": "t:settings.bottom"
+    },
+    {
+      "type": "number",
+      "id": "header_padding_left",
+      "label": "t:settings.left"
+    },
+    {
+      "type": "number",
+      "id": "header_padding_right",
+      "label": "t:settings.right"
+    },
+    {
+      "type": "header",
+      "content": "t:content.tablet"
+    },
+    {
+      "type": "number",
+      "id": "header_padding_top_tablet",
+      "label": "t:settings.top"
+    },
+    {
+      "type": "number",
+      "id": "header_padding_bottom_tablet",
+      "label": "t:settings.bottom"
+    },
+    {
+      "type": "number",
+      "id": "header_padding_left_tablet",
+      "label": "t:settings.left"
+    },
+    {
+      "type": "number",
+      "id": "header_padding_right_tablet",
+      "label": "t:settings.right"
+    },
+    {
+      "type": "header",
+      "content": "t:content.mobile"
+    },
+    {
+      "type": "number",
+      "id": "header_padding_top_mobile",
+      "label": "t:settings.top"
+    },
+    {
+      "type": "number",
+      "id": "header_padding_bottom_mobile",
+      "label": "t:settings.bottom"
+    },
+    {
+      "type": "number",
+      "id": "header_padding_left_mobile",
+      "label": "t:settings.left"
+    },
+    {
+      "type": "number",
+      "id": "header_padding_right_mobile",
+      "label": "t:settings.right"
     },
     {
       "type": "select",

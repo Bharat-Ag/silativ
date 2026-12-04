@@ -232,6 +232,7 @@
     "custom_liquid": "प्रगत कस्टमायझेशन तयार करण्यासाठी अ‍ॅप स्निपेट्स किंवा इतर कोड जोडा. [अधिक जाणून घ्या](https://shopify.dev/docs/api/liquid)",
     "edit_button_style_in_theme_settings": "[थीम सेटिंग्ज](/editor?context=theme&category=buttons) मध्ये प्राथमिक आणि दुय्यम बटण शैली संपादित करा",
     "custom_class_help": "Adds this class to the section's wrapper for custom CSS targeting.",
+    "header_padding_help": "In px. Leave empty to use the spacing from the Height setting.",
     "hover_effect_on_cards_help": "When off, only the card marked \"Highlighted by default\" is featured.",
     "separator_help": "Character drawn between items, e.g. · or |. Leave empty for none.",
     "font_size_override_help": "In px. Works with any preset; tablet and mobile fall back to this when empty.",

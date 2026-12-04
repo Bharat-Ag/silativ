@@ -101,6 +101,10 @@
         "localization_row": "top",
         "section_width": "full-width",
         "section_height": "standard",
+        "header_padding_top_tablet": 0,
+        "header_padding_bottom_tablet": 0,
+        "header_padding_top_mobile": 10,
+        "header_padding_bottom_mobile": 10,
         "enable_sticky_header": "always",
         "divider_width": 0,
         "divider_size": "page-width",
@@ -157,7 +161,9 @@
         "text_color_transparent_product": "",
         "enable_transparent_header_collection": false,
         "collection_inverse_logo": false,
-        "text_color_transparent_collection": ""
+        "text_color_transparent_collection": "",
+        "menu_label": "Menú",
+        "badge_color": "#8ef6d4"
       }
     }
   },

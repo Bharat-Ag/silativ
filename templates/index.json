@@ -25,6 +25,7 @@
             "font_family": "",
             "font": "var(--font-body--family)",
             "font_size": "1rem",
+            "font_size_mobile": 38,
             "line_height": "normal",
             "letter_spacing": "normal",
             "case": "none",
@@ -296,7 +297,7 @@
         "padding-block-start": 100,
         "padding-block-end": 100,
         "padding-block-start-mobile": 40,
-        "padding-block-end-mobile": 40
+        "padding-block-end-mobile": 20
       }
     },
     "section_trustbar": {
@@ -2141,7 +2142,7 @@
             "row_label_6": "Rutina",
             "row_label_7": "Precio",
             "row_height_px": 40,
-            "row_label_font_size": 14,
+            "row_label_font_size": 15,
             "row_label_color": "#16405f",
             "row_label_padding_start_px": 21,
             "labels_column_width_px": 295,
@@ -2170,6 +2171,7 @@
             "table_padding-inline-end": 40,
             "hover_gradient_start_color": "#1b4467",
             "hover_gradient_end_color": "#2b6a9a",
+            "hover_effect": false,
             "hover_text_color": "#ffffff",
             "hover_image_box_color": "#c9d6e4",
             "hover_border_radius": 20,
@@ -2182,8 +2184,7 @@
             "button_height_px": 40,
             "button_bottom_inset_px": 38,
             "button_margin_top_px": 20,
-            "button_area_height_px": 65,
-            "hover_effect": false
+            "button_area_height_px": 65
           },
           "blocks": {
             "card_vitalis": {

@@ -27,6 +27,24 @@
   {% content_for 'blocks' %}
 {% endcapture %}
 
+{% liquid
+  # Card count comes from the rendered markup; arrows only show where cards overflow the per-view count.
+  assign card_count = cards_content | split: 'data-comparison-card' | size | minus: 1
+  assign per_view_desktop = block_settings.cards_visible_desktop | default: 5
+  assign per_view_tablet = block_settings.cards_visible_tablet | default: 3
+  assign per_view_mobile = block_settings.cards_visible_mobile | default: 1.5
+  assign arrows_class = ''
+  if card_count <= per_view_desktop
+    assign arrows_class = arrows_class | append: ' comparison-table__arrows--hide-desktop'
+  endif
+  if card_count <= per_view_tablet
+    assign arrows_class = arrows_class | append: ' comparison-table__arrows--hide-tablet'
+  endif
+  if card_count <= per_view_mobile
+    assign arrows_class = arrows_class | append: ' comparison-table__arrows--hide-mobile'
+  endif
+%}
+
 <div
   class="comparison-table{% if block_settings.hover_effect == false %} comparison-table--static{% endif %}"
   style="
@@ -126,7 +144,7 @@
     </div>
 
     {% if block_settings.show_arrows %}
-      <div class="comparison-table__arrows">
+      <div class="comparison-table__arrows{{ arrows_class }}">
         <button
           type="button"
           class="comparison-table__arrow flip-x"
@@ -198,7 +216,7 @@
     display: block;
     position: absolute;
     inset-inline-start: var(--cmp-label-padding-start, 50px);
-    top: calc(var(--cmp-image-height, 245px) - 6px);
+    top: calc(var(--cmp-image-height, 245px) - -22px);
     width: 147px;
     height: 1px;
     background-color: var(--cmp-divider-color, #e3e6eb);
@@ -212,7 +230,7 @@
   }
 
   .comparison-table__label-row:nth-child(2) {
-    margin-block-start: calc(var(--cmp-image-height, 245px) + 80px);
+    margin-block-start: calc(var(--cmp-image-height, 245px) + 86px);
   }
 
   .comparison-table__track-wrap {
@@ -262,6 +280,24 @@
     gap: var(--gap-2xs, 8px);
     padding-block-start: var(--margin-md, 24px);
     padding-inline: var(--padding-md, 24px);
+  }
+
+  @media screen and (min-width: 990px) {
+    .comparison-table__arrows--hide-desktop {
+      display: none;
+    }
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .comparison-table__arrows--hide-tablet {
+      display: none;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .comparison-table__arrows--hide-mobile {
+      display: none;
+    }
   }
 
   .comparison-table__arrow {

@@ -232,6 +232,7 @@
     "custom_liquid": "Afegeix fragments de codi d'aplicació o altres codis per crear personalitzacions avançades. [Més informació](https://shopify.dev/docs/api/liquid)",
     "edit_button_style_in_theme_settings": "Edita els estils dels botons principal i secundari a la [configuració del tema](/editor?context=theme&category=buttons)",
     "custom_class_help": "Adds this class to the section's wrapper for custom CSS targeting.",
+    "header_padding_help": "In px. Leave empty to use the spacing from the Height setting.",
     "hover_effect_on_cards_help": "When off, only the card marked \"Highlighted by default\" is featured.",
     "separator_help": "Character drawn between items, e.g. · or |. Leave empty for none.",
     "font_size_override_help": "In px. Works with any preset; tablet and mobile fall back to this when empty.",
