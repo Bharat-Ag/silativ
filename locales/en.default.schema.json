@@ -1292,6 +1292,7 @@
     "width_mobile": "Mobile width",
     "height_mobile": "Mobile height",
     "rotation": "Rotation",
+    "tablet_columns": "Tablet columns",
     "labels_offset": "Labels top offset",
     "disabled_color": "Disabled color",
     "show_dots_small": "Show progress dots on tablet and mobile",

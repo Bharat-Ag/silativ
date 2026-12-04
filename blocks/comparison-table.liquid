@@ -44,6 +44,15 @@
   if card_count <= per_view_mobile
     assign arrows_class = arrows_class | append: ' comparison-table__arrows--hide-mobile'
   endif
+
+  # Dots only where about one card is visible at a time.
+  assign dots_class = ''
+  if per_view_tablet >= 2
+    assign dots_class = dots_class | append: ' comparison-table__dots--hide-tablet'
+  endif
+  if per_view_mobile >= 2
+    assign dots_class = dots_class | append: ' comparison-table__dots--hide-mobile'
+  endif
 %}
 
 <div
@@ -243,7 +252,7 @@
       </div>
     {% endif %}
     {% if block_settings.show_dots and card_count > 1 %}
-      <div class="comparison-table__dots" role="group" aria-label="{{ 'accessibility.slideshow' | t }}">
+      <div class="comparison-table__dots{{ dots_class }}" role="group" aria-label="{{ 'accessibility.slideshow' | t }}">
         {% for i in (1..card_count) %}
           <button
             type="button"
@@ -511,13 +520,13 @@
     overflow: visible;
   }
 
-  @media screen and (min-width: 768px) {
+  @media screen and (min-width: 750px) {
     .comparison-table__track {
       --cmp-card-width: calc(100% / var(--cmp-cards-tablet, 3));
     }
   }
 
-  @media screen and (min-width: 1280px) {
+  @media screen and (min-width: 990px) {
     .comparison-table__track {
       --cmp-card-width: calc(100% / var(--cmp-cards-desktop, 5));
     }
@@ -595,6 +604,12 @@
       display: none;
     }
 
+    /* No zoom on small screens, so the track must stay a scroll container
+       even while a highlighted card exists (desktop releases it for the zoom). */
+    .comparison-table .comparison-table__track-wrap .comparison-table__track.comparison-table__track {
+      overflow-x: auto;
+    }
+
     .comparison-table__card.comparison-table__card {
       background-color: transparent;
       border-radius: 0;
@@ -638,6 +653,12 @@
       color: var(--cmp-arrow-color, #0b1d2e);
     }
 
+    .comparison-table__arrows--in-labels .comparison-table__arrow:not(:disabled):hover {
+      background-color: var(--cmp-arrow-color, #0b1d2e);
+      border-color: var(--cmp-arrow-color, #0b1d2e);
+      color: var(--cmp-arrow-hover-icon, #ffffff);
+    }
+
     .comparison-table__arrows--in-labels .comparison-table__arrow:disabled {
       border-color: var(--cmp-arrow-disabled-color, #c3cad2);
       color: var(--cmp-arrow-disabled-color, #c3cad2);
@@ -668,12 +689,20 @@
 
   /* Re-apply the per-breakpoint hide rules after the in-labels display above. */
   @media screen and (min-width: 750px) and (max-width: 989px) {
+    .comparison-table__dots.comparison-table__dots--hide-tablet {
+      display: none;
+    }
+
     .comparison-table__arrows--in-labels.comparison-table__arrows--hide-tablet {
       display: none;
     }
   }
 
   @media screen and (max-width: 749px) {
+    .comparison-table__dots.comparison-table__dots--hide-mobile {
+      display: none;
+    }
+
     .comparison-table__arrows--in-labels.comparison-table__arrows--hide-mobile {
       display: none;
     }
@@ -1167,12 +1196,9 @@
       "default": 5
     },
     {
-      "type": "range",
+      "type": "number",
       "id": "cards_visible_tablet",
-      "label": "t:settings.mobile_columns",
-      "min": 1,
-      "max": 5,
-      "step": 1,
+      "label": "t:settings.tablet_columns",
       "default": 3
     },
     {
