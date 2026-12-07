@@ -15,7 +15,7 @@
 -%}
 
 <div
-  class="image-callout {{ ss.custom_class | escape }}"
+  class="image-callout{% if ss.flip_image %} image-callout--flip-d{% endif %}{% if ss.flip_image_tablet %} image-callout--flip-t{% endif %}{% if ss.flip_image_mobile %} image-callout--flip-m{% endif %} {{ ss.custom_class | escape }}"
   style="
     {%- if ss['section_height'] != blank %} --ic-h-d: {{ ss['section_height'] }}px;{% endif -%}
     {%- if ss['section_height_tablet'] != blank %} --ic-h-t: {{ ss['section_height_tablet'] }}px;{% endif -%}
@@ -343,6 +343,24 @@
     }
   }
 
+  /* Mirror the background photo per breakpoint. */
+  @media screen and (max-width: 749px) {
+    .image-callout--flip-m .image-callout__image {
+      transform: scaleX(-1);
+    }
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .image-callout--flip-t .image-callout__image {
+      transform: scaleX(-1);
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .image-callout--flip-d .image-callout__image {
+      transform: scaleX(-1);
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -378,6 +396,24 @@
       "id": "image_position_mobile",
       "label": "t:settings.image_position_mobile",
       "info": "t:info.custom_position_help"
+    },
+    {
+      "type": "checkbox",
+      "id": "flip_image",
+      "label": "t:settings.flip_image",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "flip_image_tablet",
+      "label": "t:settings.flip_image_tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "flip_image_mobile",
+      "label": "t:settings.flip_image_mobile",
+      "default": false
     },
     {
       "type": "image_picker",

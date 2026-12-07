@@ -17,7 +17,7 @@
         "image_position_custom": "",
         "image_position_tablet": "left top",
         "image_position_custom_tablet": "",
-        "image_position_mobile": "right bottom",
+        "image_position_mobile": "center center",
         "image_position_custom_mobile": "",
         "overlay": "rgba(0,0,0,0)",
         "overlay_tablet": "",
@@ -28,7 +28,7 @@
         "button_label_mobile": "Descubrir el kit Vitalis",
         "button_link": "shopify://collections/all",
         "caption": "Sin fármacos. Sin hormonas.",
-        "use_global_page_hero_style": false,
+        "use_global_page_hero_style": true,
         "heading_color": "",
         "text_color": "",
         "caption_color": "",
@@ -849,7 +849,15 @@
         "circle_offset_x_tablet": 0,
         "circle_offset_y": -57,
         "circle_size": 290,
-        "text_font_size": 20
+        "text_font_size": 20,
+        "circle_lift_mobile": 80,
+        "circle_offset_x_mobile": 0,
+        "section_height_mobile": 330,
+        "circle_overlap_mobile": 0,
+        "card_padding_top_mobile": 0,
+        "card_padding_right_mobile": 40,
+        "card_padding_left_tablet": 24,
+        "card_padding_left_mobile": 40
       }
     }
   },

@@ -1484,7 +1484,7 @@
     "video_card_source_help": "Used when no video is uploaded above. Leave both empty to show the card without a player.",
     "falls_back_to_desktop": "Leave empty to use the desktop value.",
     "line_breaks_kept": "Line breaks you type are kept.",
-    "page_hero_global_help": "Sizes, colors and overlay come from Theme settings > Page hero. Turn off to override colors, overlay and height here.",
+    "page_hero_global_help": "Sizes, colors and overlay come from Theme settings > Page hero. Turn off to override colors, overlay and height here. Typography below always applies (empty fields keep the shared value).",
     "labels_offset_help": "Space between the top of the image and the first row label, so labels line up with the card values.",
     "arrows_top_help": "Tablet/mobile only: distance from the top of the labels column to the centre of the arrows. Empty centres them on the card image.",
     "tablet_mobile_only": "Applies on tablet and mobile only.",
