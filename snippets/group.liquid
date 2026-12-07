@@ -78,6 +78,7 @@
       layout-panel-flex
       layout-panel-flex--{{ settings.content_direction | default: 'column' }}
       {% if settings.vertical_on_mobile %} mobile-column{% endif %}
+      {% if settings.vertical_on_tablet %} tablet-column{% endif %}
     "
     style="{% render 'layout-panel-style', settings: settings %}"
   >

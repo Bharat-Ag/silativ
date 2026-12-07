@@ -30,6 +30,7 @@
   {% endif %}
 ></div>
 <div
+  {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %}
   class="section section--{{ section.settings.section_width }} color-custom-{{ section_id }}{% if bg_tablet != blank %} section--bg-tablet{% endif %}{% if bg_mobile != blank %} section--bg-mobile{% endif %}{% if section.settings.section_width == 'full-width' and section.settings.page_margin_small_screens %} section--page-margin-small-screens{% endif %} {{ section.settings.custom_class | escape }}"
   data-testid="ui-test-section"
 

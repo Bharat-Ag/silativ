@@ -57,6 +57,13 @@
     },
     {
       "type": "checkbox",
+      "id": "vertical_on_tablet",
+      "label": "t:settings.vertical_on_tablet",
+      "default": false,
+      "visible_if": "{{ block.settings.content_direction == 'row' }}"
+    },
+    {
+      "type": "checkbox",
       "id": "flatten_on_mobile",
       "label": "t:settings.flatten_on_mobile",
       "default": false,

@@ -1,0 +1,224 @@
+{%- doc -%}
+  One before/after card inside "Before/after grid": two photos with
+  labels, name, time of use, treated area and an optional quote. Layout,
+  colors and typography come from the parent grid.
+{%- enddoc -%}
+
+{%- assign bs = block.settings -%}
+
+<article
+  class="ba-card{% unless bs.show_quote_mobile %} ba-card--quote-hide-m{% endunless %}"
+  style="--ba-pos: {{ bs.image_position | default: 'center center' | escape }};"
+  {{ block.shopify_attributes }}
+>
+  <div class="ba-card__media">
+    {%- for i in (1..2) -%}
+      {%- liquid
+        if i == 1
+          assign img = bs.before_image
+          assign label = bs.before_label
+          assign mod = 'before'
+        else
+          assign img = bs.after_image
+          assign label = bs.after_label
+          assign mod = 'after'
+        endif
+      -%}
+      <figure class="ba-card__shot ba-card__shot--{{ mod }}">
+        <div class="ba-card__frame">
+          {%- if img != blank -%}
+            {%- capture alt -%}{{ bs.name | escape }} – {{ label | escape }}{%- endcapture -%}
+            {{ img | image_url: width: 800 | image_tag: widths: '240, 360, 480, 640, 800', sizes: '(min-width: 990px) 320px, (min-width: 750px) 25vw, 45vw', loading: 'lazy', alt: alt, class: 'ba-card__image' }}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'ba-card__image ba-card__image--placeholder' }}
+          {%- endif -%}
+        </div>
+        {%- if label != blank -%}
+          <figcaption class="ba-card__label">{{ label | escape }}</figcaption>
+        {%- endif -%}
+      </figure>
+    {%- endfor -%}
+  </div>
+  <div class="ba-card__body">
+    <div class="ba-card__head">
+      {%- if bs.name != blank -%}<h3 class="ba-card__name">{{ bs.name | escape }}</h3>{%- endif -%}
+      {%- if bs.weeks != blank -%}<span class="ba-card__weeks">{{ bs.weeks | escape }}</span>{%- endif -%}
+    </div>
+    {%- if bs.area != blank or bs.weeks != blank -%}
+      <p class="ba-card__area">
+        {{- bs.area | escape -}}
+        {%- if bs.weeks != blank -%}<span class="ba-card__weeks-inline">{% if bs.area != blank %} · {% endif %}{{ bs.weeks | escape }}</span>{%- endif -%}
+      </p>
+    {%- endif -%}
+    {%- if bs.quote != blank -%}<p class="ba-card__quote">{{ bs.quote | escape | newline_to_br }}</p>{%- endif -%}
+  </div>
+</article>
+
+{% stylesheet %}
+  .ba-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--ba-r, 10px);
+    background: var(--ba-bg, #eff1f4);
+  }
+
+  .ba-card__media {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2px;
+  }
+
+  .ba-card__shot {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .ba-card__frame {
+    width: var(--ba-iw, 60%);
+    margin-inline: auto;
+    aspect-ratio: var(--ba-ir, 0.7);
+    overflow: hidden;
+  }
+
+  .ba-card__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--ba-pos, center);
+  }
+
+  .ba-card__image--placeholder {
+    background: rgb(0 0 0 / 0.06);
+  }
+
+  .ba-card__label {
+    font-size: var(--ba-l-fs, 13px);
+    white-space: nowrap;
+  }
+
+  .ba-card__body {
+    padding: var(--ba-bpt, 22px) var(--ba-bpx, 18px) var(--ba-bpb, 24px);
+  }
+
+  .ba-card__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ba-card__name {
+    margin: 0;
+    min-width: 0;
+    font-size: var(--ba-n-fs, 22px);
+    color: var(--ba-n-color, #14344b);
+    overflow-wrap: break-word;
+  }
+
+  .ba-card__weeks {
+    flex: 0 0 auto;
+    font-size: var(--ba-w-fs, 16px);
+    color: var(--ba-w-color, #14344b);
+  }
+
+  .ba-card__weeks-inline {
+    display: none;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  .ba-card__area {
+    margin: var(--ba-a-mt, 6px) 0 0;
+    font-size: var(--ba-a-fs, 15px);
+    color: var(--ba-a-color, #14344b);
+    overflow-wrap: break-word;
+  }
+
+  .ba-card__quote {
+    margin: var(--ba-q-mt, 10px) 0 0;
+    font-size: var(--ba-q-fs, 13px);
+    color: var(--ba-q-color, #14344b);
+    overflow-wrap: break-word;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ba-card--quote-hide-m .ba-card__quote {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.before_after_card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "before_image",
+      "label": "t:settings.before_image"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image",
+      "label": "t:settings.after_image"
+    },
+    {
+      "type": "text",
+      "id": "before_label",
+      "label": "t:settings.before_label",
+      "default": "Antes"
+    },
+    {
+      "type": "text",
+      "id": "after_label",
+      "label": "t:settings.after_label",
+      "default": "Después"
+    },
+    {
+      "type": "text",
+      "id": "image_position",
+      "label": "t:settings.image_position",
+      "default": "center center",
+      "info": "t:info.custom_position_help"
+    },
+    {
+      "type": "header",
+      "content": "t:content.text"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "t:settings.name",
+      "default": "James T., 34"
+    },
+    {
+      "type": "text",
+      "id": "weeks",
+      "label": "t:settings.ba_weeks",
+      "default": "16 semanas"
+    },
+    {
+      "type": "text",
+      "id": "area",
+      "label": "t:settings.ba_area",
+      "default": "Coronilla"
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "t:settings.quote"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quote_mobile",
+      "label": "t:settings.show_quote_mobile",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

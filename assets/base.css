@@ -1414,6 +1414,15 @@ summary:hover {
   }
 }
 
+/* Group "Stack vertically on tablet"; must follow the rule above. */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .tablet-column {
+    flex-flow: column nowrap;
+    align-items: var(--horizontal-alignment-mobile, var(--horizontal-alignment));
+    justify-content: var(--vertical-alignment-mobile);
+  }
+}
+
 /* Form fields */
 .field {
   position: relative;
