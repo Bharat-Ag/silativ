@@ -917,7 +917,7 @@
               "settings": {
                 "text": "<p>Vitalis ha sido analizado por [nombre del laboratorio clínico], un laboratorio independiente de referencia. Hemos comprobado su seguridad y su eficacia antes de ponerlo en tus manos.</p>",
                 "width": "fit-content",
-                "max_width": "normal",
+                "max_width": "custom_px",
                 "alignment": "left",
                 "alignment_mobile": "left",
                 "type_preset": "paragraph",
@@ -925,7 +925,7 @@
                 "hide_on_desktop": false,
                 "hide_on_tablet": false,
                 "hide_on_mobile": false,
-                "custom_max_width_px": 340,
+                "custom_max_width_px": 380,
                 "font_size_desktop": 15,
                 "font_size_tablet": 16,
                 "max_width_px_tablet": 560,
