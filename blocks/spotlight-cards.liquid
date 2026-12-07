@@ -10,6 +10,16 @@
 <div
   class="spotlight-cards"
   style="
+    {%- if bs.image_shadow %} --sp-shadow-color: {{ bs.image_shadow_color | default: 'rgba(0,0,0,0.35)' }};{% else %} --sp-shadow-color: transparent;{% endif -%}
+    {%- if bs['image_shadow_blur'] != blank %} --sp-sh-b-d: {{ bs['image_shadow_blur'] }}px;{% endif -%}
+    {%- if bs['image_shadow_blur_tablet'] != blank %} --sp-sh-b-t: {{ bs['image_shadow_blur_tablet'] }}px;{% endif -%}
+    {%- if bs['image_shadow_blur_mobile'] != blank %} --sp-sh-b-m: {{ bs['image_shadow_blur_mobile'] }}px;{% endif -%}
+    {%- if bs['image_shadow_x'] != blank %} --sp-sh-x-d: {{ bs['image_shadow_x'] }}px;{% endif -%}
+    {%- if bs['image_shadow_x_tablet'] != blank %} --sp-sh-x-t: {{ bs['image_shadow_x_tablet'] }}px;{% endif -%}
+    {%- if bs['image_shadow_x_mobile'] != blank %} --sp-sh-x-m: {{ bs['image_shadow_x_mobile'] }}px;{% endif -%}
+    {%- if bs['image_shadow_y'] != blank %} --sp-sh-y-d: {{ bs['image_shadow_y'] }}px;{% endif -%}
+    {%- if bs['image_shadow_y_tablet'] != blank %} --sp-sh-y-t: {{ bs['image_shadow_y_tablet'] }}px;{% endif -%}
+    {%- if bs['image_shadow_y_mobile'] != blank %} --sp-sh-y-m: {{ bs['image_shadow_y_mobile'] }}px;{% endif -%}
     {%- render 'typo-vars', s: bs, key: 'eyebrow', var: 'sp-e' -%}
     {%- render 'typo-vars', s: bs, key: 'title', var: 'sp-t' -%}
     {%- render 'typo-vars', s: bs, key: 'text', var: 'sp-d' -%}
@@ -75,6 +85,9 @@
   .spotlight-cards {
     --sp-mw: var(--sp-mw-m, var(--sp-mw-d));
     --sp-cols: var(--sp-cols-m, var(--sp-cols-d));
+    --sp-sh-b: var(--sp-sh-b-m, var(--sp-sh-b-d));
+    --sp-sh-x: var(--sp-sh-x-m, var(--sp-sh-x-d));
+    --sp-sh-y: var(--sp-sh-y-m, var(--sp-sh-y-d));
     --sp-cgap: var(--sp-cgap-m, var(--sp-cgap-d));
     --sp-rgap: var(--sp-rgap-m, var(--sp-rgap-d));
     --sp-min-h: var(--sp-min-h-m, var(--sp-min-h-d));
@@ -101,6 +114,9 @@
     @media screen and (min-width: 750px) and (max-width: 989px) {
       --sp-mw: var(--sp-mw-t, var(--sp-mw-d));
       --sp-cols: var(--sp-cols-t, var(--sp-cols-d));
+      --sp-sh-b: var(--sp-sh-b-t, var(--sp-sh-b-d));
+      --sp-sh-x: var(--sp-sh-x-t, var(--sp-sh-x-d));
+      --sp-sh-y: var(--sp-sh-y-t, var(--sp-sh-y-d));
       --sp-cgap: var(--sp-cgap-t, var(--sp-cgap-d));
       --sp-rgap: var(--sp-rgap-t, var(--sp-rgap-d));
       --sp-min-h: var(--sp-min-h-t, var(--sp-min-h-d));
@@ -120,6 +136,9 @@
     @media screen and (min-width: 990px) {
       --sp-mw: var(--sp-mw-d);
       --sp-cols: var(--sp-cols-d);
+      --sp-sh-b: var(--sp-sh-b-d);
+      --sp-sh-x: var(--sp-sh-x-d);
+      --sp-sh-y: var(--sp-sh-y-d);
       --sp-cgap: var(--sp-cgap-d);
       --sp-rgap: var(--sp-rgap-d);
       --sp-min-h: var(--sp-min-h-d);
@@ -451,6 +470,87 @@
       "id": "text_margin_top_mobile",
       "label": "t:settings.text_spacing_mobile",
       "default": 16
+    },
+    {
+      "type": "header",
+      "content": "t:content.image_shadow"
+    },
+    {
+      "type": "checkbox",
+      "id": "image_shadow",
+      "label": "t:settings.show_image_shadow",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "image_shadow_color",
+      "label": "t:settings.shadow_color",
+      "alpha": true,
+      "default": "rgba(0,0,0,0.35)",
+      "visible_if": "{{ block.settings.image_shadow }}"
+    },
+    {
+      "type": "number",
+      "id": "image_shadow_blur",
+      "label": "t:settings.shadow_blur",
+      "default": 24,
+      "visible_if": "{{ block.settings.image_shadow }}"
+    },
+    {
+      "type": "number",
+      "id": "image_shadow_blur_tablet",
+      "label": "t:settings.shadow_blur_tablet",
+      "default": 20,
+      "visible_if": "{{ block.settings.image_shadow }}"
+    },
+    {
+      "type": "number",
+      "id": "image_shadow_blur_mobile",
+      "label": "t:settings.shadow_blur_mobile",
+      "default": 16,
+      "visible_if": "{{ block.settings.image_shadow }}"
+    },
+    {
+      "type": "number",
+      "id": "image_shadow_x",
+      "label": "t:settings.shadow_x",
+      "default": 12,
+      "visible_if": "{{ block.settings.image_shadow }}"
+    },
+    {
+      "type": "number",
+      "id": "image_shadow_x_tablet",
+      "label": "t:settings.shadow_x_tablet",
+      "default": 10,
+      "visible_if": "{{ block.settings.image_shadow }}"
+    },
+    {
+      "type": "number",
+      "id": "image_shadow_x_mobile",
+      "label": "t:settings.shadow_x_mobile",
+      "default": 8,
+      "visible_if": "{{ block.settings.image_shadow }}"
+    },
+    {
+      "type": "number",
+      "id": "image_shadow_y",
+      "label": "t:settings.shadow_y",
+      "default": 20,
+      "visible_if": "{{ block.settings.image_shadow }}"
+    },
+    {
+      "type": "number",
+      "id": "image_shadow_y_tablet",
+      "label": "t:settings.shadow_y_tablet",
+      "default": 16,
+      "visible_if": "{{ block.settings.image_shadow }}"
+    },
+    {
+      "type": "number",
+      "id": "image_shadow_y_mobile",
+      "label": "t:settings.shadow_y_mobile",
+      "default": 12,
+      "visible_if": "{{ block.settings.image_shadow }}"
     },
     {
       "type": "header",

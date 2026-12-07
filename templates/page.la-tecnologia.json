@@ -244,7 +244,7 @@
                 "title": "El cuidado\ncosmético.",
                 "text": "La niacinamida, el pantenol y el ácido hialurónico acompañan el cuidado del cuero cabelludo.",
                 "image_side": "right",
-                "image_width": 120,
+                "image_width": 109,
                 "image_width_tablet": 110,
                 "image_width_mobile": 96,
                 "image_offset_top": 0,
@@ -261,13 +261,15 @@
                 "title": "Un ritual\ncon intención.",
                 "text": "Sigue las indicaciones del sistema para la aplicación, la higiene y el mantenimiento del cabezal.",
                 "image_side": "left",
-                "image_width": 110,
-                "image_width_tablet": 96,
+                "image_width": 154,
+                "image_width_tablet": 120,
                 "image_width_mobile": 80,
                 "image_offset_top": 72,
                 "image_offset_top_tablet": 48,
                 "image_offset_top_mobile": 24,
-                "image": "shopify://shop_images/serum-applier.webp"
+                "image": "shopify://shop_images/serum-applier.webp",
+                "image_overflow": true,
+                "image_offset_x": -30
               },
               "blocks": {}
             }
@@ -842,7 +844,12 @@
         "card_padding_right": 56,
         "heading_font_size": 50,
         "heading_font_size_mobile": 22,
-        "circle_border": 7
+        "circle_border": 7,
+        "circle_offset_x": 0,
+        "circle_offset_x_tablet": 0,
+        "circle_offset_y": -57,
+        "circle_size": 290,
+        "text_font_size": 20
       }
     }
   },

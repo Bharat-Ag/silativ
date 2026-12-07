@@ -7,7 +7,7 @@
 {%- assign bs = block.settings -%}
 
 <div
-  class="spotlight-card spotlight-card--image-{{ bs.image_side | default: 'right' }}"
+  class="spotlight-card spotlight-card--image-{{ bs.image_side | default: 'right' }}{% if bs.image_overflow %} spotlight-card--overflow{% endif %}{% if bs.show_shadow == false %} spotlight-card--no-shadow{% endif %}"
   style="
     {%- if bs['image_width'] != blank %} --spc-iw-d: {{ bs['image_width'] }}px;{% endif -%}
     {%- if bs['image_width_tablet'] != blank %} --spc-iw-t: {{ bs['image_width_tablet'] }}px;{% endif -%}
@@ -15,6 +15,9 @@
     {%- if bs['image_offset_top'] != blank %} --spc-io-d: {{ bs['image_offset_top'] }}px;{% endif -%}
     {%- if bs['image_offset_top_tablet'] != blank %} --spc-io-t: {{ bs['image_offset_top_tablet'] }}px;{% endif -%}
     {%- if bs['image_offset_top_mobile'] != blank %} --spc-io-m: {{ bs['image_offset_top_mobile'] }}px;{% endif -%}
+    {%- if bs['image_offset_x'] != blank %} --spc-ix-d: {{ bs['image_offset_x'] }}px;{% endif -%}
+    {%- if bs['image_offset_x_tablet'] != blank %} --spc-ix-t: {{ bs['image_offset_x_tablet'] }}px;{% endif -%}
+    {%- if bs['image_offset_x_mobile'] != blank %} --spc-ix-m: {{ bs['image_offset_x_mobile'] }}px;{% endif -%}
   "
   {{ block.shopify_attributes }}
 >
@@ -36,6 +39,7 @@
   .spotlight-card {
     --spc-iw: var(--spc-iw-m, var(--spc-iw-d));
     --spc-io: var(--spc-io-m, var(--spc-io-d));
+    --spc-ix: var(--spc-ix-m, var(--spc-ix-d, 0px));
 
     position: relative;
     display: flex;
@@ -51,11 +55,13 @@
     @media screen and (min-width: 750px) and (max-width: 989px) {
       --spc-iw: var(--spc-iw-t, var(--spc-iw-d));
       --spc-io: var(--spc-io-t, var(--spc-io-d));
+      --spc-ix: var(--spc-ix-t, var(--spc-ix-d, 0px));
     }
 
     @media screen and (min-width: 990px) {
       --spc-iw: var(--spc-iw-d);
       --spc-io: var(--spc-io-d);
+      --spc-ix: var(--spc-ix-d, 0px);
     }
   }
 
@@ -103,6 +109,26 @@
     display: block;
     width: 100%;
     height: auto;
+    filter: drop-shadow(var(--sp-sh-x, 0px) var(--sp-sh-y, 0px) var(--sp-sh-b, 0px) var(--sp-shadow-color, transparent));
+    translate: var(--spc-ix, 0px) 0;
+  }
+
+  .spotlight-card--no-shadow .spotlight-card__image {
+    filter: none;
+  }
+
+  /* Overflow mode: the media column keeps the image's width but the image
+     floats, so it can stick out of the card top without making the card taller. */
+  .spotlight-card--overflow .spotlight-card__media {
+    position: relative;
+    align-self: stretch;
+    margin-block-start: 0;
+  }
+
+  .spotlight-card--overflow .spotlight-card__image {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: calc((var(--sp-pt, 32px) + var(--spc-io, 0px)) * -1);
   }
 
   .spotlight-card__image--placeholder {
@@ -231,6 +257,13 @@
       "default": 96
     },
     {
+      "type": "checkbox",
+      "id": "image_overflow",
+      "label": "t:settings.image_overflow",
+      "default": false,
+      "info": "t:info.image_overflow_help"
+    },
+    {
       "type": "number",
       "id": "image_offset_top",
       "label": "t:settings.image_offset_top",
@@ -248,6 +281,28 @@
       "id": "image_offset_top_mobile",
       "label": "t:settings.image_offset_top_mobile",
       "default": 0
+    },
+    {
+      "type": "number",
+      "id": "image_offset_x",
+      "label": "t:settings.image_offset_x",
+      "info": "t:info.image_offset_x_help"
+    },
+    {
+      "type": "number",
+      "id": "image_offset_x_tablet",
+      "label": "t:settings.image_offset_x_tablet"
+    },
+    {
+      "type": "number",
+      "id": "image_offset_x_mobile",
+      "label": "t:settings.image_offset_x_mobile"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shadow",
+      "label": "t:settings.show_image_shadow",
+      "default": true
     }
   ],
   "presets": [
