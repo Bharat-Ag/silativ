@@ -35,6 +35,9 @@
     {%- if bs['image_offset_x'] != blank %} --spc-ix-d: {{ bs['image_offset_x'] }}px;{% endif -%}
     {%- if bs['image_offset_x_tablet'] != blank %} --spc-ix-t: {{ bs['image_offset_x_tablet'] }}px;{% endif -%}
     {%- if bs['image_offset_x_mobile'] != blank %} --spc-ix-m: {{ bs['image_offset_x_mobile'] }}px;{% endif -%}
+    {%- if bs['image_rotation'] != blank %} --spc-rot-d: {{ bs['image_rotation'] }}deg;{% endif -%}
+    {%- if bs['image_rotation_tablet'] != blank %} --spc-rot-t: {{ bs['image_rotation_tablet'] }}deg;{% endif -%}
+    {%- if bs['image_rotation_mobile'] != blank %} --spc-rot-m: {{ bs['image_rotation_mobile'] }}deg;{% endif -%}
     {%- if bs['content_gap'] != blank %} --sp-cg-d: {{ bs['content_gap'] }}px;{% endif -%}
     {%- if bs['content_gap_tablet'] != blank %} --sp-cg-t: {{ bs['content_gap_tablet'] }}px;{% endif -%}
     {%- if bs['content_gap_mobile'] != blank %} --sp-cg-m: {{ bs['content_gap_mobile'] }}px;{% endif -%}
@@ -78,6 +81,7 @@
     --spc-iw: var(--spc-iw-m, var(--spc-iw-d));
     --spc-io: var(--spc-io-m, var(--spc-io-d));
     --spc-ix: var(--spc-ix-m, var(--spc-ix-d, 0px));
+    --spc-rot: var(--spc-rot-m, var(--spc-rot-d, 0deg));
     --sp-cg: var(--sp-cg-m, var(--sp-cg-d));
     --sp-e-fs: var(--sp-e-fs-m, var(--sp-e-fs-d));
     --sp-t-fs: var(--sp-t-fs-m, var(--sp-t-fs-d));
@@ -100,6 +104,7 @@
       --spc-iw: var(--spc-iw-t, var(--spc-iw-d));
       --spc-io: var(--spc-io-t, var(--spc-io-d));
       --spc-ix: var(--spc-ix-t, var(--spc-ix-d, 0px));
+      --spc-rot: var(--spc-rot-t, var(--spc-rot-d, 0deg));
       --sp-cg: var(--sp-cg-t, var(--sp-cg-d));
       --sp-e-fs: var(--sp-e-fs-t, var(--sp-e-fs-d));
       --sp-t-fs: var(--sp-t-fs-t, var(--sp-t-fs-d));
@@ -112,6 +117,7 @@
       --spc-iw: var(--spc-iw-d);
       --spc-io: var(--spc-io-d);
       --spc-ix: var(--spc-ix-d, 0px);
+      --spc-rot: var(--spc-rot-d, 0deg);
       --sp-cg: var(--sp-cg-d);
       --sp-e-fs: var(--sp-e-fs-d);
       --sp-t-fs: var(--sp-t-fs-d);
@@ -167,6 +173,7 @@
     height: auto;
     filter: drop-shadow(var(--sp-sh-x, 0px) var(--sp-sh-y, 0px) var(--sp-sh-b, 0px) var(--sp-shadow-color, transparent));
     translate: var(--spc-ix, 0px) 0;
+    rotate: var(--spc-rot, 0deg);
   }
 
   .spotlight-card--no-shadow .spotlight-card__image {
@@ -441,6 +448,22 @@
       "type": "number",
       "id": "image_offset_x_mobile",
       "label": "t:settings.image_offset_x_mobile"
+    },
+    {
+      "type": "number",
+      "id": "image_rotation",
+      "label": "t:settings.image_rotation",
+      "info": "t:info.image_rotation_help"
+    },
+    {
+      "type": "number",
+      "id": "image_rotation_tablet",
+      "label": "t:settings.image_rotation_tablet"
+    },
+    {
+      "type": "number",
+      "id": "image_rotation_mobile",
+      "label": "t:settings.image_rotation_mobile"
     },
     {
       "type": "checkbox",
