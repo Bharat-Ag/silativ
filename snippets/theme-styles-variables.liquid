@@ -704,6 +704,43 @@
     }
   {%- endif -%}
 
+  {%- liquid
+    # Custom line heights (%) per breakpoint; override the preset's line height select.
+    assign lh_base = ''
+    assign lh_tablet = ''
+    assign lh_mobile = ''
+    for preset_name in type_presets
+      assign lh_id = 'type_line_height_' | append: preset_name | append: '_custom'
+      assign lh_id_t = lh_id | append: '_tablet'
+      assign lh_id_m = lh_id | append: '_mobile'
+      if settings[lh_id] != blank
+        assign lh = settings[lh_id] | divided_by: 100.0
+        assign lh_base = lh_base | append: '--font-' | append: preset_name | append: '--line-height: ' | append: lh | append: '; '
+      endif
+      if settings[lh_id_t] != blank
+        assign lh = settings[lh_id_t] | divided_by: 100.0
+        assign lh_tablet = lh_tablet | append: '--font-' | append: preset_name | append: '--line-height: ' | append: lh | append: '; '
+      endif
+      if settings[lh_id_m] != blank
+        assign lh = settings[lh_id_m] | divided_by: 100.0
+        assign lh_mobile = lh_mobile | append: '--font-' | append: preset_name | append: '--line-height: ' | append: lh | append: '; '
+      endif
+    endfor
+  -%}
+  {%- if lh_base != blank -%}
+    :root { {{ lh_base }} }
+  {%- endif -%}
+  {%- if lh_tablet != blank -%}
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      :root { {{ lh_tablet }} }
+    }
+  {%- endif -%}
+  {%- if lh_mobile != blank -%}
+    @media screen and (max-width: 749px) {
+      :root { {{ lh_mobile }} }
+    }
+  {%- endif -%}
+
   .custom-color-quick-add {
     --quick-add-background: {{ settings.quick_add_background }};
     --quick-add-foreground: {{ settings.quick_add_text }};

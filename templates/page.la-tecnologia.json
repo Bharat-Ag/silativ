@@ -34,7 +34,8 @@
         "custom_class": "",
         "mobile_layout": "overlay",
         "overlay_min_height_mobile": 600,
-        "heading_mobile": "Explora la ciencia\nde nuestra\ntecnología"
+        "heading_mobile": "Explora la ciencia\nde nuestra\ntecnología",
+        "heading_font_size_mobile": 38
       }
     },
     "tecnologia": {
@@ -146,11 +147,11 @@
                 "text": "<h2>La tecnología de VitalisLabs</h2>",
                 "width": "100%",
                 "width_tablet": "fit-content",
-                "width_mobile": "fit-content",
+                "width_mobile": "100%",
                 "max_width": "none",
                 "custom_max_width_px": 600,
                 "alignment": "center",
-                "alignment_mobile": "left",
+                "alignment_mobile": "center",
                 "type_preset": "h2",
                 "font_family": "",
                 "font": "var(--font-body--family)",
@@ -169,7 +170,8 @@
                 "padding-inline-end": 0,
                 "hide_on_desktop": false,
                 "hide_on_tablet": false,
-                "hide_on_mobile": false
+                "hide_on_mobile": false,
+                "font_size_mobile": 30
               },
               "blocks": {}
             }
@@ -212,28 +214,29 @@
             "padding_right": 48,
             "padding_right_tablet": 40,
             "padding_right_mobile": 24,
-            "content_gap": 32,
-            "content_gap_tablet": 24,
-            "content_gap_mobile": 16,
+            "content_gap": 12,
+            "content_gap_tablet": 12,
+            "content_gap_mobile": 12,
             "eyebrow_font_size": 14,
             "eyebrow_font_size_tablet": 13,
-            "eyebrow_font_size_mobile": 16,
-            "title_font_size": 40,
+            "eyebrow_font_size_mobile": 13,
+            "title_font_size": 38,
             "title_font_size_tablet": 32,
-            "title_font_size_mobile": 24,
+            "title_font_size_mobile": 22,
             "title_margin_top": 16,
             "title_margin_top_tablet": 14,
             "title_margin_top_mobile": 12,
             "text_font_size": 19,
             "text_font_size_tablet": 17,
-            "text_font_size_mobile": 17,
+            "text_font_size_mobile": 16,
             "text_margin_top": 32,
             "text_margin_top_tablet": 24,
             "text_margin_top_mobile": 16,
             "card_background": "linear-gradient(135deg, rgba(46, 116, 168, 1), rgba(29, 79, 120, 1) 100%)",
             "eyebrow_color": "#ffffffcc",
             "title_color": "#ffffff",
-            "text_color": "#ffffff"
+            "text_color": "#ffffff",
+            "title_weight": "400"
           },
           "blocks": {
             "c1": {
@@ -243,7 +246,7 @@
                 "title": "El cuidado\ncosmético.",
                 "text": "La niacinamida, el pantenol y el ácido hialurónico acompañan el cuidado del cuero cabelludo.",
                 "image_side": "right",
-                "image_width": 109,
+                "image_width": 130,
                 "image_width_tablet": 110,
                 "image_width_mobile": 96,
                 "image_offset_top": 0,
@@ -260,7 +263,7 @@
                 "title": "Un ritual\ncon intención.",
                 "text": "Sigue las indicaciones del sistema para la aplicación, la higiene y el mantenimiento del cabezal.",
                 "image_side": "left",
-                "image_width": 154,
+                "image_width": 145,
                 "image_width_tablet": 120,
                 "image_width_mobile": 80,
                 "image_offset_top": 72,
@@ -268,7 +271,9 @@
                 "image_offset_top_mobile": 24,
                 "image": "shopify://shop_images/serum-applier.webp",
                 "image_overflow": true,
-                "image_offset_x": -30
+                "image_offset_x": -30,
+                "image_offset_x_mobile": 0,
+                "image_overflow_mobile": "off"
               },
               "blocks": {}
             }
@@ -294,12 +299,12 @@
             "font": "var(--font-body--family)",
             "font_size": "1rem",
             "font_size_desktop": 16,
-            "font_size_mobile": 17,
+            "font_size_mobile": 16,
             "line_height": "normal",
             "letter_spacing": "normal",
             "case": "none",
             "wrap": "pretty",
-            "text_color": "#ffffff",
+            "text_color": "#F8FAFC",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
@@ -642,7 +647,8 @@
                 "alignment": "left",
                 "alignment_mobile": "left",
                 "type_preset": "h2",
-                "text_color": "#14344b"
+                "text_color": "#14344b",
+                "font_size_mobile": 30
               },
               "blocks": {}
             },
@@ -822,7 +828,10 @@
             "heading_font_size": 46,
             "text_font_size": 18,
             "text_font_size_tablet": 16,
-            "text_font_size_mobile": 14
+            "text_font_size_mobile": 14,
+            "heading_font_size_mobile": 30,
+            "badge_font_size_mobile": 13,
+            "label_gap_mobile": 10
           },
           "blocks": {}
         }
@@ -835,7 +844,7 @@
       "type": "image-callout",
       "settings": {
         "heading": "Lorem ipsum text",
-        "text": "No se ha aportado un aval experto\nni un estudio clínico verificable\npara esta página.",
+        "text": "No se ha aportado un aval experto ni un estudio clínico verificable para esta página.",
         "image": "shopify://shop_images/techpg-product-desc.webp",
         "section_height": 520,
         "circle_image": "shopify://shop_images/product-tip.webp",
@@ -849,15 +858,19 @@
         "circle_offset_y": -57,
         "circle_size": 290,
         "text_font_size": 20,
-        "circle_lift_mobile": 80,
+        "circle_lift_mobile": 90,
         "circle_offset_x_mobile": 0,
-        "flip_image_mobile": true,
-        "section_height_mobile": 330,
+        "section_height_mobile": 400,
         "circle_overlap_mobile": 0,
         "card_padding_top_mobile": 0,
         "card_padding_right_mobile": 40,
         "card_padding_left_tablet": 24,
-        "card_padding_left_mobile": 40
+        "card_padding_left_mobile": 50,
+        "card_padding_left": 30,
+        "circle_border_mobile": 6,
+        "circle_size_mobile": 250,
+        "circle_offset_y_mobile": -45,
+        "flip_image_mobile": true
       }
     }
   },
