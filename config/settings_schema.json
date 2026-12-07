@@ -3254,7 +3254,7 @@
         "type": "number",
         "id": "ph_content_max_width",
         "label": "t:settings.max_width",
-        "default": 640
+        "default": 760
       },
       {
         "type": "number",

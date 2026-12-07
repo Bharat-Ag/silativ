@@ -34,7 +34,7 @@
 -%}
 
 <div
-  class="page-hero{% if settings.ph_button_full_width_mobile %} page-hero--button-full-mobile{% endif %} {{ s.custom_class | escape }}"
+  class="page-hero{% if settings.ph_button_full_width_mobile %} page-hero--button-full-mobile{% endif %}{% if s.mobile_layout == 'overlay' %} page-hero--mobile-overlay{% endif %} {{ s.custom_class | escape }}"
   style="
     {%- if own and s['min_height'] != blank -%}{%- assign val = s['min_height'] -%}{%- else -%}{%- assign val = settings['ph_min_height'] -%}{%- endif -%}{%- if val != blank %} --ph-min-h-d: {{ val }}px;{% endif -%}
     {%- if own and s['min_height_tablet'] != blank -%}{%- assign val = s['min_height_tablet'] -%}{%- else -%}{%- assign val = settings['ph_min_height_tablet'] -%}{%- endif -%}{%- if val != blank %} --ph-min-h-t: {{ val }}px;{% endif -%}
@@ -90,6 +90,7 @@
     {%- if own and s.overlay_tablet != blank -%}{%- assign val = s.overlay_tablet -%}{%- else -%}{%- assign val = settings.ph_overlay_tablet -%}{%- endif -%}{%- if val != blank %} --ph-overlay-t: {{ val }};{% endif -%}
     {%- if own and s.overlay_mobile != blank -%}{%- assign val = s.overlay_mobile -%}{%- else -%}{%- assign val = settings.ph_overlay_mobile -%}{%- endif -%}{%- if val != blank %} --ph-overlay-m: {{ val }};{% endif -%}
     --ph-b-radius: {{ settings.ph_button_radius | default: 999 }}px;
+    {%- if s.mobile_layout == 'overlay' %} --ph-overlay-min-h: {{ s.overlay_min_height_mobile | default: 600 }}px;{% endif -%}
     --ph-v-align: {{ settings.ph_vertical_alignment | default: 'center' }};
     --ph-pos-d: {% if s.image_position_custom != blank %}{{ s.image_position_custom | escape }}{% else %}{{ s.image_position | default: 'right center' }}{% endif %};
     {%- if s.image_position_custom_tablet != blank %} --ph-pos-t: {{ s.image_position_custom_tablet | escape }};{% elsif s.image_position_tablet != blank %} --ph-pos-t: {{ s.image_position_tablet }};{% endif -%}
@@ -122,7 +123,12 @@
   <div class="page-hero__inner">
     <div class="page-hero__content">
       {%- if s.heading != blank -%}
-        <h1 class="page-hero__heading">{{ s.heading | escape | newline_to_br }}</h1>
+        <h1 class="page-hero__heading">
+          <span class="page-hero__heading-text page-hero__heading-text--desktop">{{ s.heading | escape | newline_to_br }}</span>
+          {%- if s.heading_mobile != blank -%}
+            <span class="page-hero__heading-text page-hero__heading-text--mobile">{{ s.heading_mobile | escape | newline_to_br }}</span>
+          {%- endif -%}
+        </h1>
       {%- endif -%}
       {%- if s.text != blank -%}
         <div class="page-hero__text">{{ s.text }}</div>
@@ -315,6 +321,20 @@
     opacity: 0.9;
   }
 
+  .page-hero__heading-text--mobile {
+    display: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .page-hero__heading:has(.page-hero__heading-text--mobile) .page-hero__heading-text--desktop {
+      display: none;
+    }
+
+    .page-hero__heading-text--mobile {
+      display: inline;
+    }
+  }
+
   .page-hero__button-label--mobile {
     display: none;
   }
@@ -346,6 +366,20 @@
 
     .page-hero--button-full-mobile .page-hero__button {
       width: 100%;
+    }
+
+    /* "Image behind text": full-bleed image under the text, like desktop. */
+    .page-hero--mobile-overlay {
+      min-height: var(--ph-overlay-min-h, 600px);
+    }
+
+    .page-hero--mobile-overlay .page-hero__media {
+      inset: 0;
+      height: auto;
+    }
+
+    .page-hero--mobile-overlay .page-hero__inner {
+      padding-block-start: var(--ph-pt, 0px);
     }
   }
 {% endstylesheet %}
@@ -530,6 +564,29 @@
       "info": "t:info.custom_position_help"
     },
     {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "t:settings.mobile_layout",
+      "options": [
+        {
+          "value": "stacked",
+          "label": "t:options.image_on_top"
+        },
+        {
+          "value": "overlay",
+          "label": "t:options.image_behind_text"
+        }
+      ],
+      "default": "stacked"
+    },
+    {
+      "type": "number",
+      "id": "overlay_min_height_mobile",
+      "label": "t:settings.minimum_height_mobile",
+      "default": 600,
+      "visible_if": "{{ section.settings.mobile_layout == 'overlay' }}"
+    },
+    {
       "type": "header",
       "content": "t:content.text"
     },
@@ -538,6 +595,12 @@
       "id": "heading",
       "label": "t:settings.heading",
       "info": "t:info.line_breaks_kept"
+    },
+    {
+      "type": "textarea",
+      "id": "heading_mobile",
+      "label": "t:settings.heading_mobile",
+      "info": "t:info.falls_back_to_desktop"
     },
     {
       "type": "richtext",

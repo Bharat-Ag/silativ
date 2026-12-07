@@ -1,0 +1,515 @@
+{%- doc -%}
+  Grid of gradient "spotlight" cards (eyebrow, title, text and a product
+  image beside the text that may overflow the card). Card styling is set
+  once here with desktop/tablet/mobile values; cards hold only content and
+  their own image size/offset.
+{%- enddoc -%}
+
+{%- assign bs = block.settings -%}
+
+<div
+  class="spotlight-cards"
+  style="
+    {%- if bs['max_width'] != blank %} --sp-mw-d: {% if bs['max_width'] > 0 %}{{ bs['max_width'] }}px{% else %}none{% endif %};{% endif -%}
+    {%- if bs['max_width_tablet'] != blank %} --sp-mw-t: {% if bs['max_width_tablet'] > 0 %}{{ bs['max_width_tablet'] }}px{% else %}none{% endif %};{% endif -%}
+    {%- if bs['max_width_mobile'] != blank %} --sp-mw-m: {% if bs['max_width_mobile'] > 0 %}{{ bs['max_width_mobile'] }}px{% else %}none{% endif %};{% endif -%}
+    {%- if bs['columns'] != blank %} --sp-cols-d: {{ bs['columns'] }};{% endif -%}
+    {%- if bs['columns_tablet'] != blank %} --sp-cols-t: {{ bs['columns_tablet'] }};{% endif -%}
+    {%- if bs['columns_mobile'] != blank %} --sp-cols-m: {{ bs['columns_mobile'] }};{% endif -%}
+    {%- if bs['column_gap'] != blank %} --sp-cgap-d: {{ bs['column_gap'] }}px;{% endif -%}
+    {%- if bs['column_gap_tablet'] != blank %} --sp-cgap-t: {{ bs['column_gap_tablet'] }}px;{% endif -%}
+    {%- if bs['column_gap_mobile'] != blank %} --sp-cgap-m: {{ bs['column_gap_mobile'] }}px;{% endif -%}
+    {%- if bs['row_gap'] != blank %} --sp-rgap-d: {{ bs['row_gap'] }}px;{% endif -%}
+    {%- if bs['row_gap_tablet'] != blank %} --sp-rgap-t: {{ bs['row_gap_tablet'] }}px;{% endif -%}
+    {%- if bs['row_gap_mobile'] != blank %} --sp-rgap-m: {{ bs['row_gap_mobile'] }}px;{% endif -%}
+    {%- if bs['card_min_height'] != blank %} --sp-min-h-d: {{ bs['card_min_height'] }}px;{% endif -%}
+    {%- if bs['card_min_height_tablet'] != blank %} --sp-min-h-t: {{ bs['card_min_height_tablet'] }}px;{% endif -%}
+    {%- if bs['card_min_height_mobile'] != blank %} --sp-min-h-m: {{ bs['card_min_height_mobile'] }}px;{% endif -%}
+    {%- if bs['card_radius'] != blank %} --sp-r-d: {{ bs['card_radius'] }}px;{% endif -%}
+    {%- if bs['card_radius_tablet'] != blank %} --sp-r-t: {{ bs['card_radius_tablet'] }}px;{% endif -%}
+    {%- if bs['card_radius_mobile'] != blank %} --sp-r-m: {{ bs['card_radius_mobile'] }}px;{% endif -%}
+    {%- if bs['padding_top'] != blank %} --sp-pt-d: {{ bs['padding_top'] }}px;{% endif -%}
+    {%- if bs['padding_top_tablet'] != blank %} --sp-pt-t: {{ bs['padding_top_tablet'] }}px;{% endif -%}
+    {%- if bs['padding_top_mobile'] != blank %} --sp-pt-m: {{ bs['padding_top_mobile'] }}px;{% endif -%}
+    {%- if bs['padding_bottom'] != blank %} --sp-pb-d: {{ bs['padding_bottom'] }}px;{% endif -%}
+    {%- if bs['padding_bottom_tablet'] != blank %} --sp-pb-t: {{ bs['padding_bottom_tablet'] }}px;{% endif -%}
+    {%- if bs['padding_bottom_mobile'] != blank %} --sp-pb-m: {{ bs['padding_bottom_mobile'] }}px;{% endif -%}
+    {%- if bs['padding_left'] != blank %} --sp-pl-d: {{ bs['padding_left'] }}px;{% endif -%}
+    {%- if bs['padding_left_tablet'] != blank %} --sp-pl-t: {{ bs['padding_left_tablet'] }}px;{% endif -%}
+    {%- if bs['padding_left_mobile'] != blank %} --sp-pl-m: {{ bs['padding_left_mobile'] }}px;{% endif -%}
+    {%- if bs['padding_right'] != blank %} --sp-pr-d: {{ bs['padding_right'] }}px;{% endif -%}
+    {%- if bs['padding_right_tablet'] != blank %} --sp-pr-t: {{ bs['padding_right_tablet'] }}px;{% endif -%}
+    {%- if bs['padding_right_mobile'] != blank %} --sp-pr-m: {{ bs['padding_right_mobile'] }}px;{% endif -%}
+    {%- if bs['content_gap'] != blank %} --sp-cg-d: {{ bs['content_gap'] }}px;{% endif -%}
+    {%- if bs['content_gap_tablet'] != blank %} --sp-cg-t: {{ bs['content_gap_tablet'] }}px;{% endif -%}
+    {%- if bs['content_gap_mobile'] != blank %} --sp-cg-m: {{ bs['content_gap_mobile'] }}px;{% endif -%}
+    {%- if bs['eyebrow_font_size'] != blank %} --sp-e-fs-d: {{ bs['eyebrow_font_size'] }}px;{% endif -%}
+    {%- if bs['eyebrow_font_size_tablet'] != blank %} --sp-e-fs-t: {{ bs['eyebrow_font_size_tablet'] }}px;{% endif -%}
+    {%- if bs['eyebrow_font_size_mobile'] != blank %} --sp-e-fs-m: {{ bs['eyebrow_font_size_mobile'] }}px;{% endif -%}
+    {%- if bs['title_font_size'] != blank %} --sp-t-fs-d: {{ bs['title_font_size'] }}px;{% endif -%}
+    {%- if bs['title_font_size_tablet'] != blank %} --sp-t-fs-t: {{ bs['title_font_size_tablet'] }}px;{% endif -%}
+    {%- if bs['title_font_size_mobile'] != blank %} --sp-t-fs-m: {{ bs['title_font_size_mobile'] }}px;{% endif -%}
+    {%- if bs['title_margin_top'] != blank %} --sp-t-mt-d: {{ bs['title_margin_top'] }}px;{% endif -%}
+    {%- if bs['title_margin_top_tablet'] != blank %} --sp-t-mt-t: {{ bs['title_margin_top_tablet'] }}px;{% endif -%}
+    {%- if bs['title_margin_top_mobile'] != blank %} --sp-t-mt-m: {{ bs['title_margin_top_mobile'] }}px;{% endif -%}
+    {%- if bs['text_font_size'] != blank %} --sp-d-fs-d: {{ bs['text_font_size'] }}px;{% endif -%}
+    {%- if bs['text_font_size_tablet'] != blank %} --sp-d-fs-t: {{ bs['text_font_size_tablet'] }}px;{% endif -%}
+    {%- if bs['text_font_size_mobile'] != blank %} --sp-d-fs-m: {{ bs['text_font_size_mobile'] }}px;{% endif -%}
+    {%- if bs['text_margin_top'] != blank %} --sp-d-mt-d: {{ bs['text_margin_top'] }}px;{% endif -%}
+    {%- if bs['text_margin_top_tablet'] != blank %} --sp-d-mt-t: {{ bs['text_margin_top_tablet'] }}px;{% endif -%}
+    {%- if bs['text_margin_top_mobile'] != blank %} --sp-d-mt-m: {{ bs['text_margin_top_mobile'] }}px;{% endif -%}
+    {%- if bs.eyebrow_color != blank %} --sp-e-color: {{ bs.eyebrow_color }};{% endif -%}
+    {%- if bs.title_color != blank %} --sp-t-color: {{ bs.title_color }};{% endif -%}
+    {%- if bs.text_color != blank %} --sp-d-color: {{ bs.text_color }};{% endif -%}
+    {%- if bs.card_background != blank %} --sp-bg: {{ bs.card_background }};{% endif -%}
+  "
+  {{ block.shopify_attributes }}
+>
+  {% content_for 'blocks' %}
+</div>
+
+{% stylesheet %}
+  .spotlight-cards {
+    --sp-mw: var(--sp-mw-m, var(--sp-mw-d));
+    --sp-cols: var(--sp-cols-m, var(--sp-cols-d));
+    --sp-cgap: var(--sp-cgap-m, var(--sp-cgap-d));
+    --sp-rgap: var(--sp-rgap-m, var(--sp-rgap-d));
+    --sp-min-h: var(--sp-min-h-m, var(--sp-min-h-d));
+    --sp-r: var(--sp-r-m, var(--sp-r-d));
+    --sp-pt: var(--sp-pt-m, var(--sp-pt-d));
+    --sp-pb: var(--sp-pb-m, var(--sp-pb-d));
+    --sp-pl: var(--sp-pl-m, var(--sp-pl-d));
+    --sp-pr: var(--sp-pr-m, var(--sp-pr-d));
+    --sp-cg: var(--sp-cg-m, var(--sp-cg-d));
+    --sp-e-fs: var(--sp-e-fs-m, var(--sp-e-fs-d));
+    --sp-t-fs: var(--sp-t-fs-m, var(--sp-t-fs-d));
+    --sp-t-mt: var(--sp-t-mt-m, var(--sp-t-mt-d));
+    --sp-d-fs: var(--sp-d-fs-m, var(--sp-d-fs-d));
+    --sp-d-mt: var(--sp-d-mt-m, var(--sp-d-mt-d));
+
+    display: grid;
+    grid-template-columns: repeat(var(--sp-cols, 1), minmax(0, 1fr));
+    column-gap: var(--sp-cgap, 24px);
+    row-gap: var(--sp-rgap, 24px);
+    width: 100%;
+    max-width: var(--sp-mw, none);
+    margin-inline: auto;
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      --sp-mw: var(--sp-mw-t, var(--sp-mw-d));
+      --sp-cols: var(--sp-cols-t, var(--sp-cols-d));
+      --sp-cgap: var(--sp-cgap-t, var(--sp-cgap-d));
+      --sp-rgap: var(--sp-rgap-t, var(--sp-rgap-d));
+      --sp-min-h: var(--sp-min-h-t, var(--sp-min-h-d));
+      --sp-r: var(--sp-r-t, var(--sp-r-d));
+      --sp-pt: var(--sp-pt-t, var(--sp-pt-d));
+      --sp-pb: var(--sp-pb-t, var(--sp-pb-d));
+      --sp-pl: var(--sp-pl-t, var(--sp-pl-d));
+      --sp-pr: var(--sp-pr-t, var(--sp-pr-d));
+      --sp-cg: var(--sp-cg-t, var(--sp-cg-d));
+      --sp-e-fs: var(--sp-e-fs-t, var(--sp-e-fs-d));
+      --sp-t-fs: var(--sp-t-fs-t, var(--sp-t-fs-d));
+      --sp-t-mt: var(--sp-t-mt-t, var(--sp-t-mt-d));
+      --sp-d-fs: var(--sp-d-fs-t, var(--sp-d-fs-d));
+      --sp-d-mt: var(--sp-d-mt-t, var(--sp-d-mt-d));
+    }
+
+    @media screen and (min-width: 990px) {
+      --sp-mw: var(--sp-mw-d);
+      --sp-cols: var(--sp-cols-d);
+      --sp-cgap: var(--sp-cgap-d);
+      --sp-rgap: var(--sp-rgap-d);
+      --sp-min-h: var(--sp-min-h-d);
+      --sp-r: var(--sp-r-d);
+      --sp-pt: var(--sp-pt-d);
+      --sp-pb: var(--sp-pb-d);
+      --sp-pl: var(--sp-pl-d);
+      --sp-pr: var(--sp-pr-d);
+      --sp-cg: var(--sp-cg-d);
+      --sp-e-fs: var(--sp-e-fs-d);
+      --sp-t-fs: var(--sp-t-fs-d);
+      --sp-t-mt: var(--sp-t-mt-d);
+      --sp-d-fs: var(--sp-d-fs-d);
+      --sp-d-mt: var(--sp-d-mt-d);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.spotlight_cards",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_spotlight-card"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "number",
+      "id": "max_width",
+      "label": "t:settings.max_width",
+      "default": 1344
+    },
+    {
+      "type": "number",
+      "id": "max_width_tablet",
+      "label": "t:settings.max_width_tablet",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "max_width_mobile",
+      "label": "t:settings.max_width_mobile",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "columns",
+      "label": "t:settings.columns",
+      "default": 2
+    },
+    {
+      "type": "number",
+      "id": "columns_tablet",
+      "label": "t:settings.columns_tablet",
+      "default": 1
+    },
+    {
+      "type": "number",
+      "id": "columns_mobile",
+      "label": "t:settings.columns_mobile",
+      "default": 1
+    },
+    {
+      "type": "number",
+      "id": "column_gap",
+      "label": "t:settings.gap",
+      "default": 40
+    },
+    {
+      "type": "number",
+      "id": "column_gap_tablet",
+      "label": "t:settings.gap_tablet",
+      "default": 24
+    },
+    {
+      "type": "number",
+      "id": "column_gap_mobile",
+      "label": "t:settings.gap_mobile",
+      "default": 24
+    },
+    {
+      "type": "number",
+      "id": "row_gap",
+      "label": "t:settings.row_gap",
+      "default": 40
+    },
+    {
+      "type": "number",
+      "id": "row_gap_tablet",
+      "label": "t:settings.row_gap_tablet",
+      "default": 32
+    },
+    {
+      "type": "number",
+      "id": "row_gap_mobile",
+      "label": "t:settings.row_gap_mobile",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "t:content.card"
+    },
+    {
+      "type": "number",
+      "id": "card_min_height",
+      "label": "t:settings.minimum_height",
+      "default": 404
+    },
+    {
+      "type": "number",
+      "id": "card_min_height_tablet",
+      "label": "t:settings.minimum_height_tablet",
+      "default": 320
+    },
+    {
+      "type": "number",
+      "id": "card_min_height_mobile",
+      "label": "t:settings.minimum_height_mobile",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "card_radius",
+      "label": "t:settings.border_radius",
+      "default": 24
+    },
+    {
+      "type": "number",
+      "id": "card_radius_tablet",
+      "label": "t:settings.border_radius_tablet",
+      "default": 20
+    },
+    {
+      "type": "number",
+      "id": "card_radius_mobile",
+      "label": "t:settings.border_radius_mobile",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "number",
+      "id": "padding_top",
+      "label": "t:settings.top",
+      "default": 56
+    },
+    {
+      "type": "number",
+      "id": "padding_top_tablet",
+      "label": "t:settings.top_tablet",
+      "default": 40
+    },
+    {
+      "type": "number",
+      "id": "padding_top_mobile",
+      "label": "t:settings.top_mobile",
+      "default": 32
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "t:settings.bottom",
+      "default": 56
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_tablet",
+      "label": "t:settings.bottom_tablet",
+      "default": 40
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_mobile",
+      "label": "t:settings.bottom_mobile",
+      "default": 32
+    },
+    {
+      "type": "number",
+      "id": "padding_left",
+      "label": "t:settings.left",
+      "default": 84
+    },
+    {
+      "type": "number",
+      "id": "padding_left_tablet",
+      "label": "t:settings.left_tablet",
+      "default": 48
+    },
+    {
+      "type": "number",
+      "id": "padding_left_mobile",
+      "label": "t:settings.left_mobile",
+      "default": 32
+    },
+    {
+      "type": "number",
+      "id": "padding_right",
+      "label": "t:settings.right",
+      "default": 48
+    },
+    {
+      "type": "number",
+      "id": "padding_right_tablet",
+      "label": "t:settings.right_tablet",
+      "default": 40
+    },
+    {
+      "type": "number",
+      "id": "padding_right_mobile",
+      "label": "t:settings.right_mobile",
+      "default": 24
+    },
+    {
+      "type": "number",
+      "id": "content_gap",
+      "label": "t:settings.gap_text_image",
+      "default": 32
+    },
+    {
+      "type": "number",
+      "id": "content_gap_tablet",
+      "label": "t:settings.gap_text_image_tablet",
+      "default": 24
+    },
+    {
+      "type": "number",
+      "id": "content_gap_mobile",
+      "label": "t:settings.gap_text_image_mobile",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "t:content.text"
+    },
+    {
+      "type": "number",
+      "id": "eyebrow_font_size",
+      "label": "t:settings.eyebrow_size",
+      "default": 14
+    },
+    {
+      "type": "number",
+      "id": "eyebrow_font_size_tablet",
+      "label": "t:settings.eyebrow_size_tablet",
+      "default": 13
+    },
+    {
+      "type": "number",
+      "id": "eyebrow_font_size_mobile",
+      "label": "t:settings.eyebrow_size_mobile",
+      "default": 16
+    },
+    {
+      "type": "number",
+      "id": "title_font_size",
+      "label": "t:settings.title_size",
+      "default": 40
+    },
+    {
+      "type": "number",
+      "id": "title_font_size_tablet",
+      "label": "t:settings.title_size_tablet",
+      "default": 32
+    },
+    {
+      "type": "number",
+      "id": "title_font_size_mobile",
+      "label": "t:settings.title_size_mobile",
+      "default": 24
+    },
+    {
+      "type": "number",
+      "id": "title_margin_top",
+      "label": "t:settings.title_spacing",
+      "default": 16
+    },
+    {
+      "type": "number",
+      "id": "title_margin_top_tablet",
+      "label": "t:settings.title_spacing_tablet",
+      "default": 14
+    },
+    {
+      "type": "number",
+      "id": "title_margin_top_mobile",
+      "label": "t:settings.title_spacing_mobile",
+      "default": 12
+    },
+    {
+      "type": "number",
+      "id": "text_font_size",
+      "label": "t:settings.text_size",
+      "default": 19
+    },
+    {
+      "type": "number",
+      "id": "text_font_size_tablet",
+      "label": "t:settings.text_size_tablet",
+      "default": 17
+    },
+    {
+      "type": "number",
+      "id": "text_font_size_mobile",
+      "label": "t:settings.text_size_mobile",
+      "default": 17
+    },
+    {
+      "type": "number",
+      "id": "text_margin_top",
+      "label": "t:settings.text_spacing",
+      "default": 32
+    },
+    {
+      "type": "number",
+      "id": "text_margin_top_tablet",
+      "label": "t:settings.text_spacing_tablet",
+      "default": 24
+    },
+    {
+      "type": "number",
+      "id": "text_margin_top_mobile",
+      "label": "t:settings.text_spacing_mobile",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "t:content.colors"
+    },
+    {
+      "type": "color_background",
+      "id": "card_background",
+      "label": "t:settings.card_background",
+      "default": "linear-gradient(135deg, rgba(46, 116, 168, 1), rgba(29, 79, 120, 1) 100%)"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "t:settings.eyebrow_color",
+      "alpha": true,
+      "default": "#ffffffcc"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "t:settings.title_color",
+      "alpha": true,
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:settings.text_color",
+      "alpha": true,
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.spotlight_cards",
+      "category": "t:categories.basic",
+      "blocks": {
+        "c1": {
+          "type": "_spotlight-card",
+          "settings": {
+            "eyebrow": "01 / EL SÉRUM",
+            "title": "El cuidado\ncosmético.",
+            "text": "La niacinamida, el pantenol y el ácido hialurónico acompañan el cuidado del cuero cabelludo.",
+            "image_side": "right"
+          }
+        },
+        "c2": {
+          "type": "_spotlight-card",
+          "settings": {
+            "eyebrow": "02 / EL APLICADOR",
+            "title": "Un ritual\ncon intención.",
+            "text": "Sigue las indicaciones del sistema para la aplicación, la higiene y el mantenimiento del cabezal.",
+            "image_side": "left"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2"
+      ]
+    }
+  ]
+}
+{% endschema %}

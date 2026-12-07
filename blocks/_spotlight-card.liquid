@@ -1,0 +1,205 @@
+{%- doc -%}
+  One card inside "Spotlight cards": eyebrow, title and text next to a
+  product image (left or right). The image can be offset upward so it
+  overflows the card. Card colors, padding and type sizes come from the parent.
+{%- enddoc -%}
+
+{%- assign bs = block.settings -%}
+
+<div
+  class="spotlight-card spotlight-card--image-{{ bs.image_side | default: 'right' }}"
+  style="
+    {%- if bs['image_width'] != blank %} --spc-iw-d: {{ bs['image_width'] }}px;{% endif -%}
+    {%- if bs['image_width_tablet'] != blank %} --spc-iw-t: {{ bs['image_width_tablet'] }}px;{% endif -%}
+    {%- if bs['image_width_mobile'] != blank %} --spc-iw-m: {{ bs['image_width_mobile'] }}px;{% endif -%}
+    {%- if bs['image_offset_top'] != blank %} --spc-io-d: {{ bs['image_offset_top'] }}px;{% endif -%}
+    {%- if bs['image_offset_top_tablet'] != blank %} --spc-io-t: {{ bs['image_offset_top_tablet'] }}px;{% endif -%}
+    {%- if bs['image_offset_top_mobile'] != blank %} --spc-io-m: {{ bs['image_offset_top_mobile'] }}px;{% endif -%}
+  "
+  {{ block.shopify_attributes }}
+>
+  <div class="spotlight-card__content">
+    {%- if bs.eyebrow != blank -%}<p class="spotlight-card__eyebrow">{{ bs.eyebrow | escape }}</p>{%- endif -%}
+    {%- if bs.title != blank -%}<h3 class="spotlight-card__title">{{ bs.title | escape | newline_to_br }}</h3>{%- endif -%}
+    {%- if bs.text != blank -%}<p class="spotlight-card__text">{{ bs.text | escape | newline_to_br }}</p>{%- endif -%}
+  </div>
+  <div class="spotlight-card__media">
+    {%- if bs.image != blank -%}
+      {{ bs.image | image_url: width: 800 | image_tag: widths: '200, 400, 600, 800', sizes: '200px', loading: 'lazy', alt: bs.image.alt, class: 'spotlight-card__image' }}
+    {%- else -%}
+      {{ 'image' | placeholder_svg_tag: 'spotlight-card__image spotlight-card__image--placeholder' }}
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .spotlight-card {
+    --spc-iw: var(--spc-iw-m, var(--spc-iw-d));
+    --spc-io: var(--spc-io-m, var(--spc-io-d));
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-cg, 16px);
+    min-width: 0;
+    min-height: var(--sp-min-h, 0px);
+    box-sizing: border-box;
+    padding: var(--sp-pt, 32px) var(--sp-pr, 24px) var(--sp-pb, 32px) var(--sp-pl, 32px);
+    border-radius: var(--sp-r, 20px);
+    background: var(--sp-bg, #2e74a8);
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      --spc-iw: var(--spc-iw-t, var(--spc-iw-d));
+      --spc-io: var(--spc-io-t, var(--spc-io-d));
+    }
+
+    @media screen and (min-width: 990px) {
+      --spc-iw: var(--spc-iw-d);
+      --spc-io: var(--spc-io-d);
+    }
+  }
+
+  .spotlight-card--image-left {
+    flex-direction: row-reverse;
+  }
+
+  .spotlight-card__content {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .spotlight-card__eyebrow {
+    margin: 0;
+    font-size: var(--sp-e-fs, 14px);
+    letter-spacing: 0.02em;
+    color: var(--sp-e-color, rgb(255 255 255 / 0.8));
+  }
+
+  .spotlight-card__title {
+    margin: var(--sp-t-mt, 12px) 0 0;
+    font-family: var(--font-heading--family);
+    font-weight: var(--font-heading--weight);
+    font-size: var(--sp-t-fs, 24px);
+    line-height: 1.1;
+    color: var(--sp-t-color, #fff);
+  }
+
+  .spotlight-card__text {
+    margin: var(--sp-d-mt, 16px) 0 0;
+    font-size: var(--sp-d-fs, 17px);
+    line-height: 1.45;
+    color: var(--sp-d-color, #fff);
+    overflow-wrap: break-word;
+  }
+
+  .spotlight-card__media {
+    flex: 0 0 auto;
+    width: var(--spc-iw, 96px);
+    margin-block-start: calc(var(--spc-io, 0px) * -1);
+    align-self: center;
+  }
+
+  .spotlight-card__image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .spotlight-card__image--placeholder {
+    aspect-ratio: 1 / 2;
+    background: rgb(255 255 255 / 0.12);
+    border-radius: 8px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.spotlight_card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:settings.eyebrow_text"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "t:settings.title",
+      "info": "t:info.line_breaks_kept"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:settings.text"
+    },
+    {
+      "type": "header",
+      "content": "t:content.image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "select",
+      "id": "image_side",
+      "label": "t:settings.image_side",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:options.left"
+        },
+        {
+          "value": "right",
+          "label": "t:options.right"
+        }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "number",
+      "id": "image_width",
+      "label": "t:settings.image_width",
+      "default": 120
+    },
+    {
+      "type": "number",
+      "id": "image_width_tablet",
+      "label": "t:settings.image_width_tablet",
+      "default": 110
+    },
+    {
+      "type": "number",
+      "id": "image_width_mobile",
+      "label": "t:settings.image_width_mobile",
+      "default": 96
+    },
+    {
+      "type": "number",
+      "id": "image_offset_top",
+      "label": "t:settings.image_offset_top",
+      "default": 0,
+      "info": "t:info.image_offset_help"
+    },
+    {
+      "type": "number",
+      "id": "image_offset_top_tablet",
+      "label": "t:settings.image_offset_top_tablet",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "image_offset_top_mobile",
+      "label": "t:settings.image_offset_top_mobile",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.spotlight_card"
+    }
+  ]
+}
+{% endschema %}
