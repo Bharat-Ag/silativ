@@ -958,7 +958,9 @@
         },
         "datos": {
           "type": "stat-cards",
-          "settings": {},
+          "settings": {
+            "card_background": "#3E3E3E45"
+          },
           "blocks": {
             "s1": {
               "type": "_stat-card",
