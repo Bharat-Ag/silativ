@@ -1,0 +1,154 @@
+{%- doc -%}
+  One card inside "Step cards": image with a number badge, then a title and
+  text. Sizes and colors come from the parent block.
+{%- enddoc -%}
+
+{%- liquid
+  assign bs = block.settings
+  assign img_style = 'object-position: ' | append: bs.image_position | append: ';'
+-%}
+
+<div class="step-card" {{ block.shopify_attributes }}>
+  <div class="step-card__media">
+    {%- if bs.image != blank -%}
+      {{
+        bs.image
+        | image_url: width: 1200
+        | image_tag:
+          widths: '400, 600, 800, 1200',
+          sizes: '(min-width: 990px) 30vw, (min-width: 750px) 50vw, 100vw',
+          loading: 'lazy',
+          alt: bs.image.alt,
+          class: 'step-card__image',
+          style: img_style
+      }}
+    {%- else -%}
+      {{ 'image' | placeholder_svg_tag: 'step-card__image' }}
+    {%- endif -%}
+    {%- if bs.number != blank -%}
+      <span class="step-card__badge">{{ bs.number | escape }}</span>
+    {%- endif -%}
+  </div>
+  {%- if bs.title != blank -%}
+    <h3 class="step-card__title">{{ bs.title | escape }}</h3>
+  {%- endif -%}
+  {%- if bs.text != blank -%}
+    <p class="step-card__text">{{ bs.text | escape | newline_to_br }}</p>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .step-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .step-card__media {
+    position: relative;
+    height: var(--sc-img-h, 224px);
+    border-radius: var(--sc-img-r, 8px);
+    overflow: hidden;
+    background-color: rgb(255 255 255 / 0.08);
+  }
+
+  .step-card__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .step-card__badge {
+    position: absolute;
+    inset-block-start: var(--sc-b-off, 16px);
+    inset-inline-start: var(--sc-b-off, 16px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--sc-b-s, 48px);
+    height: var(--sc-b-s, 48px);
+    border-radius: 50%;
+    background-color: var(--sc-b-bg, #fff);
+    color: var(--sc-b-color, #0b1d2e);
+    font-size: var(--sc-b-fs, 24px);
+    line-height: 1;
+  }
+
+  .step-card__title {
+    margin: var(--sc-t-mt, 16px) 0 0;
+    font-family: var(--font-body--family);
+    font-weight: 500;
+    font-size: var(--sc-t-fs, 24px);
+    line-height: 1.2;
+    color: var(--sc-t-color, #fff);
+  }
+
+  .step-card__text {
+    margin: var(--sc-d-mt, 8px) 0 0;
+    font-size: var(--sc-d-fs, 16px);
+    line-height: 1.45;
+    color: var(--sc-d-color, #fff);
+    overflow-wrap: break-word;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.step_card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:settings.image_position",
+      "options": [
+        {
+          "value": "center top",
+          "label": "t:options.top_center"
+        },
+        {
+          "value": "center center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "center bottom",
+          "label": "t:options.bottom_center"
+        }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "text",
+      "id": "number",
+      "label": "t:settings.step_number",
+      "default": "01"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:settings.title",
+      "default": "Aplica"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:settings.text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.step_card",
+      "settings": {
+        "number": "01",
+        "title": "Aplica"
+      }
+    }
+  ]
+}
+{% endschema %}

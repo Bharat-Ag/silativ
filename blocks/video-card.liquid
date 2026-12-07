@@ -1,0 +1,606 @@
+{%- doc -%}
+  Poster card with a play icon and label that opens a video (Shopify-hosted,
+  YouTube or Vimeo) in a modal dialog. Without a video it renders as a plain
+  image card. Size, radius, label size and spacing have desktop/tablet/mobile
+  values; the poster and label can differ on mobile.
+{%- enddoc -%}
+
+{%- liquid
+  assign bs = block.settings
+  assign poster_mobile = bs.poster_mobile | default: bs.poster
+  assign label_mobile = bs.label_mobile | default: bs.label
+  assign has_video = false
+  if bs.video != blank or bs.video_url != blank
+    assign has_video = true
+  endif
+  assign dialog_id = 'VideoCardDialog-' | append: block.id
+-%}
+
+<video-card
+  class="video-card"
+  style="
+    {%- if bs['width_pct'] != blank %} --vc-w-d: {{ bs['width_pct'] }}%;{% endif -%}
+    {%- if bs['width_pct_tablet'] != blank %} --vc-w-t: {{ bs['width_pct_tablet'] }}%;{% endif -%}
+    {%- if bs['width_pct_mobile'] != blank %} --vc-w-m: {{ bs['width_pct_mobile'] }}%;{% endif -%}
+    {%- if bs['height_px'] != blank %} --vc-h-d: {{ bs['height_px'] }}px;{% endif -%}
+    {%- if bs['height_px_tablet'] != blank %} --vc-h-t: {{ bs['height_px_tablet'] }}px;{% endif -%}
+    {%- if bs['height_px_mobile'] != blank %} --vc-h-m: {{ bs['height_px_mobile'] }}px;{% endif -%}
+    {%- if bs['border_radius'] != blank %} --vc-r-d: {{ bs['border_radius'] }}px;{% endif -%}
+    {%- if bs['border_radius_tablet'] != blank %} --vc-r-t: {{ bs['border_radius_tablet'] }}px;{% endif -%}
+    {%- if bs['border_radius_mobile'] != blank %} --vc-r-m: {{ bs['border_radius_mobile'] }}px;{% endif -%}
+    {%- if bs['label_font_size'] != blank %} --vc-l-fs-d: {{ bs['label_font_size'] }}px;{% endif -%}
+    {%- if bs['label_font_size_tablet'] != blank %} --vc-l-fs-t: {{ bs['label_font_size_tablet'] }}px;{% endif -%}
+    {%- if bs['label_font_size_mobile'] != blank %} --vc-l-fs-m: {{ bs['label_font_size_mobile'] }}px;{% endif -%}
+    {%- if bs['icon_size'] != blank %} --vc-i-s-d: {{ bs['icon_size'] }}px;{% endif -%}
+    {%- if bs['icon_size_tablet'] != blank %} --vc-i-s-t: {{ bs['icon_size_tablet'] }}px;{% endif -%}
+    {%- if bs['icon_size_mobile'] != blank %} --vc-i-s-m: {{ bs['icon_size_mobile'] }}px;{% endif -%}
+    {%- if bs['padding_top'] != blank %} --vc-pt-d: {{ bs['padding_top'] }}px;{% endif -%}
+    {%- if bs['padding_top_tablet'] != blank %} --vc-pt-t: {{ bs['padding_top_tablet'] }}px;{% endif -%}
+    {%- if bs['padding_top_mobile'] != blank %} --vc-pt-m: {{ bs['padding_top_mobile'] }}px;{% endif -%}
+    {%- if bs['padding_bottom'] != blank %} --vc-pb-d: {{ bs['padding_bottom'] }}px;{% endif -%}
+    {%- if bs['padding_bottom_tablet'] != blank %} --vc-pb-t: {{ bs['padding_bottom_tablet'] }}px;{% endif -%}
+    {%- if bs['padding_bottom_mobile'] != blank %} --vc-pb-m: {{ bs['padding_bottom_mobile'] }}px;{% endif -%}
+    {%- if bs['padding_left'] != blank %} --vc-pl-d: {{ bs['padding_left'] }}px;{% endif -%}
+    {%- if bs['padding_left_tablet'] != blank %} --vc-pl-t: {{ bs['padding_left_tablet'] }}px;{% endif -%}
+    {%- if bs['padding_left_mobile'] != blank %} --vc-pl-m: {{ bs['padding_left_mobile'] }}px;{% endif -%}
+    {%- if bs['padding_right'] != blank %} --vc-pr-d: {{ bs['padding_right'] }}px;{% endif -%}
+    {%- if bs['padding_right_tablet'] != blank %} --vc-pr-t: {{ bs['padding_right_tablet'] }}px;{% endif -%}
+    {%- if bs['padding_right_mobile'] != blank %} --vc-pr-m: {{ bs['padding_right_mobile'] }}px;{% endif -%}
+    {%- if bs['icon_gap'] != blank %} --vc-gap-d: {{ bs['icon_gap'] }}px;{% endif -%}
+    {%- if bs['icon_gap_tablet'] != blank %} --vc-gap-t: {{ bs['icon_gap_tablet'] }}px;{% endif -%}
+    {%- if bs['icon_gap_mobile'] != blank %} --vc-gap-m: {{ bs['icon_gap_mobile'] }}px;{% endif -%}
+    --vc-pos: {{ bs.poster_position | default: 'center center' }};
+    {% if bs.label_color != blank %}--vc-label-color: {{ bs.label_color }};{% endif %}
+    {% if bs.overlay != blank %}--vc-overlay: {{ bs.overlay }};{% endif %}
+    {% if bs.mobile_order != blank %}--mobile-order: {{ bs.mobile_order }};{% endif %}
+  "
+  {{ block.shopify_attributes }}
+>
+  {%- capture card_inner -%}
+    {%- if bs.poster != blank -%}
+      <picture class="video-card__media">
+        <source media="(max-width: 749px)" srcset="{{ poster_mobile | image_url: width: 600 }} 600w, {{ poster_mobile | image_url: width: 900 }} 900w, {{ poster_mobile | image_url: width: 1200 }} 1200w" sizes="100vw">
+        {{
+          bs.poster
+          | image_url: width: 2000
+          | image_tag:
+            widths: '600, 900, 1200, 1600, 2000',
+            sizes: '(min-width: 990px) 55vw, 100vw',
+            loading: 'lazy',
+            alt: '',
+            class: 'video-card__image'
+        }}
+      </picture>
+    {%- else -%}
+      {{ 'hero-apparel-1' | placeholder_svg_tag: 'video-card__image' }}
+    {%- endif -%}
+    <span class="video-card__overlay" aria-hidden="true"></span>
+    <span class="video-card__caption">
+      {%- if bs.show_icon -%}
+        <svg class="video-card__icon" aria-hidden="true" viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 2.5v31L30 18 2 2.5Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      {%- endif -%}
+      {%- if bs.label != blank -%}<span class="video-card__label video-card__label--desktop">{{ bs.label | escape }}</span>{%- endif -%}
+      {%- if label_mobile != blank -%}<span class="video-card__label video-card__label--mobile">{{ label_mobile | escape }}</span>{%- endif -%}
+    </span>
+  {%- endcapture -%}
+
+  {%- if has_video -%}
+    <button
+      type="button"
+      class="video-card__card video-card__card--button"
+      on:click="/open"
+      aria-haspopup="dialog"
+      aria-controls="{{ dialog_id }}"
+      aria-label="{{ 'accessibility.play_video' | t }}{% if bs.label != blank %}: {{ bs.label | escape }}{% endif %}"
+    >
+      {{ card_inner }}
+    </button>
+
+    <dialog class="video-card__dialog" id="{{ dialog_id }}" ref="dialog" aria-label="{% if bs.label != blank %}{{ bs.label | escape }}{% else %}{{ 'accessibility.play_video' | t }}{% endif %}">
+      <button type="button" class="video-card__close" on:click="/close" aria-label="{{ 'accessibility.close_dialog' | t }}">
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="video-card__player" ref="player"></div>
+      <template ref="source">
+        {%- if bs.video != blank -%}
+          {{ bs.video | video_tag: autoplay: true, controls: true, playsinline: true, class: 'video-card__video' }}
+        {%- elsif bs.video_url.type == 'youtube' -%}
+          <iframe class="video-card__video" src="https://www.youtube.com/embed/{{ bs.video_url.id }}?autoplay=1&rel=0&playsinline=1" title="{{ bs.label | escape }}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        {%- elsif bs.video_url.type == 'vimeo' -%}
+          <iframe class="video-card__video" src="https://player.vimeo.com/video/{{ bs.video_url.id }}?autoplay=1" title="{{ bs.label | escape }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        {%- endif -%}
+      </template>
+    </dialog>
+  {%- else -%}
+    <div class="video-card__card">{{ card_inner }}</div>
+  {%- endif -%}
+</video-card>
+
+{% stylesheet %}
+  .video-card {
+    --vc-w: var(--vc-w-m, var(--vc-w-d));
+    --vc-h: var(--vc-h-m, var(--vc-h-d));
+    --vc-r: var(--vc-r-m, var(--vc-r-d));
+    --vc-l-fs: var(--vc-l-fs-m, var(--vc-l-fs-d));
+    --vc-i-s: var(--vc-i-s-m, var(--vc-i-s-d));
+    --vc-pt: var(--vc-pt-m, var(--vc-pt-d));
+    --vc-pb: var(--vc-pb-m, var(--vc-pb-d));
+    --vc-pl: var(--vc-pl-m, var(--vc-pl-d));
+    --vc-pr: var(--vc-pr-m, var(--vc-pr-d));
+    --vc-gap: var(--vc-gap-m, var(--vc-gap-d));
+
+    display: block;
+    flex: 0 1 auto;
+    width: var(--vc-w, 100%);
+    min-width: 0;
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      --vc-w: var(--vc-w-t, var(--vc-w-d));
+      --vc-h: var(--vc-h-t, var(--vc-h-d));
+      --vc-r: var(--vc-r-t, var(--vc-r-d));
+      --vc-l-fs: var(--vc-l-fs-t, var(--vc-l-fs-d));
+      --vc-i-s: var(--vc-i-s-t, var(--vc-i-s-d));
+      --vc-pt: var(--vc-pt-t, var(--vc-pt-d));
+      --vc-pb: var(--vc-pb-t, var(--vc-pb-d));
+      --vc-pl: var(--vc-pl-t, var(--vc-pl-d));
+      --vc-pr: var(--vc-pr-t, var(--vc-pr-d));
+      --vc-gap: var(--vc-gap-t, var(--vc-gap-d));
+    }
+
+    @media screen and (min-width: 990px) {
+      --vc-w: var(--vc-w-d);
+      --vc-h: var(--vc-h-d);
+      --vc-r: var(--vc-r-d);
+      --vc-l-fs: var(--vc-l-fs-d);
+      --vc-i-s: var(--vc-i-s-d);
+      --vc-pt: var(--vc-pt-d);
+      --vc-pb: var(--vc-pb-d);
+      --vc-pl: var(--vc-pl-d);
+      --vc-pr: var(--vc-pr-d);
+      --vc-gap: var(--vc-gap-d);
+    }
+
+    @media screen and (max-width: 749px) {
+      order: var(--mobile-order, 0);
+    }
+  }
+
+  .video-card__card {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: var(--vc-h, 300px);
+    padding: 0;
+    border: 0;
+    border-radius: var(--vc-r, 20px);
+    overflow: hidden;
+    background: transparent;
+    color: var(--vc-label-color, #fff);
+    text-align: start;
+  }
+
+  .video-card__card--button {
+    cursor: pointer;
+  }
+
+  .video-card__card--button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  .video-card__media,
+  .video-card__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .video-card__image {
+    object-fit: cover;
+    object-position: var(--vc-pos, center);
+    transition: transform var(--animation-speed) var(--animation-easing);
+  }
+
+  .video-card__card--button:hover .video-card__image {
+    transform: scale(1.02);
+  }
+
+  .video-card__overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--vc-overlay, none);
+    pointer-events: none;
+  }
+
+  .video-card__caption {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: var(--vc-gap, 12px);
+    padding: var(--vc-pt, 24px) var(--vc-pr, 24px) var(--vc-pb, 24px) var(--vc-pl, 24px);
+    color: var(--vc-label-color, #fff);
+  }
+
+  .video-card__icon {
+    width: var(--vc-i-s, 36px);
+    height: auto;
+  }
+
+  .video-card__label {
+    font-family: var(--font-heading--family);
+    font-weight: var(--font-heading--weight);
+    font-size: var(--vc-l-fs, 28px);
+    line-height: 1.1;
+    overflow-wrap: break-word;
+  }
+
+  .video-card__label--mobile {
+    display: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .video-card__label--desktop {
+      display: none;
+    }
+
+    .video-card__label--mobile {
+      display: inline;
+    }
+  }
+
+  .video-card__dialog {
+    width: min(1100px, 92vw);
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: #000;
+    overflow: visible;
+  }
+
+  .video-card__dialog::backdrop {
+    background: rgb(0 0 0 / 0.75);
+  }
+
+  .video-card__player {
+    aspect-ratio: 16 / 9;
+    border-radius: inherit;
+    overflow: hidden;
+  }
+
+  .video-card__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .video-card__close {
+    position: absolute;
+    inset-block-start: -48px;
+    inset-inline-end: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 10px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .video-card__image {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.video_card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:content.media"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_mobile",
+      "label": "t:settings.image_mobile",
+      "info": "t:info.falls_back_to_desktop"
+    },
+    {
+      "type": "select",
+      "id": "poster_position",
+      "label": "t:settings.image_position",
+      "options": [
+        {
+          "value": "left center",
+          "label": "t:options.middle_left"
+        },
+        {
+          "value": "center center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "right center",
+          "label": "t:options.middle_right"
+        },
+        {
+          "value": "center top",
+          "label": "t:options.top_center"
+        },
+        {
+          "value": "center bottom",
+          "label": "t:options.bottom_center"
+        }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:settings.video"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "label": "t:settings.video_url",
+      "accept": [
+        "youtube",
+        "vimeo"
+      ],
+      "info": "t:info.video_card_source_help"
+    },
+    {
+      "type": "header",
+      "content": "t:content.text"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:settings.label",
+      "default": "Ver Video"
+    },
+    {
+      "type": "text",
+      "id": "label_mobile",
+      "label": "t:settings.label_mobile",
+      "info": "t:info.falls_back_to_desktop"
+    },
+    {
+      "type": "color",
+      "id": "label_color",
+      "label": "t:settings.text_color",
+      "alpha": true,
+      "default": "#ffffff"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icon",
+      "label": "t:settings.show_play_icon",
+      "default": true
+    },
+    {
+      "type": "color_background",
+      "id": "overlay",
+      "label": "t:settings.overlay",
+      "default": "linear-gradient(35deg, rgba(11, 39, 64, 0.85), rgba(11, 39, 64, 0) 55%)"
+    },
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "number",
+      "id": "width_pct",
+      "label": "t:settings.width",
+      "default": 52
+    },
+    {
+      "type": "number",
+      "id": "width_pct_tablet",
+      "label": "t:settings.width_tablet",
+      "default": 100
+    },
+    {
+      "type": "number",
+      "id": "width_pct_mobile",
+      "label": "t:settings.width_mobile",
+      "default": 100
+    },
+    {
+      "type": "number",
+      "id": "height_px",
+      "label": "t:settings.height",
+      "default": 660
+    },
+    {
+      "type": "number",
+      "id": "height_px_tablet",
+      "label": "t:settings.height_tablet",
+      "default": 480
+    },
+    {
+      "type": "number",
+      "id": "height_px_mobile",
+      "label": "t:settings.height_mobile",
+      "default": 260
+    },
+    {
+      "type": "number",
+      "id": "border_radius",
+      "label": "t:settings.border_radius",
+      "default": 24
+    },
+    {
+      "type": "number",
+      "id": "border_radius_tablet",
+      "label": "t:settings.border_radius_tablet",
+      "default": 20
+    },
+    {
+      "type": "number",
+      "id": "border_radius_mobile",
+      "label": "t:settings.border_radius_mobile",
+      "default": 20
+    },
+    {
+      "type": "number",
+      "id": "label_font_size",
+      "label": "t:settings.size",
+      "default": 52
+    },
+    {
+      "type": "number",
+      "id": "label_font_size_tablet",
+      "label": "t:settings.font_size_tablet",
+      "default": 40
+    },
+    {
+      "type": "number",
+      "id": "label_font_size_mobile",
+      "label": "t:settings.font_size_mobile",
+      "default": 24
+    },
+    {
+      "type": "number",
+      "id": "icon_size",
+      "label": "t:settings.icon_size",
+      "default": 44
+    },
+    {
+      "type": "number",
+      "id": "icon_size_tablet",
+      "label": "t:settings.icon_size_tablet",
+      "default": 36
+    },
+    {
+      "type": "number",
+      "id": "icon_size_mobile",
+      "label": "t:settings.icon_size_mobile",
+      "default": 28
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "number",
+      "id": "padding_top",
+      "label": "t:settings.top",
+      "default": 40
+    },
+    {
+      "type": "number",
+      "id": "padding_top_tablet",
+      "label": "t:settings.top_tablet",
+      "default": 32
+    },
+    {
+      "type": "number",
+      "id": "padding_top_mobile",
+      "label": "t:settings.top_mobile",
+      "default": 24
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "t:settings.bottom",
+      "default": 40
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_tablet",
+      "label": "t:settings.bottom_tablet",
+      "default": 32
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_mobile",
+      "label": "t:settings.bottom_mobile",
+      "default": 24
+    },
+    {
+      "type": "number",
+      "id": "padding_left",
+      "label": "t:settings.left",
+      "default": 40
+    },
+    {
+      "type": "number",
+      "id": "padding_left_tablet",
+      "label": "t:settings.left_tablet",
+      "default": 32
+    },
+    {
+      "type": "number",
+      "id": "padding_left_mobile",
+      "label": "t:settings.left_mobile",
+      "default": 24
+    },
+    {
+      "type": "number",
+      "id": "padding_right",
+      "label": "t:settings.right",
+      "default": 40
+    },
+    {
+      "type": "number",
+      "id": "padding_right_tablet",
+      "label": "t:settings.right_tablet",
+      "default": 32
+    },
+    {
+      "type": "number",
+      "id": "padding_right_mobile",
+      "label": "t:settings.right_mobile",
+      "default": 24
+    },
+    {
+      "type": "number",
+      "id": "icon_gap",
+      "label": "t:settings.gap",
+      "default": 20
+    },
+    {
+      "type": "number",
+      "id": "icon_gap_tablet",
+      "label": "t:settings.gap_tablet",
+      "default": 16
+    },
+    {
+      "type": "number",
+      "id": "icon_gap_mobile",
+      "label": "t:settings.gap_mobile",
+      "default": 12
+    },
+    {
+      "type": "number",
+      "id": "mobile_order",
+      "label": "t:settings.mobile_order",
+      "info": "t:info.mobile_order_help"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.video_card",
+      "category": "t:categories.basic"
+    }
+  ]
+}
+{% endschema %}

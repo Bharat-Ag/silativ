@@ -3201,7 +3201,7 @@
         "type": "number",
         "id": "ph_min_height",
         "label": "t:settings.minimum_height",
-        "default": 860
+        "default": 640
       },
       {
         "type": "number",
@@ -3283,7 +3283,7 @@
         "type": "number",
         "id": "ph_heading_font_size_mobile",
         "label": "t:settings.font_size_mobile",
-        "default": 40
+        "default": 44
       },
       {
         "type": "number",
@@ -3426,7 +3426,7 @@
         "type": "number",
         "id": "ph_button_height_mobile",
         "label": "t:settings.height_mobile",
-        "default": 64
+        "default": 58
       },
       {
         "type": "number",
@@ -3450,13 +3450,13 @@
         "type": "number",
         "id": "ph_media_height_mobile",
         "label": "t:settings.image_height_mobile",
-        "default": 520
+        "default": 440
       },
       {
         "type": "number",
         "id": "ph_content_offset_mobile",
         "label": "t:settings.content_top_offset_mobile",
-        "default": 280
+        "default": 170
       },
       {
         "type": "select",

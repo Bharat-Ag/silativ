@@ -91,9 +91,9 @@
     {%- if own and s.overlay_mobile != blank -%}{%- assign val = s.overlay_mobile -%}{%- else -%}{%- assign val = settings.ph_overlay_mobile -%}{%- endif -%}{%- if val != blank %} --ph-overlay-m: {{ val }};{% endif -%}
     --ph-b-radius: {{ settings.ph_button_radius | default: 999 }}px;
     --ph-v-align: {{ settings.ph_vertical_alignment | default: 'center' }};
-    --ph-pos-d: {{ s.image_position | default: 'right center' }};
-    {%- if s.image_position_tablet != blank %} --ph-pos-t: {{ s.image_position_tablet }};{% endif -%}
-    {%- if s.image_position_mobile != blank %} --ph-pos-m: {{ s.image_position_mobile }};{% endif %}
+    --ph-pos-d: {% if s.image_position_custom != blank %}{{ s.image_position_custom | escape }}{% else %}{{ s.image_position | default: 'right center' }}{% endif %};
+    {%- if s.image_position_custom_tablet != blank %} --ph-pos-t: {{ s.image_position_custom_tablet | escape }};{% elsif s.image_position_tablet != blank %} --ph-pos-t: {{ s.image_position_tablet }};{% endif -%}
+    {%- if s.image_position_custom_mobile != blank %} --ph-pos-m: {{ s.image_position_custom_mobile | escape }};{% elsif s.image_position_mobile != blank %} --ph-pos-m: {{ s.image_position_mobile }};{% endif %}
   "
 >
   <div class="page-hero__media" aria-hidden="true">
@@ -125,7 +125,7 @@
         <h1 class="page-hero__heading">{{ s.heading | escape | newline_to_br }}</h1>
       {%- endif -%}
       {%- if s.text != blank -%}
-        <div class="page-hero__text rte">{{ s.text }}</div>
+        <div class="page-hero__text">{{ s.text }}</div>
       {%- endif -%}
       {%- if label_desktop != blank or label_mobile != blank -%}
         <a
@@ -145,7 +145,7 @@
 
 {% stylesheet %}
   .page-hero {
-    --ph-min-h: var(--ph-min-h-m, var(--ph-min-h-d));
+    --ph-min-h: var(--ph-min-h-m, auto);
     --ph-pt: var(--ph-pt-m, var(--ph-pt-d));
     --ph-pb: var(--ph-pb-m, var(--ph-pb-d));
     --ph-content-mw: var(--ph-content-mw-m, var(--ph-content-mw-d));
@@ -422,6 +422,13 @@
       "default": "right center"
     },
     {
+      "type": "text",
+      "id": "image_position_custom",
+      "label": "t:settings.custom_position",
+      "placeholder": "t:settings.custom_position_placeholder",
+      "info": "t:info.custom_position_help"
+    },
+    {
       "type": "select",
       "id": "image_position_tablet",
       "label": "t:settings.image_position_tablet",
@@ -463,6 +470,13 @@
           "label": "t:options.bottom_right"
         }
       ]
+    },
+    {
+      "type": "text",
+      "id": "image_position_custom_tablet",
+      "label": "t:settings.custom_position",
+      "placeholder": "t:settings.custom_position_placeholder",
+      "info": "t:info.custom_position_help"
     },
     {
       "type": "select",
@@ -507,6 +521,13 @@
         }
       ],
       "default": "center top"
+    },
+    {
+      "type": "text",
+      "id": "image_position_custom_mobile",
+      "label": "t:settings.custom_position",
+      "placeholder": "t:settings.custom_position_placeholder",
+      "info": "t:info.custom_position_help"
     },
     {
       "type": "header",

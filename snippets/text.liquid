@@ -54,6 +54,15 @@
     if block_settings.font_size_desktop != blank
       echo ' text-block--fs-d '
     endif
+    if block_settings.hide_on_desktop
+      echo ' text-block--hide-desktop '
+    endif
+    if block_settings.hide_on_tablet
+      echo ' text-block--hide-tablet '
+    endif
+    if block_settings.hide_on_mobile
+      echo ' text-block--hide-mobile '
+    endif
     if block_settings.font_size_tablet != blank
       echo ' text-block--fs-t '
     endif
@@ -234,6 +243,24 @@
 
     @media screen and (min-width: 990px) {
       width: var(--width, 100%);
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .text-block.text-block--hide-desktop {
+      display: none;
+    }
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .text-block.text-block--hide-tablet {
+      display: none;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .text-block.text-block--hide-mobile {
+      display: none;
     }
   }
 {% endstylesheet %}
