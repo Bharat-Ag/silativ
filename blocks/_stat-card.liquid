@@ -1,0 +1,100 @@
+{%- doc -%}
+  One statistic inside "Stat cards": eyebrow, big value with a lighter
+  suffix (e.g. "[X]" + "%"), and a short description. Look comes from the parent.
+{%- enddoc -%}
+
+{%- assign bs = block.settings -%}
+
+<div class="stat-card" {{ block.shopify_attributes }}>
+  {%- if bs.eyebrow != blank -%}<p class="stat-card__eyebrow">{{ bs.eyebrow | escape }}</p>{%- endif -%}
+  {%- if bs.value != blank or bs.suffix != blank -%}
+    <p class="stat-card__stat">
+      {%- if bs.value != blank -%}<span class="stat-card__value">{{ bs.value | escape }}</span>{%- endif -%}
+      {%- if bs.suffix != blank -%}<span class="stat-card__suffix">{{ bs.suffix | escape }}</span>{%- endif -%}
+    </p>
+  {%- endif -%}
+  {%- if bs.text != blank -%}<p class="stat-card__text">{{ bs.text | escape | newline_to_br }}</p>{%- endif -%}
+</div>
+
+{% stylesheet %}
+  .stat-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: var(--st-minh, 0px);
+    box-sizing: border-box;
+    padding: var(--st-pt, 28px) var(--st-px, 24px) var(--st-pb, 28px);
+    border: 1px solid var(--st-bd, rgb(255 255 255 / 0.35));
+    border-radius: var(--st-r, 20px);
+    background: var(--st-bg, rgb(255 255 255 / 0.12));
+    backdrop-filter: blur(var(--st-blur, 18px));
+    -webkit-backdrop-filter: blur(var(--st-blur, 18px));
+  }
+
+  .stat-card .stat-card__eyebrow {
+    margin: 0;
+    font-size: var(--st-e-fs, 12px);
+    color: var(--st-e-color, rgb(255 255 255 / 0.8));
+  }
+
+  .stat-card .stat-card__stat {
+    display: flex;
+    align-items: baseline;
+    margin: var(--st-v-mt, 22px) 0 0;
+    line-height: 1;
+  }
+
+  .stat-card__value {
+    font-size: var(--st-v-fs, 60px);
+    color: var(--st-v-color, #fff);
+  }
+
+  .stat-card__suffix {
+    font-size: var(--st-s-fs, 48px);
+    color: var(--st-v-color, #fff);
+  }
+
+  .stat-card .stat-card__text {
+    margin: var(--st-d-mt, 26px) 0 0;
+    font-size: var(--st-d-fs, 20px);
+    color: var(--st-d-color, #fff);
+    overflow-wrap: break-word;
+  }
+
+  .stat-card > :first-child {
+    margin-block-start: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.stat_card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:settings.eyebrow",
+      "default": "01 / DATO"
+    },
+    {
+      "type": "text",
+      "id": "value",
+      "label": "t:settings.stat_value",
+      "default": "[X]"
+    },
+    {
+      "type": "text",
+      "id": "suffix",
+      "label": "t:settings.stat_suffix",
+      "default": "%"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:settings.text",
+      "default": "Describe el resultado."
+    }
+  ]
+}
+{% endschema %}

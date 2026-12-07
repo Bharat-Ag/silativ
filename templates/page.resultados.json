@@ -644,9 +644,10 @@
         "pasos": {
           "type": "step-list",
           "settings": {
-            "max_width": 1000,
+            "max_width": 0,
             "max_width_tablet": 0,
-            "max_width_mobile": 0
+            "max_width_mobile": 0,
+            "eyebrow_color": "#ABD1EB"
           },
           "blocks": {
             "s01": {
@@ -685,12 +686,346 @@
         "titulo",
         "pasos"
       ]
+    },
+    "respaldo": {
+      "type": "section",
+      "name": "Respaldo científico",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "wrap_tablet": false,
+        "horizontal_alignment": "center",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "horizontal_alignment_mobile": "flex-start",
+        "vertical_alignment_flex_direction_column": "flex-start",
+        "gap": 40,
+        "gap_tablet": 32,
+        "gap_mobile": 28,
+        "section_width": "page-width",
+        "page_margin_small_screens": false,
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "image",
+        "background_color": "#8e8f91",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "background_gradient_tablet": "",
+        "background_gradient_mobile": "#8e8f91",
+        "toggle_overlay": true,
+        "overlay_color": "#3c3c3c85",
+        "overlay_style": "solid",
+        "gradient_direction": "to bottom",
+        "gradient_angle": 180,
+        "overlay_color_end": "#1b4566",
+        "gradient_color_stop": 0,
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 88,
+        "padding-block-end": 72,
+        "padding-block-start-tablet": 72,
+        "padding-block-end-tablet": 64,
+        "padding-block-start-mobile": 48,
+        "padding-block-end-mobile": 48,
+        "custom_class": "",
+        "background_image": "shopify://shop_images/scientific-bg.webp",
+        "anchor_id": "respaldo"
+      },
+      "blocks": {
+        "encabezado": {
+          "type": "group",
+          "name": "Encabezado",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "flatten_on_mobile": false,
+            "flatten_on_tablet": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "horizontal_alignment_mobile": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 40,
+            "gap_mobile": 24,
+            "wrap_mobile": true,
+            "width": "fill",
+            "custom_width": 100,
+            "custom_width_px": 300,
+            "width_tablet": "fill",
+            "custom_width_tablet": 100,
+            "custom_width_tablet_px": 300,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "custom_width_mobile_px": 300,
+            "height": "fit",
+            "custom_height": 100,
+            "height_tablet": "fit",
+            "custom_height_tablet": 100,
+            "custom_height_tablet_px": 300,
+            "height_mobile": "fit",
+            "custom_height_mobile": 100,
+            "custom_height_mobile_px": 300,
+            "custom_height_mobile_vw": 40,
+            "separator": "",
+            "separator_color": "",
+            "separator_leading": false,
+            "separator_hide_tablet": false,
+            "separator_hide_mobile": true,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "gradient_angle": 180,
+            "overlay_color_end": "",
+            "gradient_color_stop": 0,
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "gap_tablet": 32,
+            "vertical_on_tablet": true
+          },
+          "blocks": {
+            "titulo_grupo": {
+              "type": "group",
+              "name": "Título",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "flatten_on_mobile": false,
+                "flatten_on_tablet": false,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "horizontal_alignment_mobile": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 8,
+                "gap_mobile": 16,
+                "wrap_mobile": true,
+                "width": "custom",
+                "custom_width": 100,
+                "custom_width_px": 300,
+                "width_tablet": "fill",
+                "custom_width_tablet": 100,
+                "custom_width_tablet_px": 300,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "custom_width_mobile_px": 300,
+                "height": "fit",
+                "custom_height": 100,
+                "height_tablet": "fit",
+                "custom_height_tablet": 100,
+                "custom_height_tablet_px": 300,
+                "height_mobile": "fit",
+                "custom_height_mobile": 100,
+                "custom_height_mobile_px": 300,
+                "custom_height_mobile_vw": 40,
+                "separator": "",
+                "separator_color": "",
+                "separator_leading": false,
+                "separator_hide_tablet": false,
+                "separator_hide_mobile": true,
+                "background_media": "none",
+                "background_color": "",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "gradient_angle": 180,
+                "overlay_color_end": "",
+                "gradient_color_stop": 0,
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "eyebrow": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>RESPALDO CIENTÍFICO</p>",
+                    "width": "100%",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "type_preset": "paragraph",
+                    "text_color": "#ffffff",
+                    "hide_on_desktop": false,
+                    "hide_on_tablet": false,
+                    "hide_on_mobile": false,
+                    "font_size_desktop": 14,
+                    "font_size_mobile": 16,
+                    "width_mobile": "100%"
+                  },
+                  "blocks": {}
+                },
+                "titulo": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>No te pedimos que nos creas. Te enseñamos los resultados.</p>",
+                    "width": "100%",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "type_preset": "h2",
+                    "text_color": "#ffffff",
+                    "hide_on_desktop": false,
+                    "hide_on_tablet": false,
+                    "hide_on_mobile": false,
+                    "font_size_desktop": 44,
+                    "font_size_tablet": 38,
+                    "font_size_mobile": 34
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "eyebrow",
+                "titulo"
+              ]
+            },
+            "texto": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Vitalis ha sido analizado por [nombre del laboratorio clínico], un laboratorio independiente de referencia. Hemos comprobado su seguridad y su eficacia antes de ponerlo en tus manos.</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "alignment_mobile": "left",
+                "type_preset": "paragraph",
+                "text_color": "#ffffff",
+                "hide_on_desktop": false,
+                "hide_on_tablet": false,
+                "hide_on_mobile": false,
+                "custom_max_width_px": 340,
+                "font_size_desktop": 15,
+                "font_size_tablet": 16,
+                "max_width_px_tablet": 560,
+                "font_size_mobile": 17
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "titulo_grupo",
+            "texto"
+          ]
+        },
+        "imagen_movil": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/scientific-bg.webp",
+            "image_ratio": "landscape",
+            "image_ratio_mobile": "landscape",
+            "border_radius": 16,
+            "border_radius_mobile": 16,
+            "width": "fill",
+            "width_mobile": "fill",
+            "hide_on_desktop": true,
+            "hide_on_tablet": true,
+            "hide_on_mobile": false
+          },
+          "blocks": {}
+        },
+        "datos": {
+          "type": "stat-cards",
+          "settings": {},
+          "blocks": {
+            "s1": {
+              "type": "_stat-card",
+              "settings": {
+                "eyebrow": "01  /  MENOS CAÍDA",
+                "value": "[X]",
+                "suffix": "%",
+                "text": "de los participantes notó menos caída en [X] semanas"
+              }
+            },
+            "s2": {
+              "type": "_stat-card",
+              "settings": {
+                "eyebrow": "02  /  MÁS DENSIDAD",
+                "value": "[X]",
+                "suffix": "%",
+                "text": "más densidad capilar a los [X] días"
+              }
+            },
+            "s3": {
+              "type": "_stat-card",
+              "settings": {
+                "eyebrow": "03  /  MÁS FUERZA",
+                "value": "[X]",
+                "suffix": "%",
+                "text": "diría que su pelo se ve más fuerte y grueso"
+              }
+            }
+          },
+          "block_order": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        "nota": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Estudio realizado por [laboratorio] con [X] hombres durante [X] semanas. Los resultados pueden variar entre personas.</p>",
+            "width": "100%",
+            "max_width": "none",
+            "alignment": "left",
+            "alignment_mobile": "left",
+            "type_preset": "paragraph",
+            "text_color": "#ffffff",
+            "font_size_desktop": 13,
+            "font_size_tablet": 13,
+            "font_size_mobile": 14,
+            "hide_on_desktop": false,
+            "hide_on_tablet": false,
+            "hide_on_mobile": false
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "encabezado",
+        "imagen_movil",
+        "datos",
+        "nota"
+      ]
     }
   },
   "order": [
     "page_hero",
     "antes_despues",
     "comparacion",
+    "respaldo",
     "cta_cierre"
   ]
 }
