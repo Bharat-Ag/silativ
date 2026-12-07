@@ -1,0 +1,78 @@
+{%- doc -%}
+  One step inside "Step list": eyebrow, title and text. Sizes, colors and
+  typography come from the parent.
+{%- enddoc -%}
+
+{%- assign bs = block.settings -%}
+
+<li class="step-list__item" {{ block.shopify_attributes }}>
+  {%- if bs.eyebrow != blank -%}<p class="step-list__eyebrow">{{ bs.eyebrow | escape }}</p>{%- endif -%}
+  {%- if bs.title != blank -%}<h3 class="step-list__title">{{ bs.title | escape | newline_to_br }}</h3>{%- endif -%}
+  {%- if bs.text != blank -%}<p class="step-list__text">{{ bs.text | escape | newline_to_br }}</p>{%- endif -%}
+</li>
+
+{% stylesheet %}
+  .step-list__item {
+    min-width: 0;
+  }
+
+  .step-list__eyebrow {
+    margin: 0;
+    font-size: var(--sl-e-fs, 14px);
+    color: var(--sl-e-color, #a9cbe6);
+  }
+
+  .step-list__title {
+    margin: var(--sl-t-mt, 20px) 0 0;
+    font-size: var(--sl-t-fs, 21px);
+    color: var(--sl-t-color, #fff);
+    overflow-wrap: break-word;
+  }
+
+  .step-list__text {
+    margin: var(--sl-d-mt, 12px) 0 0;
+    font-size: var(--sl-d-fs, 16px);
+    color: var(--sl-d-color, rgb(255 255 255 / 0.85));
+    overflow-wrap: break-word;
+  }
+
+  /* Raised specificity: theme heading/paragraph resets otherwise zero these margins. */
+  .step-list .step-list__item > .step-list__title {
+    margin-block-start: var(--sl-t-mt, 20px);
+  }
+
+  .step-list .step-list__item > .step-list__text {
+    margin-block-start: var(--sl-d-mt, 12px);
+  }
+
+  .step-list .step-list__item > :first-child {
+    margin-block-start: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.step",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:settings.eyebrow",
+      "default": "01 / PASO"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:settings.title",
+      "default": "Título del paso"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:settings.text",
+      "default": "Describe brevemente este paso."
+    }
+  ]
+}
+{% endschema %}

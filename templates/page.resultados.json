@@ -555,7 +555,9 @@
                 "area": "Línea del cabello",
                 "quote": "“Tomé la foto del primer día esperando usar el reembolso. No lo necesité.”",
                 "before_label": "Antes",
-                "after_label": "Después"
+                "after_label": "Después",
+                "before_image": "shopify://shop_images/tom-b-before.webp",
+                "after_image": "shopify://shop_images/tom-b-after.webp"
               }
             }
           },
@@ -571,11 +573,124 @@
         "encabezado",
         "comparativa"
       ]
+    },
+    "comparacion": {
+      "type": "section",
+      "name": "Una buena comparación",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "wrap_tablet": false,
+        "horizontal_alignment": "center",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "horizontal_alignment_mobile": "flex-start",
+        "vertical_alignment_flex_direction_column": "flex-start",
+        "gap": 64,
+        "gap_tablet": 48,
+        "gap_mobile": 40,
+        "section_width": "page-width",
+        "page_margin_small_screens": false,
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "#0b1726",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "background_gradient_tablet": "",
+        "background_gradient_mobile": "",
+        "toggle_overlay": true,
+        "overlay_color": "#0b1726",
+        "overlay_style": "gradient",
+        "gradient_direction": "to bottom",
+        "gradient_angle": 180,
+        "overlay_color_end": "#1b3f5e",
+        "gradient_color_stop": 0,
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 96,
+        "padding-block-end": 100,
+        "padding-block-start-tablet": 72,
+        "padding-block-end-tablet": 80,
+        "padding-block-start-mobile": 64,
+        "padding-block-end-mobile": 64,
+        "custom_class": "",
+        "anchor_id": "comparacion"
+      },
+      "blocks": {
+        "titulo": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Una buena comparación empieza aquí.</h2>",
+            "width": "100%",
+            "max_width": "none",
+            "alignment": "left",
+            "alignment_mobile": "left",
+            "type_preset": "h2",
+            "text_color": "#ffffff",
+            "font_size_desktop": 44,
+            "font_size_tablet": 38,
+            "font_size_mobile": 38,
+            "hide_on_desktop": false,
+            "hide_on_tablet": false,
+            "hide_on_mobile": false
+          },
+          "blocks": {}
+        },
+        "pasos": {
+          "type": "step-list",
+          "settings": {
+            "max_width": 1000,
+            "max_width_tablet": 0,
+            "max_width_mobile": 0
+          },
+          "blocks": {
+            "s01": {
+              "type": "_step-list-item",
+              "settings": {
+                "eyebrow": "01 / TU PUNTO DE PARTIDA",
+                "title": "Haz una foto inicial",
+                "text": "Mismo ángulo, iluminación y estado del cabello para poder comparar con criterio."
+              }
+            },
+            "s02": {
+              "type": "_step-list-item",
+              "settings": {
+                "eyebrow": "02 / TU RUTINA",
+                "title": "Sigue las indicaciones",
+                "text": "Respeta la frecuencia de uso del producto y anota los cambios en tu rutina."
+              }
+            },
+            "s03": {
+              "type": "_step-list-item",
+              "settings": {
+                "eyebrow": "03 / TU EVOLUCIÓN",
+                "title": "Observa sin precipitarte",
+                "text": "No hay un plazo universal. Si tienes dudas o molestias, consulta con un profesional."
+              }
+            }
+          },
+          "block_order": [
+            "s01",
+            "s02",
+            "s03"
+          ]
+        }
+      },
+      "block_order": [
+        "titulo",
+        "pasos"
+      ]
     }
   },
   "order": [
     "page_hero",
     "antes_despues",
+    "comparacion",
     "cta_cierre"
   ]
 }
