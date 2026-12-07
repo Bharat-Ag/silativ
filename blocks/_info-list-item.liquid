@@ -106,36 +106,48 @@
   }
   /* Typography settings (il-l); unset values keep the element's defaults. */
   .info-item .info-item__label {
-    font-family: var(--il-l-font, var(--font-body--family));
-    font-weight: var(--il-l-weight, 700);
-    text-transform: var(--il-l-case, uppercase);
+    font-family: var(--il-l-font-m, var(--il-l-font, var(--font-body--family)));
+    font-weight: var(--il-l-weight-m, var(--il-l-weight, 700));
+    text-transform: var(--il-l-case-m, var(--il-l-case, uppercase));
     letter-spacing: var(--il-l-ls-m, var(--il-l-ls-d, normal));
     line-height: var(--il-l-lh-m, var(--il-l-lh-d, 1.3));
 
     @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--il-l-font-t, var(--il-l-font, var(--font-body--family)));
+      font-weight: var(--il-l-weight-t, var(--il-l-weight, 700));
+      text-transform: var(--il-l-case-t, var(--il-l-case, uppercase));
       letter-spacing: var(--il-l-ls-t, var(--il-l-ls-d, normal));
       line-height: var(--il-l-lh-t, var(--il-l-lh-d, 1.3));
     }
 
     @media screen and (min-width: 990px) {
+      font-family: var(--il-l-font, var(--font-body--family));
+      font-weight: var(--il-l-weight, 700);
+      text-transform: var(--il-l-case, uppercase);
       letter-spacing: var(--il-l-ls-d, normal);
       line-height: var(--il-l-lh-d, 1.3);
     }
   }
   /* Typography settings (il-v); unset values keep the element's defaults. */
   .info-item .info-item__value {
-    font-family: var(--il-v-font, var(--font-body--family));
-    font-weight: var(--il-v-weight, 400);
-    text-transform: var(--il-v-case, none);
+    font-family: var(--il-v-font-m, var(--il-v-font, var(--font-body--family)));
+    font-weight: var(--il-v-weight-m, var(--il-v-weight, 400));
+    text-transform: var(--il-v-case-m, var(--il-v-case, none));
     letter-spacing: var(--il-v-ls-m, var(--il-v-ls-d, normal));
     line-height: var(--il-v-lh-m, var(--il-v-lh-d, 1.4));
 
     @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--il-v-font-t, var(--il-v-font, var(--font-body--family)));
+      font-weight: var(--il-v-weight-t, var(--il-v-weight, 400));
+      text-transform: var(--il-v-case-t, var(--il-v-case, none));
       letter-spacing: var(--il-v-ls-t, var(--il-v-ls-d, normal));
       line-height: var(--il-v-lh-t, var(--il-v-lh-d, 1.4));
     }
 
     @media screen and (min-width: 990px) {
+      font-family: var(--il-v-font, var(--font-body--family));
+      font-weight: var(--il-v-weight, 400);
+      text-transform: var(--il-v-case, none);
       letter-spacing: var(--il-v-ls-d, normal);
       line-height: var(--il-v-lh-d, 1.4);
     }

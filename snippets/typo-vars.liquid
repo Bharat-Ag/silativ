@@ -3,9 +3,9 @@
   for use inside a style attribute. Only values that are set are emitted, so
   the consuming CSS falls back to the element's default.
 
-  Settings read from `s`: <key>_font, <key>_weight, <key>_case,
+  Settings read from `s`: <key>_font, <key>_weight, <key>_case (each also _tablet/_mobile),
   <key>_letter_spacing[_tablet|_mobile] (px), <key>_line_height[_tablet|_mobile] (%).
-  Output: --<var>-font, --<var>-weight, --<var>-case, --<var>-ls-d|t|m, --<var>-lh-d|t|m.
+  Output: --<var>-font|-weight|-case (desktop) and their -t/-m variants, --<var>-ls-d|t|m, --<var>-lh-d|t|m.
 
   @param {object} s - Settings object (block.settings, section.settings or settings)
   @param {string} key - Setting id prefix, e.g. 'heading'
@@ -16,30 +16,33 @@
 {%- enddoc -%}
 
 {%- liquid
-  assign k = key | append: '_font'
-  if s[k] != blank
-    echo '--' | append: var | append: '-font: var(--font-' | append: s[k] | append: '--family);'
-  endif
-  assign k = key | append: '_weight'
-  if s[k] != blank
-    echo '--' | append: var | append: '-weight: ' | append: s[k] | append: ';'
-  endif
-  assign k = key | append: '_case'
-  if s[k] != blank
-    echo '--' | append: var | append: '-case: ' | append: s[k] | append: ';'
-  endif
   for i in (1..3)
     case i
       when 1
         assign suffix = ''
         assign code = 'd'
+        assign tier = ''
       when 2
         assign suffix = '_tablet'
         assign code = 't'
+        assign tier = '-t'
       else
         assign suffix = '_mobile'
         assign code = 'm'
+        assign tier = '-m'
     endcase
+    assign k = key | append: '_font' | append: suffix
+    if s[k] != blank
+      echo '--' | append: var | append: '-font' | append: tier | append: ': var(--font-' | append: s[k] | append: '--family);'
+    endif
+    assign k = key | append: '_weight' | append: suffix
+    if s[k] != blank
+      echo '--' | append: var | append: '-weight' | append: tier | append: ': ' | append: s[k] | append: ';'
+    endif
+    assign k = key | append: '_case' | append: suffix
+    if s[k] != blank
+      echo '--' | append: var | append: '-case' | append: tier | append: ': ' | append: s[k] | append: ';'
+    endif
     assign k = key | append: '_letter_spacing' | append: suffix
     if s[k] != blank
       echo '--' | append: var | append: '-ls-' | append: code | append: ': ' | append: s[k] | append: 'px;'

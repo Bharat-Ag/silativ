@@ -138,54 +138,72 @@
   }
   /* Typography settings (sp-e); unset values keep the element's defaults. */
   .spotlight-card .spotlight-card__eyebrow {
-    font-family: var(--sp-e-font, var(--font-body--family));
-    font-weight: var(--sp-e-weight, 400);
-    text-transform: var(--sp-e-case, none);
+    font-family: var(--sp-e-font-m, var(--sp-e-font, var(--font-body--family)));
+    font-weight: var(--sp-e-weight-m, var(--sp-e-weight, 400));
+    text-transform: var(--sp-e-case-m, var(--sp-e-case, none));
     letter-spacing: var(--sp-e-ls-m, var(--sp-e-ls-d, 0.02em));
     line-height: var(--sp-e-lh-m, var(--sp-e-lh-d, var(--font-paragraph--line-height)));
 
     @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--sp-e-font-t, var(--sp-e-font, var(--font-body--family)));
+      font-weight: var(--sp-e-weight-t, var(--sp-e-weight, 400));
+      text-transform: var(--sp-e-case-t, var(--sp-e-case, none));
       letter-spacing: var(--sp-e-ls-t, var(--sp-e-ls-d, 0.02em));
       line-height: var(--sp-e-lh-t, var(--sp-e-lh-d, var(--font-paragraph--line-height)));
     }
 
     @media screen and (min-width: 990px) {
+      font-family: var(--sp-e-font, var(--font-body--family));
+      font-weight: var(--sp-e-weight, 400);
+      text-transform: var(--sp-e-case, none);
       letter-spacing: var(--sp-e-ls-d, 0.02em);
       line-height: var(--sp-e-lh-d, var(--font-paragraph--line-height));
     }
   }
   /* Typography settings (sp-t); unset values keep the element's defaults. */
   .spotlight-card .spotlight-card__title {
-    font-family: var(--sp-t-font, var(--font-heading--family));
-    font-weight: var(--sp-t-weight, var(--font-heading--weight));
-    text-transform: var(--sp-t-case, none);
+    font-family: var(--sp-t-font-m, var(--sp-t-font, var(--font-heading--family)));
+    font-weight: var(--sp-t-weight-m, var(--sp-t-weight, var(--font-heading--weight)));
+    text-transform: var(--sp-t-case-m, var(--sp-t-case, none));
     letter-spacing: var(--sp-t-ls-m, var(--sp-t-ls-d, normal));
     line-height: var(--sp-t-lh-m, var(--sp-t-lh-d, 1.1));
 
     @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--sp-t-font-t, var(--sp-t-font, var(--font-heading--family)));
+      font-weight: var(--sp-t-weight-t, var(--sp-t-weight, var(--font-heading--weight)));
+      text-transform: var(--sp-t-case-t, var(--sp-t-case, none));
       letter-spacing: var(--sp-t-ls-t, var(--sp-t-ls-d, normal));
       line-height: var(--sp-t-lh-t, var(--sp-t-lh-d, 1.1));
     }
 
     @media screen and (min-width: 990px) {
+      font-family: var(--sp-t-font, var(--font-heading--family));
+      font-weight: var(--sp-t-weight, var(--font-heading--weight));
+      text-transform: var(--sp-t-case, none);
       letter-spacing: var(--sp-t-ls-d, normal);
       line-height: var(--sp-t-lh-d, 1.1);
     }
   }
   /* Typography settings (sp-d); unset values keep the element's defaults. */
   .spotlight-card .spotlight-card__text {
-    font-family: var(--sp-d-font, var(--font-body--family));
-    font-weight: var(--sp-d-weight, 400);
-    text-transform: var(--sp-d-case, none);
+    font-family: var(--sp-d-font-m, var(--sp-d-font, var(--font-body--family)));
+    font-weight: var(--sp-d-weight-m, var(--sp-d-weight, 400));
+    text-transform: var(--sp-d-case-m, var(--sp-d-case, none));
     letter-spacing: var(--sp-d-ls-m, var(--sp-d-ls-d, normal));
     line-height: var(--sp-d-lh-m, var(--sp-d-lh-d, 1.45));
 
     @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--sp-d-font-t, var(--sp-d-font, var(--font-body--family)));
+      font-weight: var(--sp-d-weight-t, var(--sp-d-weight, 400));
+      text-transform: var(--sp-d-case-t, var(--sp-d-case, none));
       letter-spacing: var(--sp-d-ls-t, var(--sp-d-ls-d, normal));
       line-height: var(--sp-d-lh-t, var(--sp-d-lh-d, 1.45));
     }
 
     @media screen and (min-width: 990px) {
+      font-family: var(--sp-d-font, var(--font-body--family));
+      font-weight: var(--sp-d-weight, 400);
+      text-transform: var(--sp-d-case, none);
       letter-spacing: var(--sp-d-ls-d, normal);
       line-height: var(--sp-d-lh-d, 1.45);
     }

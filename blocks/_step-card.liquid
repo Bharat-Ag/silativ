@@ -93,54 +93,72 @@
   }
   /* Typography settings (sc-b); unset values keep the element's defaults. */
   .step-card .step-card__badge {
-    font-family: var(--sc-b-font, var(--font-body--family));
-    font-weight: var(--sc-b-weight, 400);
-    text-transform: var(--sc-b-case, none);
+    font-family: var(--sc-b-font-m, var(--sc-b-font, var(--font-body--family)));
+    font-weight: var(--sc-b-weight-m, var(--sc-b-weight, 400));
+    text-transform: var(--sc-b-case-m, var(--sc-b-case, none));
     letter-spacing: var(--sc-b-ls-m, var(--sc-b-ls-d, normal));
     line-height: var(--sc-b-lh-m, var(--sc-b-lh-d, 1));
 
     @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--sc-b-font-t, var(--sc-b-font, var(--font-body--family)));
+      font-weight: var(--sc-b-weight-t, var(--sc-b-weight, 400));
+      text-transform: var(--sc-b-case-t, var(--sc-b-case, none));
       letter-spacing: var(--sc-b-ls-t, var(--sc-b-ls-d, normal));
       line-height: var(--sc-b-lh-t, var(--sc-b-lh-d, 1));
     }
 
     @media screen and (min-width: 990px) {
+      font-family: var(--sc-b-font, var(--font-body--family));
+      font-weight: var(--sc-b-weight, 400);
+      text-transform: var(--sc-b-case, none);
       letter-spacing: var(--sc-b-ls-d, normal);
       line-height: var(--sc-b-lh-d, 1);
     }
   }
   /* Typography settings (sc-t); unset values keep the element's defaults. */
   .step-card .step-card__title {
-    font-family: var(--sc-t-font, var(--font-body--family));
-    font-weight: var(--sc-t-weight, 500);
-    text-transform: var(--sc-t-case, none);
+    font-family: var(--sc-t-font-m, var(--sc-t-font, var(--font-body--family)));
+    font-weight: var(--sc-t-weight-m, var(--sc-t-weight, 500));
+    text-transform: var(--sc-t-case-m, var(--sc-t-case, none));
     letter-spacing: var(--sc-t-ls-m, var(--sc-t-ls-d, normal));
     line-height: var(--sc-t-lh-m, var(--sc-t-lh-d, 1.2));
 
     @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--sc-t-font-t, var(--sc-t-font, var(--font-body--family)));
+      font-weight: var(--sc-t-weight-t, var(--sc-t-weight, 500));
+      text-transform: var(--sc-t-case-t, var(--sc-t-case, none));
       letter-spacing: var(--sc-t-ls-t, var(--sc-t-ls-d, normal));
       line-height: var(--sc-t-lh-t, var(--sc-t-lh-d, 1.2));
     }
 
     @media screen and (min-width: 990px) {
+      font-family: var(--sc-t-font, var(--font-body--family));
+      font-weight: var(--sc-t-weight, 500);
+      text-transform: var(--sc-t-case, none);
       letter-spacing: var(--sc-t-ls-d, normal);
       line-height: var(--sc-t-lh-d, 1.2);
     }
   }
   /* Typography settings (sc-d); unset values keep the element's defaults. */
   .step-card .step-card__text {
-    font-family: var(--sc-d-font, var(--font-body--family));
-    font-weight: var(--sc-d-weight, 400);
-    text-transform: var(--sc-d-case, none);
+    font-family: var(--sc-d-font-m, var(--sc-d-font, var(--font-body--family)));
+    font-weight: var(--sc-d-weight-m, var(--sc-d-weight, 400));
+    text-transform: var(--sc-d-case-m, var(--sc-d-case, none));
     letter-spacing: var(--sc-d-ls-m, var(--sc-d-ls-d, normal));
     line-height: var(--sc-d-lh-m, var(--sc-d-lh-d, 1.45));
 
     @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--sc-d-font-t, var(--sc-d-font, var(--font-body--family)));
+      font-weight: var(--sc-d-weight-t, var(--sc-d-weight, 400));
+      text-transform: var(--sc-d-case-t, var(--sc-d-case, none));
       letter-spacing: var(--sc-d-ls-t, var(--sc-d-ls-d, normal));
       line-height: var(--sc-d-lh-t, var(--sc-d-lh-d, 1.45));
     }
 
     @media screen and (min-width: 990px) {
+      font-family: var(--sc-d-font, var(--font-body--family));
+      font-weight: var(--sc-d-weight, 400);
+      text-transform: var(--sc-d-case, none);
       letter-spacing: var(--sc-d-ls-d, normal);
       line-height: var(--sc-d-lh-d, 1.45);
     }
