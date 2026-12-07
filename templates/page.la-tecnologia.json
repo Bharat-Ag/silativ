@@ -249,7 +249,8 @@
                 "image_width_mobile": 96,
                 "image_offset_top": 0,
                 "image_offset_top_tablet": 0,
-                "image_offset_top_mobile": 0
+                "image_offset_top_mobile": 0,
+                "image": "shopify://shop_images/serum-bottle.webp"
               },
               "blocks": {}
             },
@@ -265,7 +266,8 @@
                 "image_width_mobile": 80,
                 "image_offset_top": 72,
                 "image_offset_top_tablet": 48,
-                "image_offset_top_mobile": 24
+                "image_offset_top_mobile": 24,
+                "image": "shopify://shop_images/serum-applier.webp"
               },
               "blocks": {}
             }
@@ -812,7 +814,14 @@
             "badge": "PENDIENTE DE ACREDITAR",
             "heading": "Aval profesional del producto",
             "heading_mobile": "Aval profesional\ndel producto",
-            "text": "No se ha aportado un aval experto ni un estudio clínico verificable para esta página."
+            "text": "No se ha aportado un aval experto ni un estudio clínico verificable para esta página.",
+            "label_font_size": 20,
+            "label_font_size_tablet": 16,
+            "label_font_size_mobile": 16,
+            "heading_font_size": 46,
+            "text_font_size": 18,
+            "text_font_size_tablet": 16,
+            "text_font_size_mobile": 14
           },
           "blocks": {}
         }
@@ -820,11 +829,19 @@
       "block_order": [
         "card"
       ]
+    },
+    "callout": {
+      "type": "image-callout",
+      "settings": {
+        "heading": "Lorem ipsum text",
+        "text": "No se ha aportado un aval experto\nni un estudio clínico verificable\npara esta página."
+      }
     }
   },
   "order": [
     "page_hero",
     "tecnologia",
+    "callout",
     "aval",
     "transparencia",
     "cta_cierre"
