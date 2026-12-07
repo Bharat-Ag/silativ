@@ -12,6 +12,16 @@
     "page_hero": {
       "type": "page-hero",
       "settings": {
+        "image": "shopify://shop_images/tech-pg-hero.webp",
+        "image_position": "right center",
+        "image_position_custom": "",
+        "image_position_tablet": "left top",
+        "image_position_custom_tablet": "",
+        "image_position_mobile": "right bottom",
+        "image_position_custom_mobile": "",
+        "overlay": "",
+        "overlay_tablet": "",
+        "overlay_mobile": "linear-gradient(180deg, rgba(11, 39, 64, 0.75), rgba(11, 39, 64, 0.35) 60%, rgba(11, 39, 64, 0.1) 100%)",
         "heading": "Explora la ciencia de\nnuestra tecnología",
         "text": "<p>tecnología de vanguardia para revitalizar tu cuero cabelludo y mejorar tu rutina Vitalis.</p>",
         "button_label": "Descubrir el kit Vitalis",
@@ -19,73 +29,81 @@
         "button_link": "shopify://collections/all",
         "caption": "Sin fármacos. Sin hormonas.",
         "use_global_page_hero_style": false,
-        "image_position": "right center",
-        "image_position_mobile": "right bottom",
+        "heading_color": "",
+        "text_color": "",
+        "caption_color": "",
+        "custom_class": "",
         "mobile_layout": "overlay",
         "overlay_min_height_mobile": 600,
-        "heading_mobile": "Explora la ciencia\nde nuestra\ntecnología",
-        "overlay_mobile": "linear-gradient(180deg, rgba(11, 39, 64, 0.75), rgba(11, 39, 64, 0.35) 60%, rgba(11, 39, 64, 0.1) 100%)"
+        "heading_mobile": "Explora la ciencia\nde nuestra\ntecnología"
       }
     },
     "tecnologia": {
       "type": "section",
-      "name": "La tecnología de VitalisLabs",
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "wrap_tablet": false,
-        "horizontal_alignment": "center",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "center",
-        "horizontal_alignment_mobile": "flex-start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 56,
-        "gap_mobile": 40,
-        "section_width": "page-width",
-        "page_margin_small_screens": false,
-        "section_height": "",
-        "section_height_custom": 50,
-        "background_media": "none",
-        "background_color": "#0b1726",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "background_gradient_tablet": "",
-        "background_gradient_mobile": "",
-        "toggle_overlay": false,
-        "overlay_color": "#0b1726",
-        "overlay_style": "gradient",
-        "gradient_direction": "to bottom",
-        "gradient_angle": 180,
-        "overlay_color_end": "#1b4566",
-        "gradient_color_stop": 0,
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_color": "",
-        "border_radius": 0,
-        "padding-block-start": 96,
-        "padding-block-end": 100,
-        "padding-block-start-mobile": 64,
-        "padding-block-end-mobile": 64,
-        "custom_class": "",
-        "gap_tablet": 48,
-        "padding-block-start-tablet": 72,
-        "padding-block-end-tablet": 80
-      },
       "blocks": {
         "encabezado": {
           "type": "group",
           "name": "Encabezado",
           "settings": {
             "content_direction": "column",
+            "vertical_on_mobile": true,
+            "flatten_on_mobile": false,
+            "flatten_on_tablet": false,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
             "horizontal_alignment_flex_direction_column": "center",
             "horizontal_alignment_mobile": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
             "gap": 8,
             "gap_mobile": 12,
+            "wrap_mobile": true,
             "width": "fill",
+            "custom_width": 100,
+            "custom_width_px": 300,
+            "width_tablet": "fit-content",
+            "custom_width_tablet": 100,
+            "custom_width_tablet_px": 300,
             "width_mobile": "fill",
-            "height": "fit"
+            "custom_width_mobile": 100,
+            "custom_width_mobile_px": 300,
+            "height": "fit",
+            "custom_height": 100,
+            "height_tablet": "fit",
+            "custom_height_tablet": 100,
+            "custom_height_tablet_px": 300,
+            "height_mobile": "fit",
+            "custom_height_mobile": 100,
+            "custom_height_mobile_px": 300,
+            "custom_height_mobile_vw": 40,
+            "separator": "",
+            "separator_color": "",
+            "separator_leading": false,
+            "separator_hide_tablet": false,
+            "separator_hide_mobile": true,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "gradient_angle": 180,
+            "overlay_color_end": "",
+            "gradient_color_stop": 0,
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
           },
           "blocks": {
             "eyebrow": {
@@ -93,13 +111,32 @@
               "settings": {
                 "text": "<p>FÓRMULA + TECNOLOGÍA</p>",
                 "width": "100%",
+                "width_tablet": "fit-content",
+                "width_mobile": "fit-content",
                 "max_width": "none",
+                "custom_max_width_px": 600,
                 "alignment": "center",
                 "alignment_mobile": "left",
                 "type_preset": "paragraph",
-                "text_color": "#ffffff",
+                "font_family": "",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
                 "font_size_desktop": 14,
                 "font_size_mobile": 13,
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#ffffff",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0,
+                "hide_on_desktop": false,
+                "hide_on_tablet": false,
                 "hide_on_mobile": true
               },
               "blocks": {}
@@ -109,11 +146,31 @@
               "settings": {
                 "text": "<h2>La tecnología de VitalisLabs</h2>",
                 "width": "100%",
+                "width_tablet": "fit-content",
+                "width_mobile": "fit-content",
                 "max_width": "none",
+                "custom_max_width_px": 600,
                 "alignment": "center",
                 "alignment_mobile": "left",
                 "type_preset": "h2",
-                "text_color": "#ffffff"
+                "font_family": "",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#ffffff",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0,
+                "hide_on_desktop": false,
+                "hide_on_tablet": false,
+                "hide_on_mobile": false
               },
               "blocks": {}
             }
@@ -125,7 +182,60 @@
         },
         "cards": {
           "type": "spotlight-cards",
-          "settings": {},
+          "settings": {
+            "max_width": 1344,
+            "max_width_tablet": 0,
+            "max_width_mobile": 0,
+            "columns": 2,
+            "columns_tablet": 1,
+            "columns_mobile": 1,
+            "column_gap": 40,
+            "column_gap_tablet": 24,
+            "column_gap_mobile": 24,
+            "row_gap": 40,
+            "row_gap_tablet": 32,
+            "row_gap_mobile": 24,
+            "card_min_height": 404,
+            "card_min_height_tablet": 320,
+            "card_min_height_mobile": 0,
+            "card_radius": 24,
+            "card_radius_tablet": 20,
+            "card_radius_mobile": 20,
+            "padding_top": 56,
+            "padding_top_tablet": 40,
+            "padding_top_mobile": 32,
+            "padding_bottom": 56,
+            "padding_bottom_tablet": 40,
+            "padding_bottom_mobile": 32,
+            "padding_left": 84,
+            "padding_left_tablet": 48,
+            "padding_left_mobile": 32,
+            "padding_right": 48,
+            "padding_right_tablet": 40,
+            "padding_right_mobile": 24,
+            "content_gap": 32,
+            "content_gap_tablet": 24,
+            "content_gap_mobile": 16,
+            "eyebrow_font_size": 14,
+            "eyebrow_font_size_tablet": 13,
+            "eyebrow_font_size_mobile": 16,
+            "title_font_size": 40,
+            "title_font_size_tablet": 32,
+            "title_font_size_mobile": 24,
+            "title_margin_top": 16,
+            "title_margin_top_tablet": 14,
+            "title_margin_top_mobile": 12,
+            "text_font_size": 19,
+            "text_font_size_tablet": 17,
+            "text_font_size_mobile": 17,
+            "text_margin_top": 32,
+            "text_margin_top_tablet": 24,
+            "text_margin_top_mobile": 16,
+            "card_background": "linear-gradient(135deg, rgba(46, 116, 168, 1), rgba(29, 79, 120, 1) 100%)",
+            "eyebrow_color": "#ffffffcc",
+            "title_color": "#ffffff",
+            "text_color": "#ffffff"
+          },
           "blocks": {
             "c1": {
               "type": "_spotlight-card",
@@ -136,7 +246,10 @@
                 "image_side": "right",
                 "image_width": 120,
                 "image_width_tablet": 110,
-                "image_width_mobile": 96
+                "image_width_mobile": 96,
+                "image_offset_top": 0,
+                "image_offset_top_tablet": 0,
+                "image_offset_top_mobile": 0
               },
               "blocks": {}
             },
@@ -167,13 +280,33 @@
           "settings": {
             "text": "<p>Consulta las instrucciones completas del kit antes de utilizar el sistema de micro-infusión.</p>",
             "width": "100%",
+            "width_tablet": "fit-content",
+            "width_mobile": "fit-content",
             "max_width": "none",
+            "custom_max_width_px": 600,
             "alignment": "center",
             "alignment_mobile": "left",
             "type_preset": "paragraph",
-            "text_color": "#ffffff",
+            "font_family": "",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
             "font_size_desktop": 16,
-            "font_size_mobile": 17
+            "font_size_mobile": 17,
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "#ffffff",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "hide_on_desktop": false,
+            "hide_on_tablet": false,
+            "hide_on_mobile": false
           },
           "blocks": {}
         }
@@ -182,7 +315,51 @@
         "encabezado",
         "cards",
         "nota"
-      ]
+      ],
+      "name": "La tecnología de VitalisLabs",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "wrap_tablet": false,
+        "horizontal_alignment": "center",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "horizontal_alignment_mobile": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 56,
+        "gap_tablet": 48,
+        "gap_mobile": 40,
+        "section_width": "page-width",
+        "page_margin_small_screens": false,
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "#0b1726",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "background_gradient_tablet": "",
+        "background_gradient_mobile": "",
+        "toggle_overlay": false,
+        "overlay_color": "#0b1726",
+        "overlay_style": "gradient",
+        "gradient_direction": "to bottom",
+        "gradient_angle": 180,
+        "overlay_color_end": "#1b4566",
+        "gradient_color_stop": 0,
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 96,
+        "padding-block-end": 100,
+        "padding-block-start-tablet": 72,
+        "padding-block-end-tablet": 80,
+        "padding-block-start-mobile": 64,
+        "padding-block-end-mobile": 64,
+        "custom_class": ""
+      }
     },
     "cta_cierre": {
       "type": "section",
@@ -213,7 +390,10 @@
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-inline-end": 0,
+            "hide_on_desktop": false,
+            "hide_on_tablet": false,
+            "hide_on_mobile": false
           },
           "blocks": {}
         },
@@ -243,7 +423,10 @@
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-inline-end": 0,
+            "hide_on_desktop": false,
+            "hide_on_tablet": false,
+            "hide_on_mobile": false
           },
           "blocks": {}
         },
@@ -273,7 +456,10 @@
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-inline-end": 0,
+            "hide_on_desktop": false,
+            "hide_on_tablet": false,
+            "hide_on_mobile": false
           },
           "blocks": {}
         },
@@ -365,11 +551,215 @@
         "padding-block-end-mobile": 50,
         "custom_class": ""
       }
+    },
+    "transparencia": {
+      "type": "section",
+      "name": "Transparencia Vitalis",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "wrap_tablet": false,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "flex-start",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "horizontal_alignment_mobile": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 64,
+        "gap_tablet": 48,
+        "gap_mobile": 40,
+        "section_width": "page-width",
+        "page_margin_small_screens": false,
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "#ffffff",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "background_gradient_tablet": "",
+        "background_gradient_mobile": "#f7f7f5",
+        "toggle_overlay": false,
+        "overlay_color": "#0b1726",
+        "overlay_style": "gradient",
+        "gradient_direction": "to bottom",
+        "gradient_angle": 180,
+        "overlay_color_end": "#1b4566",
+        "gradient_color_stop": 0,
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 96,
+        "padding-block-end": 96,
+        "padding-block-start-tablet": 72,
+        "padding-block-end-tablet": 72,
+        "padding-block-start-mobile": 64,
+        "padding-block-end-mobile": 64,
+        "custom_class": ""
+      },
+      "blocks": {
+        "texto": {
+          "type": "group",
+          "name": "Texto",
+          "settings": {
+            "content_direction": "column",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "horizontal_alignment_mobile": "flex-start",
+            "gap": 24,
+            "gap_mobile": 20,
+            "width": "custom",
+            "custom_width": 46,
+            "width_tablet": "fill",
+            "width_mobile": "fill",
+            "height": "fit"
+          },
+          "blocks": {
+            "eyebrow": {
+              "type": "text",
+              "settings": {
+                "text": "<p>TRANSPARENCIA VITALIS</p>",
+                "width": "100%",
+                "max_width": "none",
+                "alignment": "left",
+                "alignment_mobile": "left",
+                "type_preset": "paragraph",
+                "text_color": "#14344b",
+                "font_size_desktop": 16,
+                "hide_on_mobile": true
+              },
+              "blocks": {}
+            },
+            "titulo": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Cuidado cosmético.<br>Expectativas claras.</h2>",
+                "width": "100%",
+                "max_width": "none",
+                "alignment": "left",
+                "alignment_mobile": "left",
+                "type_preset": "h2",
+                "text_color": "#14344b"
+              },
+              "blocks": {}
+            },
+            "texto": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Entender una fórmula también es conocer su alcance. El cuidado cosmético no sustituye el diagnóstico ni el tratamiento de una causa de caída capilar.</p>",
+                "width": "100%",
+                "max_width": "custom_px",
+                "alignment": "left",
+                "alignment_mobile": "left",
+                "type_preset": "paragraph",
+                "text_color": "#14344b",
+                "font_size_desktop": 20,
+                "font_size_mobile": 16,
+                "custom_max_width_px": 620
+              },
+              "blocks": {}
+            },
+            "nota": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Si la caída es repentina o persistente, consulta con un profesional de salud.</p>",
+                "width": "100%",
+                "max_width": "none",
+                "alignment": "left",
+                "alignment_mobile": "left",
+                "type_preset": "paragraph",
+                "text_color": "#14344b",
+                "font_size_desktop": 16,
+                "font_size_mobile": 16
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "eyebrow",
+            "titulo",
+            "texto",
+            "nota"
+          ]
+        },
+        "lista": {
+          "type": "group",
+          "name": "Lista",
+          "settings": {
+            "content_direction": "column",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "gap": 0,
+            "width": "custom",
+            "custom_width": 36,
+            "width_tablet": "fill",
+            "width_mobile": "fill",
+            "height": "fit"
+          },
+          "blocks": {
+            "lista": {
+              "type": "info-list",
+              "settings": {},
+              "blocks": {
+                "i1": {
+                  "type": "_info-list-item",
+                  "settings": {
+                    "label": "QUÉ ES",
+                    "value": "Un sérum de cuidado capilar.",
+                    "open_by_default": true
+                  },
+                  "blocks": {}
+                },
+                "i2": {
+                  "type": "_info-list-item",
+                  "settings": {
+                    "label": "COMPOSICIÓN COMPLETA",
+                    "value": "Consulta el listado de ingredientes (INCI)\ndel envase.",
+                    "open_by_default": false
+                  },
+                  "blocks": {}
+                },
+                "i3": {
+                  "type": "_info-list-item",
+                  "settings": {
+                    "label": "QUÉ ESPERAR",
+                    "value": "La respuesta puede variar entre personas.",
+                    "open_by_default": false
+                  },
+                  "blocks": {}
+                },
+                "i4": {
+                  "type": "_info-list-item",
+                  "settings": {
+                    "label": "SU ENFOQUE",
+                    "value": "Cuidado del cuero cabelludo, hidratación\ny acondicionamiento.",
+                    "open_by_default": false
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "i1",
+                "i2",
+                "i3",
+                "i4"
+              ]
+            }
+          },
+          "block_order": [
+            "lista"
+          ]
+        }
+      },
+      "block_order": [
+        "texto",
+        "lista"
+      ]
     }
   },
   "order": [
     "page_hero",
     "tecnologia",
+    "transparencia",
     "cta_cierre"
   ]
 }

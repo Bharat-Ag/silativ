@@ -1,0 +1,148 @@
+{%- doc -%}
+  One label/value row of "Info list". Renders a static row and an accordion
+  row; the parent's tablet/mobile accordion settings decide which one shows.
+{%- enddoc -%}
+
+{%- assign bs = block.settings -%}
+
+<div class="info-item" {{ block.shopify_attributes }}>
+  <div class="info-item__static">
+    {%- if bs.label != blank -%}<p class="info-item__label">{{ bs.label | escape }}</p>{%- endif -%}
+    {%- if bs.value != blank -%}<div class="info-item__value">{{ bs.value | escape | newline_to_br }}</div>{%- endif -%}
+  </div>
+  <details class="info-item__details"{% if bs.open_by_default %} open{% endif %}>
+    <summary class="info-item__summary">
+      <span class="info-item__label">{{ bs.label | escape }}</span>
+      <svg class="info-item__icon info-item__icon--open" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg class="info-item__icon info-item__icon--close" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </summary>
+    {%- if bs.value != blank -%}<div class="info-item__value">{{ bs.value | escape | newline_to_br }}</div>{%- endif -%}
+  </details>
+</div>
+
+{% stylesheet %}
+  .info-item {
+    border-block-end: 1px solid var(--il-div, #c9d1da);
+  }
+
+  .info-list--divider-top > .info-item:first-of-type {
+    border-block-start: 1px solid var(--il-div, #c9d1da);
+  }
+
+  .info-item__static,
+  .info-item__summary {
+    padding-block: var(--il-pad, 16px);
+  }
+
+  .info-item__label {
+    margin: 0;
+    font-family: var(--il-l-font, inherit);
+    font-size: var(--il-l-fs, 17px);
+    font-weight: var(--il-l-weight, 700);
+    line-height: var(--il-l-lh, 1.3);
+    letter-spacing: var(--il-l-ls, 0);
+    color: var(--il-l-color, #14344b);
+    text-transform: var(--il-l-case, uppercase);
+  }
+
+  .info-item__value {
+    margin-block-start: var(--il-gap, 4px);
+    font-family: var(--il-v-font, inherit);
+    font-size: var(--il-v-fs, 17px);
+    font-weight: var(--il-v-weight, 400);
+    line-height: var(--il-v-lh, 1.4);
+    letter-spacing: var(--il-v-ls, 0);
+    text-transform: var(--il-v-case, none);
+    color: var(--il-v-color, #14344b);
+    overflow-wrap: break-word;
+  }
+
+  .info-item__details {
+    display: none;
+  }
+
+  .info-item__details .info-item__value {
+    margin-block-start: 0;
+    padding-block-end: var(--il-pad, 16px);
+  }
+
+  .info-item__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .info-item__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .info-item__icon {
+    flex: 0 0 auto;
+    width: var(--il-i-s, 24px);
+    height: var(--il-i-s, 24px);
+    color: var(--il-i-color, #14344b);
+  }
+
+  .info-item__icon--close,
+  .info-item__details[open] .info-item__icon--open {
+    display: none;
+  }
+
+  .info-item__details[open] .info-item__icon--close {
+    display: block;
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .info-list--accordion-tablet .info-item__static {
+      display: none;
+    }
+
+    .info-list--accordion-tablet .info-item__details {
+      display: block;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .info-list--accordion-mobile .info-item__static {
+      display: none;
+    }
+
+    .info-list--accordion-mobile .info-item__details {
+      display: block;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.info_list_item",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:settings.label",
+      "default": "QUÉ ES"
+    },
+    {
+      "type": "textarea",
+      "id": "value",
+      "label": "t:settings.text"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_by_default",
+      "label": "t:settings.open_by_default_accordion",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.info_list_item"
+    }
+  ]
+}
+{% endschema %}
