@@ -3207,7 +3207,7 @@
         "type": "number",
         "id": "ph_min_height_tablet",
         "label": "t:settings.minimum_height_tablet",
-        "default": 640
+        "default": 550
       },
       {
         "type": "number",
@@ -3546,7 +3546,7 @@
         "type": "color_background",
         "id": "ph_overlay_tablet",
         "label": "t:settings.overlay_tablet",
-        "default": "linear-gradient(90deg, rgba(11, 39, 64, 0.95), rgba(11, 39, 64, 0.55) 60%, rgba(11, 39, 64, 0.1) 100%)"
+        "default": "linear-gradient(90deg, rgba(11, 39, 64, 0.95), rgba(11, 39, 64, 0.55) 30%, rgba(11, 39, 64, 0.1) 50%)"
       },
       {
         "type": "color_background",

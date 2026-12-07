@@ -87,7 +87,8 @@
         "button_link": "shopify://collections/all",
         "caption": "Sin fármacos. Sin hormonas.",
         "use_global_page_hero_style": true,
-        "image_position_custom_mobile": "72% top"
+        "image_position_custom_mobile": "72% top",
+        "image_position_custom_tablet": "55% top"
       }
     },
     "faq": {
@@ -1287,7 +1288,12 @@
             "height_px": 440,
             "label_font_size": 28,
             "icon_size": 28,
-            "mobile_order": 3
+            "mobile_order": 3,
+            "height_px_tablet": 280,
+            "width_pct_tablet": 50,
+            "label_font_size_tablet": 24,
+            "icon_size_tablet": 24,
+            "icon_size_mobile": 24
           },
           "blocks": {}
         },
