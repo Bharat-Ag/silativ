@@ -834,7 +834,15 @@
       "type": "image-callout",
       "settings": {
         "heading": "Lorem ipsum text",
-        "text": "No se ha aportado un aval experto\nni un estudio clínico verificable\npara esta página."
+        "text": "No se ha aportado un aval experto\nni un estudio clínico verificable\npara esta página.",
+        "image": "shopify://shop_images/techpg-product-desc.webp",
+        "section_height": 520,
+        "circle_image": "shopify://shop_images/product-tip.webp",
+        "card_blur": 14,
+        "card_padding_right": 56,
+        "heading_font_size": 50,
+        "heading_font_size_mobile": 22,
+        "circle_border": 7
       }
     }
   },

@@ -78,6 +78,12 @@
     {%- if ss.mobile_background != blank %} --ic-mbg: {{ ss.mobile_background }};{% endif -%}
     {%- if ss.heading_color_mobile != blank %} --ic-h-color-m: {{ ss.heading_color_mobile }};{% endif -%}
     {%- if ss.text_color_mobile != blank %} --ic-t-color-m: {{ ss.text_color_mobile }};{% endif -%}
+    {%- if ss['circle_offset_x'] != blank %} --ic-cx-d: {{ ss['circle_offset_x'] }}px;{% endif -%}
+    {%- if ss['circle_offset_x_tablet'] != blank %} --ic-cx-t: {{ ss['circle_offset_x_tablet'] }}px;{% endif -%}
+    {%- if ss['circle_offset_x_mobile'] != blank %} --ic-cx-m: {{ ss['circle_offset_x_mobile'] }}px;{% endif -%}
+    {%- if ss['circle_offset_y'] != blank %} --ic-cy-d: {{ ss['circle_offset_y'] }}px;{% endif -%}
+    {%- if ss['circle_offset_y_tablet'] != blank %} --ic-cy-t: {{ ss['circle_offset_y_tablet'] }}px;{% endif -%}
+    {%- if ss['circle_offset_y_mobile'] != blank %} --ic-cy-m: {{ ss['circle_offset_y_mobile'] }}px;{% endif -%}
     --ic-blur: {{ ss.card_blur | default: 0 }}px;
     --ic-pos: {{ ss.image_position | default: 'center center' | escape }};
     {%- if ss.image_position_mobile != blank %} --ic-pos-m: {{ ss.image_position_mobile | escape }};{% endif -%}
@@ -114,6 +120,8 @@
 {% stylesheet %}
   .image-callout {
     --ic-h: var(--ic-h-m, var(--ic-h-d));
+    --ic-cx: var(--ic-cx-m, var(--ic-cx-d, 0px));
+    --ic-cy: var(--ic-cy-m, var(--ic-cy-d, 0px));
     --ic-left: var(--ic-left-m, var(--ic-left-d));
     --ic-oy: var(--ic-oy-m, var(--ic-oy-d));
     --ic-c: var(--ic-c-m, var(--ic-c-d));
@@ -138,6 +146,8 @@
 
     @media screen and (min-width: 750px) and (max-width: 989px) {
       --ic-h: var(--ic-h-t, var(--ic-h-d));
+      --ic-cx: var(--ic-cx-t, var(--ic-cx-d, 0px));
+      --ic-cy: var(--ic-cy-t, var(--ic-cy-d, 0px));
       --ic-left: var(--ic-left-t, var(--ic-left-d));
       --ic-oy: var(--ic-oy-t, var(--ic-oy-d));
       --ic-c: var(--ic-c-t, var(--ic-c-d));
@@ -158,6 +168,8 @@
 
     @media screen and (min-width: 990px) {
       --ic-h: var(--ic-h-d);
+      --ic-cx: var(--ic-cx-d, 0px);
+      --ic-cy: var(--ic-cy-d, 0px);
       --ic-left: var(--ic-left-d);
       --ic-oy: var(--ic-oy-d);
       --ic-c: var(--ic-c-d);
@@ -214,7 +226,8 @@
     border-radius: 50%;
     border: var(--ic-cb, 8px) solid var(--ic-cbc, #fff);
     overflow: hidden;
-    background-color: var(--ic-cbg, #1f4c70);
+    background: var(--ic-cbg, linear-gradient(224.12deg, #ABD1EB -109.94%, #14344B 75.38%));
+    transform: translate(var(--ic-cx, 0px), var(--ic-cy, 0px));
   }
 
   .image-callout__circle-image {
@@ -512,6 +525,37 @@
       "id": "circle_overlap_mobile",
       "label": "t:settings.circle_overlap_mobile",
       "default": 0
+    },
+    {
+      "type": "number",
+      "id": "circle_offset_x",
+      "label": "t:settings.circle_offset_x",
+      "info": "t:info.circle_offset_help"
+    },
+    {
+      "type": "number",
+      "id": "circle_offset_x_tablet",
+      "label": "t:settings.circle_offset_x_tablet"
+    },
+    {
+      "type": "number",
+      "id": "circle_offset_x_mobile",
+      "label": "t:settings.circle_offset_x_mobile"
+    },
+    {
+      "type": "number",
+      "id": "circle_offset_y",
+      "label": "t:settings.circle_offset_y"
+    },
+    {
+      "type": "number",
+      "id": "circle_offset_y_tablet",
+      "label": "t:settings.circle_offset_y_tablet"
+    },
+    {
+      "type": "number",
+      "id": "circle_offset_y_mobile",
+      "label": "t:settings.circle_offset_y_mobile"
     },
     {
       "type": "number",
@@ -987,11 +1031,10 @@
       "default": "#ffffff"
     },
     {
-      "type": "color",
+      "type": "color_background",
       "id": "circle_background",
       "label": "t:settings.circle_background",
-      "alpha": true,
-      "default": "#1f4c70"
+      "default": "linear-gradient(224.12deg, #ABD1EB -109.94%, #14344B 75.38%)"
     },
     {
       "type": "color",
