@@ -16,7 +16,7 @@
         "image_position": "right center",
         "image_position_custom": "",
         "image_position_tablet": "left top",
-        "image_position_custom_tablet": "",
+        "image_position_custom_tablet": "30% center",
         "image_position_mobile": "center center",
         "image_position_custom_mobile": "",
         "overlay_tablet": "",
@@ -171,7 +171,9 @@
                 "hide_on_desktop": false,
                 "hide_on_tablet": false,
                 "hide_on_mobile": false,
-                "font_size_mobile": 30
+                "font_size_mobile": 30,
+                "padding-inline-start-tablet": -1,
+                "padding-inline-start-mobile": 20
               },
               "blocks": {}
             }
@@ -191,10 +193,10 @@
             "columns_tablet": 1,
             "columns_mobile": 1,
             "column_gap": 40,
-            "column_gap_tablet": 24,
+            "column_gap_tablet": 81,
             "column_gap_mobile": 24,
             "row_gap": 40,
-            "row_gap_tablet": 32,
+            "row_gap_tablet": 71,
             "row_gap_mobile": 24,
             "card_min_height": 404,
             "card_min_height_tablet": 320,
@@ -215,7 +217,7 @@
             "padding_right_tablet": 40,
             "padding_right_mobile": 24,
             "content_gap": 12,
-            "content_gap_tablet": 12,
+            "content_gap_tablet": 30,
             "content_gap_mobile": 12,
             "eyebrow_font_size": 14,
             "eyebrow_font_size_tablet": 13,
@@ -227,8 +229,8 @@
             "title_margin_top_tablet": 14,
             "title_margin_top_mobile": 12,
             "text_font_size": 19,
-            "text_font_size_tablet": 17,
-            "text_font_size_mobile": 16,
+            "text_font_size_tablet": 18,
+            "text_font_size_mobile": 15,
             "text_margin_top": 32,
             "text_margin_top_tablet": 24,
             "text_margin_top_mobile": 16,
@@ -252,7 +254,11 @@
                 "image_offset_top": 0,
                 "image_offset_top_tablet": 0,
                 "image_offset_top_mobile": 0,
-                "image": "shopify://shop_images/serum-bottle.webp"
+                "image": "shopify://shop_images/serum-bottle.webp",
+                "image_rotation_mobile": -8,
+                "image_rotation_tablet": -8,
+                "image_offset_x_mobile": -10,
+                "image_offset_x_tablet": -20
               },
               "blocks": {}
             },
@@ -273,7 +279,11 @@
                 "image_overflow": true,
                 "image_offset_x": -30,
                 "image_offset_x_mobile": 0,
-                "image_overflow_mobile": "off"
+                "image_overflow_mobile": "off",
+                "image_rotation_mobile": 8,
+                "content_gap_mobile": 29,
+                "image_rotation_tablet": 6,
+                "image_offset_x_tablet": 10
               },
               "blocks": {}
             }
@@ -617,7 +627,7 @@
             "gap": 24,
             "gap_mobile": 20,
             "width": "custom",
-            "custom_width": 46,
+            "custom_width": 48,
             "width_tablet": "fill",
             "width_mobile": "fill",
             "height": "fit"
@@ -641,7 +651,7 @@
             "titulo": {
               "type": "text",
               "settings": {
-                "text": "<h2>Cuidado cosmético.<br>Expectativas claras.</h2>",
+                "text": "<h2>Cuidado cosmético. Expectativas claras.</h2>",
                 "width": "100%",
                 "max_width": "none",
                 "alignment": "left",
@@ -699,7 +709,7 @@
             "horizontal_alignment_flex_direction_column": "flex-start",
             "gap": 0,
             "width": "custom",
-            "custom_width": 36,
+            "custom_width": 44,
             "width_tablet": "fill",
             "width_mobile": "fill",
             "height": "fit"
@@ -870,7 +880,10 @@
         "circle_border_mobile": 6,
         "circle_size_mobile": 250,
         "circle_offset_y_mobile": -45,
-        "flip_image_mobile": true
+        "flip_image_mobile": true,
+        "section_height_tablet": 450,
+        "callout_left_tablet": 35,
+        "heading_font_size_tablet": 28
       }
     }
   },
