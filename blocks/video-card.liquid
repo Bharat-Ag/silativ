@@ -50,6 +50,7 @@
     {%- if bs['icon_gap_tablet'] != blank %} --vc-gap-t: {{ bs['icon_gap_tablet'] }}px;{% endif -%}
     {%- if bs['icon_gap_mobile'] != blank %} --vc-gap-m: {{ bs['icon_gap_mobile'] }}px;{% endif -%}
     --vc-pos: {{ bs.poster_position | default: 'center center' }};
+    {%- render 'typo-vars', s: bs, key: 'label', var: 'vc-l' -%}
     {% if bs.label_color != blank %}--vc-label-color: {{ bs.label_color }};{% endif %}
     {% if bs.overlay != blank %}--vc-overlay: {{ bs.overlay }};{% endif %}
     {% if bs.mobile_order != blank %}--mobile-order: {{ bs.mobile_order }};{% endif %}
@@ -299,6 +300,24 @@
   @media (prefers-reduced-motion: reduce) {
     .video-card__image {
       transition: none;
+    }
+  }
+  /* Typography settings (vc-l); unset values keep the element's defaults. */
+  .video-card .video-card__label {
+    font-family: var(--vc-l-font, var(--font-heading--family));
+    font-weight: var(--vc-l-weight, var(--font-heading--weight));
+    text-transform: var(--vc-l-case, none);
+    letter-spacing: var(--vc-l-ls-m, var(--vc-l-ls-d, normal));
+    line-height: var(--vc-l-lh-m, var(--vc-l-lh-d, 1.1));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      letter-spacing: var(--vc-l-ls-t, var(--vc-l-ls-d, normal));
+      line-height: var(--vc-l-lh-t, var(--vc-l-lh-d, 1.1));
+    }
+
+    @media screen and (min-width: 990px) {
+      letter-spacing: var(--vc-l-ls-d, normal);
+      line-height: var(--vc-l-lh-d, 1.1);
     }
   }
 {% endstylesheet %}
@@ -594,6 +613,124 @@
       "id": "mobile_order",
       "label": "t:settings.mobile_order",
       "info": "t:info.mobile_order_help"
+    },
+    {
+      "type": "header",
+      "content": "t:content.label_typography"
+    },
+    {
+      "type": "select",
+      "id": "label_font",
+      "label": "t:settings.font",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "label_weight",
+      "label": "t:settings.weight",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "label_case",
+      "label": "t:settings.case",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": ""
+    },
+    {
+      "type": "number",
+      "id": "label_letter_spacing",
+      "label": "t:settings.letter_spacing_px"
+    },
+    {
+      "type": "number",
+      "id": "label_letter_spacing_tablet",
+      "label": "t:settings.letter_spacing_px_tablet"
+    },
+    {
+      "type": "number",
+      "id": "label_letter_spacing_mobile",
+      "label": "t:settings.letter_spacing_px_mobile"
+    },
+    {
+      "type": "number",
+      "id": "label_line_height",
+      "label": "t:settings.line_height_percent"
+    },
+    {
+      "type": "number",
+      "id": "label_line_height_tablet",
+      "label": "t:settings.line_height_percent_tablet"
+    },
+    {
+      "type": "number",
+      "id": "label_line_height_mobile",
+      "label": "t:settings.line_height_percent_mobile"
     }
   ],
   "presets": [

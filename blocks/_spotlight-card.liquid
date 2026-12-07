@@ -110,6 +110,60 @@
     background: rgb(255 255 255 / 0.12);
     border-radius: 8px;
   }
+  /* Typography settings (sp-e); unset values keep the element's defaults. */
+  .spotlight-card .spotlight-card__eyebrow {
+    font-family: var(--sp-e-font, var(--font-body--family));
+    font-weight: var(--sp-e-weight, 400);
+    text-transform: var(--sp-e-case, none);
+    letter-spacing: var(--sp-e-ls-m, var(--sp-e-ls-d, 0.02em));
+    line-height: var(--sp-e-lh-m, var(--sp-e-lh-d, var(--font-paragraph--line-height)));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      letter-spacing: var(--sp-e-ls-t, var(--sp-e-ls-d, 0.02em));
+      line-height: var(--sp-e-lh-t, var(--sp-e-lh-d, var(--font-paragraph--line-height)));
+    }
+
+    @media screen and (min-width: 990px) {
+      letter-spacing: var(--sp-e-ls-d, 0.02em);
+      line-height: var(--sp-e-lh-d, var(--font-paragraph--line-height));
+    }
+  }
+  /* Typography settings (sp-t); unset values keep the element's defaults. */
+  .spotlight-card .spotlight-card__title {
+    font-family: var(--sp-t-font, var(--font-heading--family));
+    font-weight: var(--sp-t-weight, var(--font-heading--weight));
+    text-transform: var(--sp-t-case, none);
+    letter-spacing: var(--sp-t-ls-m, var(--sp-t-ls-d, normal));
+    line-height: var(--sp-t-lh-m, var(--sp-t-lh-d, 1.1));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      letter-spacing: var(--sp-t-ls-t, var(--sp-t-ls-d, normal));
+      line-height: var(--sp-t-lh-t, var(--sp-t-lh-d, 1.1));
+    }
+
+    @media screen and (min-width: 990px) {
+      letter-spacing: var(--sp-t-ls-d, normal);
+      line-height: var(--sp-t-lh-d, 1.1);
+    }
+  }
+  /* Typography settings (sp-d); unset values keep the element's defaults. */
+  .spotlight-card .spotlight-card__text {
+    font-family: var(--sp-d-font, var(--font-body--family));
+    font-weight: var(--sp-d-weight, 400);
+    text-transform: var(--sp-d-case, none);
+    letter-spacing: var(--sp-d-ls-m, var(--sp-d-ls-d, normal));
+    line-height: var(--sp-d-lh-m, var(--sp-d-lh-d, 1.45));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      letter-spacing: var(--sp-d-ls-t, var(--sp-d-ls-d, normal));
+      line-height: var(--sp-d-lh-t, var(--sp-d-lh-d, 1.45));
+    }
+
+    @media screen and (min-width: 990px) {
+      letter-spacing: var(--sp-d-ls-d, normal);
+      line-height: var(--sp-d-lh-d, 1.45);
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}

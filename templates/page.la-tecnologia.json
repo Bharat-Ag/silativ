@@ -19,7 +19,7 @@
         "image_position_custom_tablet": "",
         "image_position_mobile": "right bottom",
         "image_position_custom_mobile": "",
-        "overlay": "",
+        "overlay": "rgba(0,0,0,0)",
         "overlay_tablet": "",
         "overlay_mobile": "linear-gradient(180deg, rgba(11, 39, 64, 0.75), rgba(11, 39, 64, 0.35) 60%, rgba(11, 39, 64, 0.1) 100%)",
         "heading": "Explora la ciencia de\nnuestra tecnología",
@@ -754,11 +754,78 @@
         "texto",
         "lista"
       ]
+    },
+    "aval": {
+      "type": "section",
+      "name": "Aval profesional",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "wrap_tablet": false,
+        "horizontal_alignment": "center",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "horizontal_alignment_mobile": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 0,
+        "gap_tablet": 48,
+        "gap_mobile": 0,
+        "section_width": "page-width",
+        "page_margin_small_screens": false,
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "#e8ebef",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "background_gradient_tablet": "",
+        "background_gradient_mobile": "",
+        "toggle_overlay": false,
+        "overlay_color": "#0b1726",
+        "overlay_style": "gradient",
+        "gradient_direction": "to bottom",
+        "gradient_angle": 180,
+        "overlay_color_end": "#1b4566",
+        "gradient_color_stop": 0,
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 88,
+        "padding-block-end": 88,
+        "padding-block-start-tablet": 64,
+        "padding-block-end-tablet": 64,
+        "padding-block-start-mobile": 56,
+        "padding-block-end-mobile": 56,
+        "custom_class": ""
+      },
+      "blocks": {
+        "card": {
+          "type": "endorsement-card",
+          "settings": {
+            "avatar_1": "shopify://shop_images/team-mem1.webp",
+            "avatar_2": "shopify://shop_images/team-mem2.webp",
+            "count": "+10",
+            "label": "RESPALDO EXPERTO",
+            "badge": "PENDIENTE DE ACREDITAR",
+            "heading": "Aval profesional del producto",
+            "heading_mobile": "Aval profesional\ndel producto",
+            "text": "No se ha aportado un aval experto ni un estudio clínico verificable para esta página."
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "card"
+      ]
     }
   },
   "order": [
     "page_hero",
     "tecnologia",
+    "aval",
     "transparencia",
     "cta_cierre"
   ]

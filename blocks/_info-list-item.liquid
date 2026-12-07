@@ -36,23 +36,13 @@
 
   .info-item__label {
     margin: 0;
-    font-family: var(--il-l-font, inherit);
     font-size: var(--il-l-fs, 17px);
-    font-weight: var(--il-l-weight, 700);
-    line-height: var(--il-l-lh, 1.3);
-    letter-spacing: var(--il-l-ls, 0);
     color: var(--il-l-color, #14344b);
-    text-transform: var(--il-l-case, uppercase);
   }
 
   .info-item__value {
     margin-block-start: var(--il-gap, 4px);
-    font-family: var(--il-v-font, inherit);
     font-size: var(--il-v-fs, 17px);
-    font-weight: var(--il-v-weight, 400);
-    line-height: var(--il-v-lh, 1.4);
-    letter-spacing: var(--il-v-ls, 0);
-    text-transform: var(--il-v-case, none);
     color: var(--il-v-color, #14344b);
     overflow-wrap: break-word;
   }
@@ -112,6 +102,42 @@
 
     .info-list--accordion-mobile .info-item__details {
       display: block;
+    }
+  }
+  /* Typography settings (il-l); unset values keep the element's defaults. */
+  .info-item .info-item__label {
+    font-family: var(--il-l-font, var(--font-body--family));
+    font-weight: var(--il-l-weight, 700);
+    text-transform: var(--il-l-case, uppercase);
+    letter-spacing: var(--il-l-ls-m, var(--il-l-ls-d, normal));
+    line-height: var(--il-l-lh-m, var(--il-l-lh-d, 1.3));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      letter-spacing: var(--il-l-ls-t, var(--il-l-ls-d, normal));
+      line-height: var(--il-l-lh-t, var(--il-l-lh-d, 1.3));
+    }
+
+    @media screen and (min-width: 990px) {
+      letter-spacing: var(--il-l-ls-d, normal);
+      line-height: var(--il-l-lh-d, 1.3);
+    }
+  }
+  /* Typography settings (il-v); unset values keep the element's defaults. */
+  .info-item .info-item__value {
+    font-family: var(--il-v-font, var(--font-body--family));
+    font-weight: var(--il-v-weight, 400);
+    text-transform: var(--il-v-case, none);
+    letter-spacing: var(--il-v-ls-m, var(--il-v-ls-d, normal));
+    line-height: var(--il-v-lh-m, var(--il-v-lh-d, 1.4));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      letter-spacing: var(--il-v-ls-t, var(--il-v-ls-d, normal));
+      line-height: var(--il-v-lh-t, var(--il-v-lh-d, 1.4));
+    }
+
+    @media screen and (min-width: 990px) {
+      letter-spacing: var(--il-v-ls-d, normal);
+      line-height: var(--il-v-lh-d, 1.4);
     }
   }
 {% endstylesheet %}

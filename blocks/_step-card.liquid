@@ -91,6 +91,60 @@
     color: var(--sc-d-color, #fff);
     overflow-wrap: break-word;
   }
+  /* Typography settings (sc-b); unset values keep the element's defaults. */
+  .step-card .step-card__badge {
+    font-family: var(--sc-b-font, var(--font-body--family));
+    font-weight: var(--sc-b-weight, 400);
+    text-transform: var(--sc-b-case, none);
+    letter-spacing: var(--sc-b-ls-m, var(--sc-b-ls-d, normal));
+    line-height: var(--sc-b-lh-m, var(--sc-b-lh-d, 1));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      letter-spacing: var(--sc-b-ls-t, var(--sc-b-ls-d, normal));
+      line-height: var(--sc-b-lh-t, var(--sc-b-lh-d, 1));
+    }
+
+    @media screen and (min-width: 990px) {
+      letter-spacing: var(--sc-b-ls-d, normal);
+      line-height: var(--sc-b-lh-d, 1);
+    }
+  }
+  /* Typography settings (sc-t); unset values keep the element's defaults. */
+  .step-card .step-card__title {
+    font-family: var(--sc-t-font, var(--font-body--family));
+    font-weight: var(--sc-t-weight, 500);
+    text-transform: var(--sc-t-case, none);
+    letter-spacing: var(--sc-t-ls-m, var(--sc-t-ls-d, normal));
+    line-height: var(--sc-t-lh-m, var(--sc-t-lh-d, 1.2));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      letter-spacing: var(--sc-t-ls-t, var(--sc-t-ls-d, normal));
+      line-height: var(--sc-t-lh-t, var(--sc-t-lh-d, 1.2));
+    }
+
+    @media screen and (min-width: 990px) {
+      letter-spacing: var(--sc-t-ls-d, normal);
+      line-height: var(--sc-t-lh-d, 1.2);
+    }
+  }
+  /* Typography settings (sc-d); unset values keep the element's defaults. */
+  .step-card .step-card__text {
+    font-family: var(--sc-d-font, var(--font-body--family));
+    font-weight: var(--sc-d-weight, 400);
+    text-transform: var(--sc-d-case, none);
+    letter-spacing: var(--sc-d-ls-m, var(--sc-d-ls-d, normal));
+    line-height: var(--sc-d-lh-m, var(--sc-d-lh-d, 1.45));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      letter-spacing: var(--sc-d-ls-t, var(--sc-d-ls-d, normal));
+      line-height: var(--sc-d-lh-t, var(--sc-d-lh-d, 1.45));
+    }
+
+    @media screen and (min-width: 990px) {
+      letter-spacing: var(--sc-d-ls-d, normal);
+      line-height: var(--sc-d-lh-d, 1.45);
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}
