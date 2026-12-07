@@ -892,7 +892,7 @@
                   "settings": {
                     "text": "<p>No te pedimos que nos creas. Te enseñamos los resultados.</p>",
                     "width": "100%",
-                    "max_width": "none",
+                    "max_width": "normal",
                     "alignment": "left",
                     "alignment_mobile": "left",
                     "type_preset": "h2",
@@ -902,7 +902,8 @@
                     "hide_on_mobile": false,
                     "font_size_desktop": 44,
                     "font_size_tablet": 38,
-                    "font_size_mobile": 34
+                    "font_size_mobile": 34,
+                    "custom_max_width_px": 440
                   },
                   "blocks": {}
                 }
@@ -963,7 +964,7 @@
               "type": "_stat-card",
               "settings": {
                 "eyebrow": "01  /  MENOS CAÍDA",
-                "value": "[X]",
+                "value": "20",
                 "suffix": "%",
                 "text": "de los participantes notó menos caída en [X] semanas"
               }
@@ -972,7 +973,7 @@
               "type": "_stat-card",
               "settings": {
                 "eyebrow": "02  /  MÁS DENSIDAD",
-                "value": "[X]",
+                "value": "20",
                 "suffix": "%",
                 "text": "más densidad capilar a los [X] días"
               }
@@ -981,7 +982,7 @@
               "type": "_stat-card",
               "settings": {
                 "eyebrow": "03  /  MÁS FUERZA",
-                "value": "[X]",
+                "value": "20",
                 "suffix": "%",
                 "text": "diría que su pelo se ve más fuerte y grueso"
               }
