@@ -50,6 +50,9 @@
     {% if section.settings.section_height != '' %}
      --section-preview-height: 600px;
      {% endif %}
+    {%- if section.settings.background_focus_x != blank or section.settings.background_focus_y != blank %} --bg-pos-d: {{ section.settings.background_focus_x | default: 50 }}% {{ section.settings.background_focus_y | default: 50 }}%;{% endif -%}
+    {%- if section.settings.background_focus_x_tablet != blank or section.settings.background_focus_y_tablet != blank %} --bg-pos-t: {{ section.settings.background_focus_x_tablet | default: 50 }}% {{ section.settings.background_focus_y_tablet | default: 50 }}%;{% endif -%}
+    {%- if section.settings.background_focus_x_mobile != blank or section.settings.background_focus_y_mobile != blank %} --bg-pos-m: {{ section.settings.background_focus_x_mobile | default: 50 }}% {{ section.settings.background_focus_y_mobile | default: 50 }}%;{% endif -%}
   "
 >
   <div class="custom-section-background">

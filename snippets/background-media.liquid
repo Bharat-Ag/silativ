@@ -150,6 +150,19 @@
     height: 100%;
   }
 
+  /* Optional focus point per breakpoint (--bg-pos-d/t/m, set by the owning section). */
+  .background-image-container img {
+    object-position: var(--bg-pos-m, var(--bg-pos-d, 50% 50%));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      object-position: var(--bg-pos-t, var(--bg-pos-d, 50% 50%));
+    }
+
+    @media screen and (min-width: 990px) {
+      object-position: var(--bg-pos-d, 50% 50%);
+    }
+  }
+
   .background-image-fit img,
   .background-image-fit svg {
     object-fit: contain;

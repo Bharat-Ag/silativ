@@ -1526,7 +1526,10 @@
         "padding-block-start-mobile": 50,
         "padding-block-end-mobile": 50,
         "anchor_id": "faq",
-        "custom_class": ""
+        "custom_class": "",
+        "background_focus_x": 50,
+        "background_focus_y": 40,
+        "background_focus_x_mobile": 30
       }
     },
     "cta_cierre": {
