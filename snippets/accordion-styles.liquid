@@ -101,6 +101,12 @@
     padding-block-end: var(--accordion-row-py, var(--padding-sm));
   }
 
+  @media screen and (max-width: 749px) {
+    .accordion {
+      order: var(--mobile-order, 0);
+    }
+  }
+
   .accordion .details[open] {
     background: var(--accordion-open-bg, transparent);
     transition: background-color var(--animation-speed) var(--animation-easing);

@@ -4,8 +4,7 @@ import { Component } from '@theme/component';
  * Poster card that plays its video in a native modal dialog (data-play-mode
  * "popup") or inside the card ("inline"). The player is only inserted on play
  * (and removed on close / end) so nothing loads or keeps playing in the
- * background. data-muted / data-loop / data-controls apply to native videos;
- * YouTube and Vimeo get the same options through their embed URL.
+ * background. data-muted / data-loop / data-controls apply to the video.
  *
  * @typedef {Object} Refs
  * @property {HTMLDialogElement} [dialog]
@@ -80,10 +79,7 @@ class VideoCard extends Component {
    */
   #start(container) {
     const video = container.querySelector('video');
-    if (!video) {
-      container.querySelector('iframe')?.focus();
-      return;
-    }
+    if (!video) return;
     video.muted = this.dataset.muted === 'true';
     video.loop = this.dataset.loop === 'true';
     video.controls = this.dataset.controls !== 'false';

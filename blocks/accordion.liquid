@@ -134,6 +134,7 @@
     {% if effective_answer_padding_bottom != blank %} --faq-answer-padding-bottom: {{ effective_answer_padding_bottom }}px;{% endif %}
     {% if effective_answer_padding_left != blank %} --faq-answer-padding-left: {{ effective_answer_padding_left }}px;{% endif %}
     {% if effective_answer_padding_right != blank %} --faq-answer-padding-right: {{ effective_answer_padding_right }}px;{% endif %}
+    {% if block_settings.mobile_order != blank %} --mobile-order: {{ block_settings.mobile_order }};{% endif %}
     {% if block_settings.open_background_color != blank %} --accordion-open-bg: {{ block_settings.open_background_color }};{% endif %}
     {% if block_settings.icon_color != blank %} --accordion-icon-color: {{ block_settings.icon_color }};{% endif %}
     {% if block_settings.row_padding_block != blank %} --accordion-row-py-d: {{ block_settings.row_padding_block }}px;{% endif %}
@@ -183,6 +184,12 @@
         }
       ],
       "default": "caret"
+    },
+    {
+      "type": "number",
+      "id": "mobile_order",
+      "label": "t:settings.mobile_order",
+      "info": "t:info.mobile_order_help"
     },
     {
       "type": "color",

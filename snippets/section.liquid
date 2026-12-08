@@ -66,8 +66,8 @@
   </div>
 
   <div
-    class="border-style custom-section-content"
-    style="{% render 'border-override', settings: section.settings %}"
+    class="border-style custom-section-content{% if section.settings.content_max_width > 0 or section.settings.content_max_width_tablet > 0 or section.settings.content_max_width_mobile > 0 %} custom-section-content--max{% endif %}"
+    style="{% render 'border-override', settings: section.settings %}{% if section.settings.content_max_width > 0 %} --section-content-mw-d: {{ section.settings.content_max_width }}px;{% endif %}{% if section.settings.content_max_width_tablet > 0 %} --section-content-mw-t: {{ section.settings.content_max_width_tablet }}px;{% endif %}{% if section.settings.content_max_width_mobile > 0 %} --section-content-mw-m: {{ section.settings.content_max_width_mobile }}px;{% endif %}"
   >
     {% if section.settings.toggle_overlay %}
       {% render 'overlay', settings: section.settings, layer: '0' %}
@@ -121,6 +121,23 @@
 
   .custom-section-content {
     z-index: var(--layer-flat);
+  }
+
+  /* Content max width: narrows and centers the section's content; the background stays full width. */
+  .custom-section-content--max > .layout-panel-flex {
+    --section-content-mw: var(--section-content-mw-m, none);
+
+    width: 100%;
+    max-width: var(--section-content-mw);
+    margin-inline: auto;
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      --section-content-mw: var(--section-content-mw-t, var(--section-content-mw-d, none));
+    }
+
+    @media screen and (min-width: 990px) {
+      --section-content-mw: var(--section-content-mw-d, none);
+    }
   }
 
   /* Full-width sections can keep their content inside the page margins below desktop,

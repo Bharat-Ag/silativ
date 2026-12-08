@@ -1753,7 +1753,6 @@
           "settings": {
             "poster": "shopify://shop_images/process-section-img.webp",
             "poster_position": "center center",
-            "video_url": "",
             "video_file_url": "",
             "play_mode": "inline",
             "muted": false,
