@@ -1,6 +1,7 @@
 {%- doc -%}
   One gift tile inside blocks/pdp-gift-tiles.liquid. Unlocked when the selected variant price reaches
   "Unlock at price" (0 = always unlocked); locked tiles show a lock instead of the icon.
+  The badge shows its text followed by an optional struck-through value (e.g. "GRATIS ~~€15~~").
   Styles come from the parent gift tiles block.
 {%- enddoc -%}
 
@@ -20,8 +21,14 @@
   class="pdp-gift-tile{% if unlocked %} pdp-gift-tile--unlocked{% else %} pdp-gift-tile--locked{% endif %}"
   {{ block.shopify_attributes }}
 >
-  {%- if bs.badge != blank -%}
-    <span class="pdp-gift-tile__badge">{{ bs.badge | escape }}</span>
+  {%- if bs.badge != blank or bs.badge_value != blank -%}
+    <span class="pdp-gift-tile__badge">
+      {{- bs.badge | escape -}}
+      {%- if bs.badge != blank and bs.badge_value != blank -%}{{ ' ' }}{%- endif -%}
+      {%- if bs.badge_value != blank -%}
+        <s class="pdp-gift-tile__value">{{ bs.badge_value | escape }}</s>
+      {%- endif -%}
+    </span>
   {%- endif -%}
   <span class="pdp-gift-tile__icon">
     {%- if unlocked -%}
@@ -74,6 +81,10 @@
     color: var(--gt-bc, #fff);
     font-size: var(--gt-bs, 14px);
     white-space: nowrap;
+  }
+
+  .pdp-gift-tile__value {
+    text-decoration-thickness: 0.1em;
   }
 
   [dir='rtl'] .pdp-gift-tile__badge {
@@ -174,6 +185,12 @@
       "id": "badge",
       "label": "t:settings.badge_text",
       "default": "GRATIS"
+    },
+    {
+      "type": "text",
+      "id": "badge_value",
+      "label": "t:settings.badge_value",
+      "info": "t:info.badge_value"
     },
     {
       "type": "number",

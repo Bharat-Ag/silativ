@@ -1,6 +1,6 @@
 {%- doc -%}
   Renders one product option as selectable plan cards (variant picker style "Plan cards").
-  Each card shows the variant image, option value, a savings badge from the compare-at price,
+  Each card shows the variant image (variant metafield custom.plan_icon, else the variant's own image, else the product image), option value, a savings badge from the compare-at price,
   the price, the compare-at price and an optional ribbon (by card position). The radio inputs
   keep the variant-picker contract (data attributes and names) so assets/variant-picker.js works unchanged.
 
@@ -28,10 +28,11 @@
 
       assign save_percent = 0
       if plan_variant.compare_at_price > plan_variant.price
-        assign save_percent = plan_variant.compare_at_price | minus: plan_variant.price | times: 100.0 | divided_by: plan_variant.compare_at_price | round
+        assign save_percent = plan_variant.compare_at_price | minus: plan_variant.price | times: 100.0 | divided_by: plan_variant.compare_at_price | floor
       endif
 
-      assign plan_image = plan_variant.featured_image | default: product_resource.featured_image
+      # Variant metafield custom.plan_icon keeps card icons out of the product gallery.
+      assign plan_image = plan_variant.metafields.custom.plan_icon.value | default: plan_variant.featured_image | default: product_resource.featured_image
     -%}
     <label class="variant-plan{% if ribbon != blank %} variant-plan--ribbon{% endif %}">
       <input

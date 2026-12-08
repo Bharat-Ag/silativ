@@ -8,6 +8,9 @@
       {%- if bs.thumb_arrow_size != blank %} --tga-size-d: {{ bs.thumb_arrow_size }}px;{% endif -%}
       {%- if bs.thumb_arrow_size_tablet != blank %} --tga-size-t: {{ bs.thumb_arrow_size_tablet }}px;{% endif -%}
       {%- if bs.thumb_arrow_size_mobile != blank %} --tga-size-m: {{ bs.thumb_arrow_size_mobile }}px;{% endif -%}
+      {%- if bs.thumb_gap != blank %} --tga-gap-d: {{ bs.thumb_gap }}px;{% endif -%}
+      {%- if bs.thumb_gap_tablet != blank %} --tga-gap-t: {{ bs.thumb_gap_tablet }}px;{% endif -%}
+      {%- if bs.thumb_gap_mobile != blank %} --tga-gap-m: {{ bs.thumb_gap_mobile }}px;{% endif -%}
       {%- if bs.thumb_arrow_color != blank %} --tga-color: {{ bs.thumb_arrow_color }};{% endif -%}
       {%- if bs.thumb_arrow_background != blank %} --tga-bg: {{ bs.thumb_arrow_background }};{% endif -%}
       {%- if bs.thumb_arrow_border != blank %} --tga-border: {{ bs.thumb_arrow_border }};{% endif -%}
@@ -30,21 +33,45 @@
   /* Prev/next arrows beside the bottom thumbnail row (setting "Arrows beside thumbnails") */
   .media-gallery__thumbs-with-arrows {
     --tga-size: var(--tga-size-m, var(--tga-size-d, 56px));
+    --tga-gap: var(--tga-gap-m, var(--tga-gap-d, 16px));
 
     gap: var(--gap-md);
 
     @media screen and (min-width: 750px) and (max-width: 989px) {
       --tga-size: var(--tga-size-t, var(--tga-size-d, 56px));
+      --tga-gap: var(--tga-gap-t, var(--tga-gap-d, 16px));
     }
 
     @media screen and (min-width: 990px) {
       --tga-size: var(--tga-size-d, 56px);
+      --tga-gap: var(--tga-gap-d, 16px);
     }
   }
 
   .media-gallery__thumbs-with-arrows .slideshow-controls__arrows {
     flex: 0 0 auto;
     height: auto;
+  }
+
+  .media-gallery__thumbs-with-arrows .slideshow-controls__thumbnails-container {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* Thumbnails share the row between the arrows */
+  .media-gallery__thumbs-with-arrows .slideshow-controls__thumbnails {
+    display: flex;
+    width: 100%;
+    margin-inline: 0;
+    gap: var(--tga-gap, 16px);
+  }
+
+  .media-gallery__thumbs-with-arrows .slideshow-controls__thumbnails .slideshow-control {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 56px;
+    max-width: 120px;
+    aspect-ratio: var(--tga-ratio, 1.1);
   }
 
   .media-gallery__thumbs-with-arrows .slideshow-controls__arrows .slideshow-control {
@@ -276,6 +303,27 @@
       "visible_if": "{{ block.settings.media_presentation == 'carousel' and block.settings.slideshow_controls_style == 'thumbnails' and block.settings.thumbnail_position == 'bottom' and block.settings.arrows_beside_thumbnails }}"
     },
     {
+      "type": "number",
+      "id": "thumb_gap",
+      "label": "t:settings.thumb_gap",
+      "default": 16,
+      "visible_if": "{{ block.settings.media_presentation == 'carousel' and block.settings.slideshow_controls_style == 'thumbnails' and block.settings.thumbnail_position == 'bottom' and block.settings.arrows_beside_thumbnails }}"
+    },
+    {
+      "type": "number",
+      "id": "thumb_gap_tablet",
+      "label": "t:settings.thumb_gap_tablet",
+      "default": 14,
+      "visible_if": "{{ block.settings.media_presentation == 'carousel' and block.settings.slideshow_controls_style == 'thumbnails' and block.settings.thumbnail_position == 'bottom' and block.settings.arrows_beside_thumbnails }}"
+    },
+    {
+      "type": "number",
+      "id": "thumb_gap_mobile",
+      "label": "t:settings.thumb_gap_mobile",
+      "default": 10,
+      "visible_if": "{{ block.settings.media_presentation == 'carousel' and block.settings.slideshow_controls_style == 'thumbnails' and block.settings.thumbnail_position == 'bottom' and block.settings.arrows_beside_thumbnails }}"
+    },
+    {
       "type": "color",
       "id": "thumb_arrow_color",
       "label": "t:settings.thumb_arrow_color",
@@ -363,6 +411,13 @@
       "label": "t:settings.extend_media_to_screen_edge",
       "default": true,
       "visible_if": "{{ section.settings.content_width == 'content-center-aligned' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_media",
+      "label": "t:settings.sticky_media",
+      "info": "t:info.sticky_media",
+      "default": true
     },
     {
       "type": "checkbox",
