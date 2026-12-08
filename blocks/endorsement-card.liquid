@@ -77,6 +77,9 @@
     {%- if bs['text_margin_top_tablet'] != blank %} --ec-t-mt-t: {{ bs['text_margin_top_tablet'] }}px;{% endif -%}
     {%- if bs['text_margin_top_mobile'] != blank %} --ec-t-mt-m: {{ bs['text_margin_top_mobile'] }}px;{% endif -%}
     {%- if bs.card_background != blank %} --ec-bg: {{ bs.card_background }};{% endif -%}
+    {%- if bs.card_gradient != blank %} --ec-bgi-d: {{ bs.card_gradient }};{% endif -%}
+    {%- if bs.card_gradient_tablet != blank %} --ec-bgi-t: {{ bs.card_gradient_tablet }};{% endif -%}
+    {%- if bs.card_gradient_mobile != blank %} --ec-bgi-m: {{ bs.card_gradient_mobile }};{% endif -%}
     {%- if bs.label_color != blank %} --ec-l-color: {{ bs.label_color }};{% endif -%}
     {%- if bs.count_background != blank %} --ec-c-bg: {{ bs.count_background }};{% endif -%}
     {%- if bs.count_color != blank %} --ec-c-color: {{ bs.count_color }};{% endif -%}
@@ -120,6 +123,7 @@
 {% stylesheet %}
   .endorse-card {
     --ec-mw: var(--ec-mw-m, var(--ec-mw-d));
+    --ec-bgi: var(--ec-bgi-m, var(--ec-bgi-d, none));
     --ec-r: var(--ec-r-m, var(--ec-r-d));
     --ec-pt: var(--ec-pt-m, var(--ec-pt-d));
     --ec-pb: var(--ec-pb-m, var(--ec-pb-d));
@@ -150,9 +154,11 @@
     padding: var(--ec-pt, 32px) var(--ec-pr, 36px) var(--ec-pb, 48px) var(--ec-pl, 36px);
     border-radius: var(--ec-r, 24px);
     background-color: var(--ec-bg, #fff);
+    background-image: var(--ec-bgi, none);
 
     @media screen and (min-width: 750px) and (max-width: 989px) {
       --ec-mw: var(--ec-mw-t, var(--ec-mw-d));
+      --ec-bgi: var(--ec-bgi-t, var(--ec-bgi-d, none));
       --ec-r: var(--ec-r-t, var(--ec-r-d));
       --ec-pt: var(--ec-pt-t, var(--ec-pt-d));
       --ec-pb: var(--ec-pb-t, var(--ec-pb-d));
@@ -175,6 +181,7 @@
 
     @media screen and (min-width: 990px) {
       --ec-mw: var(--ec-mw-d);
+      --ec-bgi: var(--ec-bgi-d, none);
       --ec-r: var(--ec-r-d);
       --ec-pt: var(--ec-pt-d);
       --ec-pb: var(--ec-pb-d);
@@ -875,6 +882,22 @@
       "label": "t:settings.card_background",
       "alpha": true,
       "default": "#ffffff"
+    },
+    {
+      "type": "color_background",
+      "id": "card_gradient",
+      "label": "t:settings.card_gradient",
+      "info": "t:info.card_gradient_help"
+    },
+    {
+      "type": "color_background",
+      "id": "card_gradient_tablet",
+      "label": "t:settings.card_gradient_tablet"
+    },
+    {
+      "type": "color_background",
+      "id": "card_gradient_mobile",
+      "label": "t:settings.card_gradient_mobile"
     },
     {
       "type": "color",
