@@ -72,6 +72,18 @@
     if is_rte
       echo ' rte '
     endif
+    # Fit-content blocks cap their own box at the max width, so a narrow paragraph doesn't sit inside a wider box.
+    assign fit_tablet = block_settings.width_tablet | default: text_width
+    assign fit_mobile = block_settings.width_mobile | default: text_width
+    if text_width == 'fit-content'
+      echo ' text-block--fit-d '
+    endif
+    if fit_tablet == 'fit-content'
+      echo ' text-block--fit-t '
+    endif
+    if fit_mobile == 'fit-content'
+      echo ' text-block--fit-m '
+    endif
   endcapture
 %}
 
@@ -206,6 +218,26 @@
     text-align: var(--text-align, var(--text-align-default));
     text-wrap: var(--text-wrap);
   }
+  /* In a fit-content box a percentage max width is ignored while sizing the box, which made the box as
+     wide as the unwrapped text. A plain length lets the box shrink to the capped text width. */
+  @media screen and (max-width: 749px) {
+    .text-block.text-block--fit-m > * {
+      max-inline-size: var(--max-width-mobile, var(--max-width, 100%));
+    }
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .text-block.text-block--fit-t > * {
+      max-inline-size: var(--max-width-tablet, var(--max-width, 100%));
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .text-block.text-block--fit-d > * {
+      max-inline-size: var(--max-width, 100%);
+    }
+  }
+
   /* Size overrides that work on any type preset. Doubled classes beat the preset
      heading/paragraph rules, which also target the rich text's own h1-h6/p tags. */
   @media screen and (min-width: 990px) {

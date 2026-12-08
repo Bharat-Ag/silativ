@@ -1,0 +1,146 @@
+{%- doc -%}
+  Style owner for the empty cart design shared by the cart drawer and the cart page: title, primary
+  button with arrow and the trust badges (snippets/cart-trust-badges.liquid). Sizes and colors come from
+  Theme settings → Cart design through `--vl-cart-*` in theme-styles-variables.
+
+  @example
+  {% render 'cart-empty-styles' %}
+{%- enddoc -%}
+
+{% stylesheet %}
+  /* Doubled class beats the heading preset (.h2) on the cart page title. */
+  .vl-cart-empty__title.vl-cart-empty__title {
+    --vl-cart-empty-title: var(--vl-cart-empty-title-m, 24px);
+
+    margin: 0;
+    font-family: var(--font-body--family);
+    font-weight: 500;
+    font-size: var(--vl-cart-empty-title);
+    line-height: 1.25;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    color: var(--vl-cart-accent, var(--color-foreground));
+
+    @media screen and (min-width: 750px) {
+      --vl-cart-empty-title: var(--vl-cart-empty-title-t, 28px);
+    }
+
+    @media screen and (min-width: 990px) {
+      --vl-cart-empty-title: var(--vl-cart-empty-title-d, 30px);
+    }
+  }
+
+  .vl-cart-empty__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--gap-lg);
+    width: 100%;
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+
+  .vl-cart-empty__login.vl-cart-empty__login {
+    margin: 0;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  .vl-cart-empty__actions .vl-cart-button {
+    --vl-cart-empty-button: var(--vl-cart-empty-button-m, 18px);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap-sm);
+    width: 100%;
+    min-height: 3.5rem;
+    margin: 0;
+    padding-block: var(--padding-md);
+    border-radius: 999px;
+    font-size: var(--vl-cart-empty-button);
+
+    @media screen and (min-width: 750px) {
+      --vl-cart-empty-button: var(--vl-cart-empty-button-t, 20px);
+    }
+
+    @media screen and (min-width: 990px) {
+      --vl-cart-empty-button: var(--vl-cart-empty-button-d, 22px);
+    }
+  }
+
+  .vl-cart-button__arrow {
+    width: 1.1em;
+    height: 1.1em;
+    flex-shrink: 0;
+    transition: transform var(--animation-speed) var(--animation-easing);
+  }
+
+  .vl-cart-button:hover .vl-cart-button__arrow {
+    transform: translateX(0.2em);
+  }
+
+  [dir='rtl'] .vl-cart-button__arrow {
+    transform: scaleX(-1);
+  }
+
+  [dir='rtl'] .vl-cart-button:hover .vl-cart-button__arrow {
+    transform: scaleX(-1) translateX(0.2em);
+  }
+
+  .vl-cart-badges {
+    --vl-cart-badge: var(--vl-cart-badge-m, 11px);
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: var(--gap-sm);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    @media screen and (min-width: 750px) {
+      --vl-cart-badge: var(--vl-cart-badge-t, 12px);
+    }
+
+    @media screen and (min-width: 990px) {
+      --vl-cart-badge: var(--vl-cart-badge-d, 13px);
+    }
+  }
+
+  .vl-cart-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    min-width: 0;
+    padding: 0.9em 0.5em;
+    border: 1px solid var(--vl-cart-accent, currentColor);
+    border-radius: 0.5rem;
+    color: var(--vl-cart-accent, var(--color-foreground));
+    font-size: var(--vl-cart-badge);
+    font-weight: 500;
+    line-height: 1.25;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .vl-cart-badge__icon {
+    width: 1.5em;
+    height: 1.5em;
+    flex-shrink: 0;
+  }
+
+  .vl-cart-badge__text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vl-cart-button__arrow {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
