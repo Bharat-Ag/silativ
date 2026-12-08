@@ -2,6 +2,7 @@
   "Automatic refills" subscription checkbox for the product page. When checked it submits the product's
   first selling plan with the buy buttons form (BuyButtons-ProductForm-<section id>). Needs a subscription
   app that adds a selling plan to the product; without one it is hidden on the storefront and shows a preview plus a notice in the theme editor.
+  Display mode "static" shows the box as an always-ticked design element that submits nothing.
 {%- enddoc -%}
 
 {%- liquid
@@ -12,7 +13,7 @@
   assign input_id = 'Subscription-' | append: block.id
 -%}
 
-{%- if selling_plan or request.design_mode -%}
+{%- if selling_plan or request.design_mode or bs.display_mode == 'static' -%}
   <div
     class="pdp-subscription pdp-subscription--{{ bs.border_style }}"
     style="
@@ -66,6 +67,25 @@
     "
     {{ block.shopify_attributes }}
   >
+    {%- if bs.display_mode == 'static' -%}
+      {%- comment -%} Display only: always shown as ticked, submits nothing. {%- endcomment -%}
+      <div class="pdp-subscription__label pdp-subscription__label--static">
+        <span
+          class="pdp-subscription__check pdp-subscription__check--on"
+          aria-hidden="true"
+        >
+          <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m5 10.5 3.25 3.25L15 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="pdp-subscription__text">
+          {%- if bs.title != blank -%}
+            <span class="pdp-subscription__title">{{ bs.title | escape }}</span>
+          {%- endif -%}
+          {%- if bs.subtitle != blank -%}
+            <span class="pdp-subscription__subtitle">{{ bs.subtitle | escape }}</span>
+          {%- endif -%}
+        </span>
+      </div>
+    {%- else -%}
     {%- if selling_plan and product.requires_selling_plan -%}
       <input
         type="hidden"
@@ -115,6 +135,7 @@
       {%- comment -%} Theme editor only: preview of the box plus why it is hidden on the storefront. {%- endcomment -%}
       <p class="pdp-subscription__notice">{{ 'blocks.pdp_subscription_no_plans' | t }}</p>
     {%- endunless -%}
+    {%- endif -%}
   </div>
 {%- endif -%}
 
@@ -222,8 +243,13 @@
     transition: opacity var(--animation-speed) var(--animation-easing);
   }
 
-  .pdp-subscription__input:checked + .pdp-subscription__check svg {
+  .pdp-subscription__input:checked + .pdp-subscription__check svg,
+  .pdp-subscription__check--on svg {
     opacity: 1;
+  }
+
+  .pdp-subscription__label--static {
+    cursor: default;
   }
 
   .pdp-subscription__input:focus-visible + .pdp-subscription__check {
@@ -321,6 +347,17 @@
   "tag": null,
   "settings": [
     {
+      "type": "select",
+      "id": "display_mode",
+      "label": "t:settings.subscription_display_mode",
+      "info": "t:info.subscription_display_mode",
+      "options": [
+        { "value": "plan", "label": "t:options.subscription_mode_plan" },
+        { "value": "static", "label": "t:options.subscription_mode_static" }
+      ],
+      "default": "plan"
+    },
+    {
       "type": "text",
       "id": "title",
       "label": "t:settings.title",
@@ -335,6 +372,7 @@
     {
       "type": "checkbox",
       "id": "checked_by_default",
+      "visible_if": "{{ block.settings.display_mode != 'static' }}",
       "label": "t:settings.checked_by_default",
       "default": true
     },

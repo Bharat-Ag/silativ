@@ -143,6 +143,8 @@
                 "type_preset": "rte",
                 "font": "var(--font-body--family)",
                 "font_size": "1rem",
+                "font_size_desktop": 16,
+                "font_size_mobile": 14,
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
