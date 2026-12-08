@@ -85,7 +85,7 @@
 %}
 
 <div
-  class="accordion accordion--{{ block.id }} accordion--{{ block_settings.icon }} border-style spacing-style{% if effective_background_color != blank or effective_text_color != blank %} color-custom-{{ block.id }}{% endif %}{% if effective_background_color != blank %} accordion--custom-background{% endif %}{% if block_settings.dividers %} accordion--dividers{% endif %}{% if effective_glass_blur %} accordion--glass{% endif %}"
+  class="accordion accordion--{{ block.id }} accordion--{{ block_settings.icon }}{% if block_settings.row_padding_block != blank or block_settings.row_padding_inline != blank or block_settings.row_padding_block_tablet != blank or block_settings.row_padding_inline_tablet != blank or block_settings.row_padding_block_mobile != blank or block_settings.row_padding_inline_mobile != blank %} accordion--row-padding{% endif %} border-style spacing-style{% if effective_background_color != blank or effective_text_color != blank %} color-custom-{{ block.id }}{% endif %}{% if effective_background_color != blank %} accordion--custom-background{% endif %}{% if block_settings.dividers %} accordion--dividers{% endif %}{% if effective_glass_blur %} accordion--glass{% endif %}"
   style="
     --summary-font-family: var(--font-{{ effective_type_preset }}--family);
      --summary-font-style: var(--font-{{ effective_type_preset }}--style);
@@ -134,6 +134,17 @@
     {% if effective_answer_padding_bottom != blank %} --faq-answer-padding-bottom: {{ effective_answer_padding_bottom }}px;{% endif %}
     {% if effective_answer_padding_left != blank %} --faq-answer-padding-left: {{ effective_answer_padding_left }}px;{% endif %}
     {% if effective_answer_padding_right != blank %} --faq-answer-padding-right: {{ effective_answer_padding_right }}px;{% endif %}
+    {% if block_settings.open_background_color != blank %} --accordion-open-bg: {{ block_settings.open_background_color }};{% endif %}
+    {% if block_settings.icon_color != blank %} --accordion-icon-color: {{ block_settings.icon_color }};{% endif %}
+    {% if block_settings.row_padding_block != blank %} --accordion-row-py-d: {{ block_settings.row_padding_block }}px;{% endif %}
+    {% if block_settings.row_padding_block_tablet != blank %} --accordion-row-py-t: {{ block_settings.row_padding_block_tablet }}px;{% endif %}
+    {% if block_settings.row_padding_block_mobile != blank %} --accordion-row-py-m: {{ block_settings.row_padding_block_mobile }}px;{% endif %}
+    {% if block_settings.row_padding_inline != blank %} --accordion-row-px-d: {{ block_settings.row_padding_inline }}px;{% endif %}
+    {% if block_settings.row_padding_inline_tablet != blank %} --accordion-row-px-t: {{ block_settings.row_padding_inline_tablet }}px;{% endif %}
+    {% if block_settings.row_padding_inline_mobile != blank %} --accordion-row-px-m: {{ block_settings.row_padding_inline_mobile }}px;{% endif %}
+    {% if block_settings.icon_size != blank %} --accordion-icon-size-d: {{ block_settings.icon_size }}px;{% endif %}
+    {% if block_settings.icon_size_tablet != blank %} --accordion-icon-size-t: {{ block_settings.icon_size_tablet }}px;{% endif %}
+    {% if block_settings.icon_size_mobile != blank %} --accordion-icon-size-m: {{ block_settings.icon_size_mobile }}px;{% endif %}
   "
   {{ block.shopify_attributes }}
 >
@@ -165,9 +176,71 @@
         {
           "value": "plus",
           "label": "t:options.plus"
+        },
+        {
+          "value": "circle_plus",
+          "label": "t:options.circle_plus"
         }
       ],
       "default": "caret"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "icon_color",
+      "label": "t:settings.icon_color"
+    },
+    {
+      "type": "number",
+      "id": "icon_size",
+      "label": "t:settings.icon_size"
+    },
+    {
+      "type": "number",
+      "id": "icon_size_tablet",
+      "label": "t:settings.icon_size_tablet"
+    },
+    {
+      "type": "number",
+      "id": "icon_size_mobile",
+      "label": "t:settings.icon_size_mobile"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "open_background_color",
+      "label": "t:settings.open_row_background",
+      "info": "t:info.open_row_background_help"
+    },
+    {
+      "type": "number",
+      "id": "row_padding_block",
+      "label": "t:settings.row_padding_vertical"
+    },
+    {
+      "type": "number",
+      "id": "row_padding_block_tablet",
+      "label": "t:settings.row_padding_vertical_tablet"
+    },
+    {
+      "type": "number",
+      "id": "row_padding_block_mobile",
+      "label": "t:settings.row_padding_vertical_mobile"
+    },
+    {
+      "type": "number",
+      "id": "row_padding_inline",
+      "label": "t:settings.row_padding_horizontal"
+    },
+    {
+      "type": "number",
+      "id": "row_padding_inline_tablet",
+      "label": "t:settings.row_padding_horizontal_tablet"
+    },
+    {
+      "type": "number",
+      "id": "row_padding_inline_mobile",
+      "label": "t:settings.row_padding_horizontal_mobile"
     },
     {
       "type": "checkbox",

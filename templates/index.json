@@ -42,7 +42,10 @@
             "padding-inline-start": 0,
             "padding-inline-end": 0,
             "padding-block-start-mobile": 0,
-            "padding-block-end-mobile": 30
+            "padding-block-end-mobile": 30,
+            "hide_on_desktop": false,
+            "hide_on_tablet": false,
+            "hide_on_mobile": false
           },
           "blocks": {}
         },
@@ -88,6 +91,7 @@
           "settings": {
             "content_direction": "column",
             "vertical_on_mobile": true,
+            "vertical_on_tablet": false,
             "flatten_on_mobile": false,
             "flatten_on_tablet": false,
             "horizontal_alignment": "flex-start",
@@ -218,6 +222,8 @@
           "type": "button",
           "settings": {
             "label": "Empezar Ahora",
+            "label_tablet": "",
+            "label_mobile": "",
             "link": "shopify://collections/all",
             "open_in_new_tab": false,
             "style_class": "button-custom",
@@ -314,6 +320,7 @@
           "settings": {
             "content_direction": "row",
             "vertical_on_mobile": true,
+            "vertical_on_tablet": false,
             "flatten_on_mobile": false,
             "flatten_on_tablet": false,
             "horizontal_alignment": "center",
@@ -401,7 +408,10 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "hide_on_desktop": false,
+                "hide_on_tablet": false,
+                "hide_on_mobile": false
               },
               "blocks": {}
             },
@@ -432,7 +442,10 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "hide_on_desktop": false,
+                "hide_on_tablet": false,
+                "hide_on_mobile": false
               },
               "blocks": {}
             }
@@ -448,6 +461,7 @@
           "settings": {
             "content_direction": "row",
             "vertical_on_mobile": false,
+            "vertical_on_tablet": false,
             "flatten_on_mobile": false,
             "flatten_on_tablet": false,
             "horizontal_alignment": "center",
@@ -536,7 +550,10 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "hide_on_desktop": false,
+                "hide_on_tablet": false,
+                "hide_on_mobile": false
               },
               "blocks": {}
             },
@@ -567,7 +584,10 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "hide_on_desktop": false,
+                "hide_on_tablet": false,
+                "hide_on_mobile": false
               },
               "blocks": {}
             },
@@ -598,7 +618,10 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "hide_on_desktop": false,
+                "hide_on_tablet": false,
+                "hide_on_mobile": false
               },
               "blocks": {}
             }
@@ -651,6 +674,7 @@
         "border_radius": 0,
         "padding-block-start": 20,
         "padding-block-end": 20,
+        "anchor_id": "",
         "custom_class": ""
       }
     },
@@ -663,6 +687,7 @@
           "settings": {
             "content_direction": "column",
             "vertical_on_mobile": true,
+            "vertical_on_tablet": false,
             "flatten_on_mobile": false,
             "flatten_on_tablet": false,
             "horizontal_alignment": "flex-start",
@@ -752,7 +777,10 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "hide_on_desktop": false,
+                "hide_on_tablet": false,
+                "hide_on_mobile": false
               },
               "blocks": {}
             },
@@ -820,7 +848,10 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "hide_on_desktop": false,
+                "hide_on_tablet": false,
+                "hide_on_mobile": false
               },
               "blocks": {}
             },
@@ -850,7 +881,10 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "hide_on_desktop": false,
+                "hide_on_tablet": false,
+                "hide_on_mobile": false
               },
               "blocks": {}
             }
@@ -867,6 +901,7 @@
           "settings": {
             "content_direction": "row",
             "vertical_on_mobile": true,
+            "vertical_on_tablet": false,
             "flatten_on_mobile": false,
             "flatten_on_tablet": false,
             "horizontal_alignment": "flex-start",
@@ -1047,6 +1082,7 @@
         "border_radius": 0,
         "padding-block-start": 80,
         "padding-block-end": 80,
+        "anchor_id": "",
         "custom_class": ""
       }
     },
@@ -1210,6 +1246,7 @@
         "border_radius": 0,
         "padding-block-start": 100,
         "padding-block-end": 100,
+        "anchor_id": "",
         "custom_class": ""
       }
     },
@@ -1504,6 +1541,7 @@
         "border_radius": 0,
         "padding-block-start": 80,
         "padding-block-end": 80,
+        "anchor_id": "",
         "custom_class": ""
       }
     },
@@ -1715,21 +1753,23 @@
           "settings": {
             "poster": "shopify://shop_images/process-section-img.webp",
             "poster_position": "center center",
+            "video_url": "",
             "video_file_url": "",
-            "play_mode": "popup",
+            "play_mode": "inline",
             "muted": false,
-            "loop": false,
+            "loop": true,
             "controls": true,
             "label": "El ritual, de cerca.",
+            "label_mobile": "",
             "label_color": "#ffffff",
             "show_icon": true,
             "overlay": "",
-            "fill_height": true,
-            "fill_height_tablet": true,
-            "fill_height_mobile": false,
             "width_pct": 55,
             "width_pct_tablet": 54,
             "width_pct_mobile": 100,
+            "fill_height": true,
+            "fill_height_tablet": true,
+            "fill_height_mobile": false,
             "height_px": 400,
             "height_px_tablet": 400,
             "height_px_mobile": 265,
@@ -1757,7 +1797,16 @@
             "icon_gap": 22,
             "icon_gap_tablet": 20,
             "icon_gap_mobile": 16,
-            "mobile_order": 2
+            "mobile_order": 2,
+            "label_font": "",
+            "label_font_tablet": "",
+            "label_font_mobile": "",
+            "label_weight": "",
+            "label_weight_tablet": "",
+            "label_weight_mobile": "",
+            "label_case": "",
+            "label_case_tablet": "",
+            "label_case_mobile": ""
           },
           "blocks": {}
         },
@@ -1767,6 +1816,7 @@
           "settings": {
             "content_direction": "column",
             "vertical_on_mobile": true,
+            "vertical_on_tablet": false,
             "flatten_on_mobile": true,
             "flatten_on_tablet": false,
             "horizontal_alignment": "flex-start",
@@ -1852,7 +1902,10 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "hide_on_desktop": false,
+                "hide_on_tablet": false,
+                "hide_on_mobile": false
               },
               "blocks": {}
             },
@@ -1862,6 +1915,7 @@
               "settings": {
                 "content_direction": "column",
                 "vertical_on_mobile": true,
+                "vertical_on_tablet": false,
                 "flatten_on_mobile": false,
                 "flatten_on_tablet": false,
                 "mobile_order": 3,
@@ -1999,6 +2053,8 @@
               "type": "button",
               "settings": {
                 "label": "Quiero Probarlo",
+                "label_tablet": "",
+                "label_mobile": "",
                 "link": "shopify://collections/all",
                 "open_in_new_tab": false,
                 "style_class": "button",
@@ -2088,6 +2144,7 @@
         "border_radius": 0,
         "padding-block-start": 0,
         "padding-block-end": 64,
+        "anchor_id": "",
         "custom_class": ""
       }
     },
@@ -2363,6 +2420,7 @@
         "padding-block-end": 100,
         "padding-block-start-mobile": 50,
         "padding-block-end-mobile": 50,
+        "anchor_id": "",
         "custom_class": ""
       }
     },
@@ -2374,6 +2432,7 @@
           "settings": {
             "content_direction": "column",
             "vertical_on_mobile": true,
+            "vertical_on_tablet": false,
             "flatten_on_mobile": true,
             "flatten_on_tablet": true,
             "horizontal_alignment": "flex-start",
@@ -2458,19 +2517,25 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "hide_on_desktop": false,
+                "hide_on_tablet": false,
+                "hide_on_mobile": false
               },
               "blocks": {}
             },
             "testimonial_slider": {
               "type": "testimonial-slider",
               "settings": {
+                "transition": "slide",
+                "slide_gap": 20,
+                "slide_gap_tablet": 16,
+                "slide_gap_mobile": 12,
                 "slide_min_height": 434,
                 "slide_min_height_tablet": 351,
                 "slide_min_height_mobile": 210,
                 "mobile_order": 2,
-                "width_pct_tablet": 50,
-                "transition": "slide"
+                "width_pct_tablet": 50
               },
               "blocks": {
                 "quote_01": {
@@ -2671,6 +2736,7 @@
         "border_radius": 0,
         "padding-block-start": 80,
         "padding-block-end": 80,
+        "anchor_id": "",
         "custom_class": ""
       }
     },
@@ -2703,7 +2769,10 @@
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-inline-end": 0,
+            "hide_on_desktop": false,
+            "hide_on_tablet": false,
+            "hide_on_mobile": false
           },
           "blocks": {}
         },
@@ -2734,7 +2803,10 @@
             "padding-block-end": 40,
             "padding-inline-start": 0,
             "padding-inline-end": 0,
-            "padding-block-end-mobile": 15
+            "padding-block-end-mobile": 15,
+            "hide_on_desktop": false,
+            "hide_on_tablet": false,
+            "hide_on_mobile": false
           },
           "blocks": {}
         },
@@ -2797,7 +2869,10 @@
                     "padding-block-start": 0,
                     "padding-block-end": 10,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0
+                    "padding-inline-end": 0,
+                    "hide_on_desktop": false,
+                    "hide_on_tablet": false,
+                    "hide_on_mobile": false
                   },
                   "blocks": {}
                 }
@@ -2870,7 +2945,10 @@
                     "padding-block-start": 0,
                     "padding-block-end": 10,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0
+                    "padding-inline-end": 0,
+                    "hide_on_desktop": false,
+                    "hide_on_tablet": false,
+                    "hide_on_mobile": false
                   },
                   "blocks": {}
                 }
@@ -2943,7 +3021,10 @@
                     "padding-block-start": 0,
                     "padding-block-end": 10,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0
+                    "padding-inline-end": 0,
+                    "hide_on_desktop": false,
+                    "hide_on_tablet": false,
+                    "hide_on_mobile": false
                   },
                   "blocks": {}
                 }
@@ -3016,7 +3097,10 @@
                     "padding-block-start": 0,
                     "padding-block-end": 10,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0
+                    "padding-inline-end": 0,
+                    "hide_on_desktop": false,
+                    "hide_on_tablet": false,
+                    "hide_on_mobile": false
                   },
                   "blocks": {}
                 }
@@ -3089,7 +3173,10 @@
                     "padding-block-start": 0,
                     "padding-block-end": 10,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0
+                    "padding-inline-end": 0,
+                    "hide_on_desktop": false,
+                    "hide_on_tablet": false,
+                    "hide_on_mobile": false
                   },
                   "blocks": {}
                 }
@@ -3162,7 +3249,10 @@
                     "padding-block-start": 0,
                     "padding-block-end": 10,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0
+                    "padding-inline-end": 0,
+                    "hide_on_desktop": false,
+                    "hide_on_tablet": false,
+                    "hide_on_mobile": false
                   },
                   "blocks": {}
                 }
@@ -3235,7 +3325,10 @@
                     "padding-block-start": 0,
                     "padding-block-end": 10,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0
+                    "padding-inline-end": 0,
+                    "hide_on_desktop": false,
+                    "hide_on_tablet": false,
+                    "hide_on_mobile": false
                   },
                   "blocks": {}
                 }
@@ -3308,7 +3401,10 @@
                     "padding-block-start": 0,
                     "padding-block-end": 10,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0
+                    "padding-inline-end": 0,
+                    "hide_on_desktop": false,
+                    "hide_on_tablet": false,
+                    "hide_on_mobile": false
                   },
                   "blocks": {}
                 }
@@ -3381,7 +3477,10 @@
                     "padding-block-start": 0,
                     "padding-block-end": 10,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0
+                    "padding-inline-end": 0,
+                    "hide_on_desktop": false,
+                    "hide_on_tablet": false,
+                    "hide_on_mobile": false
                   },
                   "blocks": {}
                 }
@@ -3454,7 +3553,10 @@
                     "padding-block-start": 0,
                     "padding-block-end": 10,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0
+                    "padding-inline-end": 0,
+                    "hide_on_desktop": false,
+                    "hide_on_tablet": false,
+                    "hide_on_mobile": false
                   },
                   "blocks": {}
                 }
@@ -3527,7 +3629,10 @@
                     "padding-block-start": 0,
                     "padding-block-end": 10,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0
+                    "padding-inline-end": 0,
+                    "hide_on_desktop": false,
+                    "hide_on_tablet": false,
+                    "hide_on_mobile": false
                   },
                   "blocks": {}
                 }
@@ -3600,7 +3705,10 @@
                     "padding-block-start": 0,
                     "padding-block-end": 10,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0
+                    "padding-inline-end": 0,
+                    "hide_on_desktop": false,
+                    "hide_on_tablet": false,
+                    "hide_on_mobile": false
                   },
                   "blocks": {}
                 }
@@ -3670,6 +3778,7 @@
         "padding-block-end": 96,
         "padding-block-start-mobile": 50,
         "padding-block-end-mobile": 50,
+        "anchor_id": "",
         "custom_class": ""
       }
     },
@@ -3702,7 +3811,10 @@
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-inline-end": 0,
+            "hide_on_desktop": false,
+            "hide_on_tablet": false,
+            "hide_on_mobile": false
           },
           "blocks": {}
         },
@@ -3732,7 +3844,10 @@
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-inline-end": 0,
+            "hide_on_desktop": false,
+            "hide_on_tablet": false,
+            "hide_on_mobile": false
           },
           "blocks": {}
         },
@@ -3762,7 +3877,10 @@
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-inline-end": 0,
+            "hide_on_desktop": false,
+            "hide_on_tablet": false,
+            "hide_on_mobile": false
           },
           "blocks": {}
         },
@@ -3770,6 +3888,8 @@
           "type": "button",
           "settings": {
             "label": "Quiero Probarlo",
+            "label_tablet": "",
+            "label_mobile": "",
             "link": "shopify://collections/all",
             "open_in_new_tab": false,
             "style_class": "button-secondary",
@@ -3852,6 +3972,7 @@
         "padding-block-end": 100,
         "padding-block-start-mobile": 30,
         "padding-block-end-mobile": 50,
+        "anchor_id": "",
         "custom_class": ""
       }
     }

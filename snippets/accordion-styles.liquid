@@ -40,9 +40,70 @@
     padding-block-end: var(--padding-sm);
   }
 
-  .accordion--caret .icon-plus,
-  .accordion--plus .icon-caret {
+  .accordion--caret :is(.icon-plus, .icon-circle-plus),
+  .accordion--plus :is(.icon-caret, .icon-circle-plus),
+  .accordion--circle_plus :is(.icon-caret, .icon-plus),
+  .accordion:not(.accordion--circle_plus) .icon-circle-plus {
     display: none;
+  }
+
+  /* Circled plus that turns into a circled × when the row is open. */
+  .accordion--circle_plus .icon-circle-plus {
+    flex-shrink: 0;
+    margin-inline-start: auto;
+    padding-inline-start: var(--gap-sm, 12px);
+    box-sizing: content-box;
+    width: var(--accordion-icon-size, 20px);
+    height: var(--accordion-icon-size, 20px);
+  }
+
+  .accordion--circle_plus .icon-circle-plus svg {
+    width: 100%;
+    height: 100%;
+    transition: transform var(--animation-speed) var(--animation-easing);
+  }
+
+  .accordion--circle_plus details[open] > summary .icon-circle-plus svg {
+    transform: rotate(45deg);
+  }
+
+  .accordion :is(.icon-circle-plus, .icon-plus, .icon-caret) {
+    color: var(--accordion-icon-color, currentColor);
+  }
+
+  .accordion {
+    --accordion-icon-size: var(--accordion-icon-size-m, var(--accordion-icon-size-d));
+    --accordion-row-py: var(--accordion-row-py-m, var(--accordion-row-py-d));
+    --accordion-row-px: var(--accordion-row-px-m, var(--accordion-row-px-d));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      --accordion-icon-size: var(--accordion-icon-size-t, var(--accordion-icon-size-d));
+      --accordion-row-py: var(--accordion-row-py-t, var(--accordion-row-py-d));
+      --accordion-row-px: var(--accordion-row-px-t, var(--accordion-row-px-d));
+    }
+
+    @media screen and (min-width: 990px) {
+      --accordion-icon-size: var(--accordion-icon-size-d);
+      --accordion-row-py: var(--accordion-row-py-d);
+      --accordion-row-px: var(--accordion-row-px-d);
+    }
+  }
+
+  /* Per-row padding: the summary and content are inset inside each row, so an
+     open-row background shows as a padded panel. */
+  .accordion--row-padding .details > summary {
+    padding-block: var(--accordion-row-py, var(--padding-sm));
+    padding-inline: var(--accordion-row-px, 0px);
+  }
+
+  .accordion--row-padding .details > .details-content {
+    padding-inline: var(--accordion-row-px, 0px);
+    padding-block-end: var(--accordion-row-py, var(--padding-sm));
+  }
+
+  .accordion .details[open] {
+    background: var(--accordion-open-bg, transparent);
+    transition: background-color var(--animation-speed) var(--animation-easing);
   }
 
   /* because we can't pass apply a specific class on a block based on its parent block setting */
