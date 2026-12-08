@@ -1,0 +1,190 @@
+{%- doc -%}
+  One card inside "Card slider": image with an optional badge over its top,
+  title, text and a divider (placed before the title or after the text by the
+  parent). All sizes, colors and typography come from the parent slider.
+{%- enddoc -%}
+
+{%- assign bs = block.settings -%}
+{%- capture card_markup -%}
+  <div class="slider-card" {{ block.shopify_attributes }}>
+    {%- if bs.image != blank or bs.badge != blank -%}
+      <div class="slider-card__media">
+        {%- if bs.badge != blank -%}<span class="slider-card__badge">{{ bs.badge | escape }}</span>{%- endif -%}
+        {%- if bs.image != blank -%}
+          {{ bs.image | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 300px, (min-width: 750px) 280px, 320px', loading: 'lazy', class: 'slider-card__image', alt: bs.image.alt | default: bs.title }}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    <span class="slider-card__divider slider-card__divider--before" aria-hidden="true"></span>
+    {%- if bs.title != blank -%}<h3 class="slider-card__title">{{ bs.title | escape }}</h3>{%- endif -%}
+    {%- if bs.text != blank -%}<p class="slider-card__text">{{ bs.text | escape | newline_to_br }}</p>{%- endif -%}
+    <span class="slider-card__divider slider-card__divider--after" aria-hidden="true"></span>
+  </div>
+{%- endcapture -%}
+
+{% render 'slideshow-slide', index: 0, class: 'slider-card-slide', children: card_markup, navigate_to_slide: false %}
+
+{% stylesheet %}
+  .slider-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+    text-align: var(--cs-ta, start);
+  }
+
+  .slider-card__media {
+    position: relative;
+    display: flex;
+    justify-content: var(--cs-ial, center);
+    margin-block-end: var(--cs-imb, 36px);
+  }
+
+  .slider-card__image {
+    display: block;
+    width: min(100%, var(--cs-iw, 300px));
+    height: auto;
+  }
+
+  .slider-card__badge {
+    position: absolute;
+    inset-block-start: var(--cs-b-top, 0px);
+    inset-inline: 0;
+    z-index: 1;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    padding: var(--cs-b-py, 5px) var(--cs-b-px, 20px);
+    border-radius: 999px;
+    background-color: var(--cs-bbg, #dbe9e4);
+    color: var(--cs-bc, #14344b);
+    font-size: var(--cs-b-fs, 13px);
+    overflow-wrap: anywhere;
+  }
+
+  .slider-card__divider {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background-color: var(--cs-dc, #d9dee3);
+  }
+
+  .slider-card .slider-card__title {
+    margin: 0;
+    color: var(--cs-tc, #14344b);
+    font-size: var(--cs-t-fs, 22px);
+    overflow-wrap: anywhere;
+  }
+
+  .slider-card .slider-card__text {
+    margin: var(--cs-x-mt, 14px) 0 0;
+    color: var(--cs-xc, #334258);
+    font-size: var(--cs-x-fs, 16px);
+    overflow-wrap: anywhere;
+  }
+
+  .slider-card .slider-card__badge {
+    font-family: var(--cs-b-font-m, var(--cs-b-font, var(--font-body--family)));
+    font-weight: var(--cs-b-weight-m, var(--cs-b-weight, 500));
+    text-transform: var(--cs-b-case-m, var(--cs-b-case, none));
+    letter-spacing: var(--cs-b-ls-m, var(--cs-b-ls-d, normal));
+    line-height: var(--cs-b-lh-m, var(--cs-b-lh-d, 1.4));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--cs-b-font-t, var(--cs-b-font, var(--font-body--family)));
+      font-weight: var(--cs-b-weight-t, var(--cs-b-weight, 500));
+      text-transform: var(--cs-b-case-t, var(--cs-b-case, none));
+      letter-spacing: var(--cs-b-ls-t, var(--cs-b-ls-d, normal));
+      line-height: var(--cs-b-lh-t, var(--cs-b-lh-d, 1.4));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--cs-b-font, var(--font-body--family));
+      font-weight: var(--cs-b-weight, 500);
+      text-transform: var(--cs-b-case, none);
+      letter-spacing: var(--cs-b-ls-d, normal);
+      line-height: var(--cs-b-lh-d, 1.4);
+    }
+  }
+
+  .slider-card .slider-card__title {
+    font-family: var(--cs-t-font-m, var(--cs-t-font, var(--font-heading--family)));
+    font-weight: var(--cs-t-weight-m, var(--cs-t-weight, var(--font-heading--weight)));
+    text-transform: var(--cs-t-case-m, var(--cs-t-case, none));
+    letter-spacing: var(--cs-t-ls-m, var(--cs-t-ls-d, normal));
+    line-height: var(--cs-t-lh-m, var(--cs-t-lh-d, 1.25));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--cs-t-font-t, var(--cs-t-font, var(--font-heading--family)));
+      font-weight: var(--cs-t-weight-t, var(--cs-t-weight, var(--font-heading--weight)));
+      text-transform: var(--cs-t-case-t, var(--cs-t-case, none));
+      letter-spacing: var(--cs-t-ls-t, var(--cs-t-ls-d, normal));
+      line-height: var(--cs-t-lh-t, var(--cs-t-lh-d, 1.25));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--cs-t-font, var(--font-heading--family));
+      font-weight: var(--cs-t-weight, var(--font-heading--weight));
+      text-transform: var(--cs-t-case, none);
+      letter-spacing: var(--cs-t-ls-d, normal);
+      line-height: var(--cs-t-lh-d, 1.25);
+    }
+  }
+
+  .slider-card .slider-card__text {
+    font-family: var(--cs-x-font-m, var(--cs-x-font, var(--font-body--family)));
+    font-weight: var(--cs-x-weight-m, var(--cs-x-weight, 400));
+    text-transform: var(--cs-x-case-m, var(--cs-x-case, none));
+    letter-spacing: var(--cs-x-ls-m, var(--cs-x-ls-d, normal));
+    line-height: var(--cs-x-lh-m, var(--cs-x-lh-d, 1.45));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--cs-x-font-t, var(--cs-x-font, var(--font-body--family)));
+      font-weight: var(--cs-x-weight-t, var(--cs-x-weight, 400));
+      text-transform: var(--cs-x-case-t, var(--cs-x-case, none));
+      letter-spacing: var(--cs-x-ls-t, var(--cs-x-ls-d, normal));
+      line-height: var(--cs-x-lh-t, var(--cs-x-lh-d, 1.45));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--cs-x-font, var(--font-body--family));
+      font-weight: var(--cs-x-weight, 400);
+      text-transform: var(--cs-x-case, none);
+      letter-spacing: var(--cs-x-ls-d, normal);
+      line-height: var(--cs-x-lh-d, 1.45);
+    }
+  }
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.slider_card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "t:settings.badge",
+      "info": "t:info.slider_card_badge_help"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:settings.title",
+      "default": "Título de la tarjeta"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:settings.text",
+      "default": "Describe brevemente este punto."
+    }
+  ]
+}
+{% endschema %}
