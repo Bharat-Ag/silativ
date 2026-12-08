@@ -78,7 +78,8 @@
             "drawer_accordion": false,
             "drawer_accordion_expand_first": false,
             "drawer_dividers": false,
-            "drawer_divider_color": ""
+            "drawer_divider_color": "",
+            "link_hover_color": "#E1EAF4"
           },
           "blocks": {}
         }

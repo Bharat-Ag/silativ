@@ -1180,6 +1180,7 @@
     "slide_gap": "Gap between slides",
     "slide_gap_mobile": "Mobile gap between slides",
     "slide_gap_tablet": "Tablet gap between slides",
+    "link_hover_color": "Link hover color",
     "rotation": "Rotation",
     "image_offset_x": "Image horizontal offset",
     "image_offset_x_tablet": "Tablet image horizontal offset",

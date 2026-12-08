@@ -1,1 +1,5 @@
-<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="var(--icon-stroke-width)" d="M3.392 6.875h13.216v8.016c0 .567-.224 1.112-.624 1.513-.4.402-.941.627-1.506.627H5.522a2.13 2.13 0 0 1-1.506-.627 2.15 2.15 0 0 1-.624-1.513zM8.818 2.969h2.333c.618 0 1.211.247 1.649.686a2.35 2.35 0 0 1 .683 1.658v1.562H6.486V5.313c0-.622.246-1.218.683-1.658a2.33 2.33 0 0 1 1.65-.686"/></svg>
+<svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.125 2.375L3.5625 7.125V23.75C3.5625 24.3799 3.81272 24.984 4.25812 25.4294C4.70352 25.8748 5.30761 26.125 5.9375 26.125H22.5625C23.1924 26.125 23.7965 25.8748 24.2419 25.4294C24.6873 24.984 24.9375 24.3799 24.9375 23.75V7.125L21.375 2.375H7.125Z" stroke-width="2.375" stroke-linecap="round" stroke="white"/>
+<path d="M3.5625 7.125H24.9375" stroke-width="2.375" stroke-linecap="round" stroke="white"/>
+<path d="M19 11.875C19 13.1348 18.4996 14.343 17.6088 15.2338C16.718 16.1246 15.5098 16.625 14.25 16.625C12.9902 16.625 11.782 16.1246 10.8912 15.2338C10.0004 14.343 9.5 13.1348 9.5 11.875" stroke-width="2.375" stroke-linecap="round" stroke="white"/>
+</svg>

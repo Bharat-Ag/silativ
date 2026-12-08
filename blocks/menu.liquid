@@ -36,11 +36,13 @@
       class="
         menu__details
         spacing-style
+        {% if block_settings.link_hover_color != blank %} menu__details--hover-color{% endif %}
         {% if block_settings.background_color != blank or block_settings.text_color != blank %} color-custom-{{ block.id }}{% endif %}
       "
       data-testid="menu-details"
       style="
         --spacing--size: {{ block_settings.menu_spacing }}px;
+        {% if block_settings.link_hover_color != blank %}--menu-link-hover-color: {{ block_settings.link_hover_color }};{% endif %}
         {% render 'spacing-style', settings: block_settings %}
       "
       {% if show_as_accordion == false %}
@@ -101,6 +103,14 @@
 
   .menu:not(:has(.menu__heading--empty)) .details-content {
     margin-block-start: var(--spacing--size);
+  }
+
+  .menu__details--hover-color .menu__item a {
+    transition: color var(--animation-speed) var(--animation-easing);
+  }
+
+  .menu__details--hover-color .menu__item a:is(:hover, :focus-visible) {
+    color: var(--menu-link-hover-color);
   }
 
   .menu__item + .menu__item {
@@ -224,6 +234,12 @@
       "id": "text_color",
       "label": "t:settings.text_color",
       "placeholder": "t:settings.default"
+    },
+    {
+      "type": "color",
+      "alpha": true,
+      "id": "link_hover_color",
+      "label": "t:settings.link_hover_color"
     },
     {
       "type": "header",
