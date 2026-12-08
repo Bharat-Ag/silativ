@@ -42,7 +42,7 @@
             "slideshow_controls_style": "thumbnails",
             "slideshow_mobile_controls_style": "dots",
             "thumbnail_position": "bottom",
-            "thumbnail_width": 94,
+            "thumbnail_width": 72,
             "thumbnail_radius": 10,
             "aspect_ratio": "adapt",
             "constrain_to_viewport": false,
@@ -56,7 +56,14 @@
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0,
-            "icons_style": "chevron"
+            "icons_style": "chevron",
+            "arrows_beside_thumbnails": true,
+            "thumb_arrow_size": 56,
+            "thumb_arrow_size_tablet": 50,
+            "thumb_arrow_size_mobile": 44,
+            "thumb_arrow_color": "#14354b",
+            "thumb_arrow_background": "#ffffff",
+            "thumb_arrow_border": "#14354b"
           },
           "blocks": {}
         },
@@ -103,7 +110,10 @@
                 "gap_tablet": 10,
                 "gap_mobile": 8,
                 "star_color": "#14354b",
-                "text_color": "#14354b"
+                "text_color": "#14354b",
+                "margin_top": 0,
+                "margin_top_tablet": 0,
+                "margin_top_mobile": 16
               },
               "blocks": {}
             },
@@ -274,7 +284,8 @@
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0,
-                "show_quantity": false
+                "show_quantity": false,
+                "show_accelerated_checkout": false
               },
               "blocks": {
                 "quantity": {
@@ -343,8 +354,8 @@
             "width": "fill",
             "padding-block-start": 0,
             "padding-block-end": 0,
-            "padding-inline-start": 12,
-            "padding-inline-end": 12
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
           },
           "blocks": {
             "hero_accordion": {
@@ -541,7 +552,7 @@
         "desktop_media_position": "left",
         "equal_columns": true,
         "limit_details_width": false,
-        "gap": 64,
+        "gap": 48,
         "enable_sticky_add_to_cart": true,
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 40,

@@ -35,6 +35,16 @@
     if is_rte
       echo ' rte'
     endif
+    # Per-device size overrides; the rules live with the shared text renderer (snippets/text.liquid).
+    if block_settings.font_size_desktop != blank
+      echo ' text-block--fs-d'
+    endif
+    if block_settings.font_size_tablet != blank
+      echo ' text-block--fs-t'
+    endif
+    if block_settings.font_size_mobile != blank
+      echo ' text-block--fs-m'
+    endif
   endcapture
 %}
 
@@ -50,6 +60,9 @@
       --color-rgb: {{ block_settings.text_color.rgb }};
     {% endif %}
     --width: {{ block_settings.width }};
+    {% if block_settings.font_size_desktop != blank %}--font-size-desktop: {{ block_settings.font_size_desktop }}px;{% endif %}
+    {% if block_settings.font_size_tablet != blank %}--font-size-tablet: {{ block_settings.font_size_tablet }}px;{% endif %}
+    {% if block_settings.font_size_mobile != blank %}--font-size-mobile: {{ block_settings.font_size_mobile }}px;{% endif %}
   "
   {{ block.shopify_attributes }}
 >
@@ -296,6 +309,22 @@
       ],
       "default": "1rem",
       "visible_if": "{{ block.settings.type_preset == 'custom' }}"
+    },
+    {
+      "type": "number",
+      "id": "font_size_desktop",
+      "label": "t:settings.font_size_desktop",
+      "info": "t:info.font_size_override_help"
+    },
+    {
+      "type": "number",
+      "id": "font_size_tablet",
+      "label": "t:settings.font_size_tablet"
+    },
+    {
+      "type": "number",
+      "id": "font_size_mobile",
+      "label": "t:settings.font_size_mobile"
     },
     {
       "type": "select",

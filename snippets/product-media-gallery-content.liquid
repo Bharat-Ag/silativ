@@ -101,6 +101,13 @@
     assign pagination_position = 'center'
   endif
 
+  # Optional: prev/next arrows beside the bottom thumbnail row instead of on the media (desktop/tablet controls).
+  assign arrows_beside_thumbnails = false
+  if block_settings.arrows_beside_thumbnails and media_presentation == 'carousel' and slideshow_controls_style == 'thumbnails' and pagination_position == 'center' and selected_product.media.size > 1
+    assign arrows_beside_thumbnails = true
+    assign render_slideshow_arrows = false
+  endif
+
   # A saved icon style that the schema does not offer, such as 'none' from older product templates,
   # renders as the default arrow. The theme editor shows the default for that value too.
   # Keep this list equal to the icons_style options in schemas/blocks/_product-media-gallery.js
@@ -463,16 +470,33 @@
     {% if sorted_media.size > 1 %}
       {% capture controls %}
         {% if render_slideshow_controls %}
-          {%- render 'slideshow-controls',
-            class: slideshow_controls_class,
-            style: slideshow_controls_style,
-            item_count: sorted_media.size,
-            thumbnails: sorted_media,
-            controls_on_media: controls_on_media,
-            pagination_position: pagination_position,
-            aspect_ratio: block_settings.aspect_ratio,
-            thumbnail_radius: block_settings.thumbnail_radius
-          -%}
+          {%- if arrows_beside_thumbnails -%}
+            {%- capture thumb_controls_class -%}{{ slideshow_controls_class }} media-gallery__thumbs-with-arrows{%- endcapture -%}
+            {%- render 'slideshow-controls',
+              class: thumb_controls_class,
+              style: slideshow_controls_style,
+              item_count: sorted_media.size,
+              thumbnails: sorted_media,
+              controls_on_media: false,
+              arrows_on_media: false,
+              show_arrows: true,
+              icon_style: icons_style,
+              pagination_position: pagination_position,
+              aspect_ratio: block_settings.aspect_ratio,
+              thumbnail_radius: block_settings.thumbnail_radius
+            -%}
+          {%- else -%}
+            {%- render 'slideshow-controls',
+              class: slideshow_controls_class,
+              style: slideshow_controls_style,
+              item_count: sorted_media.size,
+              thumbnails: sorted_media,
+              controls_on_media: controls_on_media,
+              pagination_position: pagination_position,
+              aspect_ratio: block_settings.aspect_ratio,
+              thumbnail_radius: block_settings.thumbnail_radius
+            -%}
+          {%- endif -%}
         {% endif %}
 
         {% if render_mobile_slideshow_controls %}
