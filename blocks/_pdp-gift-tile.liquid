@@ -1,0 +1,187 @@
+{%- doc -%}
+  One gift tile inside blocks/pdp-gift-tiles.liquid. Unlocked when the selected variant price reaches
+  "Unlock at price" (0 = always unlocked); locked tiles show a lock instead of the icon.
+  Styles come from the parent gift tiles block.
+{%- enddoc -%}
+
+{%- liquid
+  assign bs = block.settings
+  assign selected_variant = closest.product.selected_or_first_available_variant
+  assign unlock_cents = bs.unlock_amount | default: 0 | times: 100
+  assign unlocked = true
+  if unlock_cents > 0
+    if selected_variant == blank or selected_variant.price < unlock_cents
+      assign unlocked = false
+    endif
+  endif
+-%}
+
+<li
+  class="pdp-gift-tile{% if unlocked %} pdp-gift-tile--unlocked{% else %} pdp-gift-tile--locked{% endif %}"
+  {{ block.shopify_attributes }}
+>
+  {%- if bs.badge != blank -%}
+    <span class="pdp-gift-tile__badge">{{ bs.badge | escape }}</span>
+  {%- endif -%}
+  <span class="pdp-gift-tile__icon">
+    {%- if unlocked -%}
+      {%- if bs.icon != blank -%}
+        {{ bs.icon | image_url: width: 120 | image_tag: widths: '60, 120', sizes: '60px', loading: 'lazy', alt: '', class: 'pdp-gift-tile__image' }}
+      {%- endif -%}
+    {%- else -%}
+      <svg class="pdp-gift-tile__lock" aria-hidden="true" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="M6.75 9V6.75a3.25 3.25 0 0 1 6.5 0V9" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>
+    {%- endif -%}
+  </span>
+  <span class="pdp-gift-tile__label">{{ bs.label | escape }}</span>
+  {%- unless unlocked -%}
+    {%- assign unlock_label = unlock_cents | money_without_trailing_zeros -%}
+    <span class="visually-hidden">{{ 'content.cart_gift_locked' | t: amount: unlock_label }}</span>
+  {%- endunless -%}
+</li>
+
+{% stylesheet %}
+  .pdp-gift-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 0;
+    min-height: var(--gt-mh, 96px);
+    padding: calc(var(--gt-p, 14px) + var(--gt-bs, 14px) * 0.6) var(--gt-p, 14px) var(--gt-p, 14px);
+    border: var(--gt-bw, 2px) solid var(--gt-ubd, #14354b);
+    border-radius: var(--gt-r, 14px);
+    background: var(--gt-ubg, #fff);
+    color: var(--gt-ulc, #14354b);
+    text-align: center;
+  }
+
+  .pdp-gift-tile--locked {
+    border-color: var(--gt-lbd, #d9dee4);
+    background: var(--gt-lbg, #f5f6f8);
+    color: var(--gt-llc, #4b5966);
+  }
+
+  .pdp-gift-tile__badge {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 50%;
+    transform: translate(-50%, -55%);
+    padding: 0.35em 1em;
+    border-radius: 999px;
+    background: var(--gt-bbg, #14354b);
+    color: var(--gt-bc, #fff);
+    font-size: var(--gt-bs, 14px);
+    white-space: nowrap;
+  }
+
+  [dir='rtl'] .pdp-gift-tile__badge {
+    transform: translate(50%, -55%);
+  }
+
+  .pdp-gift-tile__icon {
+    display: grid;
+    place-items: center;
+    width: var(--gt-is, 32px);
+    height: var(--gt-is, 32px);
+  }
+
+  .pdp-gift-tile__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .pdp-gift-tile__lock {
+    width: 70%;
+    height: 70%;
+    color: var(--gt-lkc, #6f7c87);
+  }
+
+  .pdp-gift-tile__label {
+    min-width: 0;
+    font-size: var(--gt-ls, 17px);
+    overflow-wrap: anywhere;
+  }
+
+  .pdp-gift-tile__label {
+    font-family: var(--gt-l-font-m, var(--gt-l-font, var(--font-body--family)));
+    font-weight: var(--gt-l-weight-m, var(--gt-l-weight, 400));
+    text-transform: var(--gt-l-case-m, var(--gt-l-case, none));
+    letter-spacing: var(--gt-l-ls-m, var(--gt-l-ls-d, normal));
+    line-height: var(--gt-l-lh-m, var(--gt-l-lh-d, 1.2));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--gt-l-font-t, var(--gt-l-font, var(--font-body--family)));
+      font-weight: var(--gt-l-weight-t, var(--gt-l-weight, 400));
+      text-transform: var(--gt-l-case-t, var(--gt-l-case, none));
+      letter-spacing: var(--gt-l-ls-t, var(--gt-l-ls-d, normal));
+      line-height: var(--gt-l-lh-t, var(--gt-l-lh-d, 1.2));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--gt-l-font, var(--font-body--family));
+      font-weight: var(--gt-l-weight, 400);
+      text-transform: var(--gt-l-case, none);
+      letter-spacing: var(--gt-l-ls-d, normal);
+      line-height: var(--gt-l-lh-d, 1.2);
+    }
+  }
+  .pdp-gift-tile__badge {
+    font-family: var(--gt-b-font-m, var(--gt-b-font, var(--font-body--family)));
+    font-weight: var(--gt-b-weight-m, var(--gt-b-weight, 700));
+    text-transform: var(--gt-b-case-m, var(--gt-b-case, none));
+    letter-spacing: var(--gt-b-ls-m, var(--gt-b-ls-d, 0.02em));
+    line-height: var(--gt-b-lh-m, var(--gt-b-lh-d, 1.1));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--gt-b-font-t, var(--gt-b-font, var(--font-body--family)));
+      font-weight: var(--gt-b-weight-t, var(--gt-b-weight, 700));
+      text-transform: var(--gt-b-case-t, var(--gt-b-case, none));
+      letter-spacing: var(--gt-b-ls-t, var(--gt-b-ls-d, 0.02em));
+      line-height: var(--gt-b-lh-t, var(--gt-b-lh-d, 1.1));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--gt-b-font, var(--font-body--family));
+      font-weight: var(--gt-b-weight, 700);
+      text-transform: var(--gt-b-case, none);
+      letter-spacing: var(--gt-b-ls-d, 0.02em);
+      line-height: var(--gt-b-lh-d, 1.1);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.pdp_gift_tile",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "icon",
+      "label": "t:settings.icon"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:settings.label",
+      "default": "Regalo"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "t:settings.badge_text",
+      "default": "GRATIS"
+    },
+    {
+      "type": "number",
+      "id": "unlock_amount",
+      "label": "t:settings.unlock_amount",
+      "default": 0,
+      "info": "t:info.unlock_amount"
+    }
+  ]
+}
+{% endschema %}

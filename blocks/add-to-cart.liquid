@@ -9,6 +9,15 @@
 {%- enddoc -%}
 
 {% liquid
+  assign bs = block.settings
+  # A custom label replaces only the "Add to cart" state; sold out / unavailable keep their messages.
+  if can_add_to_cart and bs.button_label != blank
+    assign add_to_cart_text = bs.button_label | escape
+  endif
+  assign show_icon = can_add_to_cart
+  if bs.show_icon == false
+    assign show_icon = false
+  endif
   assign scoped_class = block.settings.style_class | append: '--' | append: block.id
   assign class = 'add-to-cart-button ' | append: block.settings.style_class | append: ' ' | append: scoped_class
   assign id = 'BuyButtons-ProductSubmitButton-' | append: block.id
@@ -18,25 +27,128 @@
 {% render 'fly-to-cart-styles' %}
 
 <span
+  class="add-to-cart-block"
   {{ block.shopify_attributes }}
-  style="--add-to-cart-font-case: {{ settings.button_text_case }};"
+  style="
+    --add-to-cart-font-case: {{ settings.button_text_case }};
+    {%- if bs['button_font_size'] != blank %} --atc-fs-d: {{ bs['button_font_size'] }}px;{% endif -%}
+    {%- if bs['button_font_size_tablet'] != blank %} --atc-fs-t: {{ bs['button_font_size_tablet'] }}px;{% endif -%}
+    {%- if bs['button_font_size_mobile'] != blank %} --atc-fs-m: {{ bs['button_font_size_mobile'] }}px;{% endif -%}
+    {%- if bs['button_height'] != blank %} --atc-h-d: {{ bs['button_height'] }}px;{% endif -%}
+    {%- if bs['button_height_tablet'] != blank %} --atc-h-t: {{ bs['button_height_tablet'] }}px;{% endif -%}
+    {%- if bs['button_height_mobile'] != blank %} --atc-h-m: {{ bs['button_height_mobile'] }}px;{% endif -%}
+    {%- if bs['button_radius'] != blank %} --atc-r-d: {{ bs['button_radius'] }}px;{% endif -%}
+    {%- if bs['button_radius_tablet'] != blank %} --atc-r-t: {{ bs['button_radius_tablet'] }}px;{% endif -%}
+    {%- if bs['button_radius_mobile'] != blank %} --atc-r-m: {{ bs['button_radius_mobile'] }}px;{% endif -%}
+  "
 >
   {% render 'add-to-cart-button',
     id: id,
     class: class,
     can_add_to_cart: can_add_to_cart,
-    show_icon: can_add_to_cart,
+    show_icon: show_icon,
     product: closest.product,
     add_to_cart_text: add_to_cart_text,
     data_testid: 'standalone-add-to-cart'
   %}
 </span>
 
+{% stylesheet %}
+  .add-to-cart-block {
+    --atc-fs: var(--atc-fs-m, var(--atc-fs-d));
+    --atc-h: var(--atc-h-m, var(--atc-h-d));
+    --atc-r: var(--atc-r-m, var(--atc-r-d));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      --atc-fs: var(--atc-fs-t, var(--atc-fs-d));
+      --atc-h: var(--atc-h-t, var(--atc-h-d));
+      --atc-r: var(--atc-r-t, var(--atc-r-d));
+    }
+
+    @media screen and (min-width: 990px) {
+      --atc-fs: var(--atc-fs-d);
+      --atc-h: var(--atc-h-d);
+      --atc-r: var(--atc-r-d);
+    }
+  }
+
+  .add-to-cart-block .add-to-cart-button {
+    font-size: var(--atc-fs, inherit);
+    min-height: var(--atc-h, auto);
+    border-radius: var(--atc-r, var(--style-border-radius-buttons-primary));
+  }
+{% endstylesheet %}
+
 {% schema %}
 {
   "name": "t:names.add_to_cart",
   "tag": null,
   "settings": [
+    {
+      "type": "header",
+      "content": "t:content.button_label"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:settings.button_label",
+      "info": "t:info.add_to_cart_label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icon",
+      "label": "t:settings.show_cart_icon",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:content.button_size"
+    },
+    {
+      "type": "number",
+      "id": "button_font_size",
+      "label": "t:settings.button_font_size"
+    },
+    {
+      "type": "number",
+      "id": "button_font_size_tablet",
+      "label": "t:settings.button_font_size_tablet"
+    },
+    {
+      "type": "number",
+      "id": "button_font_size_mobile",
+      "label": "t:settings.button_font_size_mobile"
+    },
+    {
+      "type": "number",
+      "id": "button_height",
+      "label": "t:settings.button_height"
+    },
+    {
+      "type": "number",
+      "id": "button_height_tablet",
+      "label": "t:settings.button_height_tablet"
+    },
+    {
+      "type": "number",
+      "id": "button_height_mobile",
+      "label": "t:settings.button_height_mobile"
+    },
+    {
+      "type": "number",
+      "id": "button_radius",
+      "label": "t:settings.button_radius"
+    },
+    {
+      "type": "number",
+      "id": "button_radius_tablet",
+      "label": "t:settings.button_radius_tablet"
+    },
+    {
+      "type": "number",
+      "id": "button_radius_mobile",
+      "label": "t:settings.button_radius_mobile"
+    },
     {
       "type": "select",
       "id": "style_class",

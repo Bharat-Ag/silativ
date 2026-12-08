@@ -1,0 +1,106 @@
+{%- doc -%}
+  Renders one product option as selectable plan cards (variant picker style "Plan cards").
+  Each card shows the variant image, option value, a savings badge from the compare-at price,
+  the price, the compare-at price and an optional ribbon (by card position). The radio inputs
+  keep the variant-picker contract (data attributes and names) so assets/variant-picker.js works unchanged.
+
+  @param {product} product_resource - The product
+  @param {object} product_option - The product option to render (from options_with_values)
+  @param {object} block_settings - The variant picker block settings
+  @param {string} block_id - The variant picker block ID
+  @param {number} fieldset_index - Index of this fieldset in the picker
+
+  @example
+  {% render 'variant-plan-cards', product_resource: product, product_option: option, block_settings: block.settings, block_id: block.id, fieldset_index: 0 %}
+{%- enddoc -%}
+
+<fieldset
+  class="variant-option variant-option--plan-cards"
+  data-fieldset-index="{{ fieldset_index }}"
+  ref="fieldsets[]"
+>
+  <legend class="visually-hidden">{{ product_option.name | escape }}</legend>
+  {%- for product_option_value in product_option.values -%}
+    {%- liquid
+      assign plan_variant = product_option_value.variant
+      assign ribbon_key = 'plan_ribbon_' | append: forloop.index
+      assign ribbon = block_settings[ribbon_key]
+
+      assign save_percent = 0
+      if plan_variant.compare_at_price > plan_variant.price
+        assign save_percent = plan_variant.compare_at_price | minus: plan_variant.price | times: 100.0 | divided_by: plan_variant.compare_at_price | round
+      endif
+
+      assign plan_image = plan_variant.featured_image | default: product_resource.featured_image
+    -%}
+    <label class="variant-plan{% if ribbon != blank %} variant-plan--ribbon{% endif %}">
+      <input
+        type="radio"
+        class="variant-plan__input"
+        name="{{ product_option.name | escape }}-{{ block_id }}-{{ product_resource.id }}"
+        value="{{ product_option_value | escape }}"
+        aria-label="{{ product_option_value.name | escape }}{% if plan_variant %}, {{ plan_variant.price | money | strip_html }}{% endif %}{% if product_option_value.available == false %} - {{ 'products.product.sold_out' | t }}{% endif %}"
+        {% if product_option_value.available == false %}
+          aria-disabled="true"
+        {% endif %}
+        data-previous-checked="false"
+        data-fieldset-index="{{ fieldset_index }}"
+        data-input-index="{{ forloop.index0 }}"
+        data-input-id="{{ product_option.position }}-{{ forloop.index0 }}"
+        data-option-name="{{ product_option.name | escape }}"
+        data-option-value-id="{{ product_option_value.id }}"
+        data-option-available="{{ product_option_value.available }}"
+        data-connected-product-url="{{ product_option_value.product_url }}"
+        {% if plan_variant.id %}
+          data-variant-id="{{ plan_variant.id }}"
+        {% endif %}
+        {% if product_option_value.selected %}
+          data-current-checked="true"
+          checked
+        {% else %}
+          data-current-checked="false"
+        {% endif %}
+      >
+      {%- if ribbon != blank -%}
+        <span
+          class="variant-plan__ribbon"
+          aria-hidden="true"
+        >
+          {{- ribbon | escape -}}
+        </span>
+      {%- endif -%}
+
+      {%- if block_settings.plan_show_image and plan_image -%}
+        <span class="variant-plan__media">
+          {{
+            plan_image
+            | image_url: width: 160
+            | image_tag:
+              widths: '80, 160',
+              sizes: '80px',
+              loading: 'lazy',
+              alt: '',
+              class: 'variant-plan__image'
+          }}
+        </span>
+      {%- endif -%}
+
+      <span class="variant-plan__info">
+        <span class="variant-plan__title">{{ product_option_value | escape }}</span>
+        {%- if save_percent > 0 and block_settings.plan_save_text != blank -%}
+          {%- assign save_label = save_percent | append: '' -%}
+          <span class="variant-plan__badge">{{ block_settings.plan_save_text | escape | replace: '[percent]', save_label }}</span>
+        {%- endif -%}
+      </span>
+
+      {%- if plan_variant -%}
+        <span class="variant-plan__prices">
+          <span class="variant-plan__price">{{ plan_variant.price | money }}</span>
+          {%- if plan_variant.compare_at_price > plan_variant.price -%}
+            <s class="variant-plan__compare">{{ plan_variant.compare_at_price | money }}</s>
+          {%- endif -%}
+        </span>
+      {%- endif -%}
+    </label>
+  {%- endfor -%}
+</fieldset>

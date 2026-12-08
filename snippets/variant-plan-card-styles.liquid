@@ -1,0 +1,312 @@
+{%- doc -%}
+  Style owner for the variant picker "Plan cards" style (snippets/variant-plan-cards.liquid).
+  Values come from `--vp-*` custom properties set on the variant picker per block.
+
+  @example
+  {% render 'variant-plan-card-styles' %}
+{%- enddoc -%}
+
+{% stylesheet %}
+  .variant-picker--plan-cards {
+    --vp-ts: var(--vp-ts-m, var(--vp-ts-d));
+    --vp-ps: var(--vp-ps-m, var(--vp-ps-d));
+    --vp-cs: var(--vp-cs-m, var(--vp-cs-d));
+    --vp-bs: var(--vp-bs-m, var(--vp-bs-d));
+    --vp-rs: var(--vp-rs-m, var(--vp-rs-d));
+    --vp-gap: var(--vp-gap-m, var(--vp-gap-d));
+    --vp-pb: var(--vp-pb-m, var(--vp-pb-d));
+    --vp-pi: var(--vp-pi-m, var(--vp-pi-d));
+    --vp-r: var(--vp-r-m, var(--vp-r-d));
+    --vp-is: var(--vp-is-m, var(--vp-is-d));
+    --vp-mh: var(--vp-mh-m, var(--vp-mh-d));
+    --vp-bg: var(--vp-bg-m, var(--vp-bg-d));
+    --vp-bd: var(--vp-bd-m, var(--vp-bd-d));
+    --vp-sbg: var(--vp-sbg-m, var(--vp-sbg-d));
+    --vp-sbd: var(--vp-sbd-m, var(--vp-sbd-d));
+    --vp-tc: var(--vp-tc-m, var(--vp-tc-d));
+    --vp-pc: var(--vp-pc-m, var(--vp-pc-d));
+    --vp-cc: var(--vp-cc-m, var(--vp-cc-d));
+    --vp-bbg: var(--vp-bbg-m, var(--vp-bbg-d));
+    --vp-bc: var(--vp-bc-m, var(--vp-bc-d));
+    --vp-rbg: var(--vp-rbg-m, var(--vp-rbg-d));
+    --vp-rc: var(--vp-rc-m, var(--vp-rc-d));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      --vp-ts: var(--vp-ts-t, var(--vp-ts-d));
+      --vp-ps: var(--vp-ps-t, var(--vp-ps-d));
+      --vp-cs: var(--vp-cs-t, var(--vp-cs-d));
+      --vp-bs: var(--vp-bs-t, var(--vp-bs-d));
+      --vp-rs: var(--vp-rs-t, var(--vp-rs-d));
+      --vp-gap: var(--vp-gap-t, var(--vp-gap-d));
+      --vp-pb: var(--vp-pb-t, var(--vp-pb-d));
+      --vp-pi: var(--vp-pi-t, var(--vp-pi-d));
+      --vp-r: var(--vp-r-t, var(--vp-r-d));
+      --vp-is: var(--vp-is-t, var(--vp-is-d));
+      --vp-mh: var(--vp-mh-t, var(--vp-mh-d));
+      --vp-bg: var(--vp-bg-t, var(--vp-bg-d));
+      --vp-bd: var(--vp-bd-t, var(--vp-bd-d));
+      --vp-sbg: var(--vp-sbg-t, var(--vp-sbg-d));
+      --vp-sbd: var(--vp-sbd-t, var(--vp-sbd-d));
+      --vp-tc: var(--vp-tc-t, var(--vp-tc-d));
+      --vp-pc: var(--vp-pc-t, var(--vp-pc-d));
+      --vp-cc: var(--vp-cc-t, var(--vp-cc-d));
+      --vp-bbg: var(--vp-bbg-t, var(--vp-bbg-d));
+      --vp-bc: var(--vp-bc-t, var(--vp-bc-d));
+      --vp-rbg: var(--vp-rbg-t, var(--vp-rbg-d));
+      --vp-rc: var(--vp-rc-t, var(--vp-rc-d));
+    }
+
+    @media screen and (min-width: 990px) {
+      --vp-ts: var(--vp-ts-d);
+      --vp-ps: var(--vp-ps-d);
+      --vp-cs: var(--vp-cs-d);
+      --vp-bs: var(--vp-bs-d);
+      --vp-rs: var(--vp-rs-d);
+      --vp-gap: var(--vp-gap-d);
+      --vp-pb: var(--vp-pb-d);
+      --vp-pi: var(--vp-pi-d);
+      --vp-r: var(--vp-r-d);
+      --vp-is: var(--vp-is-d);
+      --vp-mh: var(--vp-mh-d);
+      --vp-bg: var(--vp-bg-d);
+      --vp-bd: var(--vp-bd-d);
+      --vp-sbg: var(--vp-sbg-d);
+      --vp-sbd: var(--vp-sbd-d);
+      --vp-tc: var(--vp-tc-d);
+      --vp-pc: var(--vp-pc-d);
+      --vp-cc: var(--vp-cc-d);
+      --vp-bbg: var(--vp-bbg-d);
+      --vp-bc: var(--vp-bc-d);
+      --vp-rbg: var(--vp-rbg-d);
+      --vp-rc: var(--vp-rc-d);
+    }
+  }
+
+  .variant-option--plan-cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vp-gap, 16px);
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+
+  .variant-plan {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--gap-md);
+    min-width: 0;
+    min-height: var(--vp-mh, 80px);
+    padding-block: var(--vp-pb, 14px);
+    padding-inline: var(--vp-pi, 18px);
+    border: 1px solid var(--vp-bd, #cfd8e0);
+    border-radius: var(--vp-r, 12px);
+    background: var(--vp-bg, #f4f6f8);
+    cursor: pointer;
+    transition:
+      border-color var(--animation-speed) var(--animation-easing),
+      background-color var(--animation-speed) var(--animation-easing);
+  }
+
+  .variant-plan:has(.variant-plan__input:checked) {
+    border: 2px solid var(--vp-sbd, #14354b);
+    background: var(--vp-sbg, #e5ecf6);
+  }
+
+  .variant-plan:has(.variant-plan__input:focus-visible) {
+    outline: var(--focus-outline-width, 2px) solid var(--vp-sbd, #14354b);
+    outline-offset: var(--focus-outline-offset, 3px);
+  }
+
+  .variant-plan:has([data-option-available='false']) {
+    opacity: 0.55;
+  }
+
+  .variant-plan__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .variant-plan__ribbon {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 1.25rem;
+    transform: translateY(-55%);
+    padding: 0.2em 0.75em;
+    border-radius: 4px;
+    background: var(--vp-rbg, #14354b);
+    color: var(--vp-rc, #fff);
+    font-size: var(--vp-rs, 13px);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .variant-plan__media {
+    flex: 0 0 auto;
+    width: var(--vp-is, 50px);
+    aspect-ratio: 1;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--color-background);
+  }
+
+  .variant-plan__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .variant-plan__info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .variant-plan__title {
+    min-width: 0;
+    font-size: var(--vp-ts, 21px);
+    color: var(--vp-tc, #14354b);
+    overflow-wrap: anywhere;
+  }
+
+  .variant-plan__badge {
+    padding: 0.25em 0.7em;
+    border-radius: 6px;
+    background: var(--vp-bbg, #2c6a9a);
+    color: var(--vp-bc, #fff);
+    font-size: var(--vp-bs, 15px);
+    white-space: nowrap;
+  }
+
+  .variant-plan__prices {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    flex: 0 0 auto;
+    text-align: end;
+  }
+
+  .variant-plan__price {
+    font-size: var(--vp-ps, 21px);
+    color: var(--vp-pc, #0b1b26);
+  }
+
+  .variant-plan__compare {
+    font-size: var(--vp-cs, 15px);
+    color: var(--vp-cc, #6f7c87);
+  }
+
+  .variant-plan__title {
+    font-family: var(--vp-t-font-m, var(--vp-t-font, var(--font-body--family)));
+    font-weight: var(--vp-t-weight-m, var(--vp-t-weight, 600));
+    text-transform: var(--vp-t-case-m, var(--vp-t-case, none));
+    letter-spacing: var(--vp-t-ls-m, var(--vp-t-ls-d, normal));
+    line-height: var(--vp-t-lh-m, var(--vp-t-lh-d, 1.2));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--vp-t-font-t, var(--vp-t-font, var(--font-body--family)));
+      font-weight: var(--vp-t-weight-t, var(--vp-t-weight, 600));
+      text-transform: var(--vp-t-case-t, var(--vp-t-case, none));
+      letter-spacing: var(--vp-t-ls-t, var(--vp-t-ls-d, normal));
+      line-height: var(--vp-t-lh-t, var(--vp-t-lh-d, 1.2));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--vp-t-font, var(--font-body--family));
+      font-weight: var(--vp-t-weight, 600);
+      text-transform: var(--vp-t-case, none);
+      letter-spacing: var(--vp-t-ls-d, normal);
+      line-height: var(--vp-t-lh-d, 1.2);
+    }
+  }
+
+  .variant-plan__price {
+    font-family: var(--vp-p-font-m, var(--vp-p-font, var(--font-body--family)));
+    font-weight: var(--vp-p-weight-m, var(--vp-p-weight, 700));
+    text-transform: var(--vp-p-case-m, var(--vp-p-case, none));
+    letter-spacing: var(--vp-p-ls-m, var(--vp-p-ls-d, normal));
+    line-height: var(--vp-p-lh-m, var(--vp-p-lh-d, 1.1));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--vp-p-font-t, var(--vp-p-font, var(--font-body--family)));
+      font-weight: var(--vp-p-weight-t, var(--vp-p-weight, 700));
+      text-transform: var(--vp-p-case-t, var(--vp-p-case, none));
+      letter-spacing: var(--vp-p-ls-t, var(--vp-p-ls-d, normal));
+      line-height: var(--vp-p-lh-t, var(--vp-p-lh-d, 1.1));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--vp-p-font, var(--font-body--family));
+      font-weight: var(--vp-p-weight, 700);
+      text-transform: var(--vp-p-case, none);
+      letter-spacing: var(--vp-p-ls-d, normal);
+      line-height: var(--vp-p-lh-d, 1.1);
+    }
+  }
+
+  .variant-plan__badge {
+    font-family: var(--vp-b-font-m, var(--vp-b-font, var(--font-body--family)));
+    font-weight: var(--vp-b-weight-m, var(--vp-b-weight, 500));
+    text-transform: var(--vp-b-case-m, var(--vp-b-case, none));
+    letter-spacing: var(--vp-b-ls-m, var(--vp-b-ls-d, normal));
+    line-height: var(--vp-b-lh-m, var(--vp-b-lh-d, 1.2));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--vp-b-font-t, var(--vp-b-font, var(--font-body--family)));
+      font-weight: var(--vp-b-weight-t, var(--vp-b-weight, 500));
+      text-transform: var(--vp-b-case-t, var(--vp-b-case, none));
+      letter-spacing: var(--vp-b-ls-t, var(--vp-b-ls-d, normal));
+      line-height: var(--vp-b-lh-t, var(--vp-b-lh-d, 1.2));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--vp-b-font, var(--font-body--family));
+      font-weight: var(--vp-b-weight, 500);
+      text-transform: var(--vp-b-case, none);
+      letter-spacing: var(--vp-b-ls-d, normal);
+      line-height: var(--vp-b-lh-d, 1.2);
+    }
+  }
+
+  .variant-plan__ribbon {
+    font-family: var(--vp-rb-font-m, var(--vp-rb-font, var(--font-body--family)));
+    font-weight: var(--vp-rb-weight-m, var(--vp-rb-weight, 700));
+    text-transform: var(--vp-rb-case-m, var(--vp-rb-case, uppercase));
+    letter-spacing: var(--vp-rb-ls-m, var(--vp-rb-ls-d, 0.02em));
+    line-height: var(--vp-rb-lh-m, var(--vp-rb-lh-d, 1.3));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--vp-rb-font-t, var(--vp-rb-font, var(--font-body--family)));
+      font-weight: var(--vp-rb-weight-t, var(--vp-rb-weight, 700));
+      text-transform: var(--vp-rb-case-t, var(--vp-rb-case, uppercase));
+      letter-spacing: var(--vp-rb-ls-t, var(--vp-rb-ls-d, 0.02em));
+      line-height: var(--vp-rb-lh-t, var(--vp-rb-lh-d, 1.3));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--vp-rb-font, var(--font-body--family));
+      font-weight: var(--vp-rb-weight, 700);
+      text-transform: var(--vp-rb-case, uppercase);
+      letter-spacing: var(--vp-rb-ls-d, 0.02em);
+      line-height: var(--vp-rb-lh-d, 1.3);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .variant-plan {
+      transition: none;
+    }
+  }
+{% endstylesheet %}

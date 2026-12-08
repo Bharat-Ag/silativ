@@ -134,6 +134,8 @@
     "sort": "Sort"
   },
   "blocks": {
+    "pdp_rating_stars": "{{ count }} out of 5 stars",
+    "pdp_subscription_no_plans": "Automatic refills need a subscription app and a selling plan on this product. This notice shows only in the theme editor.",
     "contact_form": {
       "name": "Name",
       "email": "Email",

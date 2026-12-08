@@ -28,14 +28,89 @@
   {% if has_custom_variant_buttons %}
     {% render 'variant-button-custom-styles', block_settings: block_settings, block_id: block.id %}
   {% endif %}
+  {% if block_settings.variant_style == 'plan_cards' %}
+    {% render 'variant-plan-card-styles' %}
+  {% endif %}
   <variant-picker
-    class="variant-picker spacing-style variant-picker--{{ block_settings.alignment }}{% if has_custom_variant_buttons %} variant-picker--custom-{{ block.id }}{% endif %}"
+    class="variant-picker spacing-style variant-picker--{{ block_settings.alignment }}{% if block_settings.variant_style == 'plan_cards' %} variant-picker--plan-cards{% endif %}{% if has_custom_variant_buttons %} variant-picker--custom-{{ block.id }}{% endif %}"
     style="
       {% render 'spacing-style', settings: block_settings %}
        {% if block_settings.option_label_text_color != blank %}
         --variant-option-label-color: rgba({{ block_settings.option_label_text_color.rgba }});
         --variant-option-label-color-subdued: rgba({{ block_settings.option_label_text_color.rgb }} / var(--opacity-subdued-text));
       {% endif %}
+      {%- if block_settings.variant_style == 'plan_cards' %}
+      {%- if block_settings['plan_title_size'] != blank %} --vp-ts-d: {{ block_settings['plan_title_size'] }}px;{% endif -%}
+      {%- if block_settings['plan_title_size_tablet'] != blank %} --vp-ts-t: {{ block_settings['plan_title_size_tablet'] }}px;{% endif -%}
+      {%- if block_settings['plan_title_size_mobile'] != blank %} --vp-ts-m: {{ block_settings['plan_title_size_mobile'] }}px;{% endif -%}
+      {%- if block_settings['plan_price_size'] != blank %} --vp-ps-d: {{ block_settings['plan_price_size'] }}px;{% endif -%}
+      {%- if block_settings['plan_price_size_tablet'] != blank %} --vp-ps-t: {{ block_settings['plan_price_size_tablet'] }}px;{% endif -%}
+      {%- if block_settings['plan_price_size_mobile'] != blank %} --vp-ps-m: {{ block_settings['plan_price_size_mobile'] }}px;{% endif -%}
+      {%- if block_settings['plan_compare_size'] != blank %} --vp-cs-d: {{ block_settings['plan_compare_size'] }}px;{% endif -%}
+      {%- if block_settings['plan_compare_size_tablet'] != blank %} --vp-cs-t: {{ block_settings['plan_compare_size_tablet'] }}px;{% endif -%}
+      {%- if block_settings['plan_compare_size_mobile'] != blank %} --vp-cs-m: {{ block_settings['plan_compare_size_mobile'] }}px;{% endif -%}
+      {%- if block_settings['plan_badge_size'] != blank %} --vp-bs-d: {{ block_settings['plan_badge_size'] }}px;{% endif -%}
+      {%- if block_settings['plan_badge_size_tablet'] != blank %} --vp-bs-t: {{ block_settings['plan_badge_size_tablet'] }}px;{% endif -%}
+      {%- if block_settings['plan_badge_size_mobile'] != blank %} --vp-bs-m: {{ block_settings['plan_badge_size_mobile'] }}px;{% endif -%}
+      {%- if block_settings['plan_ribbon_size'] != blank %} --vp-rs-d: {{ block_settings['plan_ribbon_size'] }}px;{% endif -%}
+      {%- if block_settings['plan_ribbon_size_tablet'] != blank %} --vp-rs-t: {{ block_settings['plan_ribbon_size_tablet'] }}px;{% endif -%}
+      {%- if block_settings['plan_ribbon_size_mobile'] != blank %} --vp-rs-m: {{ block_settings['plan_ribbon_size_mobile'] }}px;{% endif -%}
+      {%- if block_settings['plan_card_gap'] != blank %} --vp-gap-d: {{ block_settings['plan_card_gap'] }}px;{% endif -%}
+      {%- if block_settings['plan_card_gap_tablet'] != blank %} --vp-gap-t: {{ block_settings['plan_card_gap_tablet'] }}px;{% endif -%}
+      {%- if block_settings['plan_card_gap_mobile'] != blank %} --vp-gap-m: {{ block_settings['plan_card_gap_mobile'] }}px;{% endif -%}
+      {%- if block_settings['plan_card_padding_block'] != blank %} --vp-pb-d: {{ block_settings['plan_card_padding_block'] }}px;{% endif -%}
+      {%- if block_settings['plan_card_padding_block_tablet'] != blank %} --vp-pb-t: {{ block_settings['plan_card_padding_block_tablet'] }}px;{% endif -%}
+      {%- if block_settings['plan_card_padding_block_mobile'] != blank %} --vp-pb-m: {{ block_settings['plan_card_padding_block_mobile'] }}px;{% endif -%}
+      {%- if block_settings['plan_card_padding_inline'] != blank %} --vp-pi-d: {{ block_settings['plan_card_padding_inline'] }}px;{% endif -%}
+      {%- if block_settings['plan_card_padding_inline_tablet'] != blank %} --vp-pi-t: {{ block_settings['plan_card_padding_inline_tablet'] }}px;{% endif -%}
+      {%- if block_settings['plan_card_padding_inline_mobile'] != blank %} --vp-pi-m: {{ block_settings['plan_card_padding_inline_mobile'] }}px;{% endif -%}
+      {%- if block_settings['plan_card_radius'] != blank %} --vp-r-d: {{ block_settings['plan_card_radius'] }}px;{% endif -%}
+      {%- if block_settings['plan_card_radius_tablet'] != blank %} --vp-r-t: {{ block_settings['plan_card_radius_tablet'] }}px;{% endif -%}
+      {%- if block_settings['plan_card_radius_mobile'] != blank %} --vp-r-m: {{ block_settings['plan_card_radius_mobile'] }}px;{% endif -%}
+      {%- if block_settings['plan_image_size'] != blank %} --vp-is-d: {{ block_settings['plan_image_size'] }}px;{% endif -%}
+      {%- if block_settings['plan_image_size_tablet'] != blank %} --vp-is-t: {{ block_settings['plan_image_size_tablet'] }}px;{% endif -%}
+      {%- if block_settings['plan_image_size_mobile'] != blank %} --vp-is-m: {{ block_settings['plan_image_size_mobile'] }}px;{% endif -%}
+      {%- if block_settings['plan_card_min_height'] != blank %} --vp-mh-d: {{ block_settings['plan_card_min_height'] }}px;{% endif -%}
+      {%- if block_settings['plan_card_min_height_tablet'] != blank %} --vp-mh-t: {{ block_settings['plan_card_min_height_tablet'] }}px;{% endif -%}
+      {%- if block_settings['plan_card_min_height_mobile'] != blank %} --vp-mh-m: {{ block_settings['plan_card_min_height_mobile'] }}px;{% endif -%}
+      {%- if block_settings.plan_card_background != blank %} --vp-bg-d: {{ block_settings.plan_card_background }};{% endif -%}
+      {%- if block_settings.plan_card_background_tablet != blank %} --vp-bg-t: {{ block_settings.plan_card_background_tablet }};{% endif -%}
+      {%- if block_settings.plan_card_background_mobile != blank %} --vp-bg-m: {{ block_settings.plan_card_background_mobile }};{% endif -%}
+      {%- if block_settings.plan_card_border != blank %} --vp-bd-d: {{ block_settings.plan_card_border }};{% endif -%}
+      {%- if block_settings.plan_card_border_tablet != blank %} --vp-bd-t: {{ block_settings.plan_card_border_tablet }};{% endif -%}
+      {%- if block_settings.plan_card_border_mobile != blank %} --vp-bd-m: {{ block_settings.plan_card_border_mobile }};{% endif -%}
+      {%- if block_settings.plan_selected_background != blank %} --vp-sbg-d: {{ block_settings.plan_selected_background }};{% endif -%}
+      {%- if block_settings.plan_selected_background_tablet != blank %} --vp-sbg-t: {{ block_settings.plan_selected_background_tablet }};{% endif -%}
+      {%- if block_settings.plan_selected_background_mobile != blank %} --vp-sbg-m: {{ block_settings.plan_selected_background_mobile }};{% endif -%}
+      {%- if block_settings.plan_selected_border != blank %} --vp-sbd-d: {{ block_settings.plan_selected_border }};{% endif -%}
+      {%- if block_settings.plan_selected_border_tablet != blank %} --vp-sbd-t: {{ block_settings.plan_selected_border_tablet }};{% endif -%}
+      {%- if block_settings.plan_selected_border_mobile != blank %} --vp-sbd-m: {{ block_settings.plan_selected_border_mobile }};{% endif -%}
+      {%- if block_settings.plan_title_color != blank %} --vp-tc-d: {{ block_settings.plan_title_color }};{% endif -%}
+      {%- if block_settings.plan_title_color_tablet != blank %} --vp-tc-t: {{ block_settings.plan_title_color_tablet }};{% endif -%}
+      {%- if block_settings.plan_title_color_mobile != blank %} --vp-tc-m: {{ block_settings.plan_title_color_mobile }};{% endif -%}
+      {%- if block_settings.plan_price_color != blank %} --vp-pc-d: {{ block_settings.plan_price_color }};{% endif -%}
+      {%- if block_settings.plan_price_color_tablet != blank %} --vp-pc-t: {{ block_settings.plan_price_color_tablet }};{% endif -%}
+      {%- if block_settings.plan_price_color_mobile != blank %} --vp-pc-m: {{ block_settings.plan_price_color_mobile }};{% endif -%}
+      {%- if block_settings.plan_compare_color != blank %} --vp-cc-d: {{ block_settings.plan_compare_color }};{% endif -%}
+      {%- if block_settings.plan_compare_color_tablet != blank %} --vp-cc-t: {{ block_settings.plan_compare_color_tablet }};{% endif -%}
+      {%- if block_settings.plan_compare_color_mobile != blank %} --vp-cc-m: {{ block_settings.plan_compare_color_mobile }};{% endif -%}
+      {%- if block_settings.plan_badge_background != blank %} --vp-bbg-d: {{ block_settings.plan_badge_background }};{% endif -%}
+      {%- if block_settings.plan_badge_background_tablet != blank %} --vp-bbg-t: {{ block_settings.plan_badge_background_tablet }};{% endif -%}
+      {%- if block_settings.plan_badge_background_mobile != blank %} --vp-bbg-m: {{ block_settings.plan_badge_background_mobile }};{% endif -%}
+      {%- if block_settings.plan_badge_color != blank %} --vp-bc-d: {{ block_settings.plan_badge_color }};{% endif -%}
+      {%- if block_settings.plan_badge_color_tablet != blank %} --vp-bc-t: {{ block_settings.plan_badge_color_tablet }};{% endif -%}
+      {%- if block_settings.plan_badge_color_mobile != blank %} --vp-bc-m: {{ block_settings.plan_badge_color_mobile }};{% endif -%}
+      {%- if block_settings.plan_ribbon_background != blank %} --vp-rbg-d: {{ block_settings.plan_ribbon_background }};{% endif -%}
+      {%- if block_settings.plan_ribbon_background_tablet != blank %} --vp-rbg-t: {{ block_settings.plan_ribbon_background_tablet }};{% endif -%}
+      {%- if block_settings.plan_ribbon_background_mobile != blank %} --vp-rbg-m: {{ block_settings.plan_ribbon_background_mobile }};{% endif -%}
+      {%- if block_settings.plan_ribbon_color != blank %} --vp-rc-d: {{ block_settings.plan_ribbon_color }};{% endif -%}
+      {%- if block_settings.plan_ribbon_color_tablet != blank %} --vp-rc-t: {{ block_settings.plan_ribbon_color_tablet }};{% endif -%}
+      {%- if block_settings.plan_ribbon_color_mobile != blank %} --vp-rc-m: {{ block_settings.plan_ribbon_color_mobile }};{% endif -%}
+      {%- render 'typo-vars', s: block_settings, key: 'plan_title', var: 'vp-t' -%}
+      {%- render 'typo-vars', s: block_settings, key: 'plan_price', var: 'vp-p' -%}
+      {%- render 'typo-vars', s: block_settings, key: 'plan_badge', var: 'vp-b' -%}
+      {%- render 'typo-vars', s: block_settings, key: 'plan_ribbon', var: 'vp-rb' -%}
+      {%- endif %}
     "
     data-section-id="{{ section.id }}"
     data-product-id="{{ product_resource.id }}"
@@ -58,7 +133,7 @@
           assign swatch_count = product_option.values | map: 'swatch' | compact | size
           assign variant_style = block_settings.variant_style
 
-          if swatch_count > 0 and block_settings.show_swatches
+          if swatch_count > 0 and block_settings.show_swatches and variant_style != 'plan_cards'
             if block_settings.variant_style == 'dropdown'
               assign variant_style = 'swatch_dropdown'
             else
@@ -86,6 +161,15 @@
               {{- product_option.selected_value -}}
             </span>
           </div>
+        {%- elsif variant_style == 'plan_cards' -%}
+          {% render 'variant-plan-cards',
+            product_resource: product_resource,
+            product_option: product_option,
+            block_settings: block_settings,
+            block_id: block.id,
+            fieldset_index: fieldset_index
+          %}
+          {%- assign fieldset_index = fieldset_index | plus: 1 -%}
         {%- elsif variant_style == 'swatch' or block_settings.variant_style == 'buttons' -%}
           <fieldset
             class="variant-option variant-option--buttons{% if variant_style == 'swatch' %} variant-option--swatches{% else %} variant-option--{{ settings.variant_button_width }}{% endif %}"

@@ -397,6 +397,7 @@
       --header-actions-text-case: {{ section.settings.actions_text_case | default: 'none' }};
     {% endif %}
     --badge-color-mobile: {{ section.settings.badge_color | default: '#8EF6D4' }};
+    {%- if section.settings.bubble_style == 'custom' and section.settings.bubble_text_color != blank %} --badge-text-mobile: {{ section.settings.bubble_text_color }};{% endif %}
   "
 >
   <script>
@@ -1350,7 +1351,7 @@
 
     .header-actions__cart-icon {
       --cart-bubble-background: var(--badge-color-mobile, #8ef6d4);
-      --cart-bubble-text: #000000;
+      --cart-bubble-text: var(--badge-text-mobile, #000000);
       --cart-bubble-size: 13px;
       --cart-bubble-top: 8px;
       --cart-bubble-right: 6px;

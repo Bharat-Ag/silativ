@@ -32,6 +32,10 @@
         {
           "value": "buttons",
           "label": "t:options.buttons"
+        },
+        {
+          "value": "plan_cards",
+          "label": "t:options.plan_cards"
         }
       ],
       "default": "buttons"
@@ -140,6 +144,1754 @@
       "id": "alignment",
       "label": "t:settings.alignment",
       "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "t:content.plan_cards",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:info.plan_cards_help",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "plan_show_image",
+      "label": "t:settings.plan_show_image",
+      "default": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "text",
+      "id": "plan_save_text",
+      "label": "t:settings.plan_save_text",
+      "default": "AHORRA [percent]%",
+      "info": "t:info.plan_save_text",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "text",
+      "id": "plan_ribbon_1",
+      "label": "t:settings.plan_ribbon_1",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "text",
+      "id": "plan_ribbon_2",
+      "label": "t:settings.plan_ribbon_2",
+      "default": "MÁS POPULAR",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "text",
+      "id": "plan_ribbon_3",
+      "label": "t:settings.plan_ribbon_3",
+      "default": "MEJOR VALOR",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "text",
+      "id": "plan_ribbon_4",
+      "label": "t:settings.plan_ribbon_4",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "text",
+      "id": "plan_ribbon_5",
+      "label": "t:settings.plan_ribbon_5",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.plan_card_layout",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_title_size",
+      "label": "t:settings.plan_title_size",
+      "default": 21,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_title_size_tablet",
+      "label": "t:settings.plan_title_size_tablet",
+      "default": 20,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_title_size_mobile",
+      "label": "t:settings.plan_title_size_mobile",
+      "default": 17,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_price_size",
+      "label": "t:settings.plan_price_size",
+      "default": 21,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_price_size_tablet",
+      "label": "t:settings.plan_price_size_tablet",
+      "default": 20,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_price_size_mobile",
+      "label": "t:settings.plan_price_size_mobile",
+      "default": 17,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_compare_size",
+      "label": "t:settings.plan_compare_size",
+      "default": 15,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_compare_size_tablet",
+      "label": "t:settings.plan_compare_size_tablet",
+      "default": 14,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_compare_size_mobile",
+      "label": "t:settings.plan_compare_size_mobile",
+      "default": 13,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_badge_size",
+      "label": "t:settings.plan_badge_size",
+      "default": 15,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_badge_size_tablet",
+      "label": "t:settings.plan_badge_size_tablet",
+      "default": 14,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_badge_size_mobile",
+      "label": "t:settings.plan_badge_size_mobile",
+      "default": 12,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_ribbon_size",
+      "label": "t:settings.plan_ribbon_size",
+      "default": 13,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_ribbon_size_tablet",
+      "label": "t:settings.plan_ribbon_size_tablet",
+      "default": 13,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_ribbon_size_mobile",
+      "label": "t:settings.plan_ribbon_size_mobile",
+      "default": 11,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_card_gap",
+      "label": "t:settings.plan_card_gap",
+      "default": 16,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_card_gap_tablet",
+      "label": "t:settings.plan_card_gap_tablet",
+      "default": 14,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_card_gap_mobile",
+      "label": "t:settings.plan_card_gap_mobile",
+      "default": 12,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_card_padding_block",
+      "label": "t:settings.plan_card_padding_block",
+      "default": 14,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_card_padding_block_tablet",
+      "label": "t:settings.plan_card_padding_block_tablet",
+      "default": 14,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_card_padding_block_mobile",
+      "label": "t:settings.plan_card_padding_block_mobile",
+      "default": 12,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_card_padding_inline",
+      "label": "t:settings.plan_card_padding_inline",
+      "default": 18,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_card_padding_inline_tablet",
+      "label": "t:settings.plan_card_padding_inline_tablet",
+      "default": 16,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_card_padding_inline_mobile",
+      "label": "t:settings.plan_card_padding_inline_mobile",
+      "default": 14,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_card_radius",
+      "label": "t:settings.plan_card_radius",
+      "default": 12,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_card_radius_tablet",
+      "label": "t:settings.plan_card_radius_tablet",
+      "default": 12,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_card_radius_mobile",
+      "label": "t:settings.plan_card_radius_mobile",
+      "default": 10,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_image_size",
+      "label": "t:settings.plan_image_size",
+      "default": 50,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_image_size_tablet",
+      "label": "t:settings.plan_image_size_tablet",
+      "default": 46,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_image_size_mobile",
+      "label": "t:settings.plan_image_size_mobile",
+      "default": 40,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_card_min_height",
+      "label": "t:settings.plan_card_min_height",
+      "default": 80,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_card_min_height_tablet",
+      "label": "t:settings.plan_card_min_height_tablet",
+      "default": 76,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_card_min_height_mobile",
+      "label": "t:settings.plan_card_min_height_mobile",
+      "default": 68,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.plan_card_colors",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_card_background",
+      "label": "t:settings.plan_card_background",
+      "alpha": true,
+      "default": "#f4f6f8",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_card_background_tablet",
+      "label": "t:settings.plan_card_background_tablet",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_card_background_mobile",
+      "label": "t:settings.plan_card_background_mobile",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_card_border",
+      "label": "t:settings.plan_card_border",
+      "alpha": true,
+      "default": "#cfd8e0",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_card_border_tablet",
+      "label": "t:settings.plan_card_border_tablet",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_card_border_mobile",
+      "label": "t:settings.plan_card_border_mobile",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_selected_background",
+      "label": "t:settings.plan_selected_background",
+      "alpha": true,
+      "default": "#e5ecf6",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_selected_background_tablet",
+      "label": "t:settings.plan_selected_background_tablet",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_selected_background_mobile",
+      "label": "t:settings.plan_selected_background_mobile",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_selected_border",
+      "label": "t:settings.plan_selected_border",
+      "alpha": true,
+      "default": "#14354b",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_selected_border_tablet",
+      "label": "t:settings.plan_selected_border_tablet",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_selected_border_mobile",
+      "label": "t:settings.plan_selected_border_mobile",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_title_color",
+      "label": "t:settings.plan_title_color",
+      "alpha": true,
+      "default": "#14354b",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_title_color_tablet",
+      "label": "t:settings.plan_title_color_tablet",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_title_color_mobile",
+      "label": "t:settings.plan_title_color_mobile",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_price_color",
+      "label": "t:settings.plan_price_color",
+      "alpha": true,
+      "default": "#0b1b26",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_price_color_tablet",
+      "label": "t:settings.plan_price_color_tablet",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_price_color_mobile",
+      "label": "t:settings.plan_price_color_mobile",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_compare_color",
+      "label": "t:settings.plan_compare_color",
+      "alpha": true,
+      "default": "#6f7c87",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_compare_color_tablet",
+      "label": "t:settings.plan_compare_color_tablet",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_compare_color_mobile",
+      "label": "t:settings.plan_compare_color_mobile",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_badge_background",
+      "label": "t:settings.plan_badge_background",
+      "alpha": true,
+      "default": "#2c6a9a",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_badge_background_tablet",
+      "label": "t:settings.plan_badge_background_tablet",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_badge_background_mobile",
+      "label": "t:settings.plan_badge_background_mobile",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_badge_color",
+      "label": "t:settings.plan_badge_color",
+      "alpha": true,
+      "default": "#ffffff",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_badge_color_tablet",
+      "label": "t:settings.plan_badge_color_tablet",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_badge_color_mobile",
+      "label": "t:settings.plan_badge_color_mobile",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_ribbon_background",
+      "label": "t:settings.plan_ribbon_background",
+      "alpha": true,
+      "default": "#14354b",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_ribbon_background_tablet",
+      "label": "t:settings.plan_ribbon_background_tablet",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_ribbon_background_mobile",
+      "label": "t:settings.plan_ribbon_background_mobile",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_ribbon_color",
+      "label": "t:settings.plan_ribbon_color",
+      "alpha": true,
+      "default": "#ffffff",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_ribbon_color_tablet",
+      "label": "t:settings.plan_ribbon_color_tablet",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_ribbon_color_mobile",
+      "label": "t:settings.plan_ribbon_color_mobile",
+      "alpha": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.plan_title_typography",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.font",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": "",
+      "id": "plan_title_font",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.font_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": "",
+      "id": "plan_title_font_tablet",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.font_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": "",
+      "id": "plan_title_font_mobile",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.weight",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ],
+      "default": "",
+      "id": "plan_title_weight",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.weight_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ],
+      "default": "",
+      "id": "plan_title_weight_tablet",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.weight_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ],
+      "default": "",
+      "id": "plan_title_weight_mobile",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.case",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": "",
+      "id": "plan_title_case",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.case_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": "",
+      "id": "plan_title_case_tablet",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.case_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": "",
+      "id": "plan_title_case_mobile",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_title_letter_spacing",
+      "label": "t:settings.letter_spacing_px",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_title_letter_spacing_tablet",
+      "label": "t:settings.letter_spacing_px_tablet",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_title_letter_spacing_mobile",
+      "label": "t:settings.letter_spacing_px_mobile",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_title_line_height",
+      "label": "t:settings.line_height_percent",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_title_line_height_tablet",
+      "label": "t:settings.line_height_percent_tablet",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_title_line_height_mobile",
+      "label": "t:settings.line_height_percent_mobile",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.plan_price_typography",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.font",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": "",
+      "id": "plan_price_font",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.font_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": "",
+      "id": "plan_price_font_tablet",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.font_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": "",
+      "id": "plan_price_font_mobile",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.weight",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ],
+      "default": "",
+      "id": "plan_price_weight",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.weight_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ],
+      "default": "",
+      "id": "plan_price_weight_tablet",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.weight_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ],
+      "default": "",
+      "id": "plan_price_weight_mobile",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.case",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": "",
+      "id": "plan_price_case",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.case_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": "",
+      "id": "plan_price_case_tablet",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.case_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": "",
+      "id": "plan_price_case_mobile",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_price_letter_spacing",
+      "label": "t:settings.letter_spacing_px",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_price_letter_spacing_tablet",
+      "label": "t:settings.letter_spacing_px_tablet",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_price_letter_spacing_mobile",
+      "label": "t:settings.letter_spacing_px_mobile",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_price_line_height",
+      "label": "t:settings.line_height_percent",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_price_line_height_tablet",
+      "label": "t:settings.line_height_percent_tablet",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_price_line_height_mobile",
+      "label": "t:settings.line_height_percent_mobile",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.plan_badge_typography",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.font",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": "",
+      "id": "plan_badge_font",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.font_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": "",
+      "id": "plan_badge_font_tablet",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.font_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": "",
+      "id": "plan_badge_font_mobile",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.weight",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ],
+      "default": "",
+      "id": "plan_badge_weight",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.weight_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ],
+      "default": "",
+      "id": "plan_badge_weight_tablet",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.weight_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ],
+      "default": "",
+      "id": "plan_badge_weight_mobile",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.case",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": "",
+      "id": "plan_badge_case",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.case_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": "",
+      "id": "plan_badge_case_tablet",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.case_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": "",
+      "id": "plan_badge_case_mobile",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_badge_letter_spacing",
+      "label": "t:settings.letter_spacing_px",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_badge_letter_spacing_tablet",
+      "label": "t:settings.letter_spacing_px_tablet",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_badge_letter_spacing_mobile",
+      "label": "t:settings.letter_spacing_px_mobile",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_badge_line_height",
+      "label": "t:settings.line_height_percent",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_badge_line_height_tablet",
+      "label": "t:settings.line_height_percent_tablet",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_badge_line_height_mobile",
+      "label": "t:settings.line_height_percent_mobile",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.plan_ribbon_typography",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.font",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": "",
+      "id": "plan_ribbon_font",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.font_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": "",
+      "id": "plan_ribbon_font_tablet",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.font_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": "",
+      "id": "plan_ribbon_font_mobile",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.weight",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ],
+      "default": "",
+      "id": "plan_ribbon_weight",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.weight_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ],
+      "default": "",
+      "id": "plan_ribbon_weight_tablet",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.weight_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ],
+      "default": "",
+      "id": "plan_ribbon_weight_mobile",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.case",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": "",
+      "id": "plan_ribbon_case",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.case_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": "",
+      "id": "plan_ribbon_case_tablet",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.case_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": "",
+      "id": "plan_ribbon_case_mobile",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_ribbon_letter_spacing",
+      "label": "t:settings.letter_spacing_px",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_ribbon_letter_spacing_tablet",
+      "label": "t:settings.letter_spacing_px_tablet",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_ribbon_letter_spacing_mobile",
+      "label": "t:settings.letter_spacing_px_mobile",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_ribbon_line_height",
+      "label": "t:settings.line_height_percent",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_ribbon_line_height_tablet",
+      "label": "t:settings.line_height_percent_tablet",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "number",
+      "id": "plan_ribbon_line_height_mobile",
+      "label": "t:settings.line_height_percent_mobile",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
     },
     {
       "type": "header",
