@@ -133,6 +133,20 @@
     /* Page Layout */
     --sidebar-width: 25rem;
     --theme-drawer-width: 30rem;
+
+    /* Cart design (Theme settings → Cart design & rewards) */
+    --vl-cart-accent: {{ settings.cart_accent_color }};
+    --vl-cart-track: {{ settings.cart_progress_track }};
+    --vl-cart-divider: {{ settings.cart_divider_color }};
+    --vl-cart-gift-on-bg: {{ settings.cart_gift_unlocked_bg }};
+    --vl-cart-gift-on-border: {{ settings.cart_gift_unlocked_border }};
+    --vl-cart-gift-on-badge: {{ settings.cart_gift_unlocked_badge }};
+    --vl-cart-gift-off-bg: {{ settings.cart_gift_locked_bg }};
+    --vl-cart-gift-off-border: {{ settings.cart_gift_locked_border }};
+    --vl-cart-gift-off-badge: {{ settings.cart_gift_locked_badge }};
+    --vl-cart-title-size-d: {{ settings.cart_title_size }}px;
+    --vl-cart-title-size-t: {{ settings.cart_title_size_tablet }}px;
+    --vl-cart-title-size-m: {{ settings.cart_title_size_mobile }}px;
     --narrow-content-width: 36rem;
     --normal-content-width: 42rem;
     --narrow-page-width: 89rem;

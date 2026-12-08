@@ -35,7 +35,8 @@
     var dialogs = [];
     for (var i = 0; i < drawerIds.length; i++) {
       var drawer = document.getElementById(drawerIds[i]);
-      if (!drawer) continue;
+      // Overlay drawers open as modals, so they are not restored as a sidebar.
+      if (!drawer || drawer.hasAttribute('overlay')) continue;
 
       drawer.setAttribute('open', '');
 
@@ -87,29 +88,31 @@
 
   // ── Squeeze coordination ──
   // Listens to all drawers. Only squeezes on wide viewports.
-  document.addEventListener('theme-drawer:open', () => {
+  // Overlay drawers (the `overlay` attribute) float above the page and never squeeze it.
+  const squeezingDrawerOpen = () => Boolean(document.querySelector('theme-drawer[open]:not([overlay])'));
+
+  document.addEventListener('theme-drawer:open', (event) => {
+    if (event.target instanceof Element && event.target.hasAttribute('overlay')) return;
     if (squeezeQuery.matches) {
       pageWrapper?.classList.add('page-wrapper--drawer-open');
     }
   });
 
   document.addEventListener('theme-drawer:close', () => {
-    const openDrawer = document.querySelector('theme-drawer[open]');
-    if (!openDrawer) {
+    if (!squeezingDrawerOpen()) {
       pageWrapper?.classList.remove('page-wrapper--drawer-open');
     }
   });
 
   squeezeQuery.addEventListener('change', () => {
-    const openDrawer = document.querySelector('theme-drawer[open]');
-    pageWrapper?.classList.toggle('page-wrapper--drawer-open', Boolean(openDrawer) && squeezeQuery.matches);
+    pageWrapper?.classList.toggle('page-wrapper--drawer-open', squeezingDrawerOpen() && squeezeQuery.matches);
   });
 
   // ── State persistence ──
   // Store open drawer IDs sorted by their visual stack order so
   // the restore script can recreate the same z-index layering.
   function persistDrawerState() {
-    const openDrawers = Array.from(document.querySelectorAll('theme-drawer[open]:not([no-persist])'));
+    const openDrawers = Array.from(document.querySelectorAll('theme-drawer[open]:not([no-persist]):not([overlay])'));
     if (!openDrawers.length) {
       sessionStorage.removeItem('theme-drawer-open');
       return;

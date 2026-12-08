@@ -1,0 +1,45 @@
+{%- doc -%}
+  Loads assets/cart-gifts.js with the gift rewards configured in Theme settings → Cart design & rewards.
+  The script adds a gift line (property `_regalo`) when the cart total without gifts reaches the
+  reward amount, and removes it again below that amount. Rendered once from the layout.
+
+  @example
+  {% render 'cart-gifts-script' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign gift_json = ''
+  if settings.cart_rewards_enabled
+    for n in (1..3)
+      assign type_key = 'cart_reward_' | append: n | append: '_type'
+      assign amount_key = 'cart_reward_' | append: n | append: '_amount'
+      assign product_key = 'cart_reward_' | append: n | append: '_product'
+      assign gift = settings[product_key]
+      assign amount = settings[amount_key]
+      if settings[type_key] == 'gift' and gift != blank and amount > 0
+        assign gift_variant = gift.selected_or_first_available_variant
+        if gift_variant.available
+          assign cents = amount | times: 100
+          if gift_json != ''
+            assign gift_json = gift_json | append: ','
+          endif
+          assign gift_json = gift_json | append: '{"variantId":' | append: gift_variant.id | append: ',"threshold":' | append: cents | append: '}'
+        endif
+      endif
+    endfor
+  endif
+-%}
+
+{%- if gift_json != '' -%}
+  <script
+    type="application/json"
+    id="vl-cart-gifts-config"
+  >
+    {"gifts":[{{ gift_json }}]}
+  </script>
+  <script
+    type="module"
+    src="{{ 'cart-gifts.js' | asset_url }}"
+    fetchpriority="low"
+  ></script>
+{%- endif -%}

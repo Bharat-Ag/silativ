@@ -1,0 +1,115 @@
+{%- doc -%}
+  Renders the cart rewards message and progress bar (Theme settings → Cart design & rewards).
+  Up to 3 milestones; progress uses the cart total without gift lines (property `_regalo`).
+  Shared by the cart drawer and the cart page.
+
+  @example
+  {% render 'cart-rewards' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign show_rewards = false
+  if settings.cart_rewards_enabled and cart.item_count > 0
+    assign show_rewards = true
+  endif
+
+  assign sub = 0
+  for item in cart.items
+    if item.properties._regalo == blank
+      assign sub = sub | plus: item.final_line_price
+    endif
+  endfor
+
+  assign max_cents = 0
+  assign milestone_count = 0
+  assign reached_count = 0
+  assign next_cents = 0
+  assign next_n = 0
+  for n in (1..3)
+    assign amount_key = 'cart_reward_' | append: n | append: '_amount'
+    assign amount = settings[amount_key]
+    if amount > 0
+      assign milestone_count = milestone_count | plus: 1
+      assign cents = amount | times: 100
+      if cents > max_cents
+        assign max_cents = cents
+      endif
+      if sub >= cents
+        assign reached_count = reached_count | plus: 1
+      elsif next_cents == 0 or cents < next_cents
+        assign next_cents = cents
+        assign next_n = n
+      endif
+    endif
+  endfor
+
+  if milestone_count == 0
+    assign show_rewards = false
+  endif
+
+  assign percent = 100
+  if max_cents > 0 and sub < max_cents
+    assign percent = sub | times: 100 | divided_by: max_cents
+  endif
+-%}
+
+{%- if show_rewards -%}
+  <div class="vl-cart-rewards">
+    <p class="vl-cart-rewards__message">
+      {%- if reached_count > 0 -%}
+        <span
+          class="vl-cart-rewards__emoji"
+          aria-hidden="true"
+        >🎉</span>
+        <strong class="vl-cart-rewards__unlocked">
+          {%- if next_n == 0 -%}
+            {{- settings.cart_reward_done_text | escape -}}
+          {%- else -%}
+            {{- settings.cart_reward_unlocked_text | escape -}}
+          {%- endif -%}
+        </strong>
+      {%- endif -%}
+      {%- if next_n > 0 -%}
+        {%- liquid
+          assign reward_key = 'cart_reward_' | append: next_n | append: '_reward'
+          assign remaining = next_cents | minus: sub | money
+          assign message = settings.cart_reward_progress_text | escape | replace: '[amount]', remaining | replace: '[reward]', settings[reward_key]
+        -%}
+        <span class="vl-cart-rewards__progress-text">{{ message }}</span>
+      {%- endif -%}
+    </p>
+
+    <div
+      class="vl-cart-rewards__bar"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="{{ percent }}"
+      aria-label="{{ 'content.cart_title' | t | escape }}"
+    >
+      <span
+        class="vl-cart-rewards__fill"
+        style="--vl-progress: {{ percent }}%;"
+      ></span>
+    </div>
+
+    <ul
+      class="vl-cart-rewards__labels list-unstyled"
+      role="list"
+    >
+      {%- for n in (1..3) -%}
+        {%- liquid
+          assign amount_key = 'cart_reward_' | append: n | append: '_amount'
+          assign label_key = 'cart_reward_' | append: n | append: '_label'
+          assign amount = settings[amount_key]
+        -%}
+        {%- if amount > 0 -%}
+          {%- assign cents = amount | times: 100 -%}
+          <li class="vl-cart-rewards__label{% if sub >= cents %} is-reached{% endif %}">
+            {{- settings[label_key] | escape }} ({{ cents | money_without_trailing_zeros -}})
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}

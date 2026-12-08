@@ -28,10 +28,10 @@
       aria-label="{{ 'accessibility.cart' | t }}"
     >
       <h2
-        class="theme-drawer__title h4"
+        class="theme-drawer__title vl-cart-drawer__title"
         id="cart-drawer-heading"
       >
-        {{ 'content.your_cart_is_empty' | t }}
+        {%- if settings.cart_title != blank -%}{{ settings.cart_title | escape }}{%- else -%}{{ 'content.cart_title' | t }}{%- endif -%}
       </h2>
 
       <div class="cart-drawer__items">
@@ -42,6 +42,7 @@
 
   <theme-drawer
     id="cart-drawer"
+    overlay
     data-skip-node-update
   >
     <dialog
@@ -63,11 +64,21 @@
           class="cart-drawer__inner{% if cart.empty? %} cart-drawer--empty{% endif %}"
           data-hydration-key="cart-drawer-inner"
         >
-          {%- if cart.empty? -%}
-            <div class="theme-drawer__header">
+          <div class="theme-drawer__header vl-cart-drawer__header">
+            <div class="vl-cart-drawer__topbar">
+              {%- if settings.cart_back_label != blank -%}
+                <button
+                  type="button"
+                  class="vl-cart-drawer__back button-unstyled"
+                  on:click="#cart-drawer/close"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 12H5M10.5 6.5 5 12l5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  {{ settings.cart_back_label | escape }}
+                </button>
+              {%- endif -%}
               <button
                 on:click="#cart-drawer/close"
-                class="theme-drawer__close-button cart-drawer__close-button--empty"
+                class="theme-drawer__close-button vl-cart-drawer__close"
                 type="button"
                 aria-label="{{ 'actions.close' | t }}"
               >
@@ -76,31 +87,16 @@
                 </span>
               </button>
             </div>
-          {%- else -%}
-            {% capture cart_badge_html %}
-              <span
-                class="theme-drawer__badge{% if cart.item_count == 0 %} visually-hidden{% endif %}"
-                aria-hidden="true"
-                {% if cart.item_count <= 99 %}
-                  data-maintain-ratio
-                {% endif %}
+            {%- unless cart.empty? -%}
+              <h2
+                class="theme-drawer__title vl-cart-drawer__title"
+                id="cart-drawer-heading"
               >
-                {{- cart.item_count -}}
-              </span>
-              {% if cart.item_count > 0 %}
-                <span class="visually-hidden">
-                  {{ 'accessibility.cart_count' | t }}: {{ cart.item_count }}
-                </span>
-              {% endif %}
-            {% endcapture %}
-            {% assign cart_drawer_title = 'content.cart_title' | t %}
-            {% render 'theme-drawer-header',
-              title: cart_drawer_title,
-              drawer_id: 'cart-drawer',
-              heading_id: 'cart-drawer-heading',
-              title_append: cart_badge_html
-            %}
-          {%- endif -%}
+                {%- if settings.cart_title != blank -%}{{ settings.cart_title | escape }}{%- else -%}{{ 'content.cart_title' | t }}{%- endif -%}
+                <span class="visually-hidden">({{ 'accessibility.cart_count' | t }}: {{ cart.item_count }})</span>
+              </h2>
+            {%- endunless -%}
+          </div>
 
           {% capture cart_items_children %}
             {%- if cart.empty? -%}

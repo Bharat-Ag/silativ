@@ -7,6 +7,7 @@
 
 {% render 'text-component-shimmer-styles' %}
 {% render 'cart-typography-styles' %}
+{% render 'cart-vitalis-styles' %}
 
 <div class="cart-totals">
   {% # We need to keep this node in place to allow morphing to work properly # %}
@@ -222,12 +223,58 @@
     endif
   -%}
 
+  {%- liquid
+    assign gift_discount = 0
+    assign sub_no_gifts = 0
+    for item in cart.items
+      if item.properties._regalo != blank
+        assign gift_discount = gift_discount | plus: item.original_line_price | minus: item.final_line_price
+      else
+        assign sub_no_gifts = sub_no_gifts | plus: item.final_line_price
+      endif
+    endfor
+    assign free_shipping = false
+    if settings.cart_rewards_enabled
+      for n in (1..3)
+        assign type_key = 'cart_reward_' | append: n | append: '_type'
+        assign amount_key = 'cart_reward_' | append: n | append: '_amount'
+        assign amount = settings[amount_key]
+        if settings[type_key] == 'shipping' and amount > 0
+          assign shipping_cents = amount | times: 100
+          if sub_no_gifts >= shipping_cents
+            assign free_shipping = true
+          endif
+        endif
+      endfor
+    endif
+  -%}
+  <div class="vl-cart-lines cart-primary-typography">
+    {%- if gift_discount > 0 -%}
+      <p class="cart-totals__item vl-cart-lines__row">
+        <span>{{ settings.cart_gift_discount_label | escape }}</span>
+        <span class="cart-secondary-typography"><bdi>-{{ gift_discount | money }}</bdi></span>
+      </p>
+    {%- endif -%}
+    {%- if settings.cart_shipping_label != blank -%}
+      <p class="cart-totals__item vl-cart-lines__row">
+        <span>{{ settings.cart_shipping_label | escape }}</span>
+        {%- if free_shipping -%}
+          <span class="vl-cart-lines__free">{{ settings.cart_shipping_free | escape }}</span>
+        {%- else -%}
+          <span class="vl-cart-lines__pending">{{ settings.cart_shipping_pending | escape }}</span>
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+  </div>
+
   <div class="cart-totals__container{% if settings.show_installments %} cart-totals__container--has-installments{% endif %}">
     <span
       class="cart-totals__item cart-totals__total"
       role="status"
     >
-      <span class="cart-totals__total-label cart-primary-typography">{{ 'content.cart_estimated_total' | t }}</span>
+      <span class="cart-totals__total-label cart-primary-typography">
+        {%- if settings.cart_total_label != blank -%}{{ settings.cart_total_label | escape }}{%- else -%}{{ 'content.cart_estimated_total' | t }}{%- endif -%}
+      </span>
       <text-component
         ref="cartTotal"
         value="{{ total_price | strip_html }}"
@@ -264,8 +311,9 @@
     form="cart-form"
   >
     <span class="button-text">
-      {{ 'content.checkout' | t }}
+      {%- if settings.cart_checkout_label != blank -%}{{ settings.cart_checkout_label | escape }}{%- else -%}{{ 'content.checkout' | t }}{%- endif -%}
     </span>
+    <svg class="vl-cart-button__arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
 
   {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons %}
@@ -279,6 +327,8 @@
     </div>
   {% endif %}
 </div>
+
+{% render 'cart-trust-badges' %}
 
 {% stylesheet %}
   .cart-actions {

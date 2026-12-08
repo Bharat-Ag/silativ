@@ -141,6 +141,7 @@
     "back_to_main_menu": "Volver al menú principal"
   },
   "content": {
+    "cart_gift_locked": "Se desbloquea con {{ amount }}",
     "reviews": "reseñas",
     "language": "Idioma",
     "localization_region_and_language": "Región e idioma",

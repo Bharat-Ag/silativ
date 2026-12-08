@@ -45,6 +45,7 @@
 ></script>
 
 {% render 'text-component-shimmer-styles' %}
+{% render 'cart-vitalis-styles' %}
 
 <div
   {{ block.shopify_attributes }}
@@ -58,20 +59,27 @@
   "
 >
   {% if cart.empty? or force_empty %}
-    {%- if shop.customer_accounts_enabled and customer == null -%}
-      <p>
-        {{ 'actions.log_in_html' | t: link: routes.account_login_url }}
-      </p>
-    {%- endif -%}
+    <div class="vl-cart-empty">
+      <p class="vl-cart-empty__title">{{ settings.cart_empty_title | escape }}</p>
+      {%- if shop.customer_accounts_enabled and customer == null -%}
+        <p class="vl-cart-empty__login">
+          {{ 'actions.log_in_html' | t: link: routes.account_login_url }}
+        </p>
+      {%- endif -%}
+    </div>
 
-    <a
-      class="button cart-items__empty-button"
-      href="{{ settings.empty_cart_button_link | default: routes.all_products_collection_url }}"
-    >
-      <span class="button-text">
-        {{ 'actions.continue_shopping' | t }}
-      </span>
-    </a>
+    <div class="vl-cart-empty__actions">
+      <a
+        class="button cart-items__empty-button vl-cart-button"
+        href="{{ settings.empty_cart_button_link | default: routes.all_products_collection_url }}"
+      >
+        <span class="button-text">
+          {%- if settings.cart_empty_button_label != blank -%}{{ settings.cart_empty_button_label | escape }}{%- else -%}{{ 'actions.continue_shopping' | t }}{%- endif -%}
+        </span>
+        <svg class="vl-cart-button__arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      {% render 'cart-trust-badges' %}
+    </div>
   {%- else -%}
     <span
       class="visually-hidden"
@@ -80,6 +88,7 @@
     >
       {{- cart.item_count -}}
     </span>
+    {% render 'cart-rewards' %}
     <form
       action="{{ routes.cart_url }}"
       class="cart-form"
@@ -149,7 +158,8 @@
               <tr
                 id="CartItem-{{ item.key }}"
                 role="row"
-                class="cart-items__table-row{% if item.parent_relationship.parent != null %} cart-items__nested-line{% endif %}{% if context == 'drawer' %}{% unless item.unit_price_measurement %} cart-items__table-row--full-width-variants{% endunless %}{% endif %}"
+                {% if item.properties._regalo != blank %}hidden{% endif %}
+                class="cart-items__table-row{% if item.properties._regalo != blank %} cart-items__table-row--gift{% endif %}{% if item.parent_relationship.parent != null %} cart-items__nested-line{% endif %}{% if context == 'drawer' %}{% unless item.unit_price_measurement %} cart-items__table-row--full-width-variants{% endunless %}{% endif %}"
                 ref="cartItemRows[]"
                 data-parent-key="{{ item.parent_relationship.parent.key }}"
                 data-key="{{ item.key }}"
@@ -372,8 +382,8 @@
                         hidden
                       {% endif %}
                     >
-                      {{- 'icon-delete.svg' | inline_asset_content -}}
-                      <span class="visually-hidden">{{ 'accessibility.remove' | t }}</span>
+                      <span class="cart-items__remove-icon">{{- 'icon-delete.svg' | inline_asset_content -}}</span>
+                      <span class="cart-items__remove-text">{{ 'accessibility.remove' | t }}</span>
                     </button>
                   </div>
                 </td>
@@ -413,6 +423,18 @@
                   <text-component value="{{ price | strip_html }}"
                     ><bdi>{{ price }}</bdi></text-component
                   >
+                  {%- liquid
+                    assign line_compare = 0
+                    if item.variant.compare_at_price > item.final_price
+                      assign line_compare = item.variant.compare_at_price | times: item.quantity
+                    elsif item.original_line_price > item.final_line_price
+                      assign line_compare = item.original_line_price
+                    endif
+                  -%}
+                  {%- if line_compare > 0 -%}
+                    <span class="visually-hidden">{{ 'content.price_regular' | t }}</span>
+                    <s class="cart-items__line-compare compare-at-price"><bdi>{{ line_compare | money }}</bdi></s>
+                  {%- endif -%}
                   {%- if item.unit_price_measurement -%}
                     <div class="cart-items__price-unit cart-secondary-typography">
                       {% render 'unit-price', price: unit_price, measurement: item.unit_price_measurement %}
@@ -423,6 +445,7 @@
             {% endfor %}
           </tbody>
         </table>
+        {% render 'cart-gifts' %}
         {% for item in cart.items %}
           {%- liquid
             assign cart_disclosure_unique_id = 'page-' | append: item.index

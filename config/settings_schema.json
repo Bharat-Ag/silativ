@@ -5179,6 +5179,460 @@
     ]
   },
   {
+    "name": "t:names.cart_design",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:content.cart_header"
+      },
+      {
+        "type": "text",
+        "id": "cart_back_label",
+        "label": "t:settings.cart_back_label",
+        "default": "Seguir comprando"
+      },
+      {
+        "type": "text",
+        "id": "cart_title",
+        "label": "t:settings.cart_title",
+        "default": "Tu carrito"
+      },
+      {
+        "type": "number",
+        "id": "cart_title_size",
+        "label": "t:settings.cart_title_size",
+        "default": 40
+      },
+      {
+        "type": "number",
+        "id": "cart_title_size_tablet",
+        "label": "t:settings.cart_title_size_tablet",
+        "default": 36
+      },
+      {
+        "type": "number",
+        "id": "cart_title_size_mobile",
+        "label": "t:settings.cart_title_size_mobile",
+        "default": 30
+      },
+      {
+        "type": "header",
+        "content": "t:content.cart_rewards"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_rewards_enabled",
+        "label": "t:settings.cart_rewards_enabled",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "cart_reward_unlocked_text",
+        "label": "t:settings.cart_reward_unlocked_text",
+        "default": "¡Regalo desbloqueado!"
+      },
+      {
+        "type": "text",
+        "id": "cart_reward_progress_text",
+        "label": "t:settings.cart_reward_progress_text",
+        "default": "Agrega [amount] para obtener [reward]",
+        "info": "t:info.cart_reward_progress_text"
+      },
+      {
+        "type": "text",
+        "id": "cart_reward_done_text",
+        "label": "t:settings.cart_reward_done_text",
+        "default": "¡Has desbloqueado todas las recompensas!"
+      },
+      {
+        "type": "header",
+        "content": "t:content.cart_reward_1"
+      },
+      {
+        "type": "number",
+        "id": "cart_reward_1_amount",
+        "label": "t:settings.cart_reward_amount",
+        "default": 99,
+        "info": "t:info.cart_reward_amount"
+      },
+      {
+        "type": "select",
+        "id": "cart_reward_1_type",
+        "label": "t:settings.cart_reward_type",
+        "options": [
+          {
+            "value": "gift",
+            "label": "t:options.cart_reward_gift"
+          },
+          {
+            "value": "shipping",
+            "label": "t:options.cart_reward_shipping"
+          }
+        ],
+        "default": "gift"
+      },
+      {
+        "type": "text",
+        "id": "cart_reward_1_label",
+        "label": "t:settings.cart_reward_label",
+        "default": "Regalo"
+      },
+      {
+        "type": "text",
+        "id": "cart_reward_1_reward",
+        "label": "t:settings.cart_reward_reward",
+        "default": "un regalo",
+        "info": "t:info.cart_reward_reward"
+      },
+      {
+        "type": "product",
+        "id": "cart_reward_1_product",
+        "label": "t:settings.cart_reward_product",
+        "info": "t:info.cart_reward_product",
+        "visible_if": "{{ settings.cart_reward_1_type == 'gift' }}"
+      },
+      {
+        "type": "header",
+        "content": "t:content.cart_reward_2"
+      },
+      {
+        "type": "number",
+        "id": "cart_reward_2_amount",
+        "label": "t:settings.cart_reward_amount",
+        "default": 100,
+        "info": "t:info.cart_reward_amount"
+      },
+      {
+        "type": "select",
+        "id": "cart_reward_2_type",
+        "label": "t:settings.cart_reward_type",
+        "options": [
+          {
+            "value": "gift",
+            "label": "t:options.cart_reward_gift"
+          },
+          {
+            "value": "shipping",
+            "label": "t:options.cart_reward_shipping"
+          }
+        ],
+        "default": "shipping"
+      },
+      {
+        "type": "text",
+        "id": "cart_reward_2_label",
+        "label": "t:settings.cart_reward_label",
+        "default": "Envío gratis"
+      },
+      {
+        "type": "text",
+        "id": "cart_reward_2_reward",
+        "label": "t:settings.cart_reward_reward",
+        "default": "envío gratis",
+        "info": "t:info.cart_reward_reward"
+      },
+      {
+        "type": "product",
+        "id": "cart_reward_2_product",
+        "label": "t:settings.cart_reward_product",
+        "info": "t:info.cart_reward_product",
+        "visible_if": "{{ settings.cart_reward_2_type == 'gift' }}"
+      },
+      {
+        "type": "header",
+        "content": "t:content.cart_reward_3"
+      },
+      {
+        "type": "number",
+        "id": "cart_reward_3_amount",
+        "label": "t:settings.cart_reward_amount",
+        "default": 149,
+        "info": "t:info.cart_reward_amount"
+      },
+      {
+        "type": "select",
+        "id": "cart_reward_3_type",
+        "label": "t:settings.cart_reward_type",
+        "options": [
+          {
+            "value": "gift",
+            "label": "t:options.cart_reward_gift"
+          },
+          {
+            "value": "shipping",
+            "label": "t:options.cart_reward_shipping"
+          }
+        ],
+        "default": "gift"
+      },
+      {
+        "type": "text",
+        "id": "cart_reward_3_label",
+        "label": "t:settings.cart_reward_label",
+        "default": "Regalo"
+      },
+      {
+        "type": "text",
+        "id": "cart_reward_3_reward",
+        "label": "t:settings.cart_reward_reward",
+        "default": "un cepillo masajeador",
+        "info": "t:info.cart_reward_reward"
+      },
+      {
+        "type": "product",
+        "id": "cart_reward_3_product",
+        "label": "t:settings.cart_reward_product",
+        "info": "t:info.cart_reward_product",
+        "visible_if": "{{ settings.cart_reward_3_type == 'gift' }}"
+      },
+      {
+        "type": "header",
+        "content": "t:content.cart_gifts"
+      },
+      {
+        "type": "text",
+        "id": "cart_gift_eyebrow",
+        "label": "t:settings.cart_gift_eyebrow",
+        "default": "UN REGALO PARA TI"
+      },
+      {
+        "type": "text",
+        "id": "cart_gift_free_label",
+        "label": "t:settings.cart_gift_free_label",
+        "default": "GRATIS"
+      },
+      {
+        "type": "text",
+        "id": "cart_gift_discount_label",
+        "label": "t:settings.cart_gift_discount_label",
+        "default": "Descuento del regalo"
+      },
+      {
+        "type": "header",
+        "content": "t:content.cart_summary"
+      },
+      {
+        "type": "text",
+        "id": "cart_shipping_label",
+        "label": "t:settings.cart_shipping_label",
+        "default": "Envío"
+      },
+      {
+        "type": "text",
+        "id": "cart_shipping_free",
+        "label": "t:settings.cart_shipping_free",
+        "default": "GRATIS"
+      },
+      {
+        "type": "text",
+        "id": "cart_shipping_pending",
+        "label": "t:settings.cart_shipping_pending",
+        "default": "Se calcula al finalizar la compra"
+      },
+      {
+        "type": "text",
+        "id": "cart_total_label",
+        "label": "t:settings.cart_total_label",
+        "default": "Total"
+      },
+      {
+        "type": "text",
+        "id": "cart_checkout_label",
+        "label": "t:settings.cart_checkout_label",
+        "default": "Ir al pago seguro"
+      },
+      {
+        "type": "header",
+        "content": "t:content.cart_empty"
+      },
+      {
+        "type": "text",
+        "id": "cart_empty_title",
+        "label": "t:settings.cart_empty_title",
+        "default": "Aún no has agregado nada a tu carrito"
+      },
+      {
+        "type": "text",
+        "id": "cart_empty_button_label",
+        "label": "t:settings.cart_empty_button_label",
+        "default": "Escoge un producto"
+      },
+      {
+        "type": "header",
+        "content": "t:content.cart_badges"
+      },
+      {
+        "type": "select",
+        "id": "cart_badge_1_icon",
+        "label": "t:settings.cart_badge_icon",
+        "options": [
+          {
+            "value": "none",
+            "label": "t:options.none"
+          },
+          {
+            "value": "truck",
+            "label": "t:options.cart_icon_truck"
+          },
+          {
+            "value": "shield",
+            "label": "t:options.cart_icon_shield"
+          },
+          {
+            "value": "flask",
+            "label": "t:options.cart_icon_flask"
+          },
+          {
+            "value": "lock",
+            "label": "t:options.cart_icon_lock"
+          }
+        ],
+        "default": "truck"
+      },
+      {
+        "type": "text",
+        "id": "cart_badge_1_text",
+        "label": "t:settings.cart_badge_text",
+        "default": "Envío gratis a partir de $100"
+      },
+      {
+        "type": "select",
+        "id": "cart_badge_2_icon",
+        "label": "t:settings.cart_badge_icon",
+        "options": [
+          {
+            "value": "none",
+            "label": "t:options.none"
+          },
+          {
+            "value": "truck",
+            "label": "t:options.cart_icon_truck"
+          },
+          {
+            "value": "shield",
+            "label": "t:options.cart_icon_shield"
+          },
+          {
+            "value": "flask",
+            "label": "t:options.cart_icon_flask"
+          },
+          {
+            "value": "lock",
+            "label": "t:options.cart_icon_lock"
+          }
+        ],
+        "default": "shield"
+      },
+      {
+        "type": "text",
+        "id": "cart_badge_2_text",
+        "label": "t:settings.cart_badge_text",
+        "default": "Garantía de 120 días"
+      },
+      {
+        "type": "select",
+        "id": "cart_badge_3_icon",
+        "label": "t:settings.cart_badge_icon",
+        "options": [
+          {
+            "value": "none",
+            "label": "t:options.none"
+          },
+          {
+            "value": "truck",
+            "label": "t:options.cart_icon_truck"
+          },
+          {
+            "value": "shield",
+            "label": "t:options.cart_icon_shield"
+          },
+          {
+            "value": "flask",
+            "label": "t:options.cart_icon_flask"
+          },
+          {
+            "value": "lock",
+            "label": "t:options.cart_icon_lock"
+          }
+        ],
+        "default": "flask"
+      },
+      {
+        "type": "text",
+        "id": "cart_badge_3_text",
+        "label": "t:settings.cart_badge_text",
+        "default": "Libre de fármacos y hormonas"
+      },
+      {
+        "type": "header",
+        "content": "t:content.cart_colors"
+      },
+      {
+        "type": "color",
+        "id": "cart_accent_color",
+        "label": "t:settings.cart_accent_color",
+        "alpha": true,
+        "default": "#14354b"
+      },
+      {
+        "type": "color",
+        "id": "cart_progress_track",
+        "label": "t:settings.cart_progress_track",
+        "alpha": true,
+        "default": "#dbe3ed"
+      },
+      {
+        "type": "color",
+        "id": "cart_divider_color",
+        "label": "t:settings.cart_divider_color",
+        "alpha": true,
+        "default": "#d7e1df"
+      },
+      {
+        "type": "color",
+        "id": "cart_gift_unlocked_bg",
+        "label": "t:settings.cart_gift_unlocked_bg",
+        "alpha": true,
+        "default": "#f0f7f2"
+      },
+      {
+        "type": "color",
+        "id": "cart_gift_unlocked_border",
+        "label": "t:settings.cart_gift_unlocked_border",
+        "alpha": true,
+        "default": "#a9d4e6"
+      },
+      {
+        "type": "color",
+        "id": "cart_gift_unlocked_badge",
+        "label": "t:settings.cart_gift_unlocked_badge",
+        "alpha": true,
+        "default": "#d4ecdf"
+      },
+      {
+        "type": "color",
+        "id": "cart_gift_locked_bg",
+        "label": "t:settings.cart_gift_locked_bg",
+        "alpha": true,
+        "default": "#f7f7f7"
+      },
+      {
+        "type": "color",
+        "id": "cart_gift_locked_border",
+        "label": "t:settings.cart_gift_locked_border",
+        "alpha": true,
+        "default": "#cfd6dd"
+      },
+      {
+        "type": "color",
+        "id": "cart_gift_locked_badge",
+        "label": "t:settings.cart_gift_locked_badge",
+        "alpha": true,
+        "default": "#c4c4c4"
+      }
+    ]
+  },
+  {
     "name": "t:names.drawers",
     "settings": [
       {

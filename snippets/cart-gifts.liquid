@@ -1,0 +1,92 @@
+{%- doc -%}
+  Renders the "gift for you" cards for gift-type rewards (Theme settings → Cart design & rewards).
+  A gift is unlocked once the cart total without gift lines reaches its amount; assets/cart-gifts.js
+  adds/removes the matching gift line (property `_regalo`). Shared by the drawer and the cart page.
+
+  @example
+  {% render 'cart-gifts' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign sub = 0
+  for item in cart.items
+    if item.properties._regalo == blank
+      assign sub = sub | plus: item.final_line_price
+    endif
+  endfor
+-%}
+
+{%- if settings.cart_rewards_enabled and cart.item_count > 0 -%}
+  {%- capture gift_cards -%}
+    {%- for n in (1..3) -%}
+      {%- liquid
+        assign type_key = 'cart_reward_' | append: n | append: '_type'
+        assign amount_key = 'cart_reward_' | append: n | append: '_amount'
+        assign product_key = 'cart_reward_' | append: n | append: '_product'
+        assign gift = settings[product_key]
+        assign amount = settings[amount_key]
+      -%}
+      {%- if settings[type_key] == 'gift' and gift != blank and amount > 0 -%}
+        {%- liquid
+          assign cents = amount | times: 100
+          assign unlocked = false
+          if sub >= cents
+            assign unlocked = true
+          endif
+          assign gift_variant = gift.selected_or_first_available_variant
+          assign amount_label = cents | money_without_trailing_zeros
+        -%}
+        <li class="vl-cart-gift{% if unlocked %} vl-cart-gift--unlocked{% else %} vl-cart-gift--locked{% endif %}">
+          <div class="vl-cart-gift__media">
+            {%- if gift.featured_image -%}
+              {{
+                gift.featured_image
+                | image_url: width: 200
+                | image_tag: widths: '100, 200', sizes: '80px', loading: 'lazy', alt: '', class: 'vl-cart-gift__image'
+              }}
+            {%- endif -%}
+            {%- unless unlocked -%}
+              <span
+                class="vl-cart-gift__lock"
+                aria-hidden="true"
+              >
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/>
+                  <path d="M6.75 9V6.75a3.25 3.25 0 0 1 6.5 0V9" stroke="currentColor" stroke-width="1.75"/>
+                </svg>
+              </span>
+            {%- endunless -%}
+          </div>
+          <div class="vl-cart-gift__info">
+            {%- if settings.cart_gift_eyebrow != blank -%}
+              <p class="vl-cart-gift__eyebrow">{{ settings.cart_gift_eyebrow | escape }}</p>
+            {%- endif -%}
+            <p class="vl-cart-gift__title">{{ gift.title | escape }}</p>
+            {%- unless unlocked -%}
+              <span class="visually-hidden">{{ 'content.cart_gift_locked' | t: amount: amount_label }}</span>
+            {%- endunless -%}
+          </div>
+          <div class="vl-cart-gift__price">
+            <span class="vl-cart-gift__badge">{{ settings.cart_gift_free_label | escape }}</span>
+            {%- if gift_variant.price > 0 -%}
+              <s class="vl-cart-gift__compare">{{ gift_variant.price | money }}</s>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {%- if gift_cards != blank -%}
+    <ul
+      class="vl-cart-gifts list-unstyled"
+      role="list"
+    >
+      {{ gift_cards }}
+    </ul>
+  {%- endif -%}
+{%- endif -%}

@@ -25,7 +25,7 @@
 >
   <h1 class="{{ block_settings.type_preset | default: 'h2' }}">
     {%- if cart.empty? or force_empty -%}
-      {{ 'content.your_cart_is_empty' | t }}
+      {{ block_settings.title }}
     {%- else -%}
       {{ block_settings.title }}
       {%- if block_settings.show_count -%}{% render 'cart-bubble' %}{%- endif -%}
