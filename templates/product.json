@@ -64,6 +64,7 @@
             "zoom": true,
             "video_loop": false,
             "hide_variants": false,
+            "exclude_variant_media": true,
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
@@ -285,20 +286,20 @@
                 "plan_ribbon_3": "MEJOR VALOR",
                 "plan_ribbon_4": "",
                 "plan_ribbon_5": "",
-                "plan_title_size": 21,
-                "plan_title_size_tablet": 20,
-                "plan_title_size_mobile": 17,
-                "plan_price_size": 21,
-                "plan_price_size_tablet": 20,
-                "plan_price_size_mobile": 17,
-                "plan_compare_size": 15,
+                "plan_title_size": 18,
+                "plan_title_size_tablet": 16,
+                "plan_title_size_mobile": 16,
+                "plan_price_size": 18,
+                "plan_price_size_tablet": 16,
+                "plan_price_size_mobile": 16,
+                "plan_compare_size": 16,
                 "plan_compare_size_tablet": 14,
                 "plan_compare_size_mobile": 13,
-                "plan_badge_size": 15,
-                "plan_badge_size_tablet": 14,
+                "plan_badge_size": 13,
+                "plan_badge_size_tablet": 0,
                 "plan_badge_size_mobile": 12,
-                "plan_ribbon_size": 13,
-                "plan_ribbon_size_tablet": 13,
+                "plan_ribbon_size": 12,
+                "plan_ribbon_size_tablet": 12,
                 "plan_ribbon_size_mobile": 11,
                 "plan_card_gap": 16,
                 "plan_card_gap_tablet": 14,
@@ -397,7 +398,7 @@
             "pdp_gifts": {
               "type": "pdp-gift-tiles",
               "settings": {
-                "heading": "Free gifts unlocked:",
+                "heading": "Regalos gratis desbloqueados:",
                 "columns": 3,
                 "columns_tablet": 3,
                 "columns_mobile": 3,
@@ -413,9 +414,9 @@
                 "tile_padding": 14,
                 "tile_padding_tablet": 12,
                 "tile_padding_mobile": 10,
-                "tile_radius": 14,
-                "tile_radius_tablet": 14,
-                "tile_radius_mobile": 12,
+                "tile_radius": 22,
+                "tile_radius_tablet": 17,
+                "tile_radius_mobile": 14,
                 "tile_border_width": 2,
                 "tile_border_width_tablet": 2,
                 "tile_border_width_mobile": 2,
@@ -502,6 +503,7 @@
                     "icon": "shopify://shop_images/carton-icon.png",
                     "label": "Envío Gratis",
                     "badge": "GRATIS",
+                    "badge_value": "",
                     "unlock_amount": 0
                   },
                   "blocks": {}
@@ -512,8 +514,8 @@
                     "icon": "shopify://shop_images/mystery-gift.png",
                     "label": "Mystery Gift",
                     "badge": "GRATIS",
-                    "unlock_amount": 90,
-                    "badge_value": "€15"
+                    "badge_value": "€15",
+                    "unlock_amount": 90
                   },
                   "blocks": {}
                 },
@@ -523,8 +525,8 @@
                     "icon": "shopify://shop_images/regalo-cepillo.png",
                     "label": "Cepillo Masajeador",
                     "badge": "GRATIS",
-                    "unlock_amount": 140,
-                    "badge_value": "€25"
+                    "badge_value": "€25",
+                    "unlock_amount": 140
                   },
                   "blocks": {}
                 }

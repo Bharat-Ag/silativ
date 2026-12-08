@@ -130,7 +130,20 @@
   endif
 
   assign sorted_media = '' | split: ','
-  if selected_variant_media
+  if block_settings.exclude_variant_media
+    # Variant images (e.g. plan icons) stay on the variant but never appear in the gallery.
+    assign variant_only_images = selected_product.images | where: 'attached_to_variant?', true | map: 'src'
+    for media in selected_product.media
+      if variant_only_images contains media.src
+        continue
+      endif
+      assign found_media = selected_product.media | where: 'id', media.id
+      assign sorted_media = sorted_media | concat: found_media
+    endfor
+    if sorted_media.size == 0
+      assign sorted_media = selected_product.media
+    endif
+  elsif selected_variant_media
     assign sorted_media = sorted_media | concat: selected_product.media | where: 'id', selected_variant_media.id
 
     for media in selected_product.media
