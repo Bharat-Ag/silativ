@@ -1,7 +1,8 @@
 {%- doc -%}
-  Poster card with a play icon and label that opens a video (Shopify-hosted,
-  YouTube or Vimeo) in a modal dialog. Without a video it renders as a plain
-  image card. Size, radius, label size and spacing have desktop/tablet/mobile
+  Poster card with a play icon and label that plays a video (Shopify-hosted,
+  an external MP4 link, YouTube or Vimeo) in a modal dialog or inside the card.
+  Playback (muted, loop, controls) is set per block. Without a video it renders
+  as a plain image card. "Fill" makes the card stretch to the row height. Size, radius, label size and spacing have desktop/tablet/mobile
   values; the poster and label can differ on mobile.
 {%- enddoc -%}
 
@@ -10,14 +11,55 @@
   assign poster_mobile = bs.poster_mobile | default: bs.poster
   assign label_mobile = bs.label_mobile | default: bs.label
   assign has_video = false
-  if bs.video != blank or bs.video_url != blank
+  if bs.video != blank or bs.video_file_url != blank or bs.video_url != blank
     assign has_video = true
   endif
   assign dialog_id = 'VideoCardDialog-' | append: block.id
+  assign play_mode = bs.play_mode | default: 'popup'
+
+  assign embed_params = ''
+  if bs.video_url.type == 'youtube'
+    assign embed_params = 'autoplay=1&rel=0&playsinline=1'
+    if bs.muted
+      assign embed_params = embed_params | append: '&mute=1'
+    endif
+    if bs.loop
+      assign embed_params = embed_params | append: '&loop=1&playlist=' | append: bs.video_url.id
+    endif
+    unless bs.controls
+      assign embed_params = embed_params | append: '&controls=0'
+    endunless
+  elsif bs.video_url.type == 'vimeo'
+    assign embed_params = 'autoplay=1'
+    if bs.muted
+      assign embed_params = embed_params | append: '&muted=1'
+    endif
+    if bs.loop
+      assign embed_params = embed_params | append: '&loop=1'
+    endif
+    unless bs.controls
+      assign embed_params = embed_params | append: '&controls=0'
+    endunless
+  endif
+
+  assign vc_classes = 'video-card video-card--' | append: play_mode
+  if bs.fill_height
+    assign vc_classes = vc_classes | append: ' video-card--fill-d'
+  endif
+  if bs.fill_height_tablet
+    assign vc_classes = vc_classes | append: ' video-card--fill-t'
+  endif
+  if bs.fill_height_mobile
+    assign vc_classes = vc_classes | append: ' video-card--fill-m'
+  endif
 -%}
 
 <video-card
-  class="video-card"
+  class="{{ vc_classes }}"
+  data-play-mode="{{ play_mode }}"
+  data-muted="{{ bs.muted }}"
+  data-loop="{{ bs.loop }}"
+  data-controls="{{ bs.controls }}"
   style="
     {%- if bs['width_pct'] != blank %} --vc-w-d: {{ bs['width_pct'] }}%;{% endif -%}
     {%- if bs['width_pct_tablet'] != blank %} --vc-w-t: {{ bs['width_pct_tablet'] }}%;{% endif -%}
@@ -86,32 +128,46 @@
   {%- endcapture -%}
 
   {%- if has_video -%}
-    <button
-      type="button"
-      class="video-card__card video-card__card--button"
-      on:click="/open"
-      aria-haspopup="dialog"
-      aria-controls="{{ dialog_id }}"
-      aria-label="{{ 'accessibility.play_video' | t }}{% if bs.label != blank %}: {{ bs.label | escape }}{% endif %}"
-    >
-      {{ card_inner }}
-    </button>
+    {%- capture video_source -%}
+      {%- if bs.video != blank -%}
+        {{ bs.video | video_tag: autoplay: true, playsinline: true, class: 'video-card__video' }}
+      {%- elsif bs.video_file_url != blank -%}
+        <video class="video-card__video" src="{{ bs.video_file_url | escape }}" autoplay playsinline preload="metadata"></video>
+      {%- elsif bs.video_url.type == 'youtube' -%}
+        <iframe class="video-card__video" src="https://www.youtube.com/embed/{{ bs.video_url.id }}?{{ embed_params }}" title="{{ bs.label | escape }}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      {%- elsif bs.video_url.type == 'vimeo' -%}
+        <iframe class="video-card__video" src="https://player.vimeo.com/video/{{ bs.video_url.id }}?{{ embed_params }}" title="{{ bs.label | escape }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      {%- endif -%}
+    {%- endcapture -%}
 
-    <dialog class="video-card__dialog" id="{{ dialog_id }}" ref="dialog" aria-label="{% if bs.label != blank %}{{ bs.label | escape }}{% else %}{{ 'accessibility.play_video' | t }}{% endif %}">
-      <button type="button" class="video-card__close" on:click="/close" aria-label="{{ 'accessibility.close_dialog' | t }}">
-        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <div class="video-card__frame">
+      <button
+        type="button"
+        class="video-card__card video-card__card--button"
+        ref="trigger"
+        on:click="/open"
+        {% if play_mode == 'popup' %}
+          aria-haspopup="dialog"
+          aria-controls="{{ dialog_id }}"
+        {% endif %}
+        aria-label="{{ 'accessibility.play_video' | t }}{% if bs.label != blank %}: {{ bs.label | escape }}{% endif %}"
+      >
+        {{ card_inner }}
       </button>
-      <div class="video-card__player" ref="player"></div>
-      <template ref="source">
-        {%- if bs.video != blank -%}
-          {{ bs.video | video_tag: autoplay: true, controls: true, playsinline: true, class: 'video-card__video' }}
-        {%- elsif bs.video_url.type == 'youtube' -%}
-          <iframe class="video-card__video" src="https://www.youtube.com/embed/{{ bs.video_url.id }}?autoplay=1&rel=0&playsinline=1" title="{{ bs.label | escape }}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-        {%- elsif bs.video_url.type == 'vimeo' -%}
-          <iframe class="video-card__video" src="https://player.vimeo.com/video/{{ bs.video_url.id }}?autoplay=1" title="{{ bs.label | escape }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-        {%- endif -%}
-      </template>
-    </dialog>
+      {%- if play_mode == 'inline' -%}
+        <div class="video-card__inline" ref="inline" hidden></div>
+      {%- endif -%}
+    </div>
+
+    {%- if play_mode == 'popup' -%}
+      <dialog class="video-card__dialog" id="{{ dialog_id }}" ref="dialog" aria-label="{% if bs.label != blank %}{{ bs.label | escape }}{% else %}{{ 'accessibility.play_video' | t }}{% endif %}">
+        <button type="button" class="video-card__close" on:click="/close" aria-label="{{ 'accessibility.close_dialog' | t }}">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="video-card__player" ref="player"></div>
+      </dialog>
+    {%- endif -%}
+    <template ref="source">{{ video_source }}</template>
   {%- else -%}
     <div class="video-card__card">{{ card_inner }}</div>
   {%- endif -%}
@@ -163,6 +219,61 @@
 
     @media screen and (max-width: 749px) {
       order: var(--mobile-order, 0);
+    }
+  }
+
+  .video-card__frame {
+    position: relative;
+    height: 100%;
+  }
+
+  .video-card__inline {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--vc-r, 20px);
+    overflow: hidden;
+    background: #000;
+  }
+
+  .video-card__inline[hidden] {
+    display: none;
+  }
+
+  .video-card__inline .video-card__video {
+    object-fit: cover;
+  }
+
+  /* Fill: the card stretches to the row height; the height setting becomes its minimum. */
+  @media screen and (max-width: 749px) {
+    .video-card--fill-m {
+      align-self: stretch;
+    }
+
+    .video-card--fill-m .video-card__card {
+      height: 100%;
+      min-height: var(--vc-h, 300px);
+    }
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .video-card--fill-t {
+      align-self: stretch;
+    }
+
+    .video-card--fill-t .video-card__card {
+      height: 100%;
+      min-height: var(--vc-h, 300px);
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .video-card--fill-d {
+      align-self: stretch;
+    }
+
+    .video-card--fill-d .video-card__card {
+      height: 100%;
+      min-height: var(--vc-h, 300px);
     }
   }
 
@@ -392,6 +503,50 @@
       "info": "t:info.video_card_source_help"
     },
     {
+      "type": "url",
+      "id": "video_file_url",
+      "label": "t:settings.video_file_url",
+      "info": "t:info.video_file_url_help"
+    },
+    {
+      "type": "header",
+      "content": "t:content.playback"
+    },
+    {
+      "type": "select",
+      "id": "play_mode",
+      "label": "t:settings.play_mode",
+      "options": [
+        {
+          "value": "popup",
+          "label": "t:options.play_in_popup"
+        },
+        {
+          "value": "inline",
+          "label": "t:options.play_in_card"
+        }
+      ],
+      "default": "popup"
+    },
+    {
+      "type": "checkbox",
+      "id": "muted",
+      "label": "t:settings.video_muted",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "t:settings.video_loop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "controls",
+      "label": "t:settings.video_controls",
+      "default": true
+    },
+    {
       "type": "header",
       "content": "t:content.text"
     },
@@ -447,6 +602,25 @@
       "id": "width_pct_mobile",
       "label": "t:settings.width_mobile",
       "default": 100
+    },
+    {
+      "type": "checkbox",
+      "id": "fill_height",
+      "label": "t:settings.fill_row_height",
+      "info": "t:info.fill_row_height_help",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "fill_height_tablet",
+      "label": "t:settings.fill_row_height_tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "fill_height_mobile",
+      "label": "t:settings.fill_row_height_mobile",
+      "default": false
     },
     {
       "type": "number",

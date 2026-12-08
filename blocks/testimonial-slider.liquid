@@ -1,20 +1,27 @@
 {%- doc -%}
   Renders a set of nested blocks (typically `group`) as a one-at-a-time slider,
   with a counter and prev/next controls. Only this block's own content cycles;
-  siblings elsewhere on the page stay static.
+  siblings elsewhere on the page stay static. Transition "slide" moves slides
+  horizontally with scroll snapping (swipeable, like the native slideshow);
+  "fade" cross-fades them in place.
 {%- enddoc -%}
 
 {% capture blocks_content %}
   {% content_for 'blocks' %}
 {% endcapture %}
 
+{%- assign ts_transition = block.settings.transition | default: 'fade' -%}
 <testimonial-slider
-  class="testimonial-slider"
+  class="testimonial-slider testimonial-slider--{{ ts_transition }}"
+  data-transition="{{ ts_transition }}"
   style="
     {% if block.settings.mobile_order != blank %}--mobile-order: {{ block.settings.mobile_order }};{% endif %}
     {% if block.settings.width_pct_tablet != blank %}--ts-width-tablet: {{ block.settings.width_pct_tablet }}%;{% endif %}
     {% if block.settings.width_pct_mobile != blank %}--ts-width-mobile: {{ block.settings.width_pct_mobile }}%;{% endif %}
     --slide-min-height: {{ block.settings.slide_min_height }}px;
+    {% if block.settings.slide_gap != blank %}--ts-gap-d: {{ block.settings.slide_gap }}px;{% endif %}
+    {% if block.settings.slide_gap_tablet != blank %}--ts-gap-t: {{ block.settings.slide_gap_tablet }}px;{% endif %}
+    {% if block.settings.slide_gap_mobile != blank %}--ts-gap-m: {{ block.settings.slide_gap_mobile }}px;{% endif %}
     {% if block.settings.slide_min_height_tablet != blank %}--slide-min-height-tablet: {{ block.settings.slide_min_height_tablet }}px;{% endif %}
     {% if block.settings.slide_min_height_mobile != blank %}--slide-min-height-mobile: {{ block.settings.slide_min_height_mobile }}px;{% endif %}
   "
@@ -69,6 +76,41 @@
     }
   ],
   "settings": [
+    {
+      "type": "select",
+      "id": "transition",
+      "label": "t:settings.slide_transition",
+      "options": [
+        {
+          "value": "slide",
+          "label": "t:options.slide"
+        },
+        {
+          "value": "fade",
+          "label": "t:options.fade"
+        }
+      ],
+      "default": "fade"
+    },
+    {
+      "type": "number",
+      "id": "slide_gap",
+      "label": "t:settings.slide_gap",
+      "info": "t:info.slide_gap_help",
+      "default": 20
+    },
+    {
+      "type": "number",
+      "id": "slide_gap_tablet",
+      "label": "t:settings.slide_gap_tablet",
+      "default": 16
+    },
+    {
+      "type": "number",
+      "id": "slide_gap_mobile",
+      "label": "t:settings.slide_gap_mobile",
+      "default": 12
+    },
     {
       "type": "header",
       "content": "t:content.size"
@@ -205,6 +247,41 @@
     .testimonial-slider__track > :not(style) {
       transition: none;
     }
+  }
+
+  /* Slide transition: a horizontal scroll-snap strip, swipeable and moved by the arrows. */
+  .testimonial-slider--slide .testimonial-slider__track {
+    --ts-gap: var(--ts-gap-m, var(--ts-gap-d, 0px));
+
+    display: flex;
+    gap: var(--ts-gap);
+    align-items: stretch;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      --ts-gap: var(--ts-gap-t, var(--ts-gap-d, 0px));
+    }
+
+    @media screen and (min-width: 990px) {
+      --ts-gap: var(--ts-gap-d, 0px);
+    }
+  }
+
+  .testimonial-slider--slide .testimonial-slider__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .testimonial-slider--slide .testimonial-slider__track > :not(style) {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    opacity: 1;
+    pointer-events: auto;
+    transition: none;
   }
 
   .testimonial-slider__controls {
