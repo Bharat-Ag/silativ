@@ -1,0 +1,143 @@
+{%- doc -%}
+  One review inside "Review grid": optional title, quote, initials badge,
+  name and a 0–5 star rating. Initials default to the first letters of the
+  name. Look comes from the parent grid.
+{%- enddoc -%}
+
+{%- liquid
+  assign bs = block.settings
+  assign initials = bs.initials
+  if initials == blank and bs.name != blank
+    assign parts = bs.name | split: ' '
+    assign initials = ''
+    for part in parts limit: 2
+      assign first = part | slice: 0
+      assign initials = initials | append: first
+    endfor
+    assign initials = initials | upcase
+  endif
+  assign rating = bs.rating | default: 0
+-%}
+
+<article class="review-card" {{ block.shopify_attributes }}>
+  {%- if bs.title != blank -%}<p class="review-card__title">{{ bs.title | escape }}</p>{%- endif -%}
+  {%- if bs.quote != blank -%}<p class="review-card__quote">{{ bs.quote | escape | newline_to_br }}</p>{%- endif -%}
+  <div class="review-card__footer">
+    {%- if initials != blank -%}<span class="review-card__initials" aria-hidden="true">{{ initials | escape }}</span>{%- endif -%}
+    {%- if bs.name != blank -%}<p class="review-card__name">{{ bs.name | escape }}</p>{%- endif -%}
+    {%- if rating > 0 -%}
+      <span class="review-card__stars" role="img" aria-label="{{ rating }}/5">
+        {%- for i in (1..rating) -%}
+          <svg class="review-card__star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 6.26 6.81.77-5.05 4.64 1.38 6.73L12 17.48 5.92 20.9l1.38-6.73L2.25 9.53l6.81-.77z"/></svg>
+        {%- endfor -%}
+      </span>
+    {%- endif -%}
+  </div>
+</article>
+
+{% stylesheet %}
+  .review-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: var(--rg-pt, 22px) var(--rg-px, 22px) var(--rg-pb, 20px);
+    border-radius: var(--rg-r, 10px);
+    background: var(--rg-bg, #fff);
+  }
+
+  .review-card .review-card__title {
+    margin: 0 0 var(--rg-q-mt, 12px);
+    font-size: var(--rg-ti-fs, 12px);
+    color: var(--rg-ti-c, #14344b);
+  }
+
+  .review-card .review-card__quote {
+    margin: 0;
+    font-size: var(--rg-q-fs, 15px);
+    color: var(--rg-q-c, #14344b);
+    overflow-wrap: break-word;
+  }
+
+  .review-card__footer {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    margin-block-start: auto;
+    padding-block-start: var(--rg-f-mt, 28px);
+  }
+
+  .review-card__initials {
+    display: grid;
+    place-items: center;
+    width: var(--rg-av, 26px);
+    height: var(--rg-av, 26px);
+    border-radius: 50%;
+    font-size: var(--rg-in-fs, 9px);
+    background: var(--rg-in-bg, #e9edf1);
+    color: var(--rg-in-c, #14344b);
+  }
+
+  .review-card .review-card__name {
+    margin: 0;
+    min-width: 0;
+    font-size: var(--rg-n-fs, 14px);
+    color: var(--rg-n-c, #14344b);
+    overflow-wrap: break-word;
+  }
+
+  .review-card__stars {
+    display: inline-flex;
+    gap: var(--rg-stg, 2px);
+    color: var(--rg-st-c, #14344b);
+  }
+
+  .review-card__star {
+    width: var(--rg-st, 15px);
+    height: var(--rg-st, 15px);
+    fill: currentcolor;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.review_card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:settings.title",
+      "default": "UNA RUTINA SENCILLA"
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "t:settings.quote",
+      "default": "“Lo que más valoro de Vitalis es lo sencillo que me resulta incluirlo en mi día a día.”"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "t:settings.name",
+      "default": "Carlos M."
+    },
+    {
+      "type": "text",
+      "id": "initials",
+      "label": "t:settings.initials",
+      "info": "t:info.initials_help"
+    },
+    {
+      "type": "range",
+      "id": "rating",
+      "label": "t:settings.rating",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 5
+    }
+  ]
+}
+{% endschema %}

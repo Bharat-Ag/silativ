@@ -80,5 +80,43 @@
   {%- endif -%}
   {{ block.shopify_attributes }}
 >
-  {{ block_settings.label }}
+  {%- liquid
+    assign label_t = block_settings.label_tablet | default: block_settings.label
+    assign label_m = block_settings.label_mobile | default: block_settings.label
+  -%}
+  {%- if label_t != block_settings.label or label_m != block_settings.label -%}
+    <span class="button__label button__label--d">{{ block_settings.label }}</span>
+    <span class="button__label button__label--t">{{ label_t }}</span>
+    <span class="button__label button__label--m">{{ label_m }}</span>
+  {%- else -%}
+    {{ block_settings.label }}
+  {%- endif -%}
 </a>
+
+{% stylesheet %}
+  /* Per-breakpoint button labels: only one span is visible at a time. */
+  .button__label--d,
+  .button__label--t {
+    display: none;
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .button__label--m {
+      display: none;
+    }
+
+    .button__label--t {
+      display: inline;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .button__label--m {
+      display: none;
+    }
+
+    .button__label--d {
+      display: inline;
+    }
+  }
+{% endstylesheet %}

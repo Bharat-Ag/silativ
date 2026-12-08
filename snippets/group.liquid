@@ -39,6 +39,9 @@
     {% render 'border-override', settings: settings %}
     {% render 'spacing-style', settings: settings %}
     {% render 'size-style', settings: settings %}
+    {%- if settings.max_width_px > 0 %}--group-mw-d: {{ settings.max_width_px }}px;{% endif -%}
+    {%- if settings.max_width_px_tablet > 0 %}--group-mw-t: {{ settings.max_width_px_tablet }}px;{% endif -%}
+    {%- if settings.max_width_px_mobile > 0 %}--group-mw-m: {{ settings.max_width_px_mobile }}px;{% endif %}
     {% if settings.mobile_order != blank %}--mobile-order: {{ settings.mobile_order }};{% endif %}
     {% if settings.separator != blank %}--group-separator: '{{ settings.separator | replace: "\\", "" | replace: "'", "" | escape }}';{% endif %}
     {% if settings.separator_color != blank %}--group-separator-color: {{ settings.separator_color }};{% endif %}
@@ -87,6 +90,23 @@
 </div>
 
 {% stylesheet %}
+  /* Optional max width per breakpoint; tablet and mobile fall back to desktop. */
+  .group-block {
+    max-width: var(--group-mw-m, var(--group-mw-d, none));
+  }
+
+  @media screen and (min-width: 750px) {
+    .group-block {
+      max-width: var(--group-mw-t, var(--group-mw-d, none));
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .group-block {
+      max-width: var(--group-mw-d, none);
+    }
+  }
+
   .group-block__link {
     position: absolute;
     inset: 0;
