@@ -687,6 +687,20 @@
       "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
     },
     {
+      "type": "checkbox",
+      "id": "plan_ribbon_folds",
+      "label": "t:settings.plan_ribbon_folds",
+      "default": true,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "plan_ribbon_fold_color",
+      "label": "t:settings.plan_ribbon_fold_color",
+      "info": "t:info.plan_ribbon_fold_color",
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' and block.settings.plan_ribbon_folds }}"
+    },
+    {
       "type": "header",
       "content": "t:content.plan_title_typography",
       "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"

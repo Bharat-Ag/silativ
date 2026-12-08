@@ -19,6 +19,7 @@
 
 <li
   class="pdp-gift-tile{% if unlocked %} pdp-gift-tile--unlocked{% else %} pdp-gift-tile--locked{% endif %}"
+  data-unlock-cents="{{ unlock_cents }}"
   {{ block.shopify_attributes }}
 >
   {%- if bs.badge != blank or bs.badge_value != blank -%}
@@ -31,19 +32,16 @@
     </span>
   {%- endif -%}
   <span class="pdp-gift-tile__icon">
-    {%- if unlocked -%}
-      {%- if bs.icon != blank -%}
-        {{ bs.icon | image_url: width: 120 | image_tag: widths: '60, 120', sizes: '60px', loading: 'lazy', alt: '', class: 'pdp-gift-tile__image' }}
-      {%- endif -%}
-    {%- else -%}
-      <svg class="pdp-gift-tile__lock" aria-hidden="true" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="M6.75 9V6.75a3.25 3.25 0 0 1 6.5 0V9" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>
+    {%- if bs.icon != blank -%}
+      {{ bs.icon | image_url: width: 120 | image_tag: widths: '60, 120', sizes: '60px', loading: 'eager', alt: '', class: 'pdp-gift-tile__image' }}
     {%- endif -%}
+    <svg class="pdp-gift-tile__lock" aria-hidden="true" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="M6.75 9V6.75a3.25 3.25 0 0 1 6.5 0V9" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>
   </span>
   <span class="pdp-gift-tile__label">{{ bs.label | escape }}</span>
-  {%- unless unlocked -%}
+  {%- if unlock_cents > 0 -%}
     {%- assign unlock_label = unlock_cents | money_without_trailing_zeros -%}
-    <span class="visually-hidden">{{ 'content.cart_gift_locked' | t: amount: unlock_label }}</span>
-  {%- endunless -%}
+    <span class="pdp-gift-tile__locked-text visually-hidden">{{ 'content.cart_gift_locked' | t: amount: unlock_label }}</span>
+  {%- endif -%}
 </li>
 
 {% stylesheet %}
@@ -108,6 +106,12 @@
     width: 70%;
     height: 70%;
     color: var(--gt-lkc, #6f7c87);
+  }
+
+  .pdp-gift-tile--unlocked .pdp-gift-tile__lock,
+  .pdp-gift-tile--unlocked .pdp-gift-tile__locked-text,
+  .pdp-gift-tile--locked .pdp-gift-tile__image {
+    display: none;
   }
 
   .pdp-gift-tile__label {

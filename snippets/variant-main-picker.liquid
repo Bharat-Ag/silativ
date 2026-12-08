@@ -32,7 +32,7 @@
     {% render 'variant-plan-card-styles' %}
   {% endif %}
   <variant-picker
-    class="variant-picker spacing-style variant-picker--{{ block_settings.alignment }}{% if block_settings.variant_style == 'plan_cards' %} variant-picker--plan-cards{% endif %}{% if has_custom_variant_buttons %} variant-picker--custom-{{ block.id }}{% endif %}"
+    class="variant-picker spacing-style variant-picker--{{ block_settings.alignment }}{% if block_settings.variant_style == 'plan_cards' %} variant-picker--plan-cards{% if block_settings.plan_ribbon_folds != false %} variant-picker--ribbon-folds{% endif %}{% endif %}{% if has_custom_variant_buttons %} variant-picker--custom-{{ block.id }}{% endif %}"
     style="
       {% render 'spacing-style', settings: block_settings %}
        {% if block_settings.option_label_text_color != blank %}
@@ -106,6 +106,7 @@
       {%- if block_settings.plan_ribbon_color != blank %} --vp-rc-d: {{ block_settings.plan_ribbon_color }};{% endif -%}
       {%- if block_settings.plan_ribbon_color_tablet != blank %} --vp-rc-t: {{ block_settings.plan_ribbon_color_tablet }};{% endif -%}
       {%- if block_settings.plan_ribbon_color_mobile != blank %} --vp-rc-m: {{ block_settings.plan_ribbon_color_mobile }};{% endif -%}
+      {%- if block_settings.plan_ribbon_fold_color != blank %} --vp-rfc: {{ block_settings.plan_ribbon_fold_color }};{% endif -%}
       {%- render 'typo-vars', s: block_settings, key: 'plan_title', var: 'vp-t' -%}
       {%- render 'typo-vars', s: block_settings, key: 'plan_price', var: 'vp-p' -%}
       {%- render 'typo-vars', s: block_settings, key: 'plan_badge', var: 'vp-b' -%}

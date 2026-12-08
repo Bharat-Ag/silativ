@@ -149,6 +149,27 @@
     pointer-events: none;
   }
 
+  /* Folded ribbon corners: small triangles behind the ribbon's top corners. */
+  .variant-picker--ribbon-folds .variant-plan__ribbon::before,
+  .variant-picker--ribbon-folds .variant-plan__ribbon::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.2em;
+    width: 0;
+    height: 0;
+    border-block-start: 0.8em solid var(--vp-rfc, color-mix(in srgb, var(--vp-rbg, #14354b) 45%, #000));
+  }
+
+  .variant-picker--ribbon-folds .variant-plan__ribbon::before {
+    inset-inline-end: 100%;
+    border-inline-start: 0.7em solid transparent;
+  }
+
+  .variant-picker--ribbon-folds .variant-plan__ribbon::after {
+    inset-inline-start: 100%;
+    border-inline-end: 0.7em solid transparent;
+  }
+
   .variant-plan__media {
     flex: 0 0 auto;
     width: var(--vp-is, 50px);

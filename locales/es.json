@@ -10,7 +10,7 @@
 {
   "blocks": {
     "pdp_rating_stars": "{{ count }} de 5 estrellas",
-    "pdp_subscription_no_plans": "Las recargas automáticas necesitan una app de suscripciones y un plan de venta en este producto. Este aviso solo se ve en el editor del tema.",
+    "pdp_subscription_no_plans": "Solo vista previa: esta caja está oculta en la tienda hasta que una app de suscripciones añada un plan de venta a este producto.",
     "load_video": "Cargar video: {{ description }}",
     "sold_out": "Agotado",
     "email_signup": {

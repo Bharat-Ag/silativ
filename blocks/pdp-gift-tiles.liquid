@@ -1,7 +1,7 @@
 {%- doc -%}
   "Free gifts unlocked" row for the product page. Each child tile (blocks/_pdp-gift-tile.liquid) unlocks
-  when the selected variant's price reaches its amount; the row re-renders on variant change through
-  <variant-refresh>. Tile layout, colors and typography are shared here.
+  when the selected variant's price reaches its amount; tiles switch instantly on variant change
+  through <gift-unlock> (assets/gift-unlock.js), then <variant-refresh> re-renders them from the server. Tile layout, colors and typography are shared here.
 {%- enddoc -%}
 
 {%- assign bs = block.settings -%}
@@ -9,6 +9,10 @@
 <script
   type="module"
   src="{{ 'variant-refresh.js' | asset_url }}"
+></script>
+<script
+  type="module"
+  src="{{ 'gift-unlock.js' | asset_url }}"
 ></script>
 
 <div
@@ -92,13 +96,22 @@
   {%- if bs.heading != blank -%}
     <p class="pdp-gift-tiles__heading">{{ bs.heading | escape }}</p>
   {%- endif -%}
+  {%- capture variant_prices -%}
+    {
+    {%- for variant in closest.product.variants -%}
+      "{{ variant.id }}": {{ variant.price }}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+    }
+  {%- endcapture -%}
   <variant-refresh data-key="{{ block.id }}">
-    <ul
-      class="pdp-gift-tiles__list list-unstyled"
-      role="list"
-    >
-      {% content_for 'blocks' %}
-    </ul>
+    <gift-unlock data-variant-prices="{{ variant_prices | strip | escape }}">
+      <ul
+        class="pdp-gift-tiles__list list-unstyled"
+        role="list"
+      >
+        {% content_for 'blocks' %}
+      </ul>
+    </gift-unlock>
   </variant-refresh>
 </div>
 
@@ -194,7 +207,8 @@
     color: var(--gt-hc, #14354b);
   }
 
-  .pdp-gift-tiles variant-refresh {
+  .pdp-gift-tiles variant-refresh,
+  .pdp-gift-tiles gift-unlock {
     display: block;
   }
 

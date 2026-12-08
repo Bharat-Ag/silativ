@@ -1,7 +1,7 @@
 {%- doc -%}
   "Automatic refills" subscription checkbox for the product page. When checked it submits the product's
   first selling plan with the buy buttons form (BuyButtons-ProductForm-<section id>). Needs a subscription
-  app that adds a selling plan to the product; without one it renders only a notice in the theme editor.
+  app that adds a selling plan to the product; without one it is hidden on the storefront and shows a preview plus a notice in the theme editor.
 {%- enddoc -%}
 
 {%- liquid
@@ -66,53 +66,55 @@
     "
     {{ block.shopify_attributes }}
   >
-    {%- if selling_plan -%}
-      {%- if product.requires_selling_plan -%}
-        <input
-          type="hidden"
-          name="selling_plan"
-          value="{{ selling_plan.id }}"
-          form="{{ form_id }}"
-        >
-      {%- endif -%}
-      <label
-        class="pdp-subscription__label"
-        for="{{ input_id }}"
+    {%- if selling_plan and product.requires_selling_plan -%}
+      <input
+        type="hidden"
+        name="selling_plan"
+        value="{{ selling_plan.id }}"
+        form="{{ form_id }}"
       >
-        <input
-          type="checkbox"
-          class="pdp-subscription__input"
-          id="{{ input_id }}"
+    {%- endif -%}
+    <label
+      class="pdp-subscription__label"
+      for="{{ input_id }}"
+    >
+      <input
+        type="checkbox"
+        class="pdp-subscription__input"
+        id="{{ input_id }}"
+        {% if selling_plan %}
           {% unless product.requires_selling_plan %}
             name="selling_plan"
             value="{{ selling_plan.id }}"
             form="{{ form_id }}"
           {% endunless %}
-          {% if bs.checked_by_default or product.requires_selling_plan %}
-            checked
-          {% endif %}
-          {% if product.requires_selling_plan %}
-            disabled
-          {% endif %}
-        >
-        <span
-          class="pdp-subscription__check"
-          aria-hidden="true"
-        >
-          <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m5 10.5 3.25 3.25L15 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <span class="pdp-subscription__text">
-          {%- if bs.title != blank -%}
-            <span class="pdp-subscription__title">{{ bs.title | escape }}</span>
-          {%- endif -%}
-          {%- if bs.subtitle != blank -%}
-            <span class="pdp-subscription__subtitle">{{ bs.subtitle | escape }}</span>
-          {%- endif -%}
-        </span>
-      </label>
-    {%- else -%}
+        {% endif %}
+        {% if bs.checked_by_default or product.requires_selling_plan %}
+          checked
+        {% endif %}
+        {% if product.requires_selling_plan %}
+          disabled
+        {% endif %}
+      >
+      <span
+        class="pdp-subscription__check"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m5 10.5 3.25 3.25L15 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="pdp-subscription__text">
+        {%- if bs.title != blank -%}
+          <span class="pdp-subscription__title">{{ bs.title | escape }}</span>
+        {%- endif -%}
+        {%- if bs.subtitle != blank -%}
+          <span class="pdp-subscription__subtitle">{{ bs.subtitle | escape }}</span>
+        {%- endif -%}
+      </span>
+    </label>
+    {%- unless selling_plan -%}
+      {%- comment -%} Theme editor only: preview of the box plus why it is hidden on the storefront. {%- endcomment -%}
       <p class="pdp-subscription__notice">{{ 'blocks.pdp_subscription_no_plans' | t }}</p>
-    {%- endif -%}
+    {%- endunless -%}
   </div>
 {%- endif -%}
 
@@ -253,8 +255,11 @@
   }
 
   .pdp-subscription__notice {
-    margin: 0;
-    font-size: 0.875rem;
+    margin: 0.75rem 0 0;
+    padding-block-start: 0.5rem;
+    border-block-start: 1px dashed currentColor;
+    font-size: 0.8125rem;
+    opacity: 0.8;
   }
 
   .pdp-subscription__title {
