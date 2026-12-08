@@ -1,0 +1,384 @@
+{%- doc -%}
+  One card inside "Ingredient slider": number, image pinned to the top corner,
+  eyebrow, title, subtitle, text and a footer tag under a divider. Shared
+  styles come from the parent; image size and offset can be overridden per card.
+{%- enddoc -%}
+
+{%- assign bs = block.settings -%}
+{%- capture card_markup -%}
+  <div
+    class="ingredient-card"
+    style="
+      {%- if bs['image_width'] != blank %} --ic-iw-d: {{ bs['image_width'] }}px;{% endif -%}
+      {%- if bs['image_width_tablet'] != blank %} --ic-iw-t: {{ bs['image_width_tablet'] }}px;{% endif -%}
+      {%- if bs['image_width_mobile'] != blank %} --ic-iw-m: {{ bs['image_width_mobile'] }}px;{% endif -%}
+      {%- if bs['image_offset_top'] != blank %} --ic-it-d: {{ bs['image_offset_top'] }}px;{% endif -%}
+      {%- if bs['image_offset_top_tablet'] != blank %} --ic-it-t: {{ bs['image_offset_top_tablet'] }}px;{% endif -%}
+      {%- if bs['image_offset_top_mobile'] != blank %} --ic-it-m: {{ bs['image_offset_top_mobile'] }}px;{% endif -%}
+      {%- if bs['image_offset_right'] != blank %} --ic-ir-d: {{ bs['image_offset_right'] }}px;{% endif -%}
+      {%- if bs['image_offset_right_tablet'] != blank %} --ic-ir-t: {{ bs['image_offset_right_tablet'] }}px;{% endif -%}
+      {%- if bs['image_offset_right_mobile'] != blank %} --ic-ir-m: {{ bs['image_offset_right_mobile'] }}px;{% endif -%}
+    "
+    {{ block.shopify_attributes }}
+  >
+    {%- if bs.image != blank -%}
+      {{ bs.image | image_url: width: 600 | image_tag: widths: '200, 300, 400, 600', sizes: '200px', loading: 'lazy', class: 'ingredient-card__image', alt: '' }}
+    {%- endif -%}
+    {%- if bs.number != blank -%}<p class="ingredient-card__number">{{ bs.number | escape }}</p>{%- endif -%}
+    <div class="ingredient-card__content">
+      {%- if bs.eyebrow != blank -%}<p class="ingredient-card__eyebrow">{{ bs.eyebrow | escape }}</p>{%- endif -%}
+      {%- if bs.title != blank -%}<h3 class="ingredient-card__title">{{ bs.title | escape }}</h3>{%- endif -%}
+      {%- if bs.subtitle != blank -%}<p class="ingredient-card__subtitle">{{ bs.subtitle | escape }}</p>{%- endif -%}
+      {%- if bs.text != blank -%}<p class="ingredient-card__text">{{ bs.text | escape | newline_to_br }}</p>{%- endif -%}
+    </div>
+    {%- if bs.tag != blank -%}
+      <div class="ingredient-card__footer">
+        <p class="ingredient-card__tag">{{ bs.tag | escape }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+{%- endcapture -%}
+
+{% render 'slideshow-slide', index: 0, class: 'ingredient-card-slide', children: card_markup, navigate_to_slide: false %}
+
+{% stylesheet %}
+  .ingredient-card {
+    --ic-iw: var(--ic-iw-m, var(--ic-iw-d, var(--is-iw, 170px)));
+    --ic-it: var(--ic-it-m, var(--ic-it-d, var(--is-it, 0px)));
+    --ic-ir: var(--ic-ir-m, var(--ic-ir-d, var(--is-ir, 0px)));
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    height: 100%;
+    min-width: 0;
+    min-height: var(--is-mh, 0px);
+    padding: var(--is-pt, 28px) var(--is-px, 32px) var(--is-pb, 32px);
+    overflow: hidden;
+    border-radius: var(--is-r, 24px);
+    background-color: var(--is-bg, #fff);
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      --ic-iw: var(--ic-iw-t, var(--ic-iw-d, var(--is-iw, 170px)));
+      --ic-it: var(--ic-it-t, var(--ic-it-d, var(--is-it, 0px)));
+      --ic-ir: var(--ic-ir-t, var(--ic-ir-d, var(--is-ir, 0px)));
+    }
+
+    @media screen and (min-width: 990px) {
+      --ic-iw: var(--ic-iw-d, var(--is-iw, 180px));
+      --ic-it: var(--ic-it-d, var(--is-it, 0px));
+      --ic-ir: var(--ic-ir-d, var(--is-ir, 0px));
+    }
+  }
+
+  /* Pinned to the top corner; the card clips whatever extends past its edge. */
+  .ingredient-card__image {
+    position: absolute;
+    inset-block-start: var(--ic-it);
+    inset-inline-end: var(--ic-ir);
+    width: var(--ic-iw);
+    height: auto;
+    pointer-events: none;
+  }
+
+  .ingredient-card__content,
+  .ingredient-card__number {
+    position: relative;
+  }
+
+  .ingredient-card .ingredient-card__number {
+    margin: 0;
+    color: var(--is-nc, #91a4b4);
+    font-size: var(--is-n-fs, 48px);
+  }
+
+  .ingredient-card__content {
+    margin-block-start: var(--is-cmt, 80px);
+  }
+
+  .ingredient-card .ingredient-card__eyebrow {
+    margin: 0;
+    color: var(--is-ec, #172033);
+    font-size: var(--is-e-fs, 13px);
+  }
+
+  .ingredient-card .ingredient-card__title {
+    margin: var(--is-t-mt, 2px) 0 0;
+    color: var(--is-tc, #14354b);
+    font-size: var(--is-t-fs, 24px);
+    overflow-wrap: anywhere;
+  }
+
+  .ingredient-card .ingredient-card__subtitle {
+    margin: var(--is-s-mt, 24px) 0 0;
+    color: var(--is-sc, #14344b);
+    font-size: var(--is-s-fs, 16px);
+  }
+
+  .ingredient-card .ingredient-card__text {
+    margin: var(--is-x-mt, 12px) 0 0;
+    color: var(--is-xc, #2c3e4f);
+    font-size: var(--is-x-fs, 14px);
+    overflow-wrap: anywhere;
+  }
+
+  /* Pushed to the bottom so tags line up across cards of different lengths. */
+  .ingredient-card__footer {
+    margin-block-start: auto;
+    padding-block-start: var(--is-fs, 32px);
+  }
+
+  .ingredient-card .ingredient-card__tag {
+    margin: 0;
+    padding-block-start: var(--is-g-mt, 20px);
+    border-block-start: 1px solid var(--is-dc, #d9dee3);
+    color: var(--is-gc, #14344b);
+    font-size: var(--is-g-fs, 13px);
+  }
+
+  .ingredient-card .ingredient-card__number {
+    font-family: var(--is-n-font-m, var(--is-n-font, var(--font-body--family)));
+    font-weight: var(--is-n-weight-m, var(--is-n-weight, 400));
+    text-transform: var(--is-n-case-m, var(--is-n-case, none));
+    letter-spacing: var(--is-n-ls-m, var(--is-n-ls-d, normal));
+    line-height: var(--is-n-lh-m, var(--is-n-lh-d, 1.1));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--is-n-font-t, var(--is-n-font, var(--font-body--family)));
+      font-weight: var(--is-n-weight-t, var(--is-n-weight, 400));
+      text-transform: var(--is-n-case-t, var(--is-n-case, none));
+      letter-spacing: var(--is-n-ls-t, var(--is-n-ls-d, normal));
+      line-height: var(--is-n-lh-t, var(--is-n-lh-d, 1.1));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--is-n-font, var(--font-body--family));
+      font-weight: var(--is-n-weight, 400);
+      text-transform: var(--is-n-case, none);
+      letter-spacing: var(--is-n-ls-d, normal);
+      line-height: var(--is-n-lh-d, 1.1);
+    }
+  }
+
+  .ingredient-card .ingredient-card__eyebrow {
+    font-family: var(--is-e-font-m, var(--is-e-font, var(--font-body--family)));
+    font-weight: var(--is-e-weight-m, var(--is-e-weight, 400));
+    text-transform: var(--is-e-case-m, var(--is-e-case, uppercase));
+    letter-spacing: var(--is-e-ls-m, var(--is-e-ls-d, normal));
+    line-height: var(--is-e-lh-m, var(--is-e-lh-d, 1.4));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--is-e-font-t, var(--is-e-font, var(--font-body--family)));
+      font-weight: var(--is-e-weight-t, var(--is-e-weight, 400));
+      text-transform: var(--is-e-case-t, var(--is-e-case, uppercase));
+      letter-spacing: var(--is-e-ls-t, var(--is-e-ls-d, normal));
+      line-height: var(--is-e-lh-t, var(--is-e-lh-d, 1.4));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--is-e-font, var(--font-body--family));
+      font-weight: var(--is-e-weight, 400);
+      text-transform: var(--is-e-case, uppercase);
+      letter-spacing: var(--is-e-ls-d, normal);
+      line-height: var(--is-e-lh-d, 1.4);
+    }
+  }
+
+  .ingredient-card .ingredient-card__title {
+    font-family: var(--is-t-font-m, var(--is-t-font, var(--font-heading--family)));
+    font-weight: var(--is-t-weight-m, var(--is-t-weight, var(--font-heading--weight)));
+    text-transform: var(--is-t-case-m, var(--is-t-case, none));
+    letter-spacing: var(--is-t-ls-m, var(--is-t-ls-d, normal));
+    line-height: var(--is-t-lh-m, var(--is-t-lh-d, 1.2));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--is-t-font-t, var(--is-t-font, var(--font-heading--family)));
+      font-weight: var(--is-t-weight-t, var(--is-t-weight, var(--font-heading--weight)));
+      text-transform: var(--is-t-case-t, var(--is-t-case, none));
+      letter-spacing: var(--is-t-ls-t, var(--is-t-ls-d, normal));
+      line-height: var(--is-t-lh-t, var(--is-t-lh-d, 1.2));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--is-t-font, var(--font-heading--family));
+      font-weight: var(--is-t-weight, var(--font-heading--weight));
+      text-transform: var(--is-t-case, none);
+      letter-spacing: var(--is-t-ls-d, normal);
+      line-height: var(--is-t-lh-d, 1.2);
+    }
+  }
+
+  .ingredient-card .ingredient-card__subtitle {
+    font-family: var(--is-s-font-m, var(--is-s-font, var(--font-body--family)));
+    font-weight: var(--is-s-weight-m, var(--is-s-weight, 400));
+    text-transform: var(--is-s-case-m, var(--is-s-case, none));
+    letter-spacing: var(--is-s-ls-m, var(--is-s-ls-d, normal));
+    line-height: var(--is-s-lh-m, var(--is-s-lh-d, 1.4));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--is-s-font-t, var(--is-s-font, var(--font-body--family)));
+      font-weight: var(--is-s-weight-t, var(--is-s-weight, 400));
+      text-transform: var(--is-s-case-t, var(--is-s-case, none));
+      letter-spacing: var(--is-s-ls-t, var(--is-s-ls-d, normal));
+      line-height: var(--is-s-lh-t, var(--is-s-lh-d, 1.4));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--is-s-font, var(--font-body--family));
+      font-weight: var(--is-s-weight, 400);
+      text-transform: var(--is-s-case, none);
+      letter-spacing: var(--is-s-ls-d, normal);
+      line-height: var(--is-s-lh-d, 1.4);
+    }
+  }
+
+  .ingredient-card .ingredient-card__text {
+    font-family: var(--is-x-font-m, var(--is-x-font, var(--font-body--family)));
+    font-weight: var(--is-x-weight-m, var(--is-x-weight, 400));
+    text-transform: var(--is-x-case-m, var(--is-x-case, none));
+    letter-spacing: var(--is-x-ls-m, var(--is-x-ls-d, normal));
+    line-height: var(--is-x-lh-m, var(--is-x-lh-d, 1.5));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--is-x-font-t, var(--is-x-font, var(--font-body--family)));
+      font-weight: var(--is-x-weight-t, var(--is-x-weight, 400));
+      text-transform: var(--is-x-case-t, var(--is-x-case, none));
+      letter-spacing: var(--is-x-ls-t, var(--is-x-ls-d, normal));
+      line-height: var(--is-x-lh-t, var(--is-x-lh-d, 1.5));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--is-x-font, var(--font-body--family));
+      font-weight: var(--is-x-weight, 400);
+      text-transform: var(--is-x-case, none);
+      letter-spacing: var(--is-x-ls-d, normal);
+      line-height: var(--is-x-lh-d, 1.5);
+    }
+  }
+
+  .ingredient-card .ingredient-card__tag {
+    font-family: var(--is-g-font-m, var(--is-g-font, var(--font-body--family)));
+    font-weight: var(--is-g-weight-m, var(--is-g-weight, 400));
+    text-transform: var(--is-g-case-m, var(--is-g-case, uppercase));
+    letter-spacing: var(--is-g-ls-m, var(--is-g-ls-d, normal));
+    line-height: var(--is-g-lh-m, var(--is-g-lh-d, 1.4));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--is-g-font-t, var(--is-g-font, var(--font-body--family)));
+      font-weight: var(--is-g-weight-t, var(--is-g-weight, 400));
+      text-transform: var(--is-g-case-t, var(--is-g-case, uppercase));
+      letter-spacing: var(--is-g-ls-t, var(--is-g-ls-d, normal));
+      line-height: var(--is-g-lh-t, var(--is-g-lh-d, 1.4));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--is-g-font, var(--font-body--family));
+      font-weight: var(--is-g-weight, 400);
+      text-transform: var(--is-g-case, uppercase);
+      letter-spacing: var(--is-g-ls-d, normal);
+      line-height: var(--is-g-lh-d, 1.4);
+    }
+  }
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.ingredient_card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "number",
+      "label": "t:settings.number",
+      "default": "01"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:settings.eyebrow",
+      "default": "VITAMINA B3"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:settings.title",
+      "default": "Niacinamida"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "t:settings.subtitle",
+      "default": "Apoya la barrera de la piel"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:settings.text",
+      "default": "Describe brevemente el papel de este ingrediente."
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "t:settings.tag",
+      "default": "CUIDADO DEL CUERO CABELLUDO"
+    },
+    {
+      "type": "header",
+      "content": "t:content.image_overrides",
+      "info": "t:info.image_overrides_help"
+    },
+    {
+      "type": "number",
+      "id": "image_width",
+      "label": "t:settings.image_width"
+    },
+    {
+      "type": "number",
+      "id": "image_width_tablet",
+      "label": "t:settings.image_width_tablet"
+    },
+    {
+      "type": "number",
+      "id": "image_width_mobile",
+      "label": "t:settings.image_width_mobile"
+    },
+    {
+      "type": "number",
+      "id": "image_offset_top",
+      "label": "t:settings.image_offset_top"
+    },
+    {
+      "type": "number",
+      "id": "image_offset_top_tablet",
+      "label": "t:settings.image_offset_top_tablet"
+    },
+    {
+      "type": "number",
+      "id": "image_offset_top_mobile",
+      "label": "t:settings.image_offset_top_mobile"
+    },
+    {
+      "type": "number",
+      "id": "image_offset_right",
+      "label": "t:settings.image_offset_right"
+    },
+    {
+      "type": "number",
+      "id": "image_offset_right_tablet",
+      "label": "t:settings.image_offset_right_tablet"
+    },
+    {
+      "type": "number",
+      "id": "image_offset_right_mobile",
+      "label": "t:settings.image_offset_right_mobile"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,204 @@
+{%- doc -%}
+  Shared shell for card sliders: wraps slides in the theme's native slideshow
+  with prev/next arrows below. Reads the shared slider settings from `bs`
+  (cards_visible, cards_gap, loop, show_arrows, arrows_alignment,
+  arrows_margin_top, arrow_size and arrow colors, each with _tablet/_mobile).
+  Used by blocks/card-slider.liquid and blocks/ingredient-slider.liquid.
+
+  @param {object} bs - The slider block's settings
+  @param {string} slides - Rendered slides (the block's content_for 'blocks')
+  @param {string} [class] - Extra classes for the wrapper
+  @param {string} [style] - Extra inline custom properties for the wrapper
+  @param {string} [attributes] - Extra attributes, e.g. block.shopify_attributes
+
+  @example
+  {% render 'card-slider-shell', bs: block.settings, slides: slides, class: 'ingredient-slider', attributes: block.shopify_attributes %}
+{%- enddoc -%}
+
+{%- liquid
+  assign ar_d = bs.show_arrows | default: 'hide'
+  assign ar_t = bs.show_arrows_tablet | default: ar_d
+  assign ar_m = bs.show_arrows_mobile | default: ar_d
+-%}
+
+{%- capture footer -%}
+  <div class="card-slider__footer">
+    <div class="card-slider__arrows-wrap" ref="slideshowControls">
+      {% render 'slideshow-arrows', class: 'card-slider__arrows', icon_style: 'arrow', icon_shape: 'none', arrows_position: 'right' %}
+    </div>
+  </div>
+{%- endcapture -%}
+
+<div
+  class="card-slider card-slider--arrows-d-{{ ar_d }} card-slider--arrows-t-{{ ar_t }} card-slider--arrows-m-{{ ar_m }} {{ class }}"
+  style="
+    {%- if bs['cards_visible'] != blank %} --cs-cv-d: {{ bs['cards_visible'] }};{% endif -%}
+    {%- if bs['cards_visible_tablet'] != blank %} --cs-cv-t: {{ bs['cards_visible_tablet'] }};{% endif -%}
+    {%- if bs['cards_visible_mobile'] != blank %} --cs-cv-m: {{ bs['cards_visible_mobile'] }};{% endif -%}
+    {%- if bs['cards_gap'] != blank %} --cs-gap-d: {{ bs['cards_gap'] }}px;{% endif -%}
+    {%- if bs['cards_gap_tablet'] != blank %} --cs-gap-t: {{ bs['cards_gap_tablet'] }}px;{% endif -%}
+    {%- if bs['cards_gap_mobile'] != blank %} --cs-gap-m: {{ bs['cards_gap_mobile'] }}px;{% endif -%}
+    {%- if bs['arrows_margin_top'] != blank %} --cs-amt-d: {{ bs['arrows_margin_top'] }}px;{% endif -%}
+    {%- if bs['arrows_margin_top_tablet'] != blank %} --cs-amt-t: {{ bs['arrows_margin_top_tablet'] }}px;{% endif -%}
+    {%- if bs['arrows_margin_top_mobile'] != blank %} --cs-amt-m: {{ bs['arrows_margin_top_mobile'] }}px;{% endif -%}
+    {%- if bs['arrow_size'] != blank %} --cs-as-d: {{ bs['arrow_size'] }}px;{% endif -%}
+    {%- if bs['arrow_size_tablet'] != blank %} --cs-as-t: {{ bs['arrow_size_tablet'] }}px;{% endif -%}
+    {%- if bs['arrow_size_mobile'] != blank %} --cs-as-m: {{ bs['arrow_size_mobile'] }}px;{% endif -%}
+    {%- if bs.arrow_color != blank %} --cs-ac-d: {{ bs.arrow_color }};{% endif -%}
+    {%- if bs.arrow_color_tablet != blank %} --cs-ac-t: {{ bs.arrow_color_tablet }};{% endif -%}
+    {%- if bs.arrow_color_mobile != blank %} --cs-ac-m: {{ bs.arrow_color_mobile }};{% endif -%}
+    {%- if bs.arrow_disabled_color != blank %} --cs-adc-d: {{ bs.arrow_disabled_color }};{% endif -%}
+    {%- if bs.arrow_disabled_color_tablet != blank %} --cs-adc-t: {{ bs.arrow_disabled_color_tablet }};{% endif -%}
+    {%- if bs.arrow_disabled_color_mobile != blank %} --cs-adc-m: {{ bs.arrow_disabled_color_mobile }};{% endif -%}
+    {%- if bs.arrow_hover_background != blank %} --cs-ahb-d: {{ bs.arrow_hover_background }};{% endif -%}
+    {%- if bs.arrow_hover_background_tablet != blank %} --cs-ahb-t: {{ bs.arrow_hover_background_tablet }};{% endif -%}
+    {%- if bs.arrow_hover_background_mobile != blank %} --cs-ahb-m: {{ bs.arrow_hover_background_mobile }};{% endif -%}
+    {%- if bs.arrow_hover_color != blank %} --cs-ahc-d: {{ bs.arrow_hover_color }};{% endif -%}
+    {%- if bs.arrow_hover_color_tablet != blank %} --cs-ahc-t: {{ bs.arrow_hover_color_tablet }};{% endif -%}
+    {%- if bs.arrow_hover_color_mobile != blank %} --cs-ahc-m: {{ bs.arrow_hover_color_mobile }};{% endif -%}
+    {%- if bs.arrows_alignment != blank %} --cs-aal-d: {{ bs.arrows_alignment }};{% endif -%}
+    {%- if bs.arrows_alignment_tablet != blank %} --cs-aal-t: {{ bs.arrows_alignment_tablet }};{% endif -%}
+    {%- if bs.arrows_alignment_mobile != blank %} --cs-aal-m: {{ bs.arrows_alignment_mobile }};{% endif -%}
+    {{ style }}
+  "
+  {{ attributes }}
+>
+  {% render 'slideshow',
+    class: 'card-slider__carousel',
+    slides: slides,
+    controls: footer,
+    show_arrows: false,
+    animate_arrows: false,
+    infinite: bs.loop,
+    slide_size: 'auto',
+    auto_hide_controls: true
+  %}
+</div>
+
+{% stylesheet %}
+  .card-slider {
+    width: 100%;
+    min-width: 0;
+    --cs-cv: var(--cs-cv-m, var(--cs-cv-d));
+    --cs-gap: var(--cs-gap-m, var(--cs-gap-d));
+    --cs-amt: var(--cs-amt-m, var(--cs-amt-d));
+    --cs-as: var(--cs-as-m, var(--cs-as-d));
+    --cs-ac: var(--cs-ac-m, var(--cs-ac-d));
+    --cs-adc: var(--cs-adc-m, var(--cs-adc-d));
+    --cs-ahb: var(--cs-ahb-m, var(--cs-ahb-d));
+    --cs-ahc: var(--cs-ahc-m, var(--cs-ahc-d));
+    --cs-aal: var(--cs-aal-m, var(--cs-aal-d));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      --cs-cv: var(--cs-cv-t, var(--cs-cv-d));
+      --cs-gap: var(--cs-gap-t, var(--cs-gap-d));
+      --cs-amt: var(--cs-amt-t, var(--cs-amt-d));
+      --cs-as: var(--cs-as-t, var(--cs-as-d));
+      --cs-ac: var(--cs-ac-t, var(--cs-ac-d));
+      --cs-adc: var(--cs-adc-t, var(--cs-adc-d));
+      --cs-ahb: var(--cs-ahb-t, var(--cs-ahb-d));
+      --cs-ahc: var(--cs-ahc-t, var(--cs-ahc-d));
+      --cs-aal: var(--cs-aal-t, var(--cs-aal-d));
+    }
+
+    @media screen and (min-width: 990px) {
+      --cs-cv: var(--cs-cv-d);
+      --cs-gap: var(--cs-gap-d);
+      --cs-amt: var(--cs-amt-d);
+      --cs-as: var(--cs-as-d);
+      --cs-ac: var(--cs-ac-d);
+      --cs-adc: var(--cs-adc-d);
+      --cs-ahb: var(--cs-ahb-d);
+      --cs-ahc: var(--cs-ahc-d);
+      --cs-aal: var(--cs-aal-d);
+    }
+  }
+
+  /* Let the section background show through the slider. */
+  .card-slider__carousel > slideshow-container {
+    background-color: transparent;
+  }
+
+  .card-slider__carousel > slideshow-container > slideshow-slides {
+    gap: var(--cs-gap, 16px);
+  }
+
+  .card-slider__carousel slideshow-slide {
+    scroll-snap-align: start;
+    --slide-width: calc((100% - var(--cs-gap, 16px) * (var(--cs-cv, 1) - 1)) / var(--cs-cv, 1));
+  }
+
+  .card-slider__footer {
+    display: flex;
+    justify-content: var(--cs-aal, center);
+    margin-block-start: var(--cs-amt, 32px);
+  }
+
+  .card-slider__arrows {
+    position: static;
+    inset: auto;
+    display: flex;
+    gap: var(--gap-sm, 12px);
+    align-items: center;
+    mix-blend-mode: normal;
+    pointer-events: auto;
+  }
+
+  /* The base arrows hide while dragging (they normally overlay media); these sit below the slides. */
+  slideshow-component[dragging] .card-slider__arrows {
+    display: flex;
+  }
+
+  .card-slider__arrows .slideshow-control {
+    opacity: 1;
+    position: static;
+    width: var(--cs-as, 52px);
+    height: var(--cs-as, 52px);
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border-radius: 50%;
+    background-color: transparent;
+    border: 1px solid var(--cs-ac, currentcolor);
+    color: var(--cs-ac, currentcolor);
+    transition: background-color var(--animation-speed) var(--animation-easing),
+      border-color var(--animation-speed) var(--animation-easing),
+      color var(--animation-speed) var(--animation-easing);
+  }
+
+  .card-slider__arrows .slideshow-control:not([disabled]):hover {
+    background-color: var(--cs-ahb, #0a1628);
+    border-color: var(--cs-ahb, #0a1628);
+    color: var(--cs-ahc, #fff);
+  }
+
+  .card-slider__arrows .slideshow-control[disabled] {
+    border-color: var(--cs-adc, #a7acb0);
+    color: var(--cs-adc, #a7acb0);
+    pointer-events: none;
+  }
+
+  .card-slider__arrows .svg-wrapper svg {
+    width: 40%;
+    height: 40%;
+  }
+
+  @media screen and (min-width: 990px) {
+    .card-slider--arrows-d-hide .card-slider__footer {
+      display: none;
+    }
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .card-slider--arrows-t-hide .card-slider__footer {
+      display: none;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .card-slider--arrows-m-hide .card-slider__footer {
+      display: none;
+    }
+  }
+
+{% endstylesheet %}
