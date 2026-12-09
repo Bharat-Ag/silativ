@@ -1414,12 +1414,18 @@ summary:hover {
   }
 }
 
-/* Group "Stack vertically on tablet"; must follow the rule above. */
+/* Group/section "Stack vertically on tablet"; must follow the rule above.
+   Stacked tablet layouts reuse the mobile order of their items, including items of flattened groups. */
 @media screen and (min-width: 750px) and (max-width: 989px) {
   .tablet-column {
     flex-flow: column nowrap;
     align-items: var(--horizontal-alignment-mobile, var(--horizontal-alignment));
     justify-content: var(--vertical-alignment-mobile);
+  }
+
+  .tablet-column > *,
+  .tablet-column > .group-block--flatten-tablet > .group-block-content > * {
+    order: var(--mobile-order, 0);
   }
 }
 

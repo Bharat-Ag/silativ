@@ -47,6 +47,14 @@ export default class VariantPicker extends Component {
 
     this.addEventListener('change', this.variantChanged.bind(this));
     this.#resizeObserver.observe(this);
+
+    // Plan cards can preselect a default plan (rendered checked with data-default-plan) on a plain
+    // product URL. Fire the normal change so price, buy button and URL follow that variant.
+    const defaultPlan = this.querySelector('input[data-default-plan]');
+    if (defaultPlan instanceof HTMLInputElement) {
+      delete defaultPlan.dataset.defaultPlan;
+      setTimeout(() => defaultPlan.dispatchEvent(new Event('change', { bubbles: true })));
+    }
   }
 
   disconnectedCallback() {

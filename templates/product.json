@@ -286,6 +286,7 @@
                 "plan_ribbon_3": "MEJOR VALOR",
                 "plan_ribbon_4": "",
                 "plan_ribbon_5": "",
+                "plan_default_position": 2,
                 "plan_title_size": 18,
                 "plan_title_size_tablet": 16,
                 "plan_title_size_mobile": 16,
@@ -719,7 +720,7 @@
             "width": "fill",
             "custom_width": 100,
             "custom_width_px": 300,
-            "width_tablet": "fit-content",
+            "width_tablet": "fill",
             "custom_width_tablet": 100,
             "custom_width_tablet_px": 300,
             "width_mobile": "fill",
@@ -1013,7 +1014,8 @@
         "enable_sticky_add_to_cart": true,
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 40,
-        "padding-block-end": 40
+        "padding-block-end": 40,
+        "stack_on_tablet": true
       }
     },
     "trust_bar": {
@@ -2702,9 +2704,9 @@
           "settings": {
             "content_direction": "column",
             "vertical_on_mobile": true,
-            "vertical_on_tablet": false,
+            "vertical_on_tablet": true,
             "flatten_on_mobile": true,
-            "flatten_on_tablet": false,
+            "flatten_on_tablet": true,
             "mobile_order": 1,
             "horizontal_alignment": "flex-start",
             "vertical_alignment": "center",
@@ -3087,7 +3089,7 @@
             "image": "shopify://shop_images/expert1.webp",
             "link": "",
             "image_ratio": "portrait",
-            "image_ratio_tablet": "portrait",
+            "image_ratio_tablet": "square",
             "image_ratio_mobile": "square",
             "image_position": "center center",
             "image_position_custom": "",
@@ -3097,7 +3099,7 @@
             "image_position_custom_mobile": "",
             "width": "custom",
             "custom_width": 47,
-            "width_tablet": "custom",
+            "width_tablet": "fill",
             "custom_width_tablet": 45,
             "width_mobile": "fill",
             "custom_width_mobile": 100,
@@ -3135,7 +3137,7 @@
         "horizontal_alignment_mobile": "flex-start",
         "vertical_alignment_flex_direction_column": "center",
         "gap": 72,
-        "gap_tablet": 40,
+        "gap_tablet": 20,
         "gap_mobile": 20,
         "section_width": "page-width",
         "page_margin_small_screens": false,
@@ -3163,7 +3165,8 @@
         "padding-block-end": 80,
         "content_max_width": 1060,
         "anchor_id": "",
-        "custom_class": ""
+        "custom_class": "",
+        "vertical_on_tablet": true
       }
     },
     "resenas": {

@@ -61,6 +61,14 @@
     },
     {
       "type": "checkbox",
+      "id": "vertical_on_tablet",
+      "label": "t:settings.vertical_on_tablet",
+      "info": "t:info.section_vertical_on_tablet",
+      "default": false,
+      "visible_if": "{{ section.settings.content_direction == 'row' }}"
+    },
+    {
+      "type": "checkbox",
       "id": "wrap_tablet",
       "label": "t:settings.wrap_tablet",
       "default": false,

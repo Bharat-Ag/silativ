@@ -80,6 +80,7 @@
         layout-panel-flex--{{ section.settings.content_direction }}
         section-content-wrapper
         {% if section.settings.vertical_on_mobile %} mobile-column{% endif %}
+        {% if section.settings.vertical_on_tablet %} tablet-column{% endif %}
         {% if section.settings.wrap_tablet %} layout-panel-flex--wrap-tablet{% endif %}
       "
       style="

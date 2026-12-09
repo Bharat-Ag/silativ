@@ -9,6 +9,7 @@
   @param {object} block_settings - The variant picker block settings
   @param {string} block_id - The variant picker block ID
   @param {number} fieldset_index - Index of this fieldset in the picker
+  @param {number} [default_position] - Card position (1-based) to preselect instead of the current variant; 0 keeps the current variant
 
   @example
   {% render 'variant-plan-cards', product_resource: product, product_option: option, block_settings: block.settings, block_id: block.id, fieldset_index: 0 %}
@@ -20,11 +21,33 @@
   ref="fieldsets[]"
 >
   <legend class="visually-hidden">{{ product_option.name | escape }}</legend>
+  {%- liquid
+    # Use the default plan only when it exists, is available and is not already the current variant.
+    assign use_default_plan = false
+    assign default_position = default_position | default: 0
+    if default_position > 0
+      assign default_index = default_position | minus: 1
+      assign default_option_value = product_option.values[default_index]
+      if default_option_value and default_option_value.available and default_option_value.selected == false
+        assign use_default_plan = true
+      endif
+    endif
+  -%}
   {%- for product_option_value in product_option.values -%}
     {%- liquid
       assign plan_variant = product_option_value.variant
       assign ribbon_key = 'plan_ribbon_' | append: forloop.index
       assign ribbon = block_settings[ribbon_key]
+
+      assign is_checked = product_option_value.selected
+      assign is_default = false
+      if use_default_plan
+        assign is_checked = false
+        if forloop.index == default_position
+          assign is_checked = true
+          assign is_default = true
+        endif
+      endif
 
       assign save_percent = 0
       if plan_variant.compare_at_price > plan_variant.price
@@ -57,9 +80,14 @@
         {% endif %}
         {% if product_option_value.selected %}
           data-current-checked="true"
-          checked
         {% else %}
           data-current-checked="false"
+        {% endif %}
+        {% if is_checked %}
+          checked
+        {% endif %}
+        {% if is_default %}
+          data-default-plan
         {% endif %}
       >
       {%- if ribbon != blank -%}

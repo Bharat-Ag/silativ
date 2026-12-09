@@ -149,7 +149,7 @@
     pointer-events: none;
   }
 
-  /* Folded ribbon corners: small triangles behind the ribbon's top corners. */
+  /* Folded ribbon corners: small triangles beside the ribbon, square corner at the bottom against the ribbon. */
   .variant-picker--ribbon-folds .variant-plan__ribbon::before,
   .variant-picker--ribbon-folds .variant-plan__ribbon::after {
     content: '';
@@ -157,7 +157,7 @@
     inset-block-start: 0.2em;
     width: 0;
     height: 0;
-    border-block-start: 0.8em solid var(--vp-rfc, color-mix(in srgb, var(--vp-rbg, #14354b) 45%, #000));
+    border-block-end: 0.8em solid var(--vp-rfc, color-mix(in srgb, var(--vp-rbg, #14354b) 45%, #000));
   }
 
   .variant-picker--ribbon-folds .variant-plan__ribbon::before {

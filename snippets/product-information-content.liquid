@@ -67,6 +67,10 @@
     assign product_grid_class = product_grid_class | append: ' product-information--media-left'
   endif
 
+  if settings.stack_on_tablet
+    assign product_grid_class = product_grid_class | append: ' product-information--stack-tablet'
+  endif
+
   if settings.equal_columns
     assign product_grid_class = product_grid_class | append: ' product-information__grid--half'
 
@@ -320,6 +324,42 @@
             grid-column: 1 / 3;
           }
         }
+      }
+    }
+  }
+
+  /* "Stack on tablet": tablet uses the mobile layout (media full width on top, details below, extras last).
+     Repeated class outranks the two-column and equal-column (:has) rules above. */
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .product-information__grid.product-information--stack-tablet.product-information--stack-tablet.product-information--stack-tablet.product-information--stack-tablet.product-information--stack-tablet {
+      grid-column: 1 / -1;
+      grid-template-columns: var(--full-page-grid-margin) var(--full-page-grid-central-column-width) var(--full-page-grid-margin);
+
+      .product-information__media {
+        grid-column: 1 / -1;
+        order: 0;
+        padding-inline: 0;
+      }
+
+      .product-details {
+        grid-column: 2 / 3;
+        order: 1;
+        padding-inline: 0;
+      }
+
+      .product-information__media--has-extras {
+        display: contents;
+      }
+
+      .product-information__media--has-extras > :not(.product-information__media-extras) {
+        grid-column: 1 / -1;
+        order: 0;
+        min-width: 0;
+      }
+
+      .product-information__media-extras {
+        grid-column: 2 / 3;
+        order: 2;
       }
     }
   }

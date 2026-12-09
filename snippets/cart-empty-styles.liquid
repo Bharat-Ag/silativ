@@ -8,7 +8,7 @@
 {%- enddoc -%}
 
 {% stylesheet %}
-  /* Doubled class beats the heading preset (.h2) on the cart page title. */
+  /* Doubled class beats the heading preset (.h2) and rich-text paragraph rules. */
   .vl-cart-empty__title.vl-cart-empty__title {
     --vl-cart-empty-title: var(--vl-cart-empty-title-m, 24px);
 
@@ -121,7 +121,7 @@
     border-radius: 0.5rem;
     color: var(--vl-cart-accent, var(--color-foreground));
     font-size: var(--vl-cart-badge);
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.25;
     text-transform: uppercase;
     text-align: center;
@@ -136,6 +136,66 @@
   .vl-cart-badge__text {
     min-width: 0;
     overflow-wrap: anywhere;
+  }
+
+  /* Cart page: "Tu carrito" heading over a divider, then a centred column. */
+  .cart-page--empty .cart-page__title,
+  .cart-page--empty .cart-page__items {
+    width: 100%;
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+
+  .cart-page--empty .cart-page__title {
+    margin-block-start: var(--margin-4xl);
+    padding-block-end: var(--padding-xl);
+    border-block-end: 1px solid var(--vl-cart-divider, rgb(var(--color-foreground-rgb) / var(--opacity-10-25)));
+  }
+
+  .vl-cart-page-heading.vl-cart-page-heading {
+    --vl-cart-heading: var(--vl-cart-heading-m, 32px);
+
+    display: block;
+    margin: 0;
+    font-family: var(--font-body--family);
+    font-weight: 500;
+    font-size: var(--vl-cart-heading);
+    line-height: 1.15;
+    text-align: center;
+    color: var(--vl-cart-accent, var(--color-foreground));
+
+    @media screen and (min-width: 750px) {
+      --vl-cart-heading: var(--vl-cart-heading-t, 40px);
+    }
+
+    @media screen and (min-width: 990px) {
+      --vl-cart-heading: var(--vl-cart-heading-d, 44px);
+    }
+  }
+
+  .cart-page--empty .cart-items__wrapper {
+    gap: var(--gap-3xl);
+  }
+
+  .vl-cart-empty__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gap-md);
+    margin-block-start: var(--margin-4xl);
+  }
+
+  .vl-cart-empty__title--page {
+    max-width: 22ch;
+  }
+
+  .cart-page--empty .vl-cart-empty__actions {
+    max-width: none;
+    gap: var(--gap-md);
+  }
+
+  .cart-page--empty .vl-cart-empty__actions .vl-cart-button {
+    min-height: 4.5rem;
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -28,6 +28,13 @@
   {% if has_custom_variant_buttons %}
     {% render 'variant-button-custom-styles', block_settings: block_settings, block_id: block.id %}
   {% endif %}
+{%- liquid
+  # Default plan: preselect a card position on a plain product URL (no ?variant=) for single-option products.
+  assign plan_default_position = 0
+  if block_settings.variant_style == 'plan_cards' and product.id == product_resource.id and product.selected_variant == blank and product_resource.options.size == 1
+    assign plan_default_position = block_settings.plan_default_position | default: 0
+  endif
+-%}
   {% if block_settings.variant_style == 'plan_cards' %}
     {% render 'variant-plan-card-styles' %}
   {% endif %}
@@ -168,7 +175,8 @@
             product_option: product_option,
             block_settings: block_settings,
             block_id: block.id,
-            fieldset_index: fieldset_index
+            fieldset_index: fieldset_index,
+            default_position: plan_default_position
           %}
           {%- assign fieldset_index = fieldset_index | plus: 1 -%}
         {%- elsif variant_style == 'swatch' or block_settings.variant_style == 'buttons' -%}

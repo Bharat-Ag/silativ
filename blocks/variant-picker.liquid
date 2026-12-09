@@ -204,6 +204,17 @@
       "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
     },
     {
+      "type": "range",
+      "id": "plan_default_position",
+      "label": "t:settings.plan_default_position",
+      "info": "t:info.plan_default_position",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "default": 0,
+      "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"
+    },
+    {
       "type": "header",
       "content": "t:content.plan_card_layout",
       "visible_if": "{{ block.settings.variant_style == 'plan_cards' }}"

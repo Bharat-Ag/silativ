@@ -163,6 +163,24 @@
     height: 100%;
   }
 
+  /* A stacked (column) parent has no height for "fill" to use; the image falls back to its aspect ratio.
+     Without this, 100% height is circular and the image overflows into neighbouring sections. */
+  @media screen and (max-width: 749px) {
+    .mobile-column > .image-block--height-fill,
+    .mobile-column > .group-block--flatten-mobile > .group-block-content > .image-block--height-fill {
+      height: auto;
+      min-height: 0;
+    }
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .tablet-column > .image-block--height-fill,
+    .tablet-column > .group-block--flatten-tablet > .group-block-content > .image-block--height-fill {
+      height: auto;
+      min-height: 0;
+    }
+  }
+
   .image-block__image {
     object-fit: cover;
     aspect-ratio: var(--ratio-mobile, var(--ratio));
