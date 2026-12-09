@@ -216,6 +216,28 @@
     "disclosures": "Pflichtangaben"
   },
   "settings": {
+    "cart_drawer_width": "Drawer width (px)",
+    "cart_drawer_width_tablet": "Tablet drawer width (px)",
+    "cart_drawer_width_mobile": "Mobile drawer width (px)",
+    "cart_drawer_title_width": "Empty title max width (px)",
+    "cart_drawer_title_width_tablet": "Tablet empty title max width (px)",
+    "cart_drawer_title_width_mobile": "Mobile empty title max width (px)",
+    "cart_drawer_actions_width": "Button area width (%)",
+    "cart_drawer_actions_width_tablet": "Tablet button area width (%)",
+    "cart_drawer_actions_width_mobile": "Mobile button area width (%)",
+    "cart_drawer_button_size": "Button text size (px)",
+    "cart_drawer_button_size_tablet": "Tablet button text size (px)",
+    "cart_drawer_button_size_mobile": "Mobile button text size (px)",
+    "cart_drawer_button_weight": "Button weight",
+    "cart_drawer_button_weight_tablet": "Tablet button weight",
+    "cart_drawer_button_weight_mobile": "Mobile button weight",
+    "cart_drawer_button_space_above": "Space above button (px)",
+    "cart_drawer_button_space_above_tablet": "Tablet space above button (px)",
+    "cart_drawer_button_space_above_mobile": "Mobile space above button (px)",
+    "cart_drawer_close_plain": "Plain close icon (no circle)",
+    "cart_drawer_close_plain_tablet": "Tablet plain close icon (no circle)",
+    "cart_drawer_close_plain_mobile": "Mobile plain close icon (no circle)",
+    "cart_drawer_close_hover": "Close icon hover color",
     "cart_el_width": "Max width (px)",
     "cart_el_width_tablet": "Tablet max width (px)",
     "cart_el_width_mobile": "Mobile max width (px)",
@@ -1858,6 +1880,7 @@
     "direction_top_start": "Oben links"
   },
   "content": {
+    "cart_drawer_layout": "Cart drawer layout",
     "cart_badges_row": "Badges row",
     "cart_heading_typography": "\"Tu carrito\" heading typography (page and drawer)",
     "cart_continue_typography": "\"Continue shopping\" typography",
@@ -2153,6 +2176,7 @@
     "disclosures": "Pflichtangaben"
   },
   "info": {
+    "cart_drawer_layout": "Each screen size uses only its own value. Leave tablet or mobile empty to keep the default there.",
     "cart_block_typography": "Applies to the empty cart on this page. Empty fields use Theme settings → Cart design, which also styles the cart drawer.",
     "cart_login_size": "\"Have an account? Log in…\" line on the empty cart.",
     "stack_on_tablet": "Tablet uses the mobile layout: media on top, product details below.",
