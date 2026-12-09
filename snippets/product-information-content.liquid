@@ -171,6 +171,18 @@
     min-width: 0;
   }
 
+  /* Stacked layouts (mobile and tablet): keep the gallery inside the page margins instead of edge to edge. */
+  @media screen and (max-width: 989px) {
+    .product-information__grid media-gallery {
+      padding-inline: var(--page-margin);
+    }
+
+    .product-information__grid media-gallery slideshow-container {
+      border-radius: var(--media-radius);
+      overflow: hidden;
+    }
+  }
+
   /* Mobile styles */
   @media screen and (max-width: 749px) {
     .product-information__media {

@@ -41,7 +41,7 @@
             "large_first_image": false,
             "icons_style": "chevron",
             "slideshow_controls_style": "thumbnails",
-            "slideshow_mobile_controls_style": "dots",
+            "slideshow_mobile_controls_style": "thumbnails",
             "thumbnail_position": "bottom",
             "thumbnail_width": 72,
             "thumbnail_radius": 8,
@@ -669,8 +669,8 @@
                     "button_height_tablet": 0,
                     "button_height_mobile": 45,
                     "button_radius": 60,
-                    "button_radius_tablet": 0,
-                    "button_radius_mobile": 0,
+                    "button_radius_tablet": 60,
+                    "button_radius_mobile": 60,
                     "style_class": "button",
                     "custom_button_background": "{{ settings.color_palette.foreground }}",
                     "custom_button_text": "{{ settings.color_palette.background }}",
@@ -1007,15 +1007,15 @@
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
+        "stack_on_tablet": true,
+        "plan_default_position": 2,
         "equal_columns": true,
         "limit_details_width": false,
         "gap": 48,
         "enable_sticky_add_to_cart": true,
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 40,
-        "padding-block-end": 40,
-        "stack_on_tablet": true,
-        "plan_default_position": 2
+        "padding-block-end": 40
       }
     },
     "trust_bar": {
@@ -1347,6 +1347,7 @@
       "settings": {
         "content_direction": "row",
         "vertical_on_mobile": true,
+        "vertical_on_tablet": false,
         "wrap_tablet": false,
         "horizontal_alignment": "center",
         "vertical_alignment": "center",
@@ -1552,6 +1553,7 @@
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
+        "vertical_on_tablet": false,
         "wrap_tablet": false,
         "horizontal_alignment": "flex-start",
         "vertical_alignment": "center",
@@ -2070,6 +2072,7 @@
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
+        "vertical_on_tablet": false,
         "wrap_tablet": false,
         "horizontal_alignment": "center",
         "vertical_alignment": "center",
@@ -2352,6 +2355,7 @@
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
+        "vertical_on_tablet": false,
         "wrap_tablet": false,
         "horizontal_alignment": "flex-start",
         "vertical_alignment": "center",
@@ -2653,6 +2657,7 @@
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
+        "vertical_on_tablet": false,
         "wrap_tablet": false,
         "horizontal_alignment": "center",
         "vertical_alignment": "center",
@@ -3129,6 +3134,7 @@
       "settings": {
         "content_direction": "row",
         "vertical_on_mobile": true,
+        "vertical_on_tablet": true,
         "wrap_tablet": false,
         "horizontal_alignment": "space-between",
         "vertical_alignment": "center",
@@ -3165,8 +3171,7 @@
         "padding-block-end": 80,
         "content_max_width": 1060,
         "anchor_id": "",
-        "custom_class": "",
-        "vertical_on_tablet": true
+        "custom_class": ""
       }
     },
     "resenas": {
@@ -3720,6 +3725,7 @@
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
+        "vertical_on_tablet": false,
         "wrap_tablet": false,
         "horizontal_alignment": "center",
         "vertical_alignment": "center",
@@ -4789,6 +4795,7 @@
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
+        "vertical_on_tablet": false,
         "wrap_tablet": false,
         "horizontal_alignment": "flex-start",
         "vertical_alignment": "center",
@@ -4985,6 +4992,7 @@
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
+        "vertical_on_tablet": false,
         "wrap_tablet": false,
         "horizontal_alignment": "flex-start",
         "vertical_alignment": "center",

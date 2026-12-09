@@ -1,7 +1,11 @@
 
 
 {% liquid
+  # Merchant-picked collections, in the picked order; empty shows every collection.
   assign section_collections = collections
+  if section.settings.collection_list != blank
+    assign section_collections = section.settings.collection_list
+  endif
   assign max_items = 20
   if section.settings.background_color != blank
     render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
@@ -108,6 +112,12 @@
     ]
   },
   "settings": [
+    {
+      "type": "collection_list",
+      "id": "collection_list",
+      "label": "t:settings.collection_list",
+      "info": "t:info.collection_list_shown"
+    },
     {
       "type": "header",
       "content": "t:content.cards_layout"

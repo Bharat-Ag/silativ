@@ -289,6 +289,7 @@
     "work_quickly_to_ship": "<p>ჩვენ სწრაფად ვიმუშავებთ, რათა შენი შეკვეთა რაც შეიძლება მალე გამოიგზავნოს. შეკვეთის გაგზავნის შემდეგ მიიღებ ელფოსტას დამატებითი ინფორმაციით. მიწოდების დრო შენს ლოკაციაზეა დამოკიდებული.</p>"
   },
   "info": {
+    "collection_list_shown": "Pick the collections to show, in order. Leave empty to show all collections.",
     "vl_nf_home_link": "Leave empty to link to the home page",
     "cart_drawer_layout": "Each screen size uses only its own value. Leave tablet or mobile empty to keep the default there.",
     "cart_block_typography": "Applies to the empty cart on this page. Empty fields use Theme settings → Cart design, which also styles the cart drawer.",

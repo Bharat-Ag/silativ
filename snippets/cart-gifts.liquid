@@ -1,6 +1,7 @@
 {%- doc -%}
-  Renders the "gift for you" cards for gift-type rewards (Theme settings → Cart design & rewards).
-  A gift is unlocked once the cart total without gift lines reaches its amount; assets/cart-gifts.js
+  Renders the "gift for you" cards for gift-type rewards (Theme settings → Cart design & rewards)
+  that are not in the cart yet: locked gifts, and unlocked ones until the script has added them.
+  Unlocked cards link to the gift's product page; locked ones are not clickable. A gift is unlocked once the cart total without gift lines reaches its amount; assets/cart-gifts.js
   adds/removes the matching gift line (property `_regalo`). Shared by the drawer and the cart page.
 
   @example
@@ -35,7 +36,18 @@
           endif
           assign gift_variant = gift.selected_or_first_available_variant
           assign amount_label = cents | money_without_trailing_zeros
+          # An unlocked gift that is already a cart line shows in the item list instead of here.
+          assign in_cart = false
+          for item in cart.items
+            if item.properties._regalo != blank and item.variant_id == gift_variant.id
+              assign in_cart = true
+              break
+            endif
+          endfor
         -%}
+        {%- if unlocked and in_cart -%}
+          {%- continue -%}
+        {%- endif -%}
         <li class="vl-cart-gift{% if unlocked %} vl-cart-gift--unlocked{% else %} vl-cart-gift--locked{% endif %}">
           <div class="vl-cart-gift__media">
             {%- if gift.featured_image -%}
@@ -65,7 +77,11 @@
             {%- if settings.cart_gift_eyebrow != blank -%}
               <p class="vl-cart-gift__eyebrow">{{ settings.cart_gift_eyebrow | escape }}</p>
             {%- endif -%}
-            <p class="vl-cart-gift__title">{{ gift.title | escape }}</p>
+            {%- if unlocked -%}
+              <p class="vl-cart-gift__title"><a class="vl-cart-gift__link" href="{{ gift.url }}">{{ gift.title | escape }}</a></p>
+            {%- else -%}
+              <p class="vl-cart-gift__title">{{ gift.title | escape }}</p>
+            {%- endif -%}
             {%- unless unlocked -%}
               <span class="visually-hidden">{{ 'content.cart_gift_locked' | t: amount: amount_label }}</span>
             {%- endunless -%}

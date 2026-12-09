@@ -1352,20 +1352,24 @@
     .header-actions__cart-icon {
       --cart-bubble-background: var(--badge-color-mobile, #8ef6d4);
       --cart-bubble-text: var(--badge-text-mobile, #000000);
-      --cart-bubble-size: 13px;
-      --cart-bubble-top: 8px;
-      --cart-bubble-right: 6px;
+      --cart-bubble-size: 16px;
+      --cart-bubble-top: 4px;
+      --cart-bubble-right: 2px;
     }
 
+    /* Round, readable count badge at the icon's corner (matches the masked notch in the icon). */
     .header-actions__cart-icon .cart-bubble {
-      border-radius: 6px;
-      min-width: 13px;
-      height: 12px;
+      display: grid;
+      place-items: center;
+      min-width: var(--cart-bubble-size);
+      height: var(--cart-bubble-size);
+      border-radius: 999px;
     }
 
     .header-actions__cart-icon .cart-bubble__text {
-      font-size: 6.8px;
+      font-size: 10px;
       font-weight: 700;
+      line-height: 1;
     }
   }
 {% endstylesheet %}
