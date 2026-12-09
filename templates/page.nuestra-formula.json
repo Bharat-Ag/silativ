@@ -301,6 +301,7 @@
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
+        "vertical_on_tablet": false,
         "wrap_tablet": false,
         "horizontal_alignment": "center",
         "vertical_alignment": "center",
@@ -484,6 +485,7 @@
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
+        "vertical_on_tablet": false,
         "wrap_tablet": false,
         "horizontal_alignment": "center",
         "vertical_alignment": "center",
@@ -1174,6 +1176,7 @@
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
+        "vertical_on_tablet": false,
         "wrap_tablet": false,
         "horizontal_alignment": "center",
         "vertical_alignment": "center",
@@ -1602,6 +1605,7 @@
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
+        "vertical_on_tablet": false,
         "wrap_tablet": false,
         "horizontal_alignment": "center",
         "vertical_alignment": "center",
@@ -1931,6 +1935,8 @@
                   "type": "accordion",
                   "settings": {
                     "icon": "plus",
+                    "icon_color": "",
+                    "open_background_color": "",
                     "dividers": false,
                     "divider_color": "",
                     "type_preset": "h6",
@@ -2007,6 +2013,8 @@
                   "type": "accordion",
                   "settings": {
                     "icon": "plus",
+                    "icon_color": "",
+                    "open_background_color": "",
                     "dividers": false,
                     "divider_color": "",
                     "type_preset": "h6",
@@ -2083,6 +2091,8 @@
                   "type": "accordion",
                   "settings": {
                     "icon": "plus",
+                    "icon_color": "",
+                    "open_background_color": "",
                     "dividers": false,
                     "divider_color": "",
                     "type_preset": "h6",
@@ -2176,6 +2186,7 @@
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
+        "vertical_on_tablet": false,
         "wrap_tablet": false,
         "horizontal_alignment": "space-between",
         "vertical_alignment": "center",
@@ -2330,7 +2341,7 @@
             "label": "Quiero Probarlo",
             "label_tablet": "",
             "label_mobile": "",
-            "link": "shopify://collections/all",
+            "link": "shopify://products/vitalis-regrowth-system",
             "open_in_new_tab": false,
             "style_class": "button-secondary",
             "custom_button_background": "{{ settings.color_palette.foreground }}",
@@ -2378,6 +2389,7 @@
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
+        "vertical_on_tablet": false,
         "wrap_tablet": false,
         "horizontal_alignment": "flex-start",
         "vertical_alignment": "center",
