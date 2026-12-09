@@ -1,0 +1,22 @@
+{%- doc -%}
+  Outputs the ID of the variant preselected by the product information section's "Default selected plan"
+  (card position) on a plain product URL, or nothing. Shared by the plan cards and the gift tiles so both
+  render the same variant before JavaScript runs.
+
+  @param {product} product - The product
+  @param {number} position - 1-based card (option value) position; 0 disables
+
+  @example
+  {%- capture default_plan_id -%}{% render 'default-plan-variant-id', product: product, position: section.settings.plan_default_position %}{%- endcapture -%}
+{%- enddoc -%}
+
+{%- liquid
+  assign position = position | default: 0
+  if position > 0 and product.selected_variant == blank and product.options.size == 1
+    assign default_index = position | minus: 1
+    assign default_value = product.options_with_values.first.values[default_index]
+    if default_value and default_value.available and default_value.selected == false and default_value.variant
+      echo default_value.variant.id
+    endif
+  endif
+-%}

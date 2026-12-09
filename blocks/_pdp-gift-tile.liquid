@@ -8,6 +8,15 @@
 {%- liquid
   assign bs = block.settings
   assign selected_variant = closest.product.selected_or_first_available_variant
+
+  # Match the plan card preselected by the section's "Default selected plan" (no ?variant= in the URL).
+  capture default_plan_id
+    render 'default-plan-variant-id', product: closest.product, position: section.settings.plan_default_position
+  endcapture
+  if default_plan_id != blank
+    assign default_plan_id = default_plan_id | plus: 0
+    assign selected_variant = closest.product.variants | where: 'id', default_plan_id | first | default: selected_variant
+  endif
   assign unlock_cents = bs.unlock_amount | default: 0 | times: 100
   assign unlocked = true
   if unlock_cents > 0

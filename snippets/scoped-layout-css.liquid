@@ -1,0 +1,72 @@
+{%- doc -%}
+  Emits CSS rules (for use inside a {% style %} tag) for one element's layout and color settings.
+  Only settings that are set produce declarations. Desktop values apply at every size; tablet
+  (750–989px) and mobile (<750px) values override them.
+
+  Settings read from `s` (each size setting also has _tablet / _mobile variants, values in px):
+  <key>_width (max width, centered), <key>_height (min height), <key>_padding_y, <key>_padding_x,
+  <key>_space_above, <key>_gap. Single value: <key>_color, <key>_background, <key>_border_color, <key>_radius (px).
+
+  @param {object} s - Settings object (block.settings or section.settings)
+  @param {string} key - Setting id prefix, e.g. 'button'
+  @param {string} selector - Full CSS selector including its scope, e.g. '#shopify-section-x .vl-cart-button'
+
+  @example
+  {% style %}{% render 'scoped-layout-css', s: block.settings, key: 'button', selector: scope_button %}{% endstyle %}
+{%- enddoc -%}
+
+{%- liquid
+  assign props = 'width:max-inline-size,height:min-block-size,padding_y:padding-block,padding_x:padding-inline,space_above:margin-block-start,gap:gap' | split: ','
+
+  for tier in (1..3)
+    case tier
+      when 1
+        assign suffix = ''
+        assign open = ''
+        assign close = ''
+      when 2
+        assign suffix = '_tablet'
+        assign open = '@media screen and (min-width: 750px) and (max-width: 989px) {'
+        assign close = '}'
+      else
+        assign suffix = '_mobile'
+        assign open = '@media screen and (max-width: 749px) {'
+        assign close = '}'
+    endcase
+
+    assign decl = ''
+    for pair in props
+      assign kv = pair | split: ':'
+      assign k = key | append: '_' | append: kv[0] | append: suffix
+      if s[k] != blank
+        assign decl = decl | append: kv[1] | append: ': ' | append: s[k] | append: 'px;'
+        if kv[0] == 'width'
+          assign decl = decl | append: 'margin-inline: auto;'
+        endif
+      endif
+    endfor
+
+    if tier == 1
+      assign k = key | append: '_color'
+      if s[k] != blank
+        assign decl = decl | append: 'color: ' | append: s[k] | append: ';'
+      endif
+      assign k = key | append: '_background'
+      if s[k] != blank
+        assign decl = decl | append: 'background-color: ' | append: s[k] | append: '; border-color: ' | append: s[k] | append: ';'
+      endif
+      assign k = key | append: '_border_color'
+      if s[k] != blank
+        assign decl = decl | append: 'border-color: ' | append: s[k] | append: ';'
+      endif
+      assign k = key | append: '_radius'
+      if s[k] != blank
+        assign decl = decl | append: 'border-radius: ' | append: s[k] | append: 'px;'
+      endif
+    endif
+
+    if decl != blank
+      echo open | append: selector | append: '{' | append: decl | append: '}' | append: close
+    endif
+  endfor
+-%}

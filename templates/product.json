@@ -286,7 +286,6 @@
                 "plan_ribbon_3": "MEJOR VALOR",
                 "plan_ribbon_4": "",
                 "plan_ribbon_5": "",
-                "plan_default_position": 2,
                 "plan_title_size": 18,
                 "plan_title_size_tablet": 16,
                 "plan_title_size_mobile": 16,
@@ -1015,7 +1014,8 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 40,
         "padding-block-end": 40,
-        "stack_on_tablet": true
+        "stack_on_tablet": true,
+        "plan_default_position": 2
       }
     },
     "trust_bar": {

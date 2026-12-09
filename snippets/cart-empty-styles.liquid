@@ -13,10 +13,7 @@
     --vl-cart-empty-title: var(--vl-cart-empty-title-m, 24px);
 
     margin: 0;
-    font-family: var(--font-body--family);
-    font-weight: 500;
     font-size: var(--vl-cart-empty-title);
-    line-height: 1.25;
     text-align: center;
     text-wrap: balance;
     overflow-wrap: anywhere;
@@ -42,10 +39,20 @@
   }
 
   .vl-cart-empty__login.vl-cart-empty__login {
+    --vl-cart-login: var(--vl-cart-login-m, 13px);
+
     margin: 0;
     color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
-    font-size: 0.875rem;
+    font-size: var(--vl-cart-login);
     text-align: center;
+
+    @media screen and (min-width: 750px) {
+      --vl-cart-login: var(--vl-cart-login-t, 14px);
+    }
+
+    @media screen and (min-width: 990px) {
+      --vl-cart-login: var(--vl-cart-login-d, 14px);
+    }
   }
 
   .vl-cart-empty__actions .vl-cart-button {
@@ -121,9 +128,6 @@
     border-radius: 0.5rem;
     color: var(--vl-cart-accent, var(--color-foreground));
     font-size: var(--vl-cart-badge);
-    font-weight: 600;
-    line-height: 1.25;
-    text-transform: uppercase;
     text-align: center;
   }
 
@@ -157,10 +161,7 @@
 
     display: block;
     margin: 0;
-    font-family: var(--font-body--family);
-    font-weight: 500;
     font-size: var(--vl-cart-heading);
-    line-height: 1.15;
     text-align: center;
     color: var(--vl-cart-accent, var(--color-foreground));
 
@@ -196,6 +197,128 @@
 
   .cart-page--empty .vl-cart-empty__actions .vl-cart-button {
     min-height: 4.5rem;
+  }
+
+
+  /* Typography from Theme settings → Cart design (snippets/typo-vars → --vl-c*-*); mobile, tablet, desktop. */
+  .vl-cart-page-heading.vl-cart-page-heading {
+    font-family: var(--vl-ch-font-m, var(--vl-ch-font, var(--font-body--family)));
+    font-weight: var(--vl-ch-weight-m, var(--vl-ch-weight, 500));
+    text-transform: var(--vl-ch-case-m, var(--vl-ch-case, none));
+    letter-spacing: var(--vl-ch-ls-m, var(--vl-ch-ls-d, normal));
+    line-height: var(--vl-ch-lh-m, var(--vl-ch-lh-d, 1.15));
+
+    @media screen and (min-width: 750px) {
+      font-family: var(--vl-ch-font-t, var(--vl-ch-font, var(--font-body--family)));
+      font-weight: var(--vl-ch-weight-t, var(--vl-ch-weight, 500));
+      text-transform: var(--vl-ch-case-t, var(--vl-ch-case, none));
+      letter-spacing: var(--vl-ch-ls-t, var(--vl-ch-ls-d, normal));
+      line-height: var(--vl-ch-lh-t, var(--vl-ch-lh-d, 1.15));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--vl-ch-font, var(--font-body--family));
+      font-weight: var(--vl-ch-weight, 500);
+      text-transform: var(--vl-ch-case, none);
+      letter-spacing: var(--vl-ch-ls-d, normal);
+      line-height: var(--vl-ch-lh-d, 1.15);
+    }
+  }
+
+  .vl-cart-empty__title.vl-cart-empty__title {
+    font-family: var(--vl-ct-font-m, var(--vl-ct-font, var(--font-body--family)));
+    font-weight: var(--vl-ct-weight-m, var(--vl-ct-weight, 500));
+    text-transform: var(--vl-ct-case-m, var(--vl-ct-case, none));
+    letter-spacing: var(--vl-ct-ls-m, var(--vl-ct-ls-d, normal));
+    line-height: var(--vl-ct-lh-m, var(--vl-ct-lh-d, 1.25));
+
+    @media screen and (min-width: 750px) {
+      font-family: var(--vl-ct-font-t, var(--vl-ct-font, var(--font-body--family)));
+      font-weight: var(--vl-ct-weight-t, var(--vl-ct-weight, 500));
+      text-transform: var(--vl-ct-case-t, var(--vl-ct-case, none));
+      letter-spacing: var(--vl-ct-ls-t, var(--vl-ct-ls-d, normal));
+      line-height: var(--vl-ct-lh-t, var(--vl-ct-lh-d, 1.25));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--vl-ct-font, var(--font-body--family));
+      font-weight: var(--vl-ct-weight, 500);
+      text-transform: var(--vl-ct-case, none);
+      letter-spacing: var(--vl-ct-ls-d, normal);
+      line-height: var(--vl-ct-lh-d, 1.25);
+    }
+  }
+
+  .vl-cart-empty__login.vl-cart-empty__login {
+    font-family: var(--vl-cl-font-m, var(--vl-cl-font, var(--font-body--family)));
+    font-weight: var(--vl-cl-weight-m, var(--vl-cl-weight, 400));
+    text-transform: var(--vl-cl-case-m, var(--vl-cl-case, none));
+    letter-spacing: var(--vl-cl-ls-m, var(--vl-cl-ls-d, normal));
+    line-height: var(--vl-cl-lh-m, var(--vl-cl-lh-d, 1.5));
+
+    @media screen and (min-width: 750px) {
+      font-family: var(--vl-cl-font-t, var(--vl-cl-font, var(--font-body--family)));
+      font-weight: var(--vl-cl-weight-t, var(--vl-cl-weight, 400));
+      text-transform: var(--vl-cl-case-t, var(--vl-cl-case, none));
+      letter-spacing: var(--vl-cl-ls-t, var(--vl-cl-ls-d, normal));
+      line-height: var(--vl-cl-lh-t, var(--vl-cl-lh-d, 1.5));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--vl-cl-font, var(--font-body--family));
+      font-weight: var(--vl-cl-weight, 400);
+      text-transform: var(--vl-cl-case, none);
+      letter-spacing: var(--vl-cl-ls-d, normal);
+      line-height: var(--vl-cl-lh-d, 1.5);
+    }
+  }
+
+  .vl-cart-empty__actions .vl-cart-button {
+    font-family: var(--vl-cb-font-m, var(--vl-cb-font, var(--button-font-family-override, var(--button-font-family-primary))));
+    font-weight: var(--vl-cb-weight-m, var(--vl-cb-weight, var(--button-font-weight-override, var(--button-font-weight-primary))));
+    text-transform: var(--vl-cb-case-m, var(--vl-cb-case, var(--button-text-case-override, var(--button-text-case-primary))));
+    letter-spacing: var(--vl-cb-ls-m, var(--vl-cb-ls-d, normal));
+    line-height: var(--vl-cb-lh-m, var(--vl-cb-lh-d, var(--button-line-height, var(--font-paragraph--line-height))));
+
+    @media screen and (min-width: 750px) {
+      font-family: var(--vl-cb-font-t, var(--vl-cb-font, var(--button-font-family-override, var(--button-font-family-primary))));
+      font-weight: var(--vl-cb-weight-t, var(--vl-cb-weight, var(--button-font-weight-override, var(--button-font-weight-primary))));
+      text-transform: var(--vl-cb-case-t, var(--vl-cb-case, var(--button-text-case-override, var(--button-text-case-primary))));
+      letter-spacing: var(--vl-cb-ls-t, var(--vl-cb-ls-d, normal));
+      line-height: var(--vl-cb-lh-t, var(--vl-cb-lh-d, var(--button-line-height, var(--font-paragraph--line-height))));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--vl-cb-font, var(--button-font-family-override, var(--button-font-family-primary)));
+      font-weight: var(--vl-cb-weight, var(--button-font-weight-override, var(--button-font-weight-primary)));
+      text-transform: var(--vl-cb-case, var(--button-text-case-override, var(--button-text-case-primary)));
+      letter-spacing: var(--vl-cb-ls-d, normal);
+      line-height: var(--vl-cb-lh-d, var(--button-line-height, var(--font-paragraph--line-height)));
+    }
+  }
+
+  .vl-cart-badge {
+    font-family: var(--vl-cg-font-m, var(--vl-cg-font, var(--font-body--family)));
+    font-weight: var(--vl-cg-weight-m, var(--vl-cg-weight, 600));
+    text-transform: var(--vl-cg-case-m, var(--vl-cg-case, uppercase));
+    letter-spacing: var(--vl-cg-ls-m, var(--vl-cg-ls-d, normal));
+    line-height: var(--vl-cg-lh-m, var(--vl-cg-lh-d, 1.25));
+
+    @media screen and (min-width: 750px) {
+      font-family: var(--vl-cg-font-t, var(--vl-cg-font, var(--font-body--family)));
+      font-weight: var(--vl-cg-weight-t, var(--vl-cg-weight, 600));
+      text-transform: var(--vl-cg-case-t, var(--vl-cg-case, uppercase));
+      letter-spacing: var(--vl-cg-ls-t, var(--vl-cg-ls-d, normal));
+      line-height: var(--vl-cg-lh-t, var(--vl-cg-lh-d, 1.25));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--vl-cg-font, var(--font-body--family));
+      font-weight: var(--vl-cg-weight, 600);
+      text-transform: var(--vl-cg-case, uppercase);
+      letter-spacing: var(--vl-cg-ls-d, normal);
+      line-height: var(--vl-cg-lh-d, 1.25);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

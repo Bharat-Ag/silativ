@@ -29,10 +29,15 @@
     {% render 'variant-button-custom-styles', block_settings: block_settings, block_id: block.id %}
   {% endif %}
 {%- liquid
-  # Default plan: preselect a card position on a plain product URL (no ?variant=) for single-option products.
+  # Default plan (product information section setting): preselect a card on a plain product URL.
   assign plan_default_position = 0
-  if block_settings.variant_style == 'plan_cards' and product.id == product_resource.id and product.selected_variant == blank and product_resource.options.size == 1
-    assign plan_default_position = block_settings.plan_default_position | default: 0
+  if block_settings.variant_style == 'plan_cards' and product.id == product_resource.id
+    capture default_plan_id
+      render 'default-plan-variant-id', product: product_resource, position: section.settings.plan_default_position
+    endcapture
+    if default_plan_id != blank
+      assign plan_default_position = section.settings.plan_default_position
+    endif
   endif
 -%}
   {% if block_settings.variant_style == 'plan_cards' %}

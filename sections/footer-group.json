@@ -20,7 +20,9 @@
           "settings": {
             "content_direction": "row",
             "vertical_on_mobile": true,
+            "vertical_on_tablet": false,
             "flatten_on_mobile": false,
+            "flatten_on_tablet": false,
             "horizontal_alignment": "space-between",
             "vertical_alignment": "flex-start",
             "align_baseline": false,
@@ -83,7 +85,9 @@
               "settings": {
                 "content_direction": "column",
                 "vertical_on_mobile": true,
+                "vertical_on_tablet": false,
                 "flatten_on_mobile": false,
+                "flatten_on_tablet": false,
                 "horizontal_alignment": "flex-start",
                 "vertical_alignment": "center",
                 "align_baseline": false,
@@ -165,6 +169,8 @@
                   "settings": {
                     "text": "<p>Cuidado capilar. Con criterio.</p>",
                     "width": "fit-content",
+                    "width_tablet": "fit-content",
+                    "width_mobile": "fit-content",
                     "max_width": "normal",
                     "custom_max_width_px": 600,
                     "alignment": "left",
@@ -184,7 +190,10 @@
                     "padding-block-start": 0,
                     "padding-block-end": 0,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0
+                    "padding-inline-end": 0,
+                    "hide_on_desktop": false,
+                    "hide_on_tablet": false,
+                    "hide_on_mobile": false
                   },
                   "blocks": {}
                 }
@@ -200,7 +209,9 @@
               "settings": {
                 "content_direction": "row",
                 "vertical_on_mobile": false,
+                "vertical_on_tablet": false,
                 "flatten_on_mobile": false,
+                "flatten_on_tablet": false,
                 "horizontal_alignment": "flex-start",
                 "vertical_alignment": "flex-start",
                 "align_baseline": false,
@@ -265,7 +276,9 @@
                   "settings": {
                     "content_direction": "column",
                     "vertical_on_mobile": true,
+                    "vertical_on_tablet": false,
                     "flatten_on_mobile": false,
+                    "flatten_on_tablet": false,
                     "horizontal_alignment": "flex-start",
                     "vertical_alignment": "center",
                     "align_baseline": false,
@@ -334,13 +347,13 @@
                         "accordion_dividers": false,
                         "background_color": "",
                         "text_color": "",
+                        "link_hover_color": "#e1eaf4",
                         "heading_preset": "h3",
                         "link_preset": "paragraph",
                         "padding-block-start": 0,
                         "padding-block-end": 0,
                         "padding-inline-start": 0,
-                        "padding-inline-end": 0,
-                        "link_hover_color": "#E1EAF4"
+                        "padding-inline-end": 0
                       },
                       "blocks": {}
                     }
@@ -355,7 +368,9 @@
                   "settings": {
                     "content_direction": "column",
                     "vertical_on_mobile": true,
+                    "vertical_on_tablet": false,
                     "flatten_on_mobile": false,
+                    "flatten_on_tablet": false,
                     "horizontal_alignment": "flex-start",
                     "vertical_alignment": "center",
                     "align_baseline": false,
@@ -424,13 +439,13 @@
                         "accordion_dividers": false,
                         "background_color": "",
                         "text_color": "",
+                        "link_hover_color": "#e1eaf4",
                         "heading_preset": "h3",
                         "link_preset": "paragraph",
                         "padding-block-start": 0,
                         "padding-block-end": 0,
                         "padding-inline-start": 0,
-                        "padding-inline-end": 0,
-                        "link_hover_color": "#E1EAF4"
+                        "padding-inline-end": 0
                       },
                       "blocks": {}
                     }
@@ -474,8 +489,10 @@
         "text_copyright01": {
           "type": "text",
           "settings": {
-            "text": "<p>© [year] Vitalis labs. All rights reserved.</p>",
+            "text": "<p>© [year] Vitalis labs. Todos los derechos reservados.</p>",
             "width": "100%",
+            "width_tablet": "fit-content",
+            "width_mobile": "fit-content",
             "max_width": "normal",
             "custom_max_width_px": 600,
             "alignment": "center",
@@ -496,7 +513,10 @@
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-inline-end": 0,
+            "hide_on_desktop": false,
+            "hide_on_tablet": false,
+            "hide_on_mobile": false
           },
           "blocks": {}
         }
