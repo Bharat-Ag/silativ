@@ -11382,6 +11382,103 @@
         "type": "number",
         "id": "cart_ft_gift_desc_space_mobile",
         "label": "t:settings.vl_cft_gift_desc_space_mobile"
+      },
+      {
+        "type": "header",
+        "content": "t:content.vl_cft_quantity"
+      },
+      {
+        "type": "color",
+        "id": "cart_ft_qty_text_color",
+        "label": "t:settings.vl_cft_qty_text_color",
+        "alpha": true
+      },
+      {
+        "type": "color",
+        "id": "cart_ft_qty_background",
+        "label": "t:settings.vl_cft_qty_background",
+        "alpha": true
+      },
+      {
+        "type": "color",
+        "id": "cart_ft_qty_border_color",
+        "label": "t:settings.vl_cft_qty_border_color",
+        "alpha": true
+      },
+      {
+        "type": "number",
+        "id": "cart_ft_qty_width",
+        "label": "t:settings.vl_cft_qty_width"
+      },
+      {
+        "type": "number",
+        "id": "cart_ft_qty_width_tablet",
+        "label": "t:settings.vl_cft_qty_width_tablet"
+      },
+      {
+        "type": "number",
+        "id": "cart_ft_qty_width_mobile",
+        "label": "t:settings.vl_cft_qty_width_mobile"
+      },
+      {
+        "type": "number",
+        "id": "cart_ft_qty_height",
+        "label": "t:settings.vl_cft_qty_height"
+      },
+      {
+        "type": "number",
+        "id": "cart_ft_qty_height_tablet",
+        "label": "t:settings.vl_cft_qty_height_tablet"
+      },
+      {
+        "type": "number",
+        "id": "cart_ft_qty_height_mobile",
+        "label": "t:settings.vl_cft_qty_height_mobile"
+      },
+      {
+        "type": "number",
+        "id": "cart_ft_qty_font_size",
+        "label": "t:settings.vl_cft_qty_font_size"
+      },
+      {
+        "type": "number",
+        "id": "cart_ft_qty_font_size_tablet",
+        "label": "t:settings.vl_cft_qty_font_size_tablet"
+      },
+      {
+        "type": "number",
+        "id": "cart_ft_qty_font_size_mobile",
+        "label": "t:settings.vl_cft_qty_font_size_mobile"
+      },
+      {
+        "type": "number",
+        "id": "cart_ft_qty_icon",
+        "label": "t:settings.vl_cft_qty_icon"
+      },
+      {
+        "type": "number",
+        "id": "cart_ft_qty_icon_tablet",
+        "label": "t:settings.vl_cft_qty_icon_tablet"
+      },
+      {
+        "type": "number",
+        "id": "cart_ft_qty_icon_mobile",
+        "label": "t:settings.vl_cft_qty_icon_mobile"
+      },
+      {
+        "type": "number",
+        "id": "cart_ft_qty_radius",
+        "label": "t:settings.vl_cft_qty_radius"
+      },
+      {
+        "type": "number",
+        "id": "cart_ft_qty_radius_tablet",
+        "label": "t:settings.vl_cft_qty_radius_tablet"
+      },
+      {
+        "type": "number",
+        "id": "cart_ft_qty_radius_mobile",
+        "label": "t:settings.vl_cft_qty_radius_mobile"
       }
     ]
   },

@@ -29,6 +29,38 @@
       if v != blank
         echo 'body .vl-cart-gift__desc{margin-block-start:' | append: v | append: 'px}'
       endif
+      assign v = settings.cart_ft_qty_width
+      if v != blank and v > 0
+        echo 'body .cart-items .quantity-selector{--quantity-selector-width:' | append: v | append: 'px;width:' | append: v | append: 'px;flex:0 0 ' | append: v | append: 'px}'
+      endif
+      assign v = settings.cart_ft_qty_height
+      if v != blank and v > 0
+        echo 'body .cart-items .quantity-selector{height:' | append: v | append: 'px;--button-size-md:' | append: v | append: 'px;--minimum-touch-target:' | append: v | append: 'px}body .cart-items .quantity-selector :is(.quantity-minus,.quantity-plus){width:' | append: v | append: 'px;height:' | append: v | append: 'px}'
+      endif
+      assign v = settings.cart_ft_qty_font_size
+      if v != blank and v > 0
+        echo 'body .cart-items .quantity-selector input{font-size:' | append: v | append: 'px}'
+      endif
+      assign v = settings.cart_ft_qty_icon
+      if v != blank and v > 0
+        echo 'body .cart-items .quantity-selector svg{width:' | append: v | append: 'px;height:' | append: v | append: 'px}'
+      endif
+      assign v = settings.cart_ft_qty_radius
+      if v != blank
+        echo 'body .cart-items .quantity-selector{border-radius:' | append: v | append: 'px}'
+      endif
+      assign v = settings.cart_ft_qty_text_color
+      if v != blank
+        echo 'body .cart-items .quantity-selector,body .cart-items .quantity-selector :is(.quantity-minus,.quantity-plus),body .cart-items .quantity-selector input{color:' | append: v | append: '}'
+      endif
+      assign v = settings.cart_ft_qty_background
+      if v != blank
+        echo 'body .cart-items .quantity-selector{background-color:' | append: v | append: '}'
+      endif
+      assign v = settings.cart_ft_qty_border_color
+      if v != blank
+        echo 'body .cart-items .quantity-selector{border-color:' | append: v | append: '}'
+      endif
   endcapture
   capture css_t
     for spec in specs
@@ -50,6 +82,26 @@
       if v != blank
         echo 'body .vl-cart-gift__desc{margin-block-start:' | append: v | append: 'px}'
       endif
+      assign v = settings.cart_ft_qty_width_tablet
+      if v != blank and v > 0
+        echo 'body .cart-items .quantity-selector{--quantity-selector-width:' | append: v | append: 'px;width:' | append: v | append: 'px;flex:0 0 ' | append: v | append: 'px}'
+      endif
+      assign v = settings.cart_ft_qty_height_tablet
+      if v != blank and v > 0
+        echo 'body .cart-items .quantity-selector{height:' | append: v | append: 'px;--button-size-md:' | append: v | append: 'px;--minimum-touch-target:' | append: v | append: 'px}body .cart-items .quantity-selector :is(.quantity-minus,.quantity-plus){width:' | append: v | append: 'px;height:' | append: v | append: 'px}'
+      endif
+      assign v = settings.cart_ft_qty_font_size_tablet
+      if v != blank and v > 0
+        echo 'body .cart-items .quantity-selector input{font-size:' | append: v | append: 'px}'
+      endif
+      assign v = settings.cart_ft_qty_icon_tablet
+      if v != blank and v > 0
+        echo 'body .cart-items .quantity-selector svg{width:' | append: v | append: 'px;height:' | append: v | append: 'px}'
+      endif
+      assign v = settings.cart_ft_qty_radius_tablet
+      if v != blank
+        echo 'body .cart-items .quantity-selector{border-radius:' | append: v | append: 'px}'
+      endif
   endcapture
   capture css_m
     for spec in specs
@@ -70,6 +122,26 @@
       assign v = settings.cart_ft_gift_desc_space_mobile
       if v != blank
         echo 'body .vl-cart-gift__desc{margin-block-start:' | append: v | append: 'px}'
+      endif
+      assign v = settings.cart_ft_qty_width_mobile
+      if v != blank and v > 0
+        echo 'body .cart-items .quantity-selector{--quantity-selector-width:' | append: v | append: 'px;width:' | append: v | append: 'px;flex:0 0 ' | append: v | append: 'px}'
+      endif
+      assign v = settings.cart_ft_qty_height_mobile
+      if v != blank and v > 0
+        echo 'body .cart-items .quantity-selector{height:' | append: v | append: 'px;--button-size-md:' | append: v | append: 'px;--minimum-touch-target:' | append: v | append: 'px}body .cart-items .quantity-selector :is(.quantity-minus,.quantity-plus){width:' | append: v | append: 'px;height:' | append: v | append: 'px}'
+      endif
+      assign v = settings.cart_ft_qty_font_size_mobile
+      if v != blank and v > 0
+        echo 'body .cart-items .quantity-selector input{font-size:' | append: v | append: 'px}'
+      endif
+      assign v = settings.cart_ft_qty_icon_mobile
+      if v != blank and v > 0
+        echo 'body .cart-items .quantity-selector svg{width:' | append: v | append: 'px;height:' | append: v | append: 'px}'
+      endif
+      assign v = settings.cart_ft_qty_radius_mobile
+      if v != blank
+        echo 'body .cart-items .quantity-selector{border-radius:' | append: v | append: 'px}'
       endif
   endcapture
 -%}

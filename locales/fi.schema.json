@@ -218,6 +218,24 @@
     "disclosures": "Ilmoitukset"
   },
   "settings": {
+    "vl_cft_qty_width": "Quantity selector width (px)",
+    "vl_cft_qty_width_tablet": "Quantity selector width, tablet (px)",
+    "vl_cft_qty_width_mobile": "Quantity selector width, mobile (px)",
+    "vl_cft_qty_height": "Quantity selector height (px)",
+    "vl_cft_qty_height_tablet": "Quantity selector height, tablet (px)",
+    "vl_cft_qty_height_mobile": "Quantity selector height, mobile (px)",
+    "vl_cft_qty_font_size": "Quantity number size (px)",
+    "vl_cft_qty_font_size_tablet": "Quantity number size, tablet (px)",
+    "vl_cft_qty_font_size_mobile": "Quantity number size, mobile (px)",
+    "vl_cft_qty_icon": "Plus/minus icon size (px)",
+    "vl_cft_qty_icon_tablet": "Plus/minus icon size, tablet (px)",
+    "vl_cft_qty_icon_mobile": "Plus/minus icon size, mobile (px)",
+    "vl_cft_qty_radius": "Corner radius (px)",
+    "vl_cft_qty_radius_tablet": "Corner radius, tablet (px)",
+    "vl_cft_qty_radius_mobile": "Corner radius, mobile (px)",
+    "vl_cft_qty_text_color": "Number and icon color",
+    "vl_cft_qty_background": "Background",
+    "vl_cft_qty_border_color": "Border color",
     "vl_cft_gift_box_image": "Gift box image size (px)",
     "vl_cft_gift_box_image_tablet": "Gift box image size, tablet (px)",
     "vl_cft_gift_box_image_mobile": "Gift box image size, mobile (px)",
@@ -1920,6 +1938,7 @@
     "direction_top_start": "Ylhäällä vasemmalla"
   },
   "content": {
+    "vl_cft_quantity": "Quantity selector",
     "vl_cft_gift_images": "Gift images and spacing",
     "vl_cft_gift_desc": "Gift description (gift rows and gift boxes)",
     "vl_cft_gift_row_title": "Gift title (gift rows and gift boxes)",
