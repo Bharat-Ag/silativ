@@ -224,6 +224,23 @@
                         mode: 'trigger'
                       -%}
                     </div>
+                    {%- if item.properties._regalo != blank -%}
+                      {%- liquid
+                        # Show the matching reward's description (Theme settings → Cart design) under the gift's title.
+                        assign gift_desc = ''
+                        for n in (1..3)
+                          assign reward_product_key = 'cart_reward_' | append: n | append: '_product'
+                          if settings[reward_product_key] != blank and settings[reward_product_key].id == item.product_id
+                            assign reward_desc_key = 'cart_reward_' | append: n | append: '_description'
+                            assign gift_desc = settings[reward_desc_key]
+                            break
+                          endif
+                        endfor
+                      -%}
+                      {%- if gift_desc != blank -%}
+                        <p class="vl-cart-gift__desc cart-items__gift-desc">{{ gift_desc }}</p>
+                      {%- endif -%}
+                    {%- endif -%}
                     {% if item.product.vendor and block_settings.vendor %}
                       <p>
                         <bdi>{{ item.product.vendor }}</bdi>

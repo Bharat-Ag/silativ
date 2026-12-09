@@ -82,6 +82,13 @@
             {%- else -%}
               <p class="vl-cart-gift__title">{{ gift.title | escape }}</p>
             {%- endif -%}
+            {%- liquid
+              assign desc_key = 'cart_reward_' | append: n | append: '_description'
+              assign gift_desc = settings[desc_key]
+            -%}
+            {%- if gift_desc != blank -%}
+              <p class="vl-cart-gift__desc">{{ gift_desc }}</p>
+            {%- endif -%}
             {%- unless unlocked -%}
               <span class="visually-hidden">{{ 'content.cart_gift_locked' | t: amount: amount_label }}</span>
             {%- endunless -%}

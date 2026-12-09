@@ -8,21 +8,69 @@
 {%- enddoc -%}
 
 {%- liquid
-  assign specs = 'progress@@body .vl-cart-rewards__message##milestones@@body .vl-cart-rewards__labels##eyebrow@@body .vl-cart-gift__eyebrow, body .cart-items__gift-eyebrow##title@@body .cart-items__table-row .cart-items__title-row##variant@@body .cart-items__table-row .cart-items__variants, body .cart-items__table-row .cart-items__properties##unit_price@@body .cart-items__table-row .cart-items__unit-price-wrapper##price@@body .cart-items__table-row .cart-items__price##compare@@body .cart-items__price .cart-items__line-compare, body .vl-cart-gift__compare##remove@@body .cart-items__quantity-controls .cart-items__remove##gift_title@@body .vl-cart-gift__title##gift_badge@@body .vl-cart-gift__badge, body .cart-items__gift-badge##summary@@body .vl-cart-lines##total_label@@body .cart-totals__total .cart-totals__total-label##total_value@@body .cart-totals__total .cart-totals__total-value' | split: '##'
+  assign specs = 'progress@@body .vl-cart-rewards__message##milestones@@body .vl-cart-rewards__labels##eyebrow@@body .vl-cart-gift__eyebrow, body .cart-items__gift-eyebrow##title@@body .cart-items__table-row .cart-items__title-row##variant@@body .cart-items__table-row .cart-items__variants, body .cart-items__table-row .cart-items__properties##unit_price@@body .cart-items__table-row .cart-items__unit-price-wrapper##price@@body .cart-items__table-row .cart-items__price##compare@@body .cart-items__price .cart-items__line-compare##remove@@body .cart-items__quantity-controls .cart-items__remove##gift_badge@@body .vl-cart-gift__badge, body .cart-items__gift-badge##gift_row_title@@body .cart-items__table-row.cart-items__table-row--gift .cart-items__title-row, body .vl-cart-gifts .vl-cart-gift__title##gift_desc@@body .vl-cart-gift__desc##gift_row_text@@body .cart-items__table-row.cart-items__table-row--gift .cart-items__properties, body .cart-items__table-row.cart-items__table-row--gift .cart-items__variants##gift_row_unit_price@@body .cart-items__table-row.cart-items__table-row--gift .cart-items__unit-price-wrapper##gift_row_price@@body .cart-items__table-row.cart-items__table-row--gift .cart-items__price##gift_row_compare@@body .cart-items__table-row.cart-items__table-row--gift .cart-items__price .cart-items__line-compare, body .vl-cart-gifts .vl-cart-gift__compare##summary@@body .vl-cart-lines##total_label@@body .cart-totals__total .cart-totals__total-label##total_value@@body .cart-totals__total .cart-totals__total-value' | split: '##'
   capture css_d
     for spec in specs
       render 'cart-filled-typography-rule', spec: spec, suffix: ''
     endfor
+      assign v = settings.cart_ft_gift_box_image
+      if v != blank and v > 0
+        echo 'body .vl-cart-gifts .vl-cart-gift{grid-template-columns:' | append: v | append: 'px minmax(0,1fr) auto}body .vl-cart-gifts .vl-cart-gift__media{width:' | append: v | append: 'px}'
+      endif
+      assign v = settings.cart_ft_gift_lock_icon
+      if v != blank and v > 0
+        echo 'body .vl-cart-gifts .vl-cart-gift__lock svg{width:' | append: v | append: 'px;height:' | append: v | append: 'px}'
+      endif
+      assign v = settings.cart_ft_gift_row_image
+      if v != blank and v > 0
+        echo 'body .cart-items__table-row.cart-items__table-row--gift{grid-template-columns:' | append: v | append: 'px minmax(0,1fr) minmax(var(--cart-item-price-width),auto)}body .cart-items__table-row.cart-items__table-row--gift.cart-items__table-row--full-width-variants{grid-template-columns:' | append: v | append: 'px minmax(0,1fr) auto}'
+      endif
+      assign v = settings.cart_ft_gift_desc_space
+      if v != blank
+        echo 'body .vl-cart-gift__desc{margin-block-start:' | append: v | append: 'px}'
+      endif
   endcapture
   capture css_t
     for spec in specs
       render 'cart-filled-typography-rule', spec: spec, suffix: '_tablet'
     endfor
+      assign v = settings.cart_ft_gift_box_image_tablet
+      if v != blank and v > 0
+        echo 'body .vl-cart-gifts .vl-cart-gift{grid-template-columns:' | append: v | append: 'px minmax(0,1fr) auto}body .vl-cart-gifts .vl-cart-gift__media{width:' | append: v | append: 'px}'
+      endif
+      assign v = settings.cart_ft_gift_lock_icon_tablet
+      if v != blank and v > 0
+        echo 'body .vl-cart-gifts .vl-cart-gift__lock svg{width:' | append: v | append: 'px;height:' | append: v | append: 'px}'
+      endif
+      assign v = settings.cart_ft_gift_row_image_tablet
+      if v != blank and v > 0
+        echo 'body .cart-items__table-row.cart-items__table-row--gift{grid-template-columns:' | append: v | append: 'px minmax(0,1fr) minmax(var(--cart-item-price-width),auto)}body .cart-items__table-row.cart-items__table-row--gift.cart-items__table-row--full-width-variants{grid-template-columns:' | append: v | append: 'px minmax(0,1fr) auto}'
+      endif
+      assign v = settings.cart_ft_gift_desc_space_tablet
+      if v != blank
+        echo 'body .vl-cart-gift__desc{margin-block-start:' | append: v | append: 'px}'
+      endif
   endcapture
   capture css_m
     for spec in specs
       render 'cart-filled-typography-rule', spec: spec, suffix: '_mobile'
     endfor
+      assign v = settings.cart_ft_gift_box_image_mobile
+      if v != blank and v > 0
+        echo 'body .vl-cart-gifts .vl-cart-gift{grid-template-columns:' | append: v | append: 'px minmax(0,1fr) auto}body .vl-cart-gifts .vl-cart-gift__media{width:' | append: v | append: 'px}'
+      endif
+      assign v = settings.cart_ft_gift_lock_icon_mobile
+      if v != blank and v > 0
+        echo 'body .vl-cart-gifts .vl-cart-gift__lock svg{width:' | append: v | append: 'px;height:' | append: v | append: 'px}'
+      endif
+      assign v = settings.cart_ft_gift_row_image_mobile
+      if v != blank and v > 0
+        echo 'body .cart-items__table-row.cart-items__table-row--gift{grid-template-columns:' | append: v | append: 'px minmax(0,1fr) minmax(var(--cart-item-price-width),auto)}body .cart-items__table-row.cart-items__table-row--gift.cart-items__table-row--full-width-variants{grid-template-columns:' | append: v | append: 'px minmax(0,1fr) auto}'
+      endif
+      assign v = settings.cart_ft_gift_desc_space_mobile
+      if v != blank
+        echo 'body .vl-cart-gift__desc{margin-block-start:' | append: v | append: 'px}'
+      endif
   endcapture
 -%}
 {%- if css_d != blank or css_t != blank or css_m != blank -%}
