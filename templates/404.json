@@ -6,7 +6,8 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
     "main": {
       "type": "main-404",
@@ -90,7 +91,8 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 100,
         "padding-block-end": 100
-      }
+      },
+      "disabled": true
     },
     "product_list_iA96Tq": {
       "type": "product-list",
@@ -130,7 +132,7 @@
               "type": "text",
               "name": "t:names.text",
               "settings": {
-                "text": "<p>Discover something new</p>",
+                "text": "<p>Descubre nuestros productos</p>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -175,7 +177,7 @@
               "type": "_product-card-gallery",
               "name": "t:names.product_card_media",
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "square",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
@@ -261,9 +263,16 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "vl_not_found": {
+      "type": "vl-not-found",
+      "settings": {
+        "secondary_link": "shopify://products/vitalis-regrowth-system"
+      }
     }
   },
   "order": [
+    "vl_not_found",
     "main",
     "product_list_iA96Tq"
   ]

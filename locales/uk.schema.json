@@ -30,6 +30,8 @@
     "text": "Текст"
   },
   "content": {
+    "vl_nf_code_typography": "Error code typography",
+    "vl_nf_content": "Content",
     "cart_drawer_layout": "Cart drawer layout",
     "cart_badges_row": "Badges row",
     "cart_heading_typography": "\"Tu carrito\" heading typography (page and drawer)",
@@ -287,6 +289,7 @@
     "work_quickly_to_ship": "<p>Ми будемо працювати швидко, щоб відправити ваше замовлення якомога швидше. Після відправлення замовлення ви отримаєте електронний лист із подальшою інформацією. Час доставки залежить від вашого місцезнаходження.</p>"
   },
   "info": {
+    "vl_nf_home_link": "Leave empty to link to the home page",
     "cart_drawer_layout": "Each screen size uses only its own value. Leave tablet or mobile empty to keep the default there.",
     "cart_block_typography": "Applies to the empty cart on this page. Empty fields use Theme settings → Cart design, which also styles the cart drawer.",
     "cart_login_size": "\"Have an account? Log in…\" line on the empty cart.",
@@ -411,6 +414,7 @@
     "show_physical_stores_help": "Також показувати розташування, позначені як фізична вітрина, де товар є в наявності, навіть якщо вони не пропонують самовивіз."
   },
   "names": {
+    "vl_not_found": "Page not found (Vitalis)",
     "pdp_gift_tile": "Gift tile",
     "pdp_gift_tiles": "Free gift tiles",
     "pdp_rating": "Rating line",
@@ -948,6 +952,12 @@
     "below_media": "Під мультимедіа"
   },
   "settings": {
+    "vl_nf_code": "Error code",
+    "vl_nf_search_label": "Search label",
+    "vl_nf_search_placeholder": "Search placeholder",
+    "vl_nf_secondary_label": "Secondary button label",
+    "vl_nf_secondary_link": "Secondary button link",
+    "vl_nf_secondary_text_color": "Secondary button text color",
     "cart_drawer_width": "Drawer width (px)",
     "cart_drawer_width_tablet": "Tablet drawer width (px)",
     "cart_drawer_width_mobile": "Mobile drawer width (px)",
