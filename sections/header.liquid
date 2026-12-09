@@ -414,7 +414,8 @@
       if (!headerComponent) return;
 
       const isTouchDevice = 'ontouchstart' in window && navigator.maxTouchPoints > 0;
-      headerComponent.dataset.menuStyle = isTouchDevice ? 'drawer' : 'menu';
+      const isBelowDesktop = window.matchMedia('(max-width: 989px)').matches;
+      headerComponent.dataset.menuStyle = isTouchDevice || isBelowDesktop ? 'drawer' : 'menu';
     })();
   </script>
   <div class="header__underlay header__underlay-closed"></div>
@@ -850,7 +851,7 @@
   }
 
   .header__column--left.header__column{
-    @media screen and (max-width: 749px) {
+    @media screen and (max-width: 989px) {
       display: flex; flex-grow: 1; flex-direction: row-reverse; padding-right: 14px;
     }
   }
@@ -1308,7 +1309,7 @@
   /* Mobile header layout: a plain logo-left / menu+cart-right row, overriding
      the grid used at this breakpoint for search/account bookend slots. Only
      takes effect when those are hidden, which is this store's current setup. */
-  @media screen and (max-width: 767px) {
+  @media screen and (max-width: 989px) {
     .header__columns,
     #header-component[data-menu-style='drawer'] .header__columns {
       display: flex;
@@ -1320,8 +1321,46 @@
       background-color: var(--color-background-top-row);
     }
 
+    @media screen and (min-width: 750px) {
+      .header__columns,
+      #header-component[data-menu-style='drawer'] .header__columns {
+        padding-block: var(--header-p-top-tablet, 16px) var(--header-p-bottom-tablet, 16px);
+        padding-inline: var(--header-p-left-tablet, 32px) var(--header-p-right-tablet, 32px);
+      }
+    }
+
     .header__columns .header-logo {
       margin-inline-end: auto;
+    }
+
+    /* Drawer mode flattens the columns (display: contents), so the left column's
+       row-reverse no longer applies; order the row explicitly: logo · Menú · cart. */
+    #header-component[data-menu-style='drawer'] .header__columns {
+      .header-logo {
+        order: 1;
+      }
+
+      .header__drawer {
+        order: 2;
+      }
+
+      header-actions {
+        order: 3;
+      }
+    }
+
+    /* Open top-layout menu: the panel's close button sits at the row's end and
+       the cart steps aside for it, so the row reads logo · cart · close. */
+    .header__row--top {
+      --header-toggle-end: var(--header-p-right-mobile, 24px);
+
+      @media screen and (min-width: 750px) {
+        --header-toggle-end: var(--header-p-right-tablet, 32px);
+      }
+    }
+
+    #header-component:has(.header-drawer--top details.menu-open) header-actions {
+      margin-inline-end: 44px;
     }
 
     .header-logo__image {

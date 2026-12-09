@@ -77,9 +77,10 @@
             "text_color_navigation_bar": "",
             "drawer_accordion": false,
             "drawer_accordion_expand_first": false,
-            "drawer_dividers": false,
-            "drawer_divider_color": "",
-            "link_hover_color": "#E1EAF4"
+            "drawer_dividers": true,
+            "drawer_divider_color": "rgba(255,255,255,0.15)",
+            "link_hover_color": "#E1EAF4",
+            "drawer_layout": "top"
           },
           "blocks": {}
         }

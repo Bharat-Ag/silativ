@@ -217,6 +217,20 @@
     "disclosures": "資訊揭露"
   },
   "settings": {
+    "vl_drawer_layout": "Layout",
+    "vl_drawer_panel_background": "Panel background",
+    "vl_drawer_panel_text": "Panel text",
+    "vl_drawer_show_arrows": "Show arrows on links",
+    "vl_drawer_item_font_size_tablet": "Link font size (tablet)",
+    "vl_drawer_item_font_size_mobile": "Link font size (mobile)",
+    "vl_drawer_item_padding_tablet": "Link vertical padding (tablet)",
+    "vl_drawer_item_padding_mobile": "Link vertical padding (mobile)",
+    "vl_drawer_panel_padding_tablet": "Panel side padding (tablet)",
+    "vl_drawer_panel_padding_mobile": "Panel side padding (mobile)",
+    "vl_drawer_cta_background": "Button background",
+    "vl_drawer_cta_text": "Button text",
+    "vl_drawer_cta_gap_tablet": "Space above button (tablet)",
+    "vl_drawer_cta_gap_mobile": "Space above button (mobile)",
     "vl_nf_code": "Error code",
     "vl_nf_search_label": "Search label",
     "vl_nf_search_placeholder": "Search placeholder",
@@ -1557,6 +1571,8 @@
     "show_physical_stores": "顯示實體店面"
   },
   "options": {
+    "vl_drawer_side": "Side drawer",
+    "vl_drawer_top": "Full width from top",
     "apple": "Apple",
     "arrow": "箭頭",
     "auto": "自動",
@@ -1887,6 +1903,7 @@
     "direction_top_start": "左上"
   },
   "content": {
+    "vl_drawer_panel": "Mobile & tablet menu panel",
     "vl_nf_code_typography": "Error code typography",
     "vl_nf_content": "Content",
     "cart_drawer_layout": "Cart drawer layout",
@@ -2185,6 +2202,7 @@
     "disclosures": "資訊揭露"
   },
   "info": {
+    "vl_css_size": "Any CSS size, e.g. 28px, 1.75rem or clamp(1.5rem, 6vw, 2rem)",
     "collection_list_shown": "Pick the collections to show, in order. Leave empty to show all collections.",
     "vl_nf_home_link": "Leave empty to link to the home page",
     "cart_drawer_layout": "Each screen size uses only its own value. Leave tablet or mobile empty to keep the default there.",

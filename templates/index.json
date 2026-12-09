@@ -279,7 +279,7 @@
         "custom_mobile_media": false,
         "media_type_1_mobile": "image",
         "media_type_2_mobile": "image",
-        "link": "shopify://collections",
+        "link": "",
         "open_in_new_tab": false,
         "content_direction": "column",
         "vertical_on_mobile": true,
@@ -675,7 +675,8 @@
         "padding-block-start": 20,
         "padding-block-end": 20,
         "anchor_id": "",
-        "custom_class": ""
+        "custom_class": "",
+        "vertical_on_tablet": false
       }
     },
     "section_necesidad": {
@@ -1083,7 +1084,8 @@
         "padding-block-start": 80,
         "padding-block-end": 80,
         "anchor_id": "",
-        "custom_class": ""
+        "custom_class": "",
+        "vertical_on_tablet": false
       }
     },
     "section_tecnologia": {
@@ -1247,7 +1249,8 @@
         "padding-block-start": 100,
         "padding-block-end": 100,
         "anchor_id": "",
-        "custom_class": ""
+        "custom_class": "",
+        "vertical_on_tablet": false
       }
     },
     "section_formula": {
@@ -1542,7 +1545,8 @@
         "padding-block-start": 80,
         "padding-block-end": 80,
         "anchor_id": "",
-        "custom_class": ""
+        "custom_class": "",
+        "vertical_on_tablet": false
       }
     },
     "product_list_fa6P9H": {
@@ -2144,7 +2148,8 @@
         "padding-block-start": 0,
         "padding-block-end": 64,
         "anchor_id": "",
-        "custom_class": ""
+        "custom_class": "",
+        "vertical_on_tablet": false
       }
     },
     "section_comparison": {
@@ -2420,7 +2425,8 @@
         "padding-block-start-mobile": 50,
         "padding-block-end-mobile": 50,
         "anchor_id": "",
-        "custom_class": ""
+        "custom_class": "",
+        "vertical_on_tablet": false
       }
     },
     "section_reviews": {
@@ -2736,7 +2742,8 @@
         "padding-block-start": 80,
         "padding-block-end": 80,
         "anchor_id": "",
-        "custom_class": ""
+        "custom_class": "",
+        "vertical_on_tablet": false
       }
     },
     "section_faq": {
@@ -3778,7 +3785,8 @@
         "padding-block-start-mobile": 50,
         "padding-block-end-mobile": 50,
         "anchor_id": "",
-        "custom_class": ""
+        "custom_class": "",
+        "vertical_on_tablet": false
       }
     },
     "section_c13rre": {
@@ -3972,7 +3980,8 @@
         "padding-block-start-mobile": 30,
         "padding-block-end-mobile": 50,
         "anchor_id": "",
-        "custom_class": ""
+        "custom_class": "",
+        "vertical_on_tablet": false
       }
     }
   },

@@ -30,6 +30,7 @@
     "text": "టెక్స్ట్"
   },
   "content": {
+    "vl_drawer_panel": "Mobile & tablet menu panel",
     "vl_nf_code_typography": "Error code typography",
     "vl_nf_content": "Content",
     "cart_drawer_layout": "Cart drawer layout",
@@ -289,6 +290,7 @@
     "work_quickly_to_ship": "<p>వీలైనంత త్వరగా మీ ఆర్డర్‌ను షిప్ చేయడానికి మేము వేగంగా పని చేస్తాము. మీ ఆర్డర్ షిప్ చేయబడిన తర్వాత, మీరు తదుపరి సమాచారంతో కూడిన ఇమెయిల్‌ను అందుకుంటారు. మీ లొకేషన్‌ను బట్టి డెలివరీ సమయాలు మారుతూ ఉంటాయి.</p>"
   },
   "info": {
+    "vl_css_size": "Any CSS size, e.g. 28px, 1.75rem or clamp(1.5rem, 6vw, 2rem)",
     "collection_list_shown": "Pick the collections to show, in order. Leave empty to show all collections.",
     "vl_nf_home_link": "Leave empty to link to the home page",
     "cart_drawer_layout": "Each screen size uses only its own value. Leave tablet or mobile empty to keep the default there.",
@@ -623,6 +625,8 @@
     "comparison_slider": "పోలిక స్లైడర్"
   },
   "options": {
+    "vl_drawer_side": "Side drawer",
+    "vl_drawer_top": "Full width from top",
     "above_carousel": "కరోసెల్ పైన",
     "accent": "యాక్సెంట్",
     "all": "అన్నీ",
@@ -953,6 +957,20 @@
     "below_media": "మీడియా దిగువన"
   },
   "settings": {
+    "vl_drawer_layout": "Layout",
+    "vl_drawer_panel_background": "Panel background",
+    "vl_drawer_panel_text": "Panel text",
+    "vl_drawer_show_arrows": "Show arrows on links",
+    "vl_drawer_item_font_size_tablet": "Link font size (tablet)",
+    "vl_drawer_item_font_size_mobile": "Link font size (mobile)",
+    "vl_drawer_item_padding_tablet": "Link vertical padding (tablet)",
+    "vl_drawer_item_padding_mobile": "Link vertical padding (mobile)",
+    "vl_drawer_panel_padding_tablet": "Panel side padding (tablet)",
+    "vl_drawer_panel_padding_mobile": "Panel side padding (mobile)",
+    "vl_drawer_cta_background": "Button background",
+    "vl_drawer_cta_text": "Button text",
+    "vl_drawer_cta_gap_tablet": "Space above button (tablet)",
+    "vl_drawer_cta_gap_mobile": "Space above button (mobile)",
     "vl_nf_code": "Error code",
     "vl_nf_search_label": "Search label",
     "vl_nf_search_placeholder": "Search placeholder",

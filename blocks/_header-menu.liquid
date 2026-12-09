@@ -1229,7 +1229,34 @@
       "label": "t:settings.divider_color",
       "placeholder": "t:settings.default",
       "visible_if": "{{ block.settings.drawer_dividers }}"
-    }
+    },
+    {
+      "type": "header",
+      "content": "t:content.vl_drawer_panel"
+    },
+    {
+      "type": "select",
+      "id": "drawer_layout",
+      "label": "t:settings.vl_drawer_layout",
+      "options": [
+        { "value": "side", "label": "t:options.vl_drawer_side" },
+        { "value": "top", "label": "t:options.vl_drawer_top" }
+      ],
+      "default": "side"
+    },
+    { "type": "color", "alpha": true, "id": "drawer_panel_background", "label": "t:settings.vl_drawer_panel_background", "default": "#081525", "visible_if": "{{ block.settings.drawer_layout == 'top' }}" },
+    { "type": "color", "alpha": true, "id": "drawer_panel_text", "label": "t:settings.vl_drawer_panel_text", "default": "#FFFFFF", "visible_if": "{{ block.settings.drawer_layout == 'top' }}" },
+    { "type": "checkbox", "id": "drawer_show_arrows", "label": "t:settings.vl_drawer_show_arrows", "default": true, "visible_if": "{{ block.settings.drawer_layout == 'top' }}" },
+    { "type": "text", "id": "drawer_item_font_size_tablet", "label": "t:settings.vl_drawer_item_font_size_tablet", "info": "t:info.vl_css_size", "default": "2rem", "visible_if": "{{ block.settings.drawer_layout == 'top' }}" },
+    { "type": "text", "id": "drawer_item_font_size_mobile", "label": "t:settings.vl_drawer_item_font_size_mobile", "info": "t:info.vl_css_size", "default": "1.75rem", "visible_if": "{{ block.settings.drawer_layout == 'top' }}" },
+    { "type": "range", "id": "drawer_item_padding_block_tablet", "label": "t:settings.vl_drawer_item_padding_tablet", "min": 0, "max": 48, "step": 1, "unit": "px", "default": 22, "visible_if": "{{ block.settings.drawer_layout == 'top' }}" },
+    { "type": "range", "id": "drawer_item_padding_block_mobile", "label": "t:settings.vl_drawer_item_padding_mobile", "min": 0, "max": 48, "step": 1, "unit": "px", "default": 20, "visible_if": "{{ block.settings.drawer_layout == 'top' }}" },
+    { "type": "range", "id": "drawer_panel_padding_inline_tablet", "label": "t:settings.vl_drawer_panel_padding_tablet", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 40, "visible_if": "{{ block.settings.drawer_layout == 'top' }}" },
+    { "type": "range", "id": "drawer_panel_padding_inline_mobile", "label": "t:settings.vl_drawer_panel_padding_mobile", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 24, "visible_if": "{{ block.settings.drawer_layout == 'top' }}" },
+    { "type": "color", "alpha": true, "id": "drawer_cta_background", "label": "t:settings.vl_drawer_cta_background", "default": "#14354B", "visible_if": "{{ block.settings.drawer_layout == 'top' }}" },
+    { "type": "color", "alpha": true, "id": "drawer_cta_text", "label": "t:settings.vl_drawer_cta_text", "default": "#FFFFFF", "visible_if": "{{ block.settings.drawer_layout == 'top' }}" },
+    { "type": "range", "id": "drawer_cta_margin_top_tablet", "label": "t:settings.vl_drawer_cta_gap_tablet", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 32, "visible_if": "{{ block.settings.drawer_layout == 'top' }}" },
+    { "type": "range", "id": "drawer_cta_margin_top_mobile", "label": "t:settings.vl_drawer_cta_gap_mobile", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 28, "visible_if": "{{ block.settings.drawer_layout == 'top' }}" }
   ]
 }
 {% endschema %}

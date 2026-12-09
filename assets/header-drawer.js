@@ -14,6 +14,9 @@ import { onAnimationEnd, removeWillChangeOnAnimationEnd } from '@theme/utilities
 class HeaderDrawer extends Component {
   requiredRefs = ['details', 'menuDrawer'];
 
+  /** Bumped on every open so a stale close cleanup can't reset a reopened menu. */
+  #openGeneration = 0;
+
   connectedCallback() {
     super.connectedCallback();
 
@@ -74,6 +77,19 @@ class HeaderDrawer extends Component {
 
     summary.setAttribute('aria-expanded', 'true');
 
+    if (details === this.refs.details) this.#openGeneration += 1;
+
+    // The top-layout panel covers the header row (whose position moves with the
+    // announcement bar and sticky state), so measure it at open time.
+    if (details === this.refs.details && this.classList.contains('header-drawer--top')) {
+      const row = this.closest('.header__row') ?? this.closest('#header-component');
+      if (row) {
+        const rect = row.getBoundingClientRect();
+        this.style.setProperty('--menu-drawer-top', `${Math.max(0, rect.top)}px`);
+        this.style.setProperty('--menu-drawer-bar', `${Math.round(rect.bottom - Math.max(0, rect.top))}px`);
+      }
+    }
+
     this.preventInitialAccordionAnimations(details);
     requestAnimationFrame(() => {
       details.classList.add('menu-open');
@@ -120,10 +136,14 @@ class HeaderDrawer extends Component {
     // Wait for the .menu-drawer element's transition, not the entire details subtree
     // This avoids waiting for child accordion/resource-card animations which can cause issues on Firefox
     const drawer = details.querySelector('.menu-drawer, .menu-drawer__submenu');
+    const generation = this.#openGeneration;
 
     onAnimationEnd(
       drawer || details,
       () => {
+        // Closing the native details can pause the drawer transition until the next
+        // open; skip this cleanup if the menu was reopened in the meantime.
+        if (details === this.refs.details && generation !== this.#openGeneration) return;
         reset(details);
         if (details === this.refs.details) {
           removeTrapFocus();

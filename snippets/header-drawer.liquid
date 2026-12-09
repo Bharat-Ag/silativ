@@ -38,6 +38,15 @@
     assign eager_loading = true
   endif
 
+  assign drawer_top = false
+  if data_header_drawer_type == 'mobile-drawer' and block_settings.drawer_layout == 'top'
+    assign drawer_top = true
+  endif
+  assign drawer_arrows = false
+  if drawer_top and block_settings.drawer_show_arrows
+    assign drawer_arrows = true
+  endif
+
   if block_settings.background_color != blank or block_settings.text_color != blank
     render 'contrast-override', background_color: block_settings.background_color, text_color: block_settings.text_color, section_id: block.id
   endif
@@ -50,8 +59,22 @@
 ></script>
 
 <header-drawer
-  class="header-drawer {{ class }}"
-  style="--menu-image-border-radius: {{ image_border_radius }}px; --resource-card-corner-radius: {{ image_border_radius }}px;{% if block_settings.drawer_divider_color != blank %} --drawer-divider-color: {{ block_settings.drawer_divider_color }};{% endif %}"
+  class="header-drawer {{ class }}{% if drawer_top %} header-drawer--top{% endif %}"
+  style="--menu-image-border-radius: {{ image_border_radius }}px; --resource-card-corner-radius: {{ image_border_radius }}px;{% if block_settings.drawer_divider_color != blank %} --drawer-divider-color: {{ block_settings.drawer_divider_color }};{% endif %}
+  {%- if drawer_top %}
+    --drawer-top-bg: {{ block_settings.drawer_panel_background | default: 'var(--color-background)' }};
+    --drawer-top-text: {{ block_settings.drawer_panel_text | default: 'var(--color-foreground)' }};
+    --drawer-top-item-size-tablet: {{ block_settings.drawer_item_font_size_tablet | default: '2rem' | escape }};
+    --drawer-top-item-size-mobile: {{ block_settings.drawer_item_font_size_mobile | default: '1.75rem' | escape }};
+    --drawer-top-item-pad-tablet: {{ block_settings.drawer_item_padding_block_tablet }}px;
+    --drawer-top-item-pad-mobile: {{ block_settings.drawer_item_padding_block_mobile }}px;
+    --drawer-top-pad-inline-tablet: {{ block_settings.drawer_panel_padding_inline_tablet }}px;
+    --drawer-top-pad-inline-mobile: {{ block_settings.drawer_panel_padding_inline_mobile }}px;
+    --drawer-top-cta-gap-tablet: {{ block_settings.drawer_cta_margin_top_tablet }}px;
+    --drawer-top-cta-gap-mobile: {{ block_settings.drawer_cta_margin_top_mobile }}px;
+    {%- if block_settings.drawer_cta_background != blank %} --drawer-top-cta-bg: {{ block_settings.drawer_cta_background }};{% endif %}
+    {%- if block_settings.drawer_cta_text != blank %} --drawer-top-cta-text: {{ block_settings.drawer_cta_text }};{% endif %}
+  {%- endif -%}"
 >
   <details
     id="Details-menu-drawer-container"
@@ -201,7 +224,7 @@
                       aria-current="page"
                     {% endif %}
                   >
-                    <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
+                    <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>{% if drawer_arrows %}<span class="svg-wrapper menu-drawer__item-arrow" aria-hidden="true">{{- 'icon-arrow.svg' | inline_asset_content -}}</span>{% endif %}
                   </a>
                   {% liquid
                     assign render_link_image = false
@@ -255,7 +278,7 @@
                       aria-current="page"
                     {% endif %}
                   >
-                    <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
+                    <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>{% if drawer_arrows %}<span class="svg-wrapper menu-drawer__item-arrow" aria-hidden="true">{{- 'icon-arrow.svg' | inline_asset_content -}}</span>{% endif %}
                   </a>
                 {% endif %}
               </li>
@@ -313,7 +336,7 @@
                               aria-current="page"
                             {% endif %}
                           >
-                            <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
+                            <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>{% if drawer_arrows %}<span class="svg-wrapper menu-drawer__item-arrow" aria-hidden="true">{{- 'icon-arrow.svg' | inline_asset_content -}}</span>{% endif %}
                           </a>
                           <button
                             class="button button-unstyled close-button menu-drawer__close-button focus-inset"
@@ -584,7 +607,7 @@
                       aria-current="page"
                     {% endif %}
                   >
-                    <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
+                    <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>{% if drawer_arrows %}<span class="svg-wrapper menu-drawer__item-arrow" aria-hidden="true">{{- 'icon-arrow.svg' | inline_asset_content -}}</span>{% endif %}
                   </a>
                 {%- endif -%}
               </li>
@@ -833,7 +856,7 @@
     display: none;
   }
 
-  @media screen and (max-width: 767px) {
+  @media screen and (max-width: 989px) {
     .header__icon--menu-label {
       display: block;
       font-family: var(--font-body--family);
@@ -1580,5 +1603,176 @@
 
   .drawer-localization .language-selector .svg-wrapper.icon-caret svg {
     transform: none;
+  }
+
+  /* Top layout: a full-width panel that unfolds from under the header row,
+     keeping the header's logo, cart and toggle (which becomes a close X) visible. */
+  .header-drawer--top {
+    --drawer-top-item-size: var(--drawer-top-item-size-mobile);
+    --drawer-top-item-pad: var(--drawer-top-item-pad-mobile);
+    --drawer-top-pad-inline: var(--drawer-top-pad-inline-mobile);
+    --drawer-top-cta-gap: var(--drawer-top-cta-gap-mobile);
+
+    @media screen and (min-width: 750px) {
+      --drawer-top-item-size: var(--drawer-top-item-size-tablet);
+      --drawer-top-item-pad: var(--drawer-top-item-pad-tablet);
+      --drawer-top-pad-inline: var(--drawer-top-pad-inline-tablet);
+      --drawer-top-cta-gap: var(--drawer-top-cta-gap-tablet);
+    }
+  }
+
+  .header-drawer--top .menu-drawer {
+    --menu-drawer-bar-height: var(--menu-drawer-bar, var(--header-height, 0px));
+
+    inset-block: var(--menu-drawer-top, 0px) 0;
+    inset-inline: 0;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    transform: none;
+    clip-path: inset(0 0 100% 0);
+    padding-block: calc(var(--menu-drawer-bar-height) + var(--padding-sm))
+      calc(var(--padding-2xl) + var(--safe-area-inset-bottom));
+    padding-inline: max(var(--drawer-top-pad-inline), var(--safe-area-inset-left))
+      max(var(--drawer-top-pad-inline), var(--safe-area-inset-right));
+    border: 0;
+    /* The top band stays see-through so the header's logo and cart show; the
+       panel owns only its close button there. */
+    background: linear-gradient(transparent var(--menu-drawer-bar-height), var(--drawer-top-bg) 0);
+    color: var(--drawer-top-text);
+    pointer-events: none;
+
+    > * {
+      pointer-events: auto;
+    }
+    transition: clip-path var(--drawer-animation-speed) ease, visibility var(--drawer-animation-speed) ease;
+  }
+
+  [dir='rtl'] .header-drawer--top .menu-drawer {
+    transform: none;
+    padding-inline: max(var(--drawer-top-pad-inline), var(--safe-area-inset-right))
+      max(var(--drawer-top-pad-inline), var(--safe-area-inset-left));
+  }
+
+  .header-drawer--top .menu-open > .menu-drawer {
+    transform: none;
+    clip-path: inset(0);
+  }
+
+  .header-drawer--top .menu-drawer__backdrop {
+    display: none;
+  }
+
+  .header-drawer--top .menu-drawer > .menu-drawer__close-button {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: var(--header-toggle-end, var(--drawer-top-pad-inline));
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 44px;
+    height: var(--menu-drawer-bar-height);
+    margin: 0;
+    padding: 0;
+    color: var(--drawer-top-text);
+    background: none;
+
+    .header-drawer-icon {
+      display: flex;
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .header-drawer--top .menu-drawer__navigation {
+    margin-top: 0;
+  }
+
+  .header-drawer--top .menu-drawer__menu {
+    padding-inline: 0;
+    margin-block-end: 0;
+  }
+
+  .header-drawer--top .menu-drawer__menu > li {
+    min-height: 0;
+    margin-block-end: 0;
+  }
+
+  .header-drawer--top .menu-drawer__menu-item--mainlist {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-md);
+    min-height: 0;
+    padding-block: var(--drawer-top-item-pad);
+    padding-inline: 0;
+    font-size: var(--drawer-top-item-size);
+    line-height: 1.2;
+    color: var(--drawer-top-text);
+
+    &:hover {
+      color: var(--drawer-top-text);
+    }
+  }
+
+  .header-drawer--top .menu-drawer__menu-item-text {
+    min-width: 0;
+  }
+
+  .menu-drawer__menu-item > .menu-drawer__item-arrow {
+    --icon-stroke-width: 1.5px;
+
+    flex-shrink: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: 0;
+    margin-inline-start: auto;
+    padding: 0;
+  }
+
+  .menu-drawer .menu-drawer__item-arrow svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  [dir='rtl'] .menu-drawer__item-arrow svg {
+    transform: scaleX(-1);
+  }
+
+  .header-drawer--top .menu-drawer__list-item--divider {
+    border-block-end-color: var(--drawer-divider-color, rgb(255 255 255 / 0.15));
+  }
+
+  .header-drawer--top .menu-drawer__utility-links:not(:has(*)) {
+    display: none;
+  }
+
+  .header-drawer--top .menu-drawer__cta {
+    padding-inline: 0;
+    padding-block: var(--drawer-top-cta-gap) 0;
+  }
+
+  .header-drawer--top .menu-drawer__cta .header-cta-button {
+    --button-background-color: var(--drawer-top-cta-bg, var(--button-background-color));
+    --button-color: var(--drawer-top-cta-text, var(--button-color));
+    --button-border-color: var(--drawer-top-cta-bg, var(--button-border-color));
+
+    width: 100%;
+    border-radius: 999px;
+  }
+
+  /* While the top panel is open its own close button replaces the header toggle. */
+  .header-drawer--top details.menu-open > .header__icon--menu {
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .header-drawer--top .menu-drawer {
+      transition: none;
+    }
   }
 {% endstylesheet %}
