@@ -1,0 +1,38 @@
+{%- doc -%}
+  Outputs the merchant's "Filled cart typography" overrides (Theme settings) for the
+  cart drawer and cart page. Only values that are set are emitted, so anything left
+  empty keeps the cart's built-in styling. Tablet and mobile values fall back to desktop.
+
+  @example
+  {% render 'cart-filled-typography' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign specs = 'progress@@body .vl-cart-rewards__message##milestones@@body .vl-cart-rewards__labels##eyebrow@@body .vl-cart-gift__eyebrow, body .cart-items__gift-eyebrow##title@@body .cart-items__table-row .cart-items__title-row##variant@@body .cart-items__table-row .cart-items__variants, body .cart-items__table-row .cart-items__properties##unit_price@@body .cart-items__table-row .cart-items__unit-price-wrapper##price@@body .cart-items__table-row .cart-items__price##compare@@body .cart-items__price .cart-items__line-compare, body .vl-cart-gift__compare##remove@@body .cart-items__quantity-controls .cart-items__remove##gift_title@@body .vl-cart-gift__title##gift_badge@@body .vl-cart-gift__badge, body .cart-items__gift-badge##summary@@body .vl-cart-lines##total_label@@body .cart-totals__total .cart-totals__total-label##total_value@@body .cart-totals__total .cart-totals__total-value' | split: '##'
+  capture css_d
+    for spec in specs
+      render 'cart-filled-typography-rule', spec: spec, suffix: ''
+    endfor
+  endcapture
+  capture css_t
+    for spec in specs
+      render 'cart-filled-typography-rule', spec: spec, suffix: '_tablet'
+    endfor
+  endcapture
+  capture css_m
+    for spec in specs
+      render 'cart-filled-typography-rule', spec: spec, suffix: '_mobile'
+    endfor
+  endcapture
+-%}
+{%- if css_d != blank or css_t != blank or css_m != blank -%}
+  {%- style -%}
+    {{ css_d }}
+    {%- if css_t != blank %}
+      @media screen and (min-width: 750px) and (max-width: 989px) { {{ css_t }} }
+    {%- endif %}
+    {%- if css_m != blank %}
+      @media screen and (max-width: 749px) { {{ css_m }} }
+    {%- endif %}
+  {%- endstyle -%}
+{%- endif -%}

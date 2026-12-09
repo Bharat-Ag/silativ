@@ -1,0 +1,54 @@
+{%- doc -%}
+  One CSS rule for a filled-cart text element at one breakpoint tier, built from the
+  cart_ft_<key>_* theme settings. Emits nothing when no value is set for that tier.
+
+  @param {string} spec - "<key>@@<selector>"
+  @param {string} suffix - Setting tier suffix: '', '_tablet' or '_mobile'
+
+  @example
+  {% render 'cart-filled-typography-rule', spec: 'title@@body .cart-items__title-row', suffix: '_mobile' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign parts = spec | split: '@@'
+  assign p = 'cart_ft_' | append: parts[0] | append: '_'
+  assign decl = ''
+
+  # Size and line height of 0 (e.g. a field being cleared in the editor) mean "unset",
+  # so the element keeps its default instead of collapsing.
+  assign k = p | append: 'size' | append: suffix
+  if settings[k] != blank and settings[k] > 0
+    assign decl = decl | append: 'font-size:' | append: settings[k] | append: 'px;'
+  endif
+  assign k = p | append: 'line_height' | append: suffix
+  if settings[k] != blank and settings[k] > 0
+    assign lh = settings[k] | divided_by: 100.0
+    assign decl = decl | append: 'line-height:' | append: lh | append: ';'
+  endif
+  assign k = p | append: 'font' | append: suffix
+  if settings[k] != blank
+    assign decl = decl | append: 'font-family:var(--font-' | append: settings[k] | append: '--family);'
+  endif
+  assign k = p | append: 'weight' | append: suffix
+  if settings[k] != blank
+    assign decl = decl | append: 'font-weight:' | append: settings[k] | append: ';'
+  endif
+  assign k = p | append: 'case' | append: suffix
+  if settings[k] != blank
+    assign decl = decl | append: 'text-transform:' | append: settings[k] | append: ';'
+  endif
+  assign k = p | append: 'letter_spacing' | append: suffix
+  if settings[k] != blank
+    assign decl = decl | append: 'letter-spacing:' | append: settings[k] | append: 'px;'
+  endif
+  if suffix == ''
+    assign k = p | append: 'color'
+    if settings[k] != blank
+      assign decl = decl | append: 'color:' | append: settings[k] | append: ';'
+    endif
+  endif
+
+  if decl != blank
+    echo parts[1] | append: '{' | append: decl | append: '}'
+  endif
+-%}

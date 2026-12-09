@@ -1624,11 +1624,12 @@
   .header-drawer--top .menu-drawer {
     --menu-drawer-bar-height: var(--menu-drawer-bar, var(--header-height, 0px));
 
-    inset-block: var(--menu-drawer-top, 0px) 0;
+    inset-block: var(--menu-drawer-top, 0px) auto;
     inset-inline: 0;
     width: 100%;
     max-width: none;
     height: auto;
+    max-height: calc(100dvh - var(--menu-drawer-top, 0px));
     transform: none;
     clip-path: inset(0 0 100% 0);
     padding-block: calc(var(--menu-drawer-bar-height) + var(--padding-sm))
@@ -1659,8 +1660,11 @@
     clip-path: inset(0);
   }
 
+  /* The panel is only as tall as its content; dim the page below it. */
   .header-drawer--top .menu-drawer__backdrop {
-    display: none;
+    top: calc(var(--menu-drawer-top, 0px) + var(--menu-drawer-bar, var(--header-height, 0px)));
+    height: auto;
+    bottom: 0;
   }
 
   .header-drawer--top .menu-drawer > .menu-drawer__close-button {

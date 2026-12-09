@@ -9,6 +9,7 @@
  */
 {
   "names": {
+    "vl_cart_filled_typography": "Filled cart typography",
     "vl_not_found": "Page not found (Vitalis)",
     "pdp_gift_tile": "Gift tile",
     "pdp_gift_tiles": "Free gift tiles",
@@ -217,6 +218,9 @@
     "disclosures": "Divulgations"
   },
   "settings": {
+    "vl_text_size_px": "Font size (px)",
+    "vl_text_size_px_tablet": "Font size, tablet (px)",
+    "vl_text_size_px_mobile": "Font size, mobile (px)",
     "vl_drawer_layout": "Layout",
     "vl_drawer_panel_background": "Panel background",
     "vl_drawer_panel_text": "Panel text",
@@ -1903,6 +1907,21 @@
     "input_field": "Champ de saisie"
   },
   "content": {
+    "vl_cft_intro": "Text styles for the cart drawer and cart page when the cart has products. Leave a field empty to keep the default. Tablet and mobile fall back to the desktop value.",
+    "vl_cft_progress": "Progress message",
+    "vl_cft_milestones": "Progress milestone labels",
+    "vl_cft_eyebrow": "Gift eyebrow (\"Un regalo para ti\")",
+    "vl_cft_title": "Product title",
+    "vl_cft_variant": "Variant and properties",
+    "vl_cft_unit_price": "Unit price line",
+    "vl_cft_price": "Line price",
+    "vl_cft_compare": "Compare-at price",
+    "vl_cft_remove": "Remove link",
+    "vl_cft_gift_title": "Gift card title",
+    "vl_cft_gift_badge": "Gift badge (\"Gratis\")",
+    "vl_cft_summary": "Summary lines",
+    "vl_cft_total_label": "Total label",
+    "vl_cft_total_value": "Total amount",
     "vl_drawer_panel": "Mobile & tablet menu panel",
     "vl_nf_code_typography": "Error code typography",
     "vl_nf_content": "Content",
