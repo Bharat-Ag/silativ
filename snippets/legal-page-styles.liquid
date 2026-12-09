@@ -11,9 +11,6 @@
     if settings.legal_background != blank
       echo 'body:has(.shopify-policy__container){background-color:' | append: settings.legal_background | append: '}'
     endif
-    if settings.legal_title_align != blank
-      echo '.shopify-policy__container .shopify-policy__title{text-align:' | append: settings.legal_title_align | append: '}'
-    endif
     if settings.legal_title_color != blank
       echo '.shopify-policy__container .shopify-policy__title h1{color:' | append: settings.legal_title_color | append: '}'
     endif
@@ -86,6 +83,10 @@
       assign w = v
       echo '.shopify-policy__container .shopify-policy__title h1{letter-spacing:' | append: w | append: 'px}'
     endif
+    assign v = settings.legal_title_align
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__title{text-align:' | append: v | append: '}'
+    endif
     assign v = settings.legal_heading_size
     if v != blank and v > 0
       assign w = v
@@ -123,6 +124,10 @@
       assign w = v
       echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){letter-spacing:' | append: w | append: 'px}'
     endif
+    assign v = settings.legal_heading_align
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){text-align:' | append: v | append: '}'
+    endif
     assign v = settings.legal_body_size
     if v != blank and v > 0
       assign w = v
@@ -154,6 +159,10 @@
     if v != blank
       assign w = v
       echo '.shopify-policy__container .shopify-policy__body :is(p,li){letter-spacing:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_body_align
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){text-align:' | append: v | append: '}'
     endif
 -%}{%- endcapture -%}
 {%- capture t -%}{%- liquid
@@ -214,6 +223,10 @@
       assign w = v
       echo '.shopify-policy__container .shopify-policy__title h1{letter-spacing:' | append: w | append: 'px}'
     endif
+    assign v = settings.legal_title_align_tablet
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__title{text-align:' | append: v | append: '}'
+    endif
     assign v = settings.legal_heading_size_tablet
     if v != blank and v > 0
       assign w = v
@@ -251,6 +264,10 @@
       assign w = v
       echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){letter-spacing:' | append: w | append: 'px}'
     endif
+    assign v = settings.legal_heading_align_tablet
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){text-align:' | append: v | append: '}'
+    endif
     assign v = settings.legal_body_size_tablet
     if v != blank and v > 0
       assign w = v
@@ -282,6 +299,10 @@
     if v != blank
       assign w = v
       echo '.shopify-policy__container .shopify-policy__body :is(p,li){letter-spacing:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_body_align_tablet
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){text-align:' | append: v | append: '}'
     endif
 -%}{%- endcapture -%}
 {%- capture m -%}{%- liquid
@@ -342,6 +363,10 @@
       assign w = v
       echo '.shopify-policy__container .shopify-policy__title h1{letter-spacing:' | append: w | append: 'px}'
     endif
+    assign v = settings.legal_title_align_mobile
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__title{text-align:' | append: v | append: '}'
+    endif
     assign v = settings.legal_heading_size_mobile
     if v != blank and v > 0
       assign w = v
@@ -379,6 +404,10 @@
       assign w = v
       echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){letter-spacing:' | append: w | append: 'px}'
     endif
+    assign v = settings.legal_heading_align_mobile
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){text-align:' | append: v | append: '}'
+    endif
     assign v = settings.legal_body_size_mobile
     if v != blank and v > 0
       assign w = v
@@ -410,6 +439,10 @@
     if v != blank
       assign w = v
       echo '.shopify-policy__container .shopify-policy__body :is(p,li){letter-spacing:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_body_align_mobile
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){text-align:' | append: v | append: '}'
     endif
 -%}{%- endcapture -%}
 {%- if d != blank or t != blank or m != blank -%}

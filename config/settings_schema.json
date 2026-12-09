@@ -11901,6 +11901,56 @@
           {
             "value": "center",
             "label": "t:options.center"
+          },
+          {
+            "value": "end",
+            "label": "t:options.right"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "legal_title_align_tablet",
+        "label": "t:settings.vl_legal_align_tablet",
+        "options": [
+          {
+            "value": "",
+            "label": "t:settings.default"
+          },
+          {
+            "value": "start",
+            "label": "t:options.left"
+          },
+          {
+            "value": "center",
+            "label": "t:options.center"
+          },
+          {
+            "value": "end",
+            "label": "t:options.right"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "legal_title_align_mobile",
+        "label": "t:settings.vl_legal_align_mobile",
+        "options": [
+          {
+            "value": "",
+            "label": "t:settings.default"
+          },
+          {
+            "value": "start",
+            "label": "t:options.left"
+          },
+          {
+            "value": "center",
+            "label": "t:options.center"
+          },
+          {
+            "value": "end",
+            "label": "t:options.right"
           }
         ]
       },
@@ -12237,6 +12287,75 @@
         "label": "t:settings.letter_spacing_px_mobile"
       },
       {
+        "type": "select",
+        "id": "legal_heading_align",
+        "label": "t:settings.vl_legal_align",
+        "options": [
+          {
+            "value": "",
+            "label": "t:settings.default"
+          },
+          {
+            "value": "start",
+            "label": "t:options.left"
+          },
+          {
+            "value": "center",
+            "label": "t:options.center"
+          },
+          {
+            "value": "end",
+            "label": "t:options.right"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "legal_heading_align_tablet",
+        "label": "t:settings.vl_legal_align_tablet",
+        "options": [
+          {
+            "value": "",
+            "label": "t:settings.default"
+          },
+          {
+            "value": "start",
+            "label": "t:options.left"
+          },
+          {
+            "value": "center",
+            "label": "t:options.center"
+          },
+          {
+            "value": "end",
+            "label": "t:options.right"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "legal_heading_align_mobile",
+        "label": "t:settings.vl_legal_align_mobile",
+        "options": [
+          {
+            "value": "",
+            "label": "t:settings.default"
+          },
+          {
+            "value": "start",
+            "label": "t:options.left"
+          },
+          {
+            "value": "center",
+            "label": "t:options.center"
+          },
+          {
+            "value": "end",
+            "label": "t:options.right"
+          }
+        ]
+      },
+      {
         "type": "color",
         "id": "legal_heading_color",
         "label": "t:settings.text_color",
@@ -12556,6 +12675,87 @@
         "type": "number",
         "id": "legal_body_letter_spacing_mobile",
         "label": "t:settings.letter_spacing_px_mobile"
+      },
+      {
+        "type": "select",
+        "id": "legal_body_align",
+        "label": "t:settings.vl_legal_align",
+        "options": [
+          {
+            "value": "",
+            "label": "t:settings.default"
+          },
+          {
+            "value": "start",
+            "label": "t:options.left"
+          },
+          {
+            "value": "center",
+            "label": "t:options.center"
+          },
+          {
+            "value": "end",
+            "label": "t:options.right"
+          },
+          {
+            "value": "justify",
+            "label": "t:options.vl_justify"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "legal_body_align_tablet",
+        "label": "t:settings.vl_legal_align_tablet",
+        "options": [
+          {
+            "value": "",
+            "label": "t:settings.default"
+          },
+          {
+            "value": "start",
+            "label": "t:options.left"
+          },
+          {
+            "value": "center",
+            "label": "t:options.center"
+          },
+          {
+            "value": "end",
+            "label": "t:options.right"
+          },
+          {
+            "value": "justify",
+            "label": "t:options.vl_justify"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "legal_body_align_mobile",
+        "label": "t:settings.vl_legal_align_mobile",
+        "options": [
+          {
+            "value": "",
+            "label": "t:settings.default"
+          },
+          {
+            "value": "start",
+            "label": "t:options.left"
+          },
+          {
+            "value": "center",
+            "label": "t:options.center"
+          },
+          {
+            "value": "end",
+            "label": "t:options.right"
+          },
+          {
+            "value": "justify",
+            "label": "t:options.vl_justify"
+          }
+        ]
       },
       {
         "type": "color",

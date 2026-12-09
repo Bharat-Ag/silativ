@@ -1358,7 +1358,7 @@
             "eyebrow_padding-block-end": 8,
             "eyebrow_padding-inline-start": 0,
             "eyebrow_padding-inline-end": 0,
-            "heading": "Resultados reales. Hombres reales.",
+            "heading": "Línea del cabello · 14 semanas",
             "heading_font_size": 40,
             "heading_color": "#14344b",
             "heading_max_width_px": 380,
@@ -1496,12 +1496,41 @@
                 "card_padding-inline-end": 20
               },
               "blocks": {}
+            },
+            "result_card_mhH4JK": {
+              "type": "_result-card",
+              "settings": {
+                "before_image": "shopify://shop_images/tom-b-before.webp",
+                "after_image": "shopify://shop_images/tom-b-after.webp",
+                "before_label": "ANTES",
+                "after_label": "DESPUÉS",
+                "name": "Tom B.",
+                "age": 45,
+                "result_tag": "Acrecentamiento difuso · 12 semanas",
+                "use_global_result_card_style": true,
+                "name_font_size": 16,
+                "name_color": "#14344b",
+                "tag_font_size": 14,
+                "tag_color": "#586779",
+                "card_background_color": "#ffffff",
+                "card_border": "solid",
+                "card_border_width": 1,
+                "card_border_opacity": 100,
+                "card_border_color": "#e2e5e9",
+                "card_border_radius": 16,
+                "card_padding-block-start": 20,
+                "card_padding-block-end": 20,
+                "card_padding-inline-start": 20,
+                "card_padding-inline-end": 20
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "result_card_1",
             "result_card_2",
-            "result_card_pkENJf"
+            "result_card_pkENJf",
+            "result_card_mhH4JK"
           ]
         }
       },

@@ -660,6 +660,7 @@
     "comparison_slider": "ஒப்பீட்டு ஸ்லைடர்"
   },
   "options": {
+    "vl_justify": "Justify",
     "vl_full_width": "Full width",
     "vl_drawer_side": "Side drawer",
     "vl_drawer_top": "Full width from top",
@@ -993,6 +994,8 @@
     "below_media": "மீடியாவுக்குக் கீழே"
   },
   "settings": {
+    "vl_legal_align_tablet": "Text alignment, tablet",
+    "vl_legal_align_mobile": "Text alignment, mobile",
     "vl_legal_max_width": "Content width (px)",
     "vl_legal_max_width_tablet": "Content width, tablet (px)",
     "vl_legal_max_width_mobile": "Content width, mobile (px)",
@@ -1018,7 +1021,7 @@
     "vl_legal_space_below_tablet": "Space below, tablet (px)",
     "vl_legal_space_below_mobile": "Space below, mobile (px)",
     "vl_legal_background": "Page background",
-    "vl_legal_align": "Title alignment",
+    "vl_legal_align": "Text alignment",
     "vl_legal_heading_underline": "Underline section headings",
     "vl_legal_link_color": "Link color",
     "vl_cf_field_size": "Field text size (px)",
