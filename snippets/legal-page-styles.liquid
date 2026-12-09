@@ -1,0 +1,421 @@
+{%- doc -%}
+  Styles the store policy pages (/policies/*: privacy, terms, shipping, refunds) from
+  Theme settings → Legal pages. Only values that are set are emitted; tablet and mobile
+  fall back to desktop. Rendered from layout/theme.liquid on policy pages only.
+
+  @example
+  {% render 'legal-page-styles' %}
+{%- enddoc -%}
+
+{%- capture d -%}{%- liquid
+    if settings.legal_background != blank
+      echo 'body:has(.shopify-policy__container){background-color:' | append: settings.legal_background | append: '}'
+    endif
+    if settings.legal_title_align != blank
+      echo '.shopify-policy__container .shopify-policy__title{text-align:' | append: settings.legal_title_align | append: '}'
+    endif
+    if settings.legal_title_color != blank
+      echo '.shopify-policy__container .shopify-policy__title h1{color:' | append: settings.legal_title_color | append: '}'
+    endif
+    if settings.legal_heading_color != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){color:' | append: settings.legal_heading_color | append: '}'
+    endif
+    if settings.legal_body_color != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){color:' | append: settings.legal_body_color | append: '}'
+    endif
+    if settings.legal_link_color != blank
+      echo '.shopify-policy__container .shopify-policy__body a{color:' | append: settings.legal_link_color | append: '}'
+    endif
+    if settings.legal_heading_underline
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3){padding-block-end:.4em;border-block-end:1px solid rgb(var(--color-foreground-rgb) / var(--opacity-15))}'
+    endif
+    assign v = settings.legal_max_width
+    if v != blank and v > 0
+      assign w = v
+      echo '.shopify-policy__container{max-width:' | append: w | append: 'px;margin-inline:auto}'
+    endif
+    assign v = settings.legal_padding_top
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container{padding-block-start:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_padding_bottom
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container{padding-block-end:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_padding_inline
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container{padding-inline:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_title_size
+    if v != blank and v > 0
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__title h1{font-size:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_title_line_height
+    if v != blank and v > 0
+      assign w = v | divided_by: 100.0
+      echo '.shopify-policy__container .shopify-policy__title h1{line-height:' | append: w | append: '}'
+    endif
+    assign v = settings.legal_title_space_above
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__title h1{margin-block-start:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_title_space_below
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__title h1{margin-block-end:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_title_font
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__title h1{font-family:var(--font-' | append: v | append: '--family)}'
+    endif
+    assign v = settings.legal_title_weight
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__title h1{font-weight:' | append: v | append: '}'
+    endif
+    assign v = settings.legal_title_case
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__title h1{text-transform:' | append: v | append: '}'
+    endif
+    assign v = settings.legal_title_letter_spacing
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__title h1{letter-spacing:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_heading_size
+    if v != blank and v > 0
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){font-size:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_heading_line_height
+    if v != blank and v > 0
+      assign w = v | divided_by: 100.0
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){line-height:' | append: w | append: '}'
+    endif
+    assign v = settings.legal_heading_space_above
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){margin-block-start:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_heading_space_below
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){margin-block-end:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_heading_font
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){font-family:var(--font-' | append: v | append: '--family)}'
+    endif
+    assign v = settings.legal_heading_weight
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){font-weight:' | append: v | append: '}'
+    endif
+    assign v = settings.legal_heading_case
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){text-transform:' | append: v | append: '}'
+    endif
+    assign v = settings.legal_heading_letter_spacing
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){letter-spacing:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_body_size
+    if v != blank and v > 0
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){font-size:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_body_line_height
+    if v != blank and v > 0
+      assign w = v | divided_by: 100.0
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){line-height:' | append: w | append: '}'
+    endif
+    assign v = settings.legal_body_space_below
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){margin-block-end:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_body_font
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){font-family:var(--font-' | append: v | append: '--family)}'
+    endif
+    assign v = settings.legal_body_weight
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){font-weight:' | append: v | append: '}'
+    endif
+    assign v = settings.legal_body_case
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){text-transform:' | append: v | append: '}'
+    endif
+    assign v = settings.legal_body_letter_spacing
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){letter-spacing:' | append: w | append: 'px}'
+    endif
+-%}{%- endcapture -%}
+{%- capture t -%}{%- liquid
+    assign v = settings.legal_max_width_tablet
+    if v != blank and v > 0
+      assign w = v
+      echo '.shopify-policy__container{max-width:' | append: w | append: 'px;margin-inline:auto}'
+    endif
+    assign v = settings.legal_padding_top_tablet
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container{padding-block-start:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_padding_bottom_tablet
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container{padding-block-end:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_padding_inline_tablet
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container{padding-inline:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_title_size_tablet
+    if v != blank and v > 0
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__title h1{font-size:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_title_line_height_tablet
+    if v != blank and v > 0
+      assign w = v | divided_by: 100.0
+      echo '.shopify-policy__container .shopify-policy__title h1{line-height:' | append: w | append: '}'
+    endif
+    assign v = settings.legal_title_space_above_tablet
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__title h1{margin-block-start:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_title_space_below_tablet
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__title h1{margin-block-end:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_title_font_tablet
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__title h1{font-family:var(--font-' | append: v | append: '--family)}'
+    endif
+    assign v = settings.legal_title_weight_tablet
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__title h1{font-weight:' | append: v | append: '}'
+    endif
+    assign v = settings.legal_title_case_tablet
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__title h1{text-transform:' | append: v | append: '}'
+    endif
+    assign v = settings.legal_title_letter_spacing_tablet
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__title h1{letter-spacing:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_heading_size_tablet
+    if v != blank and v > 0
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){font-size:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_heading_line_height_tablet
+    if v != blank and v > 0
+      assign w = v | divided_by: 100.0
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){line-height:' | append: w | append: '}'
+    endif
+    assign v = settings.legal_heading_space_above_tablet
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){margin-block-start:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_heading_space_below_tablet
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){margin-block-end:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_heading_font_tablet
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){font-family:var(--font-' | append: v | append: '--family)}'
+    endif
+    assign v = settings.legal_heading_weight_tablet
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){font-weight:' | append: v | append: '}'
+    endif
+    assign v = settings.legal_heading_case_tablet
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){text-transform:' | append: v | append: '}'
+    endif
+    assign v = settings.legal_heading_letter_spacing_tablet
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){letter-spacing:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_body_size_tablet
+    if v != blank and v > 0
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){font-size:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_body_line_height_tablet
+    if v != blank and v > 0
+      assign w = v | divided_by: 100.0
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){line-height:' | append: w | append: '}'
+    endif
+    assign v = settings.legal_body_space_below_tablet
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){margin-block-end:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_body_font_tablet
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){font-family:var(--font-' | append: v | append: '--family)}'
+    endif
+    assign v = settings.legal_body_weight_tablet
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){font-weight:' | append: v | append: '}'
+    endif
+    assign v = settings.legal_body_case_tablet
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){text-transform:' | append: v | append: '}'
+    endif
+    assign v = settings.legal_body_letter_spacing_tablet
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){letter-spacing:' | append: w | append: 'px}'
+    endif
+-%}{%- endcapture -%}
+{%- capture m -%}{%- liquid
+    assign v = settings.legal_max_width_mobile
+    if v != blank and v > 0
+      assign w = v
+      echo '.shopify-policy__container{max-width:' | append: w | append: 'px;margin-inline:auto}'
+    endif
+    assign v = settings.legal_padding_top_mobile
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container{padding-block-start:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_padding_bottom_mobile
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container{padding-block-end:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_padding_inline_mobile
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container{padding-inline:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_title_size_mobile
+    if v != blank and v > 0
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__title h1{font-size:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_title_line_height_mobile
+    if v != blank and v > 0
+      assign w = v | divided_by: 100.0
+      echo '.shopify-policy__container .shopify-policy__title h1{line-height:' | append: w | append: '}'
+    endif
+    assign v = settings.legal_title_space_above_mobile
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__title h1{margin-block-start:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_title_space_below_mobile
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__title h1{margin-block-end:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_title_font_mobile
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__title h1{font-family:var(--font-' | append: v | append: '--family)}'
+    endif
+    assign v = settings.legal_title_weight_mobile
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__title h1{font-weight:' | append: v | append: '}'
+    endif
+    assign v = settings.legal_title_case_mobile
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__title h1{text-transform:' | append: v | append: '}'
+    endif
+    assign v = settings.legal_title_letter_spacing_mobile
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__title h1{letter-spacing:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_heading_size_mobile
+    if v != blank and v > 0
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){font-size:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_heading_line_height_mobile
+    if v != blank and v > 0
+      assign w = v | divided_by: 100.0
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){line-height:' | append: w | append: '}'
+    endif
+    assign v = settings.legal_heading_space_above_mobile
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){margin-block-start:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_heading_space_below_mobile
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){margin-block-end:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_heading_font_mobile
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){font-family:var(--font-' | append: v | append: '--family)}'
+    endif
+    assign v = settings.legal_heading_weight_mobile
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){font-weight:' | append: v | append: '}'
+    endif
+    assign v = settings.legal_heading_case_mobile
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){text-transform:' | append: v | append: '}'
+    endif
+    assign v = settings.legal_heading_letter_spacing_mobile
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(h2,h3,h4){letter-spacing:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_body_size_mobile
+    if v != blank and v > 0
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){font-size:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_body_line_height_mobile
+    if v != blank and v > 0
+      assign w = v | divided_by: 100.0
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){line-height:' | append: w | append: '}'
+    endif
+    assign v = settings.legal_body_space_below_mobile
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){margin-block-end:' | append: w | append: 'px}'
+    endif
+    assign v = settings.legal_body_font_mobile
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){font-family:var(--font-' | append: v | append: '--family)}'
+    endif
+    assign v = settings.legal_body_weight_mobile
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){font-weight:' | append: v | append: '}'
+    endif
+    assign v = settings.legal_body_case_mobile
+    if v != blank
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){text-transform:' | append: v | append: '}'
+    endif
+    assign v = settings.legal_body_letter_spacing_mobile
+    if v != blank
+      assign w = v
+      echo '.shopify-policy__container .shopify-policy__body :is(p,li){letter-spacing:' | append: w | append: 'px}'
+    endif
+-%}{%- endcapture -%}
+{%- if d != blank or t != blank or m != blank -%}
+  {%- style -%}
+    {{ d }}
+    {%- if t != blank %}@media screen and (min-width: 750px) and (max-width: 989px) { {{ t }} }{% endif %}
+    {%- if m != blank %}@media screen and (max-width: 749px) { {{ m }} }{% endif %}
+  {%- endstyle -%}
+{%- endif -%}

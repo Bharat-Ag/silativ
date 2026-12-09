@@ -5,7 +5,7 @@
 {% endcapture %}
 
 <div
-  class="contact-form spacing-style size-style"
+  class="contact-form spacing-style size-style vl-cf-{{ block.id }}"
   style="
     {% render 'spacing-style', settings: block.settings %}
     {% render 'size-style', settings: block.settings %}
@@ -135,6 +135,242 @@
     {{ submit_button }}
   {%- endform -%}
 </div>
+
+{%- comment -%} vl-cf styles start {%- endcomment -%}
+{%- capture vl_cf_d -%}{%- liquid
+    assign sc = '.vl-cf-' | append: block.id | append: '.vl-cf-' | append: block.id
+    assign v = block.settings.field_size
+    if v != blank and v > 0
+      assign w = v
+      echo sc | append: ' .contact-form__input{font-size:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.field_line_height
+    if v != blank and v > 0
+      assign w = v | divided_by: 100.0
+      echo sc | append: ' .contact-form__input{line-height:' | append: w | append: '}'
+    endif
+    assign v = block.settings.field_height
+    if v != blank and v > 0
+      assign w = v
+      echo sc | append: ' .contact-form__input:not(.contact-form__input--textarea){min-height:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.textarea_height
+    if v != blank and v > 0
+      assign w = v
+      echo sc | append: ' .contact-form__input--textarea{min-height:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.field_padding_block
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__input{padding-block:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.field_padding_inline
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__input{padding-inline:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.field_gap
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__form,' | append: sc | append: ' .contact-form__form-row{gap:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.field_radius
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__input{border-radius:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.field_border
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__input{border-width:' | append: w | append: 'px}'
+    endif
+-%}{%- endcapture -%}
+{%- capture vl_cf_t -%}{%- liquid
+    assign sc = '.vl-cf-' | append: block.id | append: '.vl-cf-' | append: block.id
+    assign v = block.settings.field_size_tablet
+    if v != blank and v > 0
+      assign w = v
+      echo sc | append: ' .contact-form__input{font-size:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.field_line_height_tablet
+    if v != blank and v > 0
+      assign w = v | divided_by: 100.0
+      echo sc | append: ' .contact-form__input{line-height:' | append: w | append: '}'
+    endif
+    assign v = block.settings.field_height_tablet
+    if v != blank and v > 0
+      assign w = v
+      echo sc | append: ' .contact-form__input:not(.contact-form__input--textarea){min-height:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.textarea_height_tablet
+    if v != blank and v > 0
+      assign w = v
+      echo sc | append: ' .contact-form__input--textarea{min-height:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.field_padding_block_tablet
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__input{padding-block:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.field_padding_inline_tablet
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__input{padding-inline:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.field_gap_tablet
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__form,' | append: sc | append: ' .contact-form__form-row{gap:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.field_radius_tablet
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__input{border-radius:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.field_border_tablet
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__input{border-width:' | append: w | append: 'px}'
+    endif
+-%}{%- endcapture -%}
+{%- capture vl_cf_m -%}{%- liquid
+    assign sc = '.vl-cf-' | append: block.id | append: '.vl-cf-' | append: block.id
+    assign v = block.settings.field_size_mobile
+    if v != blank and v > 0
+      assign w = v
+      echo sc | append: ' .contact-form__input{font-size:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.field_line_height_mobile
+    if v != blank and v > 0
+      assign w = v | divided_by: 100.0
+      echo sc | append: ' .contact-form__input{line-height:' | append: w | append: '}'
+    endif
+    assign v = block.settings.field_height_mobile
+    if v != blank and v > 0
+      assign w = v
+      echo sc | append: ' .contact-form__input:not(.contact-form__input--textarea){min-height:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.textarea_height_mobile
+    if v != blank and v > 0
+      assign w = v
+      echo sc | append: ' .contact-form__input--textarea{min-height:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.field_padding_block_mobile
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__input{padding-block:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.field_padding_inline_mobile
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__input{padding-inline:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.field_gap_mobile
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__form,' | append: sc | append: ' .contact-form__form-row{gap:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.field_radius_mobile
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__input{border-radius:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.field_border_mobile
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__input{border-width:' | append: w | append: 'px}'
+    endif
+-%}{%- endcapture -%}
+{%- if vl_cf_d != blank or vl_cf_t != blank or vl_cf_m != blank -%}
+  {%- style -%}
+    {{ vl_cf_d }}
+    {%- if vl_cf_t != blank %}@media screen and (min-width: 750px) and (max-width: 989px) { {{ vl_cf_t }} }{% endif %}
+    {%- if vl_cf_m != blank %}@media screen and (max-width: 749px) { {{ vl_cf_m }} }{% endif %}
+  {%- endstyle -%}
+{%- endif -%}
+{%- capture vl_cf_d -%}{%- liquid
+    assign sc = '.vl-cf-' | append: block.id | append: '.vl-cf-' | append: block.id
+    assign v = block.settings.field_font
+    if v != blank
+      assign w = 'var(--font-' | append: v | append: '--family)'
+      echo sc | append: ' .contact-form__input{font-family:' | append: w | append: '}'
+    endif
+    assign v = block.settings.field_weight
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__input{font-weight:' | append: w | append: '}'
+    endif
+    assign v = block.settings.field_case
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__input{text-transform:' | append: w | append: '}'
+    endif
+    assign v = block.settings.field_letter_spacing
+    if v != blank
+      assign w = v | append: 'px'
+      echo sc | append: ' .contact-form__input{letter-spacing:' | append: w | append: '}'
+    endif
+-%}{%- endcapture -%}
+{%- capture vl_cf_t -%}{%- liquid
+    assign sc = '.vl-cf-' | append: block.id | append: '.vl-cf-' | append: block.id
+    assign v = block.settings.field_font_tablet
+    if v != blank
+      assign w = 'var(--font-' | append: v | append: '--family)'
+      echo sc | append: ' .contact-form__input{font-family:' | append: w | append: '}'
+    endif
+    assign v = block.settings.field_weight_tablet
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__input{font-weight:' | append: w | append: '}'
+    endif
+    assign v = block.settings.field_case_tablet
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__input{text-transform:' | append: w | append: '}'
+    endif
+    assign v = block.settings.field_letter_spacing_tablet
+    if v != blank
+      assign w = v | append: 'px'
+      echo sc | append: ' .contact-form__input{letter-spacing:' | append: w | append: '}'
+    endif
+-%}{%- endcapture -%}
+{%- capture vl_cf_m -%}{%- liquid
+    assign sc = '.vl-cf-' | append: block.id | append: '.vl-cf-' | append: block.id
+    assign v = block.settings.field_font_mobile
+    if v != blank
+      assign w = 'var(--font-' | append: v | append: '--family)'
+      echo sc | append: ' .contact-form__input{font-family:' | append: w | append: '}'
+    endif
+    assign v = block.settings.field_weight_mobile
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__input{font-weight:' | append: w | append: '}'
+    endif
+    assign v = block.settings.field_case_mobile
+    if v != blank
+      assign w = v
+      echo sc | append: ' .contact-form__input{text-transform:' | append: w | append: '}'
+    endif
+    assign v = block.settings.field_letter_spacing_mobile
+    if v != blank
+      assign w = v | append: 'px'
+      echo sc | append: ' .contact-form__input{letter-spacing:' | append: w | append: '}'
+    endif
+-%}{%- endcapture -%}
+{%- if vl_cf_d != blank or vl_cf_t != blank or vl_cf_m != blank -%}
+  {%- style -%}
+    {{ vl_cf_d }}
+    {%- if vl_cf_t != blank %}@media screen and (min-width: 750px) and (max-width: 989px) { {{ vl_cf_t }} }{% endif %}
+    {%- if vl_cf_m != blank %}@media screen and (max-width: 749px) { {{ vl_cf_m }} }{% endif %}
+  {%- endstyle -%}
+{%- endif -%}
+{%- if block.settings.placeholder_color != blank or block.settings.focus_border_color != blank -%}
+  {%- style -%}
+    {%- if block.settings.placeholder_color != blank %}.vl-cf-{{ block.id }} .contact-form__input::placeholder{color:{{ block.settings.placeholder_color }};opacity:1}{% endif %}
+    {%- if block.settings.focus_border_color != blank %}.vl-cf-{{ block.id }} .contact-form__input:focus{border-color:{{ block.settings.focus_border_color }}}{% endif %}
+  {%- endstyle -%}
+{%- endif -%}
+{%- comment -%} vl-cf styles end {%- endcomment -%}
 
 {% stylesheet %}
   .contact-form__form {
@@ -359,6 +595,423 @@
       "step": 1,
       "unit": "px",
       "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:content.vl_cf_fields_text"
+    },
+    {
+      "type": "number",
+      "id": "field_size",
+      "label": "t:settings.vl_cf_field_size"
+    },
+    {
+      "type": "number",
+      "id": "field_size_tablet",
+      "label": "t:settings.vl_cf_field_size_tablet"
+    },
+    {
+      "type": "number",
+      "id": "field_size_mobile",
+      "label": "t:settings.vl_cf_field_size_mobile"
+    },
+    {
+      "type": "number",
+      "id": "field_line_height",
+      "label": "t:settings.vl_cf_field_line_height"
+    },
+    {
+      "type": "number",
+      "id": "field_line_height_tablet",
+      "label": "t:settings.vl_cf_field_line_height_tablet"
+    },
+    {
+      "type": "number",
+      "id": "field_line_height_mobile",
+      "label": "t:settings.vl_cf_field_line_height_mobile"
+    },
+    {
+      "type": "header",
+      "content": "t:content.vl_cf_fields_box"
+    },
+    {
+      "type": "number",
+      "id": "field_height",
+      "label": "t:settings.vl_cf_field_height"
+    },
+    {
+      "type": "number",
+      "id": "field_height_tablet",
+      "label": "t:settings.vl_cf_field_height_tablet"
+    },
+    {
+      "type": "number",
+      "id": "field_height_mobile",
+      "label": "t:settings.vl_cf_field_height_mobile"
+    },
+    {
+      "type": "number",
+      "id": "textarea_height",
+      "label": "t:settings.vl_cf_textarea_height"
+    },
+    {
+      "type": "number",
+      "id": "textarea_height_tablet",
+      "label": "t:settings.vl_cf_textarea_height_tablet"
+    },
+    {
+      "type": "number",
+      "id": "textarea_height_mobile",
+      "label": "t:settings.vl_cf_textarea_height_mobile"
+    },
+    {
+      "type": "number",
+      "id": "field_padding_block",
+      "label": "t:settings.vl_cf_field_padding_block"
+    },
+    {
+      "type": "number",
+      "id": "field_padding_block_tablet",
+      "label": "t:settings.vl_cf_field_padding_block_tablet"
+    },
+    {
+      "type": "number",
+      "id": "field_padding_block_mobile",
+      "label": "t:settings.vl_cf_field_padding_block_mobile"
+    },
+    {
+      "type": "number",
+      "id": "field_padding_inline",
+      "label": "t:settings.vl_cf_field_padding_inline"
+    },
+    {
+      "type": "number",
+      "id": "field_padding_inline_tablet",
+      "label": "t:settings.vl_cf_field_padding_inline_tablet"
+    },
+    {
+      "type": "number",
+      "id": "field_padding_inline_mobile",
+      "label": "t:settings.vl_cf_field_padding_inline_mobile"
+    },
+    {
+      "type": "number",
+      "id": "field_gap",
+      "label": "t:settings.vl_cf_field_gap"
+    },
+    {
+      "type": "number",
+      "id": "field_gap_tablet",
+      "label": "t:settings.vl_cf_field_gap_tablet"
+    },
+    {
+      "type": "number",
+      "id": "field_gap_mobile",
+      "label": "t:settings.vl_cf_field_gap_mobile"
+    },
+    {
+      "type": "number",
+      "id": "field_radius",
+      "label": "t:settings.vl_cf_field_radius"
+    },
+    {
+      "type": "number",
+      "id": "field_radius_tablet",
+      "label": "t:settings.vl_cf_field_radius_tablet"
+    },
+    {
+      "type": "number",
+      "id": "field_radius_mobile",
+      "label": "t:settings.vl_cf_field_radius_mobile"
+    },
+    {
+      "type": "number",
+      "id": "field_border",
+      "label": "t:settings.vl_cf_field_border"
+    },
+    {
+      "type": "number",
+      "id": "field_border_tablet",
+      "label": "t:settings.vl_cf_field_border_tablet"
+    },
+    {
+      "type": "number",
+      "id": "field_border_mobile",
+      "label": "t:settings.vl_cf_field_border_mobile"
+    },
+    {
+      "type": "header",
+      "content": "t:content.vl_cf_fields_font"
+    },
+    {
+      "type": "select",
+      "id": "field_font",
+      "label": "t:settings.font",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "field_font_tablet",
+      "label": "t:settings.font_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "field_font_mobile",
+      "label": "t:settings.font_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "field_weight",
+      "label": "t:settings.weight",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "field_weight_tablet",
+      "label": "t:settings.weight_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "field_weight_mobile",
+      "label": "t:settings.weight_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "field_case",
+      "label": "t:settings.case",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "field_case_tablet",
+      "label": "t:settings.case_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "field_case_mobile",
+      "label": "t:settings.case_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "id": "field_letter_spacing",
+      "label": "t:settings.letter_spacing_px"
+    },
+    {
+      "type": "number",
+      "id": "field_letter_spacing_tablet",
+      "label": "t:settings.letter_spacing_px_tablet"
+    },
+    {
+      "type": "number",
+      "id": "field_letter_spacing_mobile",
+      "label": "t:settings.letter_spacing_px_mobile"
+    },
+    {
+      "type": "color",
+      "id": "placeholder_color",
+      "label": "t:settings.vl_cf_placeholder_color",
+      "alpha": true
+    },
+    {
+      "type": "color",
+      "id": "focus_border_color",
+      "label": "t:settings.vl_cf_focus_border_color",
+      "alpha": true
     }
   ],
   "presets": [

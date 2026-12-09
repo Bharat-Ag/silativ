@@ -3,12 +3,227 @@
 {% render 'button-custom-styles', block_settings: block_settings, block_id: block.id %}
 <button
   type="submit"
-  class="button submit-button size-style {{ block_settings.style_class }} {{ block_settings.style_class }}--{{ block.id }}"
+  class="button submit-button vl-cfb-{{ block.id }} size-style {{ block_settings.style_class }} {{ block_settings.style_class }}--{{ block.id }}"
   style="{% render 'size-style', settings: block_settings %}"
   {{ block.shopify_attributes }}
 >
   {{ block_settings.label }}
 </button>
+
+{%- comment -%} vl-cf styles start {%- endcomment -%}
+{%- capture vl_cf_d -%}{%- liquid
+    assign sc = '.vl-cfb-' | append: block.id | append: '.vl-cfb-' | append: block.id
+    assign v = block.settings.button_size
+    if v != blank and v > 0
+      assign w = v
+      echo sc | append: '{font-size:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.button_line_height
+    if v != blank and v > 0
+      assign w = v | divided_by: 100.0
+      echo sc | append: '{line-height:' | append: w | append: '}'
+    endif
+    assign v = block.settings.button_height
+    if v != blank and v > 0
+      assign w = v
+      echo sc | append: '{min-height:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.button_padding_block
+    if v != blank
+      assign w = v
+      echo sc | append: '{padding-block:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.button_padding_inline
+    if v != blank
+      assign w = v
+      echo sc | append: '{padding-inline:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.button_radius
+    if v != blank
+      assign w = v
+      echo sc | append: '{border-radius:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.button_space_above
+    if v != blank
+      assign w = v
+      echo sc | append: '{margin-block-start:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.button_align
+    if v != blank
+      assign w = v
+      echo sc | append: '{align-self:' | append: w | append: ';width:auto}'
+    endif
+-%}{%- endcapture -%}
+{%- capture vl_cf_t -%}{%- liquid
+    assign sc = '.vl-cfb-' | append: block.id | append: '.vl-cfb-' | append: block.id
+    assign v = block.settings.button_size_tablet
+    if v != blank and v > 0
+      assign w = v
+      echo sc | append: '{font-size:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.button_line_height_tablet
+    if v != blank and v > 0
+      assign w = v | divided_by: 100.0
+      echo sc | append: '{line-height:' | append: w | append: '}'
+    endif
+    assign v = block.settings.button_height_tablet
+    if v != blank and v > 0
+      assign w = v
+      echo sc | append: '{min-height:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.button_padding_block_tablet
+    if v != blank
+      assign w = v
+      echo sc | append: '{padding-block:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.button_padding_inline_tablet
+    if v != blank
+      assign w = v
+      echo sc | append: '{padding-inline:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.button_radius_tablet
+    if v != blank
+      assign w = v
+      echo sc | append: '{border-radius:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.button_space_above_tablet
+    if v != blank
+      assign w = v
+      echo sc | append: '{margin-block-start:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.button_align_tablet
+    if v != blank
+      assign w = v
+      echo sc | append: '{align-self:' | append: w | append: ';width:auto}'
+    endif
+-%}{%- endcapture -%}
+{%- capture vl_cf_m -%}{%- liquid
+    assign sc = '.vl-cfb-' | append: block.id | append: '.vl-cfb-' | append: block.id
+    assign v = block.settings.button_size_mobile
+    if v != blank and v > 0
+      assign w = v
+      echo sc | append: '{font-size:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.button_line_height_mobile
+    if v != blank and v > 0
+      assign w = v | divided_by: 100.0
+      echo sc | append: '{line-height:' | append: w | append: '}'
+    endif
+    assign v = block.settings.button_height_mobile
+    if v != blank and v > 0
+      assign w = v
+      echo sc | append: '{min-height:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.button_padding_block_mobile
+    if v != blank
+      assign w = v
+      echo sc | append: '{padding-block:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.button_padding_inline_mobile
+    if v != blank
+      assign w = v
+      echo sc | append: '{padding-inline:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.button_radius_mobile
+    if v != blank
+      assign w = v
+      echo sc | append: '{border-radius:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.button_space_above_mobile
+    if v != blank
+      assign w = v
+      echo sc | append: '{margin-block-start:' | append: w | append: 'px}'
+    endif
+    assign v = block.settings.button_align_mobile
+    if v != blank
+      assign w = v
+      echo sc | append: '{align-self:' | append: w | append: ';width:auto}'
+    endif
+-%}{%- endcapture -%}
+{%- if vl_cf_d != blank or vl_cf_t != blank or vl_cf_m != blank -%}
+  {%- style -%}
+    {{ vl_cf_d }}
+    {%- if vl_cf_t != blank %}@media screen and (min-width: 750px) and (max-width: 989px) { {{ vl_cf_t }} }{% endif %}
+    {%- if vl_cf_m != blank %}@media screen and (max-width: 749px) { {{ vl_cf_m }} }{% endif %}
+  {%- endstyle -%}
+{%- endif -%}
+{%- capture vl_cf_d -%}{%- liquid
+    assign sc = '.vl-cfb-' | append: block.id | append: '.vl-cfb-' | append: block.id
+    assign v = block.settings.button_font
+    if v != blank
+      assign w = 'var(--font-' | append: v | append: '--family)'
+      echo sc | append: '{font-family:' | append: w | append: '}'
+    endif
+    assign v = block.settings.button_weight
+    if v != blank
+      assign w = v
+      echo sc | append: '{font-weight:' | append: w | append: '}'
+    endif
+    assign v = block.settings.button_case
+    if v != blank
+      assign w = v
+      echo sc | append: '{text-transform:' | append: w | append: '}'
+    endif
+    assign v = block.settings.button_letter_spacing
+    if v != blank
+      assign w = v | append: 'px'
+      echo sc | append: '{letter-spacing:' | append: w | append: '}'
+    endif
+-%}{%- endcapture -%}
+{%- capture vl_cf_t -%}{%- liquid
+    assign sc = '.vl-cfb-' | append: block.id | append: '.vl-cfb-' | append: block.id
+    assign v = block.settings.button_font_tablet
+    if v != blank
+      assign w = 'var(--font-' | append: v | append: '--family)'
+      echo sc | append: '{font-family:' | append: w | append: '}'
+    endif
+    assign v = block.settings.button_weight_tablet
+    if v != blank
+      assign w = v
+      echo sc | append: '{font-weight:' | append: w | append: '}'
+    endif
+    assign v = block.settings.button_case_tablet
+    if v != blank
+      assign w = v
+      echo sc | append: '{text-transform:' | append: w | append: '}'
+    endif
+    assign v = block.settings.button_letter_spacing_tablet
+    if v != blank
+      assign w = v | append: 'px'
+      echo sc | append: '{letter-spacing:' | append: w | append: '}'
+    endif
+-%}{%- endcapture -%}
+{%- capture vl_cf_m -%}{%- liquid
+    assign sc = '.vl-cfb-' | append: block.id | append: '.vl-cfb-' | append: block.id
+    assign v = block.settings.button_font_mobile
+    if v != blank
+      assign w = 'var(--font-' | append: v | append: '--family)'
+      echo sc | append: '{font-family:' | append: w | append: '}'
+    endif
+    assign v = block.settings.button_weight_mobile
+    if v != blank
+      assign w = v
+      echo sc | append: '{font-weight:' | append: w | append: '}'
+    endif
+    assign v = block.settings.button_case_mobile
+    if v != blank
+      assign w = v
+      echo sc | append: '{text-transform:' | append: w | append: '}'
+    endif
+    assign v = block.settings.button_letter_spacing_mobile
+    if v != blank
+      assign w = v | append: 'px'
+      echo sc | append: '{letter-spacing:' | append: w | append: '}'
+    endif
+-%}{%- endcapture -%}
+{%- if vl_cf_d != blank or vl_cf_t != blank or vl_cf_m != blank -%}
+  {%- style -%}
+    {{ vl_cf_d }}
+    {%- if vl_cf_t != blank %}@media screen and (min-width: 750px) and (max-width: 989px) { {{ vl_cf_t }} }{% endif %}
+    {%- if vl_cf_m != blank %}@media screen and (max-width: 749px) { {{ vl_cf_m }} }{% endif %}
+  {%- endstyle -%}
+{%- endif -%}
+{%- comment -%} vl-cf styles end {%- endcomment -%}
 
 {% stylesheet %}
   .submit-button {
@@ -138,6 +353,462 @@
       "unit": "%",
       "default": 100,
       "visible_if": "{{ block.settings.width_mobile == 'custom' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.vl_cf_button_text"
+    },
+    {
+      "type": "number",
+      "id": "button_size",
+      "label": "t:settings.vl_cf_button_size"
+    },
+    {
+      "type": "number",
+      "id": "button_size_tablet",
+      "label": "t:settings.vl_cf_button_size_tablet"
+    },
+    {
+      "type": "number",
+      "id": "button_size_mobile",
+      "label": "t:settings.vl_cf_button_size_mobile"
+    },
+    {
+      "type": "number",
+      "id": "button_line_height",
+      "label": "t:settings.vl_cf_button_line_height"
+    },
+    {
+      "type": "number",
+      "id": "button_line_height_tablet",
+      "label": "t:settings.vl_cf_button_line_height_tablet"
+    },
+    {
+      "type": "number",
+      "id": "button_line_height_mobile",
+      "label": "t:settings.vl_cf_button_line_height_mobile"
+    },
+    {
+      "type": "header",
+      "content": "t:content.vl_cf_button_box"
+    },
+    {
+      "type": "number",
+      "id": "button_height",
+      "label": "t:settings.vl_cf_button_height"
+    },
+    {
+      "type": "number",
+      "id": "button_height_tablet",
+      "label": "t:settings.vl_cf_button_height_tablet"
+    },
+    {
+      "type": "number",
+      "id": "button_height_mobile",
+      "label": "t:settings.vl_cf_button_height_mobile"
+    },
+    {
+      "type": "number",
+      "id": "button_padding_block",
+      "label": "t:settings.vl_cf_button_padding_block"
+    },
+    {
+      "type": "number",
+      "id": "button_padding_block_tablet",
+      "label": "t:settings.vl_cf_button_padding_block_tablet"
+    },
+    {
+      "type": "number",
+      "id": "button_padding_block_mobile",
+      "label": "t:settings.vl_cf_button_padding_block_mobile"
+    },
+    {
+      "type": "number",
+      "id": "button_padding_inline",
+      "label": "t:settings.vl_cf_button_padding_inline"
+    },
+    {
+      "type": "number",
+      "id": "button_padding_inline_tablet",
+      "label": "t:settings.vl_cf_button_padding_inline_tablet"
+    },
+    {
+      "type": "number",
+      "id": "button_padding_inline_mobile",
+      "label": "t:settings.vl_cf_button_padding_inline_mobile"
+    },
+    {
+      "type": "number",
+      "id": "button_radius",
+      "label": "t:settings.vl_cf_button_radius"
+    },
+    {
+      "type": "number",
+      "id": "button_radius_tablet",
+      "label": "t:settings.vl_cf_button_radius_tablet"
+    },
+    {
+      "type": "number",
+      "id": "button_radius_mobile",
+      "label": "t:settings.vl_cf_button_radius_mobile"
+    },
+    {
+      "type": "number",
+      "id": "button_space_above",
+      "label": "t:settings.vl_cf_button_space_above"
+    },
+    {
+      "type": "number",
+      "id": "button_space_above_tablet",
+      "label": "t:settings.vl_cf_button_space_above_tablet"
+    },
+    {
+      "type": "number",
+      "id": "button_space_above_mobile",
+      "label": "t:settings.vl_cf_button_space_above_mobile"
+    },
+    {
+      "type": "select",
+      "id": "button_align",
+      "label": "t:settings.vl_cf_button_align",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "flex-start",
+          "label": "t:options.left"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "flex-end",
+          "label": "t:options.right"
+        },
+        {
+          "value": "stretch",
+          "label": "t:options.vl_full_width"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "button_align_tablet",
+      "label": "t:settings.vl_cf_button_align_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "flex-start",
+          "label": "t:options.left"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "flex-end",
+          "label": "t:options.right"
+        },
+        {
+          "value": "stretch",
+          "label": "t:options.vl_full_width"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "button_align_mobile",
+      "label": "t:settings.vl_cf_button_align_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "flex-start",
+          "label": "t:options.left"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "flex-end",
+          "label": "t:options.right"
+        },
+        {
+          "value": "stretch",
+          "label": "t:options.vl_full_width"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:content.vl_cf_button_font"
+    },
+    {
+      "type": "select",
+      "id": "button_font",
+      "label": "t:settings.font",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "button_font_tablet",
+      "label": "t:settings.font_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "button_font_mobile",
+      "label": "t:settings.font_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "button_weight",
+      "label": "t:settings.weight",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "button_weight_tablet",
+      "label": "t:settings.weight_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "button_weight_mobile",
+      "label": "t:settings.weight_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "button_case",
+      "label": "t:settings.case",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "button_case_tablet",
+      "label": "t:settings.case_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "button_case_mobile",
+      "label": "t:settings.case_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "id": "button_letter_spacing",
+      "label": "t:settings.letter_spacing_px"
+    },
+    {
+      "type": "number",
+      "id": "button_letter_spacing_tablet",
+      "label": "t:settings.letter_spacing_px_tablet"
+    },
+    {
+      "type": "number",
+      "id": "button_letter_spacing_mobile",
+      "label": "t:settings.letter_spacing_px_mobile"
     }
   ],
   "presets": []
