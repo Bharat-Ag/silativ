@@ -7,13 +7,17 @@
   prices in the section (plan cards, sticky price) save "Discount %" more points of the compare-at price
   (40% off + 10 = 50% off) and the free-gift tiles recheck
   their thresholds (assets/subscription-discount.js). "[percent]" in the title shows that number.
-  It changes displayed prices only; the checkout price needs a matching selling plan or discount.
+  With a subscription app (e.g. Shopify Subscriptions) the ticked box also submits the selected variant's
+  selling plan, and displayed prices use that plan's real price, so cart and checkout match the page.
+  Without a plan it changes displayed prices only.
 {%- enddoc -%}
 
 {%- liquid
   assign bs = block.settings
   assign product = closest.product
   assign selling_plan = product.selling_plan_groups.first.selling_plans.first
+  # The selected variant's own plan (plans can differ per variant), else the product's first plan.
+  assign variant_plan = product.selected_or_first_available_variant.selling_plan_allocations.first.selling_plan | default: selling_plan
   assign form_id = 'BuyButtons-ProductForm-' | append: section.id
   assign input_id = 'Subscription-' | append: block.id
   assign discount_mode = false
@@ -119,8 +123,22 @@
           assign money_format = shop.money_with_currency_format
         endif
       -%}
+      {%- capture variant_plans -%}
+        {
+        {%- assign plan_sep = '' -%}
+        {%- for variant in product.variants -%}
+          {%- assign allocation = variant.selling_plan_allocations.first -%}
+          {%- if allocation -%}
+            {{ plan_sep }}"{{ variant.id }}": { "plan": {{ allocation.selling_plan.id }}, "price": {{ variant.price }}, "planPrice": {{ allocation.price }} }
+            {%- assign plan_sep = ',' -%}
+          {%- endif -%}
+        {%- endfor -%}
+        }
+      {%- endcapture -%}
       <subscription-discount
         data-key="{{ block.id }}"
+        data-form-id="{{ form_id }}"
+        data-plans="{{ variant_plans | strip | escape }}"
         data-percent="{{ discount_percent }}"
         data-money-format="{{ money_format | escape }}"
         data-currency="{{ cart.currency.iso_code }}"
@@ -137,7 +155,7 @@
         {% if selling_plan %}
           {% unless product.requires_selling_plan %}
             name="selling_plan"
-            value="{{ selling_plan.id }}"
+            value="{{ variant_plan.id }}"
             form="{{ form_id }}"
           {% endunless %}
         {% endif %}

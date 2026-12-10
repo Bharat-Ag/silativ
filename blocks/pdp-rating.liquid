@@ -35,6 +35,9 @@
     {%- if bs.text_color != blank %} --pr-tc-d: {{ bs.text_color }};{% endif -%}
     {%- if bs.text_color_tablet != blank %} --pr-tc-t: {{ bs.text_color_tablet }};{% endif -%}
     {%- if bs.text_color_mobile != blank %} --pr-tc-m: {{ bs.text_color_mobile }};{% endif -%}
+    {%- if bs.empty_star_color != blank %} --pr-ec-d: {{ bs.empty_star_color }};{% endif -%}
+    {%- if bs.empty_star_color_tablet != blank %} --pr-ec-t: {{ bs.empty_star_color_tablet }};{% endif -%}
+    {%- if bs.empty_star_color_mobile != blank %} --pr-ec-m: {{ bs.empty_star_color_mobile }};{% endif -%}
     --pr-al-d: {{ bs.alignment | default: 'flex-start' }};
     {%- if bs.alignment_tablet != blank %} --pr-al-t: {{ bs.alignment_tablet }};{% endif -%}
     {%- if bs.alignment_mobile != blank %} --pr-al-m: {{ bs.alignment_mobile }};{% endif -%}
@@ -42,7 +45,32 @@
   "
   {{ block.shopify_attributes }}
 >
-  {%- if bs.stars > 0 -%}
+  {%- assign rating_value = bs.rating_value | default: 0 -%}
+  {%- if rating_value > 0 -%}
+    {%- comment -%} Decimal rating: five stars, the last one partly filled (e.g. 4.5). {%- endcomment -%}
+    <span
+      class="pdp-rating__stars"
+      role="img"
+      aria-label="{{ 'blocks.pdp_rating_stars' | t: count: rating_value }}"
+    >
+      {%- for i in (1..5) -%}
+        {%- liquid
+          assign fill = rating_value | minus: forloop.index0 | times: 100
+          if fill > 100
+            assign fill = 100
+          elsif fill < 0
+            assign fill = 0
+          endif
+        -%}
+        <span class="pdp-rating__star-wrap">
+          <svg class="pdp-rating__star pdp-rating__star--empty" aria-hidden="true" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m10 1.5 2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z" fill="currentColor"/></svg>
+          {%- if fill > 0 -%}
+            <svg class="pdp-rating__star pdp-rating__star-fill" style="--pr-fill: {{ fill }}%;" aria-hidden="true" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m10 1.5 2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z" fill="currentColor"/></svg>
+          {%- endif -%}
+        </span>
+      {%- endfor -%}
+    </span>
+  {%- elsif bs.stars > 0 -%}
     <span
       class="pdp-rating__stars"
       role="img"
@@ -69,6 +97,7 @@
     --pr-mb: var(--pr-mb-m, var(--pr-mb-d));
     --pr-sc: var(--pr-sc-m, var(--pr-sc-d));
     --pr-tc: var(--pr-tc-m, var(--pr-tc-d));
+    --pr-ec: var(--pr-ec-m, var(--pr-ec-d));
     --pr-al: var(--pr-al-m, var(--pr-al-d));
 
     @media screen and (min-width: 750px) and (max-width: 989px) {
@@ -81,6 +110,7 @@
       --pr-mb: var(--pr-mb-t, var(--pr-mb-d));
       --pr-sc: var(--pr-sc-t, var(--pr-sc-d));
       --pr-tc: var(--pr-tc-t, var(--pr-tc-d));
+      --pr-ec: var(--pr-ec-t, var(--pr-ec-d));
       --pr-al: var(--pr-al-t, var(--pr-al-d));
     }
 
@@ -94,6 +124,7 @@
       --pr-mb: var(--pr-mb-d);
       --pr-sc: var(--pr-sc-d);
       --pr-tc: var(--pr-tc-d);
+      --pr-ec: var(--pr-ec-d);
       --pr-al: var(--pr-al-d);
     }
 
@@ -113,8 +144,31 @@
   }
 
   .pdp-rating__star {
+    display: block;
+    flex: none;
     width: var(--pr-ss, 16px);
+    max-width: none;
     height: var(--pr-ss, 16px);
+  }
+
+  .pdp-rating__star-wrap {
+    position: relative;
+    display: inline-block;
+  }
+
+  .pdp-rating__star--empty {
+    color: var(--pr-ec, #d5dbe1);
+  }
+
+  /* Full-size star clipped to the filled share, so a 4.5 rating shows an exact half star. */
+  .pdp-rating__star-fill {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--pr-fill, 100%)) 0 0);
+  }
+
+  [dir='rtl'] .pdp-rating__star-fill {
+    clip-path: inset(0 0 0 calc(100% - var(--pr-fill, 100%)));
   }
 
   .pdp-rating__text {
@@ -163,6 +217,11 @@
       "max": 5,
       "step": 1,
       "default": 5
+    },
+    {
+      "type": "number",
+      "id": "rating_value",
+      "label": "t:settings.rating_value"
     },
     {
       "type": "text",
@@ -387,6 +446,22 @@
       "id": "star_color_mobile",
       "label": "t:settings.star_color_mobile",
       "alpha": true
+    },
+    {
+      "type": "color",
+      "id": "empty_star_color",
+      "label": "t:settings.empty_star_color",
+      "default": "#d5dbe1"
+    },
+    {
+      "type": "color",
+      "id": "empty_star_color_tablet",
+      "label": "t:settings.empty_star_color_tablet"
+    },
+    {
+      "type": "color",
+      "id": "empty_star_color_mobile",
+      "label": "t:settings.empty_star_color_mobile"
     },
     {
       "type": "color",

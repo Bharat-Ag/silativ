@@ -10,6 +10,10 @@ import { formatMoney } from '@theme/money-formatting';
  * compare their thresholds with it. Section re-renders on variant change reset the markup to full
  * prices, so a MutationObserver re-applies the current state; the state is kept per block so it
  * survives the checkbox itself being morphed.
+ *
+ * With selling plans (`data-plans`: { [variantId]: { plan, price, planPrice } }, cents) the checkbox submits
+ * the selected variant's plan as `selling_plan`, and a ticked price that matches a variant's price shows that
+ * plan's real price instead of the percent calculation, so the page matches cart and checkout.
  */
 
 /** @type {Map<string, boolean>} */
@@ -44,6 +48,9 @@ class SubscriptionDiscount extends HTMLElement {
       { signal: this.#controller.signal }
     );
 
+    // Variant picks update the form's variant id; re-sync the submitted plan after they settle.
+    section.addEventListener('change', this.#schedule, { signal: this.#controller.signal });
+
     this.#observer = new MutationObserver(this.#schedule);
     this.#observer.observe(section, { childList: true, subtree: true, characterData: true });
 
@@ -61,6 +68,26 @@ class SubscriptionDiscount extends HTMLElement {
   /** @returns {Element | null} */
   get #section() {
     return this.closest('.shopify-section, dialog');
+  }
+
+  /** @returns {Record<string, { plan: number, price: number, planPrice: number }>} */
+  get #plans() {
+    try {
+      return JSON.parse(this.dataset.plans || '{}');
+    } catch {
+      return {};
+    }
+  }
+
+  /** Points the checkbox at the selected variant's selling plan (kept unchanged when it has none). */
+  #syncPlan() {
+    const input = this.#input;
+    if (!input || input.name !== 'selling_plan') return;
+    const form = this.dataset.formId ? document.getElementById(this.dataset.formId) : null;
+    const field = form?.querySelector('input[name="id"]');
+    const variantId = field instanceof HTMLInputElement ? field.value : '';
+    const plan = this.#plans[variantId]?.plan;
+    if (plan && input.value !== String(plan)) input.value = String(plan);
   }
 
   /** @returns {HTMLInputElement | null} */
@@ -87,6 +114,11 @@ class SubscriptionDiscount extends HTMLElement {
    * @returns {number}
    */
   adjust(price, compare = 0, own) {
+    if (this.#input?.checked && Number.isFinite(price)) {
+      for (const entry of Object.values(this.#plans)) {
+        if (entry.price === price) return entry.planPrice;
+      }
+    }
     const points = this.points(own);
     if (!points || !Number.isFinite(price)) return price;
     if (compare > price) {
@@ -110,6 +142,7 @@ class SubscriptionDiscount extends HTMLElement {
     const key = this.dataset.key || '';
     const wanted = checkedByBlock.get(key);
     if (typeof wanted === 'boolean' && input.checked !== wanted) input.checked = wanted;
+    this.#syncPlan();
 
     const format = this.dataset.moneyFormat || '{{amount}}';
     const currency = this.dataset.currency || 'EUR';

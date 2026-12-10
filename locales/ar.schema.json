@@ -463,6 +463,8 @@
     "policy_link_text": "These words in the terms become the link that opens the popup (when the text has no link of its own). Must match the text exactly."
   },
   "names": {
+    "pdp_trust_badge": "Trust badge",
+    "pdp_social_proof": "Social proof",
     "vl_legal_pages": "Legal pages",
     "vl_cart_filled_typography": "Filled cart typography",
     "vl_not_found": "Page not found (Vitalis)",
@@ -674,6 +676,7 @@
     "pdp_subscription_note": "Subscription terms"
   },
   "options": {
+    "swiss_flag": "Swiss flag",
     "vl_justify": "Justify",
     "vl_full_width": "Full width",
     "vl_drawer_side": "Side drawer",
@@ -1009,6 +1012,19 @@
     "subscription_mode_discount": "Price discount (works without an app)"
   },
   "settings": {
+    "verified_size_tablet": "Verified tick size, tablet (px)",
+    "verified_size_mobile": "Verified tick size, mobile (px)",
+    "verified_size": "Verified tick size (px)",
+    "verified_color": "Verified tick color",
+    "show_verified": "Show verified tick",
+    "rating_value": "Rating (e.g. 4.5; 0 uses the star count)",
+    "name_size_tablet": "Name size, tablet (px)",
+    "name_size_mobile": "Name size, mobile (px)",
+    "name_size": "Name size (px)",
+    "empty_star_color_tablet": "Empty star color, tablet",
+    "empty_star_color_mobile": "Empty star color, mobile",
+    "empty_star_color": "Empty star color",
+    "custom_icon": "Custom icon image",
     "vl_legal_align_tablet": "Text alignment, tablet",
     "vl_legal_align_mobile": "Text alignment, mobile",
     "vl_legal_max_width": "Content width (px)",
