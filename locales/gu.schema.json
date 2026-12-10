@@ -30,7 +30,7 @@
     "text": "ટેક્સ્ટ"
   },
   "content": {
-    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin \u2192 Settings \u2192 Policies. Leave a field empty to keep the default.",
+    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin → Settings → Policies. Leave a field empty to keep the default.",
     "vl_legal_layout": "Layout",
     "vl_legal_title": "Page title",
     "vl_legal_heading": "Section headings",
@@ -263,7 +263,9 @@
     "disclosures": "ડિસ્ક્લોઝર",
     "disclosures_metafield_content": "આ પ્રોડક્ટ માટે જરૂરી સુરક્ષા ચેતવણીઓ અને નિયમનકારી ડિસ્ક્લોઝર.",
     "app_required_for_ratings": "પ્રોડક્ટ રેટિંગ માટે ઍપ જરૂરી છે. [વધુ જાણો](https://help.shopify.com/manual/apps)",
-    "navigation": "નેવિગેશન"
+    "navigation": "નેવિગેશન",
+    "subscription_note": "Ticked-box terms",
+    "subscription_note_typography": "Ticked-box terms typography"
   },
   "html_defaults": {
     "join_our_email_list": "<h2>અમારી ઇમેઇલ સૂચિમાં જોડાઓ</h2>",
@@ -447,7 +449,9 @@
     "media_type_info": "સુવિધાઓ તમારી મેનૂ લિંકમાંથી વસાવવામાં આવે છે",
     "optional_size_override": "Leave as Default to use the preset's size",
     "shop_pay_payment_options": "જ્યારે ઉપલબ્ધ હોય ત્યારે Shop Pay ઈન્સ્ટોલમેન્ટ્સ અને HSA/FSA બેજ દર્શાવે છે.",
-    "show_physical_stores_help": "ફિઝિકલ સ્ટોરફ્રન્ટ તરીકે ચિહ્નિત કરેલા અને પ્રોડક્ટ સ્ટૉકમાં હોય તેવા સ્થાનો પણ સૂચિબદ્ધ કરો, ભલે તેઓ પિકઅપ ઑફર ન કરતા હોય."
+    "show_physical_stores_help": "ફિઝિકલ સ્ટોરફ્રન્ટ તરીકે ચિહ્નિત કરેલા અને પ્રોડક્ટ સ્ટૉકમાં હોય તેવા સ્થાનો પણ સૂચિબદ્ધ કરો, ભલે તેઓ પિકઅપ ઑફર ન કરતા હોય.",
+    "subscription_discount_percent": "Ticking the box lowers product page prices and free-gift thresholds by this percent. Display only: checkout needs a matching selling plan or discount.",
+    "subscription_note": "Shown under the box only while it is ticked. Leave empty to hide."
   },
   "names": {
     "vl_legal_pages": "Legal pages",
@@ -737,7 +741,7 @@
     "button": "બટન",
     "button_primary": "પ્રાથમિક બટન",
     "button_secondary": "ગૌણ બટન",
-"button_tertiary": "Tertiary button",
+    "button_tertiary": "Tertiary button",
     "buttons": "બટન",
     "capitalize": "કૅપિટલાઇઝ",
     "caption": "કૅપ્શન",
@@ -764,9 +768,9 @@
     "cover": "કવર",
     "crop_to_fit": "ફિટ કરવા માટે ક્રૉપ કરો",
     "custom": "કસ્ટમ",
-"custom_angle": "Custom angle",
-"custom_px": "Custom (px)",
-"custom_vw": "Custom (vw)",
+    "custom_angle": "Custom angle",
+    "custom_px": "Custom (px)",
+    "custom_vw": "Custom (vw)",
     "dairy": "ડેરી",
     "dairy_free": "ડેરી ફ્રી",
     "default": "ડિફૉલ્ટ",
@@ -919,7 +923,7 @@
     "ruler": "માપપટ્ટી",
     "s": "S",
     "scale": "સ્કેલ",
-"shadow_lift": "Shadow lift",
+    "shadow_lift": "Shadow lift",
     "secondary": "ગૌણ",
     "secondary_style": "ગૌણ સ્ટાઇલ",
     "semibold": "સેમીબોલ્ડ",
@@ -991,7 +995,8 @@
     "wide": "પહોળું",
     "youtube": "YouTube",
     "with_hints": "હિન્ટ સાથે",
-    "below_media": "મીડિયાની નીચે"
+    "below_media": "મીડિયાની નીચે",
+    "subscription_mode_discount": "Price discount (works without an app)"
   },
   "settings": {
     "vl_legal_align_tablet": "Text alignment, tablet",
@@ -2096,9 +2101,9 @@
     "custom_max_width_px": "Custom max width (px)",
     "custom_class": "Custom CSS class",
     "custom_width_px": "Custom width (px)",
-"custom_width_vw": "Custom width (vw)",
-"custom_height_px": "Custom height (px)",
-"custom_height_vw": "Custom height (vw)",
+    "custom_width_vw": "Custom width (vw)",
+    "custom_height_px": "Custom height (px)",
+    "custom_height_vw": "Custom height (vw)",
     "custom_liquid": "Liquid કોડ",
     "customer_account_menu": "ગ્રાહક એકાઉન્ટ મેનૂ",
     "default": "ડિફૉલ્ટ",
@@ -2159,7 +2164,7 @@
     "heading_size": "Heading size",
     "headings": "શીર્ષક",
     "height": "ઊંચાઈ",
-"hover_effect": "Hover effect",
+    "hover_effect": "Hover effect",
     "hide_logo_on_home_page": "હોમ પેજ પર લોગો છુપાવો",
     "hide_padding": "પેડિંગ છુપાવો",
     "hide_unselected_variant_media": "પસંદ ન કરેલ વેરિઅન્ટ મીડિયા છુપાવો",
@@ -2354,7 +2359,7 @@
     "show_account_icon": "Show account icon",
     "show_cta_button": "Show CTA button",
     "show_search": "શોધ બતાવો",
-"show_top_border": "Show top border",
+    "show_top_border": "Show top border",
     "show_second_image_on_hover": "હોવર પર બીજી ઇમેજ બતાવો",
     "show_swatch_label": "સ્વોચ માટે ટેક્સ્ટ લેબલ",
     "show_tax_info": "કરની માહિતી",
@@ -2462,7 +2467,18 @@
     "bottom_row_background": "નીચેની હરોળનું બૅકગ્રાઉન્ડ",
     "bottom_row_text": "નીચેની હરોળનું ટેક્સ્ટ",
     "shop_pay_payment_options": "Shop Pay ચુકવણી વિકલ્પો બતાવો",
-    "show_physical_stores": "ફિઝિકલ સ્ટોર્સ દર્શાવો"
+    "show_physical_stores": "ફિઝિકલ સ્ટોર્સ દર્શાવો",
+    "subscription_discount_percent": "Discount %",
+    "subscription_note": "Terms shown when ticked",
+    "subscription_note_size": "Terms font size (px)",
+    "subscription_note_size_tablet": "Terms font size (px) (tablet)",
+    "subscription_note_size_mobile": "Terms font size (px) (mobile)",
+    "subscription_note_margin_top": "Terms top margin (px)",
+    "subscription_note_margin_top_tablet": "Terms top margin (px) (tablet)",
+    "subscription_note_margin_top_mobile": "Terms top margin (px) (mobile)",
+    "subscription_note_color": "Terms color",
+    "subscription_note_color_tablet": "Terms color (tablet)",
+    "subscription_note_color_mobile": "Terms color (mobile)"
   },
   "text_defaults": {
     "accordion_heading": "એકોર્ડિયનનું મથાળું",

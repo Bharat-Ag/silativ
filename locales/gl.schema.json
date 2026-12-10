@@ -30,7 +30,7 @@
     "text": "Texto"
   },
   "content": {
-    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin \u2192 Settings \u2192 Policies. Leave a field empty to keep the default.",
+    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin → Settings → Policies. Leave a field empty to keep the default.",
     "vl_legal_layout": "Layout",
     "vl_legal_title": "Page title",
     "vl_legal_heading": "Section headings",
@@ -263,7 +263,9 @@
     "disclosures": "Avisos",
     "disclosures_metafield_content": "Avisos de seguridade e regulación obrigatorios para este produto.",
     "app_required_for_ratings": "Requírese unha aplicación para as valoracións do produto. [Máis información](https://help.shopify.com/manual/apps)",
-    "navigation": "Navegación"
+    "navigation": "Navegación",
+    "subscription_note": "Ticked-box terms",
+    "subscription_note_typography": "Ticked-box terms typography"
   },
   "html_defaults": {
     "join_our_email_list": "<h2>Únete á nosa lista de correo electrónico</h2>",
@@ -447,7 +449,9 @@
     "media_type_info": "As funcións préense coas túas ligazóns do menú",
     "optional_size_override": "Leave as Default to use the preset's size",
     "shop_pay_payment_options": "Mostra os distintivos de Shop Pay Installments e HSA/FSA cando estean dispoñibles.",
-    "show_physical_stores_help": "Listar tamén as localizacións marcadas como escaparate físico que teñan o produto en stock, aínda que non ofrezan a recollida."
+    "show_physical_stores_help": "Listar tamén as localizacións marcadas como escaparate físico que teñan o produto en stock, aínda que non ofrezan a recollida.",
+    "subscription_discount_percent": "Ticking the box lowers product page prices and free-gift thresholds by this percent. Display only: checkout needs a matching selling plan or discount.",
+    "subscription_note": "Shown under the box only while it is ticked. Leave empty to hide."
   },
   "names": {
     "vl_legal_pages": "Legal pages",
@@ -737,7 +741,7 @@
     "button": "Botón",
     "button_primary": "Botón principal",
     "button_secondary": "Botón secundario",
-"button_tertiary": "Tertiary button",
+    "button_tertiary": "Tertiary button",
     "buttons": "Botóns",
     "capitalize": "Escribir en maiúsculas",
     "caption": "Lenda",
@@ -764,9 +768,9 @@
     "cover": "Cubrir",
     "crop_to_fit": "Recortar para axustar",
     "custom": "Personalizado",
-"custom_angle": "Custom angle",
-"custom_px": "Custom (px)",
-"custom_vw": "Custom (vw)",
+    "custom_angle": "Custom angle",
+    "custom_px": "Custom (px)",
+    "custom_vw": "Custom (vw)",
     "dairy": "Lácteos",
     "dairy_free": "Sen lácteos",
     "default": "Predeterminado",
@@ -919,7 +923,7 @@
     "ruler": "Regra",
     "s": "S",
     "scale": "Escala",
-"shadow_lift": "Shadow lift",
+    "shadow_lift": "Shadow lift",
     "secondary": "Secundario",
     "secondary_style": "Estilo secundario",
     "semibold": "Seminegriña",
@@ -991,7 +995,8 @@
     "wide": "Ancho",
     "youtube": "YouTube",
     "with_hints": "Con indicacións",
-    "below_media": "Baixo o elemento multimedia"
+    "below_media": "Baixo o elemento multimedia",
+    "subscription_mode_discount": "Price discount (works without an app)"
   },
   "settings": {
     "vl_legal_align_tablet": "Text alignment, tablet",
@@ -2096,9 +2101,9 @@
     "custom_max_width_px": "Custom max width (px)",
     "custom_class": "Custom CSS class",
     "custom_width_px": "Custom width (px)",
-"custom_width_vw": "Custom width (vw)",
-"custom_height_px": "Custom height (px)",
-"custom_height_vw": "Custom height (vw)",
+    "custom_width_vw": "Custom width (vw)",
+    "custom_height_px": "Custom height (px)",
+    "custom_height_vw": "Custom height (vw)",
     "custom_liquid": "Código Liquid",
     "customer_account_menu": "Menú da conta de cliente",
     "default": "Predeterminado",
@@ -2159,7 +2164,7 @@
     "heading_size": "Heading size",
     "headings": "Títulos",
     "height": "Altura",
-"hover_effect": "Hover effect",
+    "hover_effect": "Hover effect",
     "hide_logo_on_home_page": "Ocultar o logotipo na páxina de inicio",
     "hide_padding": "Ocultar o recheo",
     "hide_unselected_variant_media": "Ocultar os elementos multimedia da variante non seleccionada",
@@ -2354,7 +2359,7 @@
     "show_account_icon": "Show account icon",
     "show_cta_button": "Show CTA button",
     "show_search": "Mostrar busca",
-"show_top_border": "Show top border",
+    "show_top_border": "Show top border",
     "show_second_image_on_hover": "Mostrar a segunda imaxe ao pasar o rato",
     "show_swatch_label": "Etiquetas de texto para mostras",
     "show_tax_info": "Información de impostos",
@@ -2462,7 +2467,18 @@
     "bottom_row_background": "Fondo da fila inferior",
     "bottom_row_text": "Texto da fila inferior",
     "shop_pay_payment_options": "Mostrar as opcións de pagamento de Shop Pay",
-    "show_physical_stores": "Mostrar tendas físicas"
+    "show_physical_stores": "Mostrar tendas físicas",
+    "subscription_discount_percent": "Discount %",
+    "subscription_note": "Terms shown when ticked",
+    "subscription_note_size": "Terms font size (px)",
+    "subscription_note_size_tablet": "Terms font size (px) (tablet)",
+    "subscription_note_size_mobile": "Terms font size (px) (mobile)",
+    "subscription_note_margin_top": "Terms top margin (px)",
+    "subscription_note_margin_top_tablet": "Terms top margin (px) (tablet)",
+    "subscription_note_margin_top_mobile": "Terms top margin (px) (mobile)",
+    "subscription_note_color": "Terms color",
+    "subscription_note_color_tablet": "Terms color (tablet)",
+    "subscription_note_color_mobile": "Terms color (mobile)"
   },
   "text_defaults": {
     "accordion_heading": "Título do acordeón",

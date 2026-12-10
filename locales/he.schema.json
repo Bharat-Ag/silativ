@@ -30,7 +30,7 @@
     "text": "טקסט"
   },
   "content": {
-    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin \u2192 Settings \u2192 Policies. Leave a field empty to keep the default.",
+    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin → Settings → Policies. Leave a field empty to keep the default.",
     "vl_legal_layout": "Layout",
     "vl_legal_title": "Page title",
     "vl_legal_heading": "Section headings",
@@ -263,7 +263,9 @@
     "disclosures": "גילוי נאות",
     "disclosures_metafield_content": "אזהרות בטיחות חובה וגילויים רגולטוריים עבור מוצר זה.",
     "app_required_for_ratings": "נדרש יישום עבור דירוגי מוצרים. [למידע נוסף](https://help.shopify.com/manual/apps)",
-    "navigation": "ניווט"
+    "navigation": "ניווט",
+    "subscription_note": "Ticked-box terms",
+    "subscription_note_typography": "Ticked-box terms typography"
   },
   "html_defaults": {
     "join_our_email_list": "<h2>הצטרף לרשימת הדיוור שלנו</h2>",
@@ -447,7 +449,9 @@
     "media_type_info": "התכונות מאוכלסות מקישורי התפריט שלך",
     "optional_size_override": "Leave as Default to use the preset's size",
     "shop_pay_payment_options": "מציג תגים של תשלומי Shop Pay ו-HSA/FSA כשהם זמינים.",
-    "show_physical_stores_help": "הצג גם מיקומים המסומנים כחזית חנות פיזית שהמוצר זמין בהם במלאי, גם כאשר הם לא מציעים איסוף."
+    "show_physical_stores_help": "הצג גם מיקומים המסומנים כחזית חנות פיזית שהמוצר זמין בהם במלאי, גם כאשר הם לא מציעים איסוף.",
+    "subscription_discount_percent": "Ticking the box lowers product page prices and free-gift thresholds by this percent. Display only: checkout needs a matching selling plan or discount.",
+    "subscription_note": "Shown under the box only while it is ticked. Leave empty to hide."
   },
   "names": {
     "vl_legal_pages": "Legal pages",
@@ -737,7 +741,7 @@
     "button": "לחצן",
     "button_primary": "לחצן ראשי",
     "button_secondary": "לחצן משני",
-"button_tertiary": "Tertiary button",
+    "button_tertiary": "Tertiary button",
     "buttons": "לחצנים",
     "capitalize": "אות רישית בראש מילה",
     "caption": "כיתוב",
@@ -764,9 +768,9 @@
     "cover": "כיסוי",
     "crop_to_fit": "חיתוך להתאמה",
     "custom": "מותאם אישית",
-"custom_angle": "Custom angle",
-"custom_px": "Custom (px)",
-"custom_vw": "Custom (vw)",
+    "custom_angle": "Custom angle",
+    "custom_px": "Custom (px)",
+    "custom_vw": "Custom (vw)",
     "dairy": "מוצרי חלב",
     "dairy_free": "ללא מוצרי חלב",
     "default": "ברירת מחדל",
@@ -913,7 +917,7 @@
     "ruler": "סרגל",
     "s": "S",
     "scale": "קנה מידה",
-"shadow_lift": "Shadow lift",
+    "shadow_lift": "Shadow lift",
     "secondary": "משני",
     "secondary_style": "סגנון משני",
     "semibold": "חצי-מודגש",
@@ -991,7 +995,8 @@
     "direction_end": "סוף",
     "direction_start": "התחלה",
     "direction_top_end": "למעלה, סוף",
-    "direction_top_start": "למעלה, התחלה"
+    "direction_top_start": "למעלה, התחלה",
+    "subscription_mode_discount": "Price discount (works without an app)"
   },
   "settings": {
     "vl_legal_align_tablet": "Text alignment, tablet",
@@ -2096,9 +2101,9 @@
     "custom_max_width_px": "Custom max width (px)",
     "custom_class": "Custom CSS class",
     "custom_width_px": "Custom width (px)",
-"custom_width_vw": "Custom width (vw)",
-"custom_height_px": "Custom height (px)",
-"custom_height_vw": "Custom height (vw)",
+    "custom_width_vw": "Custom width (vw)",
+    "custom_height_px": "Custom height (px)",
+    "custom_height_vw": "Custom height (vw)",
     "custom_liquid": "קוד Liquid",
     "default": "ברירת מחדל",
     "default_logo": "לוגו ברירת מחדל",
@@ -2158,7 +2163,7 @@
     "heading_size": "Heading size",
     "headings": "כותרות",
     "height": "גובה",
-"hover_effect": "Hover effect",
+    "hover_effect": "Hover effect",
     "hide_logo_on_home_page": "הסתר לוגו בדף הבית",
     "hide_padding": "הסתרת ריפוד",
     "hide_unselected_variant_media": "הסתר מדיה של גרסה שלא נבחרה",
@@ -2353,7 +2358,7 @@
     "show_account_icon": "Show account icon",
     "show_cta_button": "Show CTA button",
     "show_search": "הצגת חיפוש",
-"show_top_border": "Show top border",
+    "show_top_border": "Show top border",
     "show_second_image_on_hover": "הצגת תמונה שנייה בעת ריחוף",
     "show_swatch_label": "תוויות טקסט לדוגמיות צבע",
     "show_tax_info": "מידע על מס",
@@ -2462,7 +2467,18 @@
     "bottom_row_text": "טקסט לשורה התחתונה",
     "customer_account_menu": "תפריט חשבון לקוח",
     "shop_pay_payment_options": "הצגת אפשרויות תשלום של Shop Pay",
-    "show_physical_stores": "הצגת חנויות פיזיות"
+    "show_physical_stores": "הצגת חנויות פיזיות",
+    "subscription_discount_percent": "Discount %",
+    "subscription_note": "Terms shown when ticked",
+    "subscription_note_size": "Terms font size (px)",
+    "subscription_note_size_tablet": "Terms font size (px) (tablet)",
+    "subscription_note_size_mobile": "Terms font size (px) (mobile)",
+    "subscription_note_margin_top": "Terms top margin (px)",
+    "subscription_note_margin_top_tablet": "Terms top margin (px) (tablet)",
+    "subscription_note_margin_top_mobile": "Terms top margin (px) (mobile)",
+    "subscription_note_color": "Terms color",
+    "subscription_note_color_tablet": "Terms color (tablet)",
+    "subscription_note_color_mobile": "Terms color (mobile)"
   },
   "text_defaults": {
     "accordion_heading": "כותרת אקורדיון",

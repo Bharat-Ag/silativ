@@ -1244,9 +1244,9 @@
     "custom_max_width_px": "Custom max width (px)",
     "custom_class": "Custom CSS class",
     "custom_width_px": "Custom width (px)",
-"custom_width_vw": "Custom width (vw)",
-"custom_height_px": "Custom height (px)",
-"custom_height_vw": "Custom height (vw)",
+    "custom_width_vw": "Custom width (vw)",
+    "custom_height_px": "Custom height (px)",
+    "custom_height_vw": "Custom height (vw)",
     "enable_video_looping": "Odtwarzanie wideo w pętli",
     "favicon": "Ikona Favicon",
     "heading": "Nagłówek",
@@ -1315,7 +1315,7 @@
     "width_mobile": "Szerokość na urządzeniach mobilnych",
     "border_style": "Styl obramowania",
     "height": "Wysokość",
-"hover_effect": "Hover effect",
+    "hover_effect": "Hover effect",
     "thickness": "Grubość",
     "stroke": "Grubość linii",
     "filter_style": "Styl filtra",
@@ -1544,7 +1544,7 @@
     "show_account_icon": "Show account icon",
     "show_cta_button": "Show CTA button",
     "show_search": "Pokaż wyszukiwanie",
-"show_top_border": "Show top border",
+    "show_top_border": "Show top border",
     "use_global_button_padding": "Use global button padding",
     "use_global_tech_tab_style": "Use shared tab style",
     "use_global_feature_card_style": "Use shared card style",
@@ -1687,7 +1687,18 @@
     "title_preset": "Gotowe ustawienie tytułu",
     "customer_account_menu": "Menu konta klienta",
     "shop_pay_payment_options": "Pokaż opcje płatności Shop Pay",
-    "show_physical_stores": "Pokaż sklepy fizyczne"
+    "show_physical_stores": "Pokaż sklepy fizyczne",
+    "subscription_discount_percent": "Discount %",
+    "subscription_note": "Terms shown when ticked",
+    "subscription_note_size": "Terms font size (px)",
+    "subscription_note_size_tablet": "Terms font size (px) (tablet)",
+    "subscription_note_size_mobile": "Terms font size (px) (mobile)",
+    "subscription_note_margin_top": "Terms top margin (px)",
+    "subscription_note_margin_top_tablet": "Terms top margin (px) (tablet)",
+    "subscription_note_margin_top_mobile": "Terms top margin (px) (mobile)",
+    "subscription_note_color": "Terms color",
+    "subscription_note_color_tablet": "Terms color (tablet)",
+    "subscription_note_color_mobile": "Terms color (mobile)"
   },
   "options": {
     "vl_justify": "Justify",
@@ -1710,7 +1721,7 @@
     "custom": "Niestandardowy",
     "custom_angle": "Custom angle",
     "custom_px": "Custom (px)",
-"custom_vw": "Custom (vw)",
+    "custom_vw": "Custom (vw)",
     "dairy_free": "Bez nabiału",
     "dairy": "Nabiał",
     "dropdowns": "Listy rozwijane",
@@ -1980,7 +1991,7 @@
     "body": "Tekst podstawowy",
     "button_primary": "Przycisk podstawowy",
     "button_secondary": "Przycisk dodatkowy",
-"button_tertiary": "Tertiary button",
+    "button_tertiary": "Tertiary button",
     "compact": "Kompaktowy",
     "crop_to_fit": "Przytnij, aby dopasować",
     "hidden": "Ukryty",
@@ -2009,7 +2020,7 @@
     "lift": "Uniesienie",
     "reveal": "Odsłonięcie",
     "scale": "Skala",
-"shadow_lift": "Shadow lift",
+    "shadow_lift": "Shadow lift",
     "subtle_zoom": "Powiększenie",
     "with_hints": "Z podpowiedziami",
     "below_media": "Pod multimediami",
@@ -2021,10 +2032,11 @@
     "direction_end": "Po prawej",
     "direction_start": "Po lewej",
     "direction_top_end": "Góra po prawej",
-    "direction_top_start": "Góra po lewej"
+    "direction_top_start": "Góra po lewej",
+    "subscription_mode_discount": "Price discount (works without an app)"
   },
   "content": {
-    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin \u2192 Settings \u2192 Policies. Leave a field empty to keep the default.",
+    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin → Settings → Policies. Leave a field empty to keep the default.",
     "vl_legal_layout": "Layout",
     "vl_legal_title": "Page title",
     "vl_legal_heading": "Section headings",
@@ -2257,7 +2269,9 @@
     "gift_card_products": "Produkty typu karta prezentowa",
     "disclosures": "Informacje prawne",
     "disclosures_metafield_content": "Wymagane ostrzeżenia dotyczące bezpieczeństwa i informacje prawne dla tego produktu.",
-    "page_text_color_contrast_info": "Sekcje z niestandardowym kolorem tła będą używać tego koloru tekstu tylko w przypadku wystarczającego kontrastu kolorów."
+    "page_text_color_contrast_info": "Sekcje z niestandardowym kolorem tła będą używać tego koloru tekstu tylko w przypadku wystarczającego kontrastu kolorów.",
+    "subscription_note": "Ticked-box terms",
+    "subscription_note_typography": "Ticked-box terms typography"
   },
   "html_defaults": {
     "share_information_about_your": "<p>Podziel się informacjami o swojej marce z klientami. Opisz produkt, ogłaszaj nowości lub witaj klientów w swoim sklepie.</p>",
@@ -2480,7 +2494,9 @@
     "edit_input_field_in_theme_settings": "Edytuj pole wprowadzania w [ustawieniach szablonu](/editor?context=theme&category=input%20fields)",
     "edit_variants_in_theme_settings": "Edytuj styl wariantów w [ustawieniach szablonu](/editor?context=theme&category=variant%20pickers)",
     "shop_pay_payment_options": "Wyświetla plakietki Rat Shop Pay oraz HSA/FSA, gdy są dostępne.",
-    "show_physical_stores_help": "Wyświetlaj również lokalizacje oznaczone jako fizyczna witryna sklepu, które mają produkt na stanie, nawet jeśli nie oferują odbioru."
+    "show_physical_stores_help": "Wyświetlaj również lokalizacje oznaczone jako fizyczna witryna sklepu, które mają produkt na stanie, nawet jeśli nie oferują odbioru.",
+    "subscription_discount_percent": "Ticking the box lowers product page prices and free-gift thresholds by this percent. Display only: checkout needs a matching selling plan or discount.",
+    "subscription_note": "Shown under the box only while it is ticked. Leave empty to hide."
   },
   "categories": {
     "product_list": "Polecana kolekcja",

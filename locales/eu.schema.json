@@ -30,7 +30,7 @@
     "text": "Testua"
   },
   "content": {
-    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin \u2192 Settings \u2192 Policies. Leave a field empty to keep the default.",
+    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin → Settings → Policies. Leave a field empty to keep the default.",
     "vl_legal_layout": "Layout",
     "vl_legal_title": "Page title",
     "vl_legal_heading": "Section headings",
@@ -263,7 +263,9 @@
     "disclosures": "Jakinarazpenak",
     "disclosures_metafield_content": "Produktu honentzako segurtasun-ohar eta araudi-jakinarazpen beharrezkoak.",
     "app_required_for_ratings": "Aplikazio bat behar da produktuaren balorazioetarako. [Lortu informazio gehiago](https://help.shopify.com/manual/apps)",
-    "navigation": "Nabigazioa"
+    "navigation": "Nabigazioa",
+    "subscription_note": "Ticked-box terms",
+    "subscription_note_typography": "Ticked-box terms typography"
   },
   "html_defaults": {
     "join_our_email_list": "<h2>Batu gure posta-zerrendara</h2>",
@@ -447,7 +449,9 @@
     "media_type_info": "Eginbideak menuko esteketatik betetzen dira",
     "optional_size_override": "Leave as Default to use the preset's size",
     "shop_pay_payment_options": "Erabilgarri daudenean, Shop Pay-ko kuoten eta HSA/FSAren bereizgarriak erakusten ditu.",
-    "show_physical_stores_help": "Zerrendatu produktua izakinetan duten eta erakusleiho fisiko gisa markatutako kokapenak ere, bilketa eskaintzen ez badute ere."
+    "show_physical_stores_help": "Zerrendatu produktua izakinetan duten eta erakusleiho fisiko gisa markatutako kokapenak ere, bilketa eskaintzen ez badute ere.",
+    "subscription_discount_percent": "Ticking the box lowers product page prices and free-gift thresholds by this percent. Display only: checkout needs a matching selling plan or discount.",
+    "subscription_note": "Shown under the box only while it is ticked. Leave empty to hide."
   },
   "names": {
     "vl_legal_pages": "Legal pages",
@@ -737,7 +741,7 @@
     "button": "Botoia",
     "button_primary": "Botoi nagusia",
     "button_secondary": "Bigarren mailako botoia",
-"button_tertiary": "Tertiary button",
+    "button_tertiary": "Tertiary button",
     "buttons": "Botoiak",
     "capitalize": "Letra larriz hasi",
     "caption": "Epigrafea",
@@ -764,9 +768,9 @@
     "cover": "Estali",
     "crop_to_fit": "Moztu egokitzeko",
     "custom": "Pertsonalizatua",
-"custom_angle": "Custom angle",
-"custom_px": "Custom (px)",
-"custom_vw": "Custom (vw)",
+    "custom_angle": "Custom angle",
+    "custom_px": "Custom (px)",
+    "custom_vw": "Custom (vw)",
     "dairy": "Esnekiak",
     "dairy_free": "Esnekirik gabe",
     "default": "Lehenetsia",
@@ -919,7 +923,7 @@
     "ruler": "Erregela",
     "s": "S",
     "scale": "Eskala",
-"shadow_lift": "Shadow lift",
+    "shadow_lift": "Shadow lift",
     "secondary": "Bigarren mailakoa",
     "secondary_style": "Bigarren mailako estiloa",
     "semibold": "Erdi lodia",
@@ -991,7 +995,8 @@
     "wide": "Zabala",
     "youtube": "YouTube",
     "with_hints": "Aholkuekin",
-    "below_media": "Multimedia-edukiaren azpian"
+    "below_media": "Multimedia-edukiaren azpian",
+    "subscription_mode_discount": "Price discount (works without an app)"
   },
   "settings": {
     "vl_legal_align_tablet": "Text alignment, tablet",
@@ -2096,9 +2101,9 @@
     "custom_max_width_px": "Custom max width (px)",
     "custom_class": "Custom CSS class",
     "custom_width_px": "Custom width (px)",
-"custom_width_vw": "Custom width (vw)",
-"custom_height_px": "Custom height (px)",
-"custom_height_vw": "Custom height (vw)",
+    "custom_width_vw": "Custom width (vw)",
+    "custom_height_px": "Custom height (px)",
+    "custom_height_vw": "Custom height (vw)",
     "custom_liquid": "Liquid kodea",
     "customer_account_menu": "Bezero-kontuaren menua",
     "default": "Lehenetsia",
@@ -2159,7 +2164,7 @@
     "heading_size": "Heading size",
     "headings": "Izenburuak",
     "height": "Altuera",
-"hover_effect": "Hover effect",
+    "hover_effect": "Hover effect",
     "hide_logo_on_home_page": "Ezkutatu logotipoa hasierako orrian",
     "hide_padding": "Ezkutatu betegarria",
     "hide_unselected_variant_media": "Ezkutatu hautatu gabeko aldaeraren multimedia-edukia",
@@ -2354,7 +2359,7 @@
     "show_account_icon": "Show account icon",
     "show_cta_button": "Show CTA button",
     "show_search": "Erakutsi bilaketa",
-"show_top_border": "Show top border",
+    "show_top_border": "Show top border",
     "show_second_image_on_hover": "Erakutsi bigarren irudia sagua gainean jartzean",
     "show_swatch_label": "Laginen testu-etiketak",
     "show_tax_info": "Zergei buruzko informazioa",
@@ -2462,7 +2467,18 @@
     "bottom_row_background": "Beheko errenkadaren atzeko planoa",
     "bottom_row_text": "Beheko errenkadaren testua",
     "shop_pay_payment_options": "Erakutsi Shop Pay-ko ordainketa-aukerak",
-    "show_physical_stores": "Erakutsi denda fisikoak"
+    "show_physical_stores": "Erakutsi denda fisikoak",
+    "subscription_discount_percent": "Discount %",
+    "subscription_note": "Terms shown when ticked",
+    "subscription_note_size": "Terms font size (px)",
+    "subscription_note_size_tablet": "Terms font size (px) (tablet)",
+    "subscription_note_size_mobile": "Terms font size (px) (mobile)",
+    "subscription_note_margin_top": "Terms top margin (px)",
+    "subscription_note_margin_top_tablet": "Terms top margin (px) (tablet)",
+    "subscription_note_margin_top_mobile": "Terms top margin (px) (mobile)",
+    "subscription_note_color": "Terms color",
+    "subscription_note_color_tablet": "Terms color (tablet)",
+    "subscription_note_color_mobile": "Terms color (mobile)"
   },
   "text_defaults": {
     "accordion_heading": "Akordeoiaren izenburua",

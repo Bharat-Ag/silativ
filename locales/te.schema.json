@@ -30,7 +30,7 @@
     "text": "టెక్స్ట్"
   },
   "content": {
-    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin \u2192 Settings \u2192 Policies. Leave a field empty to keep the default.",
+    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin → Settings → Policies. Leave a field empty to keep the default.",
     "vl_legal_layout": "Layout",
     "vl_legal_title": "Page title",
     "vl_legal_heading": "Section headings",
@@ -263,7 +263,9 @@
     "disclosures": "బహిర్గతాలు",
     "disclosures_metafield_content": "ఈ ఉత్పత్తికి అవసరమైన భద్రతా హెచ్చరికలు అలాగే నియంత్రణ సంబంధిత బహిర్గతాలు.",
     "app_required_for_ratings": "ఉత్పత్తి రేటింగ్‌ల కోసం యాప్ అవసరం. [మరింత తెలుసుకోండి](https://help.shopify.com/manual/apps)",
-    "navigation": "నావిగేషన్"
+    "navigation": "నావిగేషన్",
+    "subscription_note": "Ticked-box terms",
+    "subscription_note_typography": "Ticked-box terms typography"
   },
   "html_defaults": {
     "join_our_email_list": "<h2>మా ఇమెయిల్ జాబితాలో చేరండి</h2>",
@@ -447,7 +449,9 @@
     "media_type_info": "మీ మెనూ లింక్‌ల నుండి ఫీచర్‌లు పొందబడతాయి",
     "optional_size_override": "Leave as Default to use the preset's size",
     "shop_pay_payment_options": "అందుబాటులో ఉన్నప్పుడు Shop Pay వాయిదాలు మరియు HSA/FSA బ్యాడ్జ్‌లను ప్రదర్శిస్తుంది.",
-    "show_physical_stores_help": "పికప్‌ను అందించనప్పటికీ, ఉత్పత్తి స్టాక్‌లో ఉన్న భౌతిక స్టోర్‌ఫ్రంట్‌గా మార్క్ చేయబడిన లొకేషన్‌లను కూడా జాబితా చేయండి."
+    "show_physical_stores_help": "పికప్‌ను అందించనప్పటికీ, ఉత్పత్తి స్టాక్‌లో ఉన్న భౌతిక స్టోర్‌ఫ్రంట్‌గా మార్క్ చేయబడిన లొకేషన్‌లను కూడా జాబితా చేయండి.",
+    "subscription_discount_percent": "Ticking the box lowers product page prices and free-gift thresholds by this percent. Display only: checkout needs a matching selling plan or discount.",
+    "subscription_note": "Shown under the box only while it is ticked. Leave empty to hide."
   },
   "names": {
     "vl_legal_pages": "Legal pages",
@@ -737,7 +741,7 @@
     "button": "బటన్",
     "button_primary": "ప్రాథమిక బటన్",
     "button_secondary": "ద్వితీయ బటన్",
-"button_tertiary": "Tertiary button",
+    "button_tertiary": "Tertiary button",
     "buttons": "బటన్‌లు",
     "capitalize": "క్యాపిటలైజ్ చేయండి",
     "caption": "క్యాప్షన్",
@@ -764,9 +768,9 @@
     "cover": "కవర్",
     "crop_to_fit": "సరిపోయేలా కత్తిరించండి",
     "custom": "కస్టమ్",
-"custom_angle": "Custom angle",
-"custom_px": "Custom (px)",
-"custom_vw": "Custom (vw)",
+    "custom_angle": "Custom angle",
+    "custom_px": "Custom (px)",
+    "custom_vw": "Custom (vw)",
     "dairy": "డైరీ",
     "dairy_free": "డైరీ ఫ్రీ",
     "default": "డీఫాల్ట్",
@@ -919,7 +923,7 @@
     "ruler": "రూలర్",
     "s": "S",
     "scale": "స్కేల్",
-"shadow_lift": "Shadow lift",
+    "shadow_lift": "Shadow lift",
     "secondary": "ద్వితీయం",
     "secondary_style": "ద్వితీయ స్టైల్",
     "semibold": "సెమీబోల్డ్",
@@ -991,7 +995,8 @@
     "wide": "వెడల్పాటి",
     "youtube": "YouTube",
     "with_hints": "హింట్‌లతో",
-    "below_media": "మీడియా దిగువన"
+    "below_media": "మీడియా దిగువన",
+    "subscription_mode_discount": "Price discount (works without an app)"
   },
   "settings": {
     "vl_legal_align_tablet": "Text alignment, tablet",
@@ -2096,9 +2101,9 @@
     "custom_max_width_px": "Custom max width (px)",
     "custom_class": "Custom CSS class",
     "custom_width_px": "Custom width (px)",
-"custom_width_vw": "Custom width (vw)",
-"custom_height_px": "Custom height (px)",
-"custom_height_vw": "Custom height (vw)",
+    "custom_width_vw": "Custom width (vw)",
+    "custom_height_px": "Custom height (px)",
+    "custom_height_vw": "Custom height (vw)",
     "custom_liquid": "Liquid కోడ్",
     "customer_account_menu": "కస్టమర్ ఖాతా మెనూ",
     "default": "డిఫాల్ట్",
@@ -2159,7 +2164,7 @@
     "heading_size": "Heading size",
     "headings": "శీర్షికలు",
     "height": "ఎత్తు",
-"hover_effect": "Hover effect",
+    "hover_effect": "Hover effect",
     "hide_logo_on_home_page": "హోమ్ పేజీలో లోగోను దాచు",
     "hide_padding": "ప్యాడింగ్‌ను దాచు",
     "hide_unselected_variant_media": "ఎంచుకోబడని వేరియంట్ మీడియాను దాచు",
@@ -2354,7 +2359,7 @@
     "show_account_icon": "Show account icon",
     "show_cta_button": "Show CTA button",
     "show_search": "శోధనను చూపండి",
-"show_top_border": "Show top border",
+    "show_top_border": "Show top border",
     "show_second_image_on_hover": "హోవర్ చేసినప్పుడు రెండవ చిత్రాన్ని చూపండి",
     "show_swatch_label": "స్వాచ్‌ల కోసం టెక్స్ట్ లేబుల్‌లు",
     "show_tax_info": "పన్ను సమాచారం",
@@ -2462,7 +2467,18 @@
     "bottom_row_background": "దిగువ అడ్డు వరుస నేపథ్యం",
     "bottom_row_text": "దిగువ అడ్డు వరుస టెక్స్ట్",
     "shop_pay_payment_options": "Shop Pay చెల్లింపు ఎంపికలను చూపండి",
-    "show_physical_stores": "భౌతిక స్టోర్‌లను చూపించండి"
+    "show_physical_stores": "భౌతిక స్టోర్‌లను చూపించండి",
+    "subscription_discount_percent": "Discount %",
+    "subscription_note": "Terms shown when ticked",
+    "subscription_note_size": "Terms font size (px)",
+    "subscription_note_size_tablet": "Terms font size (px) (tablet)",
+    "subscription_note_size_mobile": "Terms font size (px) (mobile)",
+    "subscription_note_margin_top": "Terms top margin (px)",
+    "subscription_note_margin_top_tablet": "Terms top margin (px) (tablet)",
+    "subscription_note_margin_top_mobile": "Terms top margin (px) (mobile)",
+    "subscription_note_color": "Terms color",
+    "subscription_note_color_tablet": "Terms color (tablet)",
+    "subscription_note_color_mobile": "Terms color (mobile)"
   },
   "text_defaults": {
     "accordion_heading": "అకార్డియన్ శీర్షిక",

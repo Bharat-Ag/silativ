@@ -1249,9 +1249,9 @@
     "custom_max_width_px": "Custom max width (px)",
     "custom_class": "Custom CSS class",
     "custom_width_px": "Custom width (px)",
-"custom_width_vw": "Custom width (vw)",
-"custom_height_px": "Custom height (px)",
-"custom_height_vw": "Custom height (vw)",
+    "custom_width_vw": "Custom width (vw)",
+    "custom_height_px": "Custom height (px)",
+    "custom_height_vw": "Custom height (vw)",
     "enable_video_looping": "视频循环",
     "favicon": "网站图标",
     "font_family": "字体系列",
@@ -1315,7 +1315,7 @@
     "width_mobile": "移动设备宽度",
     "border_style": "边框样式",
     "height": "高度",
-"hover_effect": "Hover effect",
+    "hover_effect": "Hover effect",
     "thickness": "粗细",
     "stroke": "描边",
     "filter_style": "筛选器样式",
@@ -1557,7 +1557,7 @@
     "show_account_icon": "Show account icon",
     "show_cta_button": "Show CTA button",
     "show_search": "显示搜索",
-"show_top_border": "Show top border",
+    "show_top_border": "Show top border",
     "text_label_case": "文本标签大小写",
     "transition_to_main_product": "产品卡到产品页面的过渡",
     "use_global_button_padding": "Use global button padding",
@@ -1687,7 +1687,18 @@
     "title_preset": "标题预设",
     "customer_account_menu": "客户账户菜单",
     "shop_pay_payment_options": "显示 Shop Pay 付款选项",
-    "show_physical_stores": "显示实体店"
+    "show_physical_stores": "显示实体店",
+    "subscription_discount_percent": "Discount %",
+    "subscription_note": "Terms shown when ticked",
+    "subscription_note_size": "Terms font size (px)",
+    "subscription_note_size_tablet": "Terms font size (px) (tablet)",
+    "subscription_note_size_mobile": "Terms font size (px) (mobile)",
+    "subscription_note_margin_top": "Terms top margin (px)",
+    "subscription_note_margin_top_tablet": "Terms top margin (px) (tablet)",
+    "subscription_note_margin_top_mobile": "Terms top margin (px) (mobile)",
+    "subscription_note_color": "Terms color",
+    "subscription_note_color_tablet": "Terms color (tablet)",
+    "subscription_note_color_mobile": "Terms color (mobile)"
   },
   "options": {
     "vl_justify": "Justify",
@@ -1711,7 +1722,7 @@
     "custom": "自定义",
     "custom_angle": "Custom angle",
     "custom_px": "Custom (px)",
-"custom_vw": "Custom (vw)",
+    "custom_vw": "Custom (vw)",
     "dairy_free": "不含乳制品",
     "dairy": "乳制品",
     "default": "默认",
@@ -1981,7 +1992,7 @@
     "body": "正文",
     "button_primary": "主要按钮",
     "button_secondary": "次要按钮",
-"button_tertiary": "Tertiary button",
+    "button_tertiary": "Tertiary button",
     "compact": "紧凑",
     "crop_to_fit": "裁剪以适应",
     "hidden": "隐藏",
@@ -1992,7 +2003,7 @@
     "on_image": "在图片上",
     "reveal": "揭示",
     "scale": "缩放",
-"shadow_lift": "Shadow lift",
+    "shadow_lift": "Shadow lift",
     "social_bluesky": "社交：Bluesky",
     "social_facebook": "社交：Facebook",
     "social_instagram": "社交：Instagram",
@@ -2021,10 +2032,11 @@
     "direction_end": "右侧",
     "direction_start": "左侧",
     "direction_top_end": "右上方",
-    "direction_top_start": "左上方"
+    "direction_top_start": "左上方",
+    "subscription_mode_discount": "Price discount (works without an app)"
   },
   "content": {
-    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin \u2192 Settings \u2192 Policies. Leave a field empty to keep the default.",
+    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin → Settings → Policies. Leave a field empty to keep the default.",
     "vl_legal_layout": "Layout",
     "vl_legal_title": "Page title",
     "vl_legal_heading": "Section headings",
@@ -2257,7 +2269,9 @@
     "gift_card_products": "礼品卡产品",
     "disclosures": "披露信息",
     "disclosures_metafield_content": "此产品所需的安全警告和监管披露信息。",
-    "page_text_color_contrast_info": "具有自定义背景色的分区仅在颜色对比度足够时才会使用此文本颜色。"
+    "page_text_color_contrast_info": "具有自定义背景色的分区仅在颜色对比度足够时才会使用此文本颜色。",
+    "subscription_note": "Ticked-box terms",
+    "subscription_note_typography": "Ticked-box terms typography"
   },
   "html_defaults": {
     "share_information_about_your": "<p>与您的客户分享有关您品牌的信息。描述产品、发布公告或欢迎客户光临您的商店。</p>",
@@ -2480,7 +2494,9 @@
     "edit_input_field_in_theme_settings": "在[模板设置](/editor?context=theme&category=input%20fields)中编辑输入字段",
     "edit_variants_in_theme_settings": "在[模板设置](/editor?context=theme&category=variant%20pickers)中编辑多属性样式",
     "shop_pay_payment_options": "可用时显示 Shop Pay 分期付款和 HSA/FSA 徽章。",
-    "show_physical_stores_help": "同时列出标记为实体店面且该产品有库存的地点，即使这些地点不提供取货服务。"
+    "show_physical_stores_help": "同时列出标记为实体店面且该产品有库存的地点，即使这些地点不提供取货服务。",
+    "subscription_discount_percent": "Ticking the box lowers product page prices and free-gift thresholds by this percent. Display only: checkout needs a matching selling plan or discount.",
+    "subscription_note": "Shown under the box only while it is ticked. Leave empty to hide."
   },
   "categories": {
     "basic": "基本",

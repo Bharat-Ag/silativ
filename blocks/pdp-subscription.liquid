@@ -3,6 +3,10 @@
   first selling plan with the buy buttons form (BuyButtons-ProductForm-<section id>). Needs a subscription
   app that adds a selling plan to the product; without one it is hidden on the storefront and shows a preview plus a notice in the theme editor.
   Display mode "static" shows the box as an always-ticked design element that submits nothing.
+  Display mode "discount" makes it a working toggle without a subscription app: while ticked, product page
+  prices in the section (plan cards, sticky price) drop by "Discount %" and the free-gift tiles recheck
+  their thresholds (assets/subscription-discount.js). "[percent]" in the title shows that number.
+  It changes displayed prices only; the checkout price needs a matching selling plan or discount.
 {%- enddoc -%}
 
 {%- liquid
@@ -11,9 +15,23 @@
   assign selling_plan = product.selling_plan_groups.first.selling_plans.first
   assign form_id = 'BuyButtons-ProductForm-' | append: section.id
   assign input_id = 'Subscription-' | append: block.id
+  assign note_id = 'SubscriptionNote-' | append: block.id
+  assign discount_mode = false
+  if bs.display_mode == 'discount'
+    assign discount_mode = true
+  endif
+  assign discount_percent = bs.discount_percent | default: 0
+  assign title_text = bs.title | replace: '[percent]', discount_percent
 -%}
 
-{%- if selling_plan or request.design_mode or bs.display_mode == 'static' -%}
+{%- if discount_mode -%}
+  <script
+    type="module"
+    src="{{ 'subscription-discount.js' | asset_url }}"
+  ></script>
+{%- endif -%}
+
+{%- if selling_plan or request.design_mode or bs.display_mode == 'static' or discount_mode -%}
   <div
     class="pdp-subscription pdp-subscription--{{ bs.border_style }}"
     style="
@@ -64,6 +82,16 @@
     {%- if bs.subtitle_color_mobile != blank %} --su-sc-m: {{ bs.subtitle_color_mobile }};{% endif -%}
     {%- render 'typo-vars', s: bs, key: 'title', var: 'su-t' -%}
     {%- render 'typo-vars', s: bs, key: 'subtitle', var: 'su-s' -%}
+    {%- if bs['note_size'] != blank %} --su-ns-d: {{ bs['note_size'] }}px;{% endif -%}
+    {%- if bs['note_size_tablet'] != blank %} --su-ns-t: {{ bs['note_size_tablet'] }}px;{% endif -%}
+    {%- if bs['note_size_mobile'] != blank %} --su-ns-m: {{ bs['note_size_mobile'] }}px;{% endif -%}
+    {%- if bs['note_margin_top'] != blank %} --su-nm-d: {{ bs['note_margin_top'] }}px;{% endif -%}
+    {%- if bs['note_margin_top_tablet'] != blank %} --su-nm-t: {{ bs['note_margin_top_tablet'] }}px;{% endif -%}
+    {%- if bs['note_margin_top_mobile'] != blank %} --su-nm-m: {{ bs['note_margin_top_mobile'] }}px;{% endif -%}
+    {%- if bs.note_color != blank %} --su-nc-d: {{ bs.note_color }};{% endif -%}
+    {%- if bs.note_color_tablet != blank %} --su-nc-t: {{ bs.note_color_tablet }};{% endif -%}
+    {%- if bs.note_color_mobile != blank %} --su-nc-m: {{ bs.note_color_mobile }};{% endif -%}
+    {%- render 'typo-vars', s: bs, key: 'note', var: 'su-n' -%}
     "
     {{ block.shopify_attributes }}
   >
@@ -78,7 +106,7 @@
         </span>
         <span class="pdp-subscription__text">
           {%- if bs.title != blank -%}
-            <span class="pdp-subscription__title">{{ bs.title | escape }}</span>
+            <span class="pdp-subscription__title">{{ title_text | escape }}</span>
           {%- endif -%}
           {%- if bs.subtitle != blank -%}
             <span class="pdp-subscription__subtitle">{{ bs.subtitle | escape }}</span>
@@ -94,6 +122,20 @@
         form="{{ form_id }}"
       >
     {%- endif -%}
+    {%- if discount_mode -%}
+      {%- liquid
+        assign money_format = shop.money_format
+        if settings.currency_code_enabled_product_pages
+          assign money_format = shop.money_with_currency_format
+        endif
+      -%}
+      <subscription-discount
+        data-key="{{ block.id }}"
+        data-percent="{{ discount_percent }}"
+        data-money-format="{{ money_format | escape }}"
+        data-currency="{{ cart.currency.iso_code }}"
+      >
+    {%- endif -%}
     <label
       class="pdp-subscription__label"
       for="{{ input_id }}"
@@ -102,6 +144,9 @@
         type="checkbox"
         class="pdp-subscription__input"
         id="{{ input_id }}"
+        {% if bs.note != blank %}
+          aria-describedby="{{ note_id }}"
+        {% endif %}
         {% if selling_plan %}
           {% unless product.requires_selling_plan %}
             name="selling_plan"
@@ -124,14 +169,26 @@
       </span>
       <span class="pdp-subscription__text">
         {%- if bs.title != blank -%}
-          <span class="pdp-subscription__title">{{ bs.title | escape }}</span>
+          <span class="pdp-subscription__title">{{ title_text | escape }}</span>
         {%- endif -%}
         {%- if bs.subtitle != blank -%}
           <span class="pdp-subscription__subtitle">{{ bs.subtitle | escape }}</span>
         {%- endif -%}
       </span>
     </label>
-    {%- unless selling_plan -%}
+    {%- if discount_mode -%}
+      </subscription-discount>
+    {%- endif -%}
+    {%- if bs.note != blank -%}
+      {%- comment -%} Recurring-purchase terms; CSS shows it only while the box is ticked. {%- endcomment -%}
+      <p
+        class="pdp-subscription__note"
+        id="{{ note_id }}"
+      >
+        {{ bs.note }}
+      </p>
+    {%- endif -%}
+    {%- unless selling_plan or discount_mode -%}
       {%- comment -%} Theme editor only: preview of the box plus why it is hidden on the storefront. {%- endcomment -%}
       <p class="pdp-subscription__notice">{{ 'blocks.pdp_subscription_no_plans' | t }}</p>
     {%- endunless -%}
@@ -149,6 +206,9 @@
     --su-g: var(--su-g-m, var(--su-g-d));
     --su-ts: var(--su-ts-m, var(--su-ts-d));
     --su-ss: var(--su-ss-m, var(--su-ss-d));
+    --su-ns: var(--su-ns-m, var(--su-ns-d));
+    --su-nm: var(--su-nm-m, var(--su-nm-d));
+    --su-nc: var(--su-nc-m, var(--su-nc-d));
     --su-mt: var(--su-mt-m, var(--su-mt-d));
     --su-mb: var(--su-mb-m, var(--su-mb-d));
     --su-bg: var(--su-bg-m, var(--su-bg-d));
@@ -166,6 +226,9 @@
       --su-g: var(--su-g-t, var(--su-g-d));
       --su-ts: var(--su-ts-t, var(--su-ts-d));
       --su-ss: var(--su-ss-t, var(--su-ss-d));
+      --su-ns: var(--su-ns-t, var(--su-ns-d));
+      --su-nm: var(--su-nm-t, var(--su-nm-d));
+      --su-nc: var(--su-nc-t, var(--su-nc-d));
       --su-mt: var(--su-mt-t, var(--su-mt-d));
       --su-mb: var(--su-mb-t, var(--su-mb-d));
       --su-bg: var(--su-bg-t, var(--su-bg-d));
@@ -184,6 +247,9 @@
       --su-g: var(--su-g-d);
       --su-ts: var(--su-ts-d);
       --su-ss: var(--su-ss-d);
+      --su-ns: var(--su-ns-d);
+      --su-nm: var(--su-nm-d);
+      --su-nc: var(--su-nc-d);
       --su-mt: var(--su-mt-d);
       --su-mb: var(--su-mb-d);
       --su-bg: var(--su-bg-d);
@@ -280,6 +346,44 @@
     overflow-wrap: anywhere;
   }
 
+  .pdp-subscription__note {
+    display: none;
+    margin: var(--su-nm, 12px) 0 0;
+    font-size: var(--su-ns, 13px);
+    color: var(--su-nc, #5b6873);
+    font-family: var(--su-n-font-m, var(--su-n-font, var(--font-body--family)));
+    font-weight: var(--su-n-weight-m, var(--su-n-weight, 400));
+    text-transform: var(--su-n-case-m, var(--su-n-case, none));
+    letter-spacing: var(--su-n-ls-m, var(--su-n-ls-d, normal));
+    line-height: var(--su-n-lh-m, var(--su-n-lh-d, 1.45));
+    overflow-wrap: anywhere;
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--su-n-font-t, var(--su-n-font, var(--font-body--family)));
+      font-weight: var(--su-n-weight-t, var(--su-n-weight, 400));
+      text-transform: var(--su-n-case-t, var(--su-n-case, none));
+      letter-spacing: var(--su-n-ls-t, var(--su-n-ls-d, normal));
+      line-height: var(--su-n-lh-t, var(--su-n-lh-d, 1.45));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--su-n-font, var(--font-body--family));
+      font-weight: var(--su-n-weight, 400);
+      text-transform: var(--su-n-case, none);
+      letter-spacing: var(--su-n-ls-d, normal);
+      line-height: var(--su-n-lh-d, 1.45);
+    }
+  }
+
+  .pdp-subscription:has(.pdp-subscription__input:checked) .pdp-subscription__note {
+    display: block;
+  }
+
+  .pdp-subscription__note a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
   .pdp-subscription__notice {
     margin: 0.75rem 0 0;
     padding-block-start: 0.5rem;
@@ -352,10 +456,28 @@
       "label": "t:settings.subscription_display_mode",
       "info": "t:info.subscription_display_mode",
       "options": [
-        { "value": "plan", "label": "t:options.subscription_mode_plan" },
-        { "value": "static", "label": "t:options.subscription_mode_static" }
+        {
+          "value": "plan",
+          "label": "t:options.subscription_mode_plan"
+        },
+        {
+          "value": "static",
+          "label": "t:options.subscription_mode_static"
+        },
+        {
+          "value": "discount",
+          "label": "t:options.subscription_mode_discount"
+        }
       ],
       "default": "plan"
+    },
+    {
+      "type": "number",
+      "id": "discount_percent",
+      "label": "t:settings.subscription_discount_percent",
+      "info": "t:info.subscription_discount_percent",
+      "visible_if": "{{ block.settings.display_mode == 'discount' }}",
+      "default": 61
     },
     {
       "type": "text",
@@ -368,6 +490,351 @@
       "id": "subtitle",
       "label": "t:settings.subtitle",
       "default": "No Commitment | Cancel Anytime | Refills every 28 days"
+    },
+    {
+      "type": "header",
+      "content": "t:content.subscription_note"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "note",
+      "label": "t:settings.subscription_note",
+      "info": "t:info.subscription_note",
+      "default": "This item is a recurring or deferred purchase. By continuing, I agree to the cancellation policy and authorize charges to my payment method according to the prices, frequency, and dates shown on this page until my order is prepared or I cancel it, if permitted."
+    },
+    {
+      "type": "number",
+      "id": "note_size",
+      "label": "t:settings.subscription_note_size"
+    },
+    {
+      "type": "number",
+      "id": "note_size_tablet",
+      "label": "t:settings.subscription_note_size_tablet"
+    },
+    {
+      "type": "number",
+      "id": "note_size_mobile",
+      "label": "t:settings.subscription_note_size_mobile"
+    },
+    {
+      "type": "number",
+      "id": "note_margin_top",
+      "label": "t:settings.subscription_note_margin_top"
+    },
+    {
+      "type": "number",
+      "id": "note_margin_top_tablet",
+      "label": "t:settings.subscription_note_margin_top_tablet"
+    },
+    {
+      "type": "number",
+      "id": "note_margin_top_mobile",
+      "label": "t:settings.subscription_note_margin_top_mobile"
+    },
+    {
+      "type": "color",
+      "id": "note_color",
+      "label": "t:settings.subscription_note_color",
+      "alpha": true
+    },
+    {
+      "type": "color",
+      "id": "note_color_tablet",
+      "label": "t:settings.subscription_note_color_tablet",
+      "alpha": true
+    },
+    {
+      "type": "color",
+      "id": "note_color_mobile",
+      "label": "t:settings.subscription_note_color_mobile",
+      "alpha": true
+    },
+    {
+      "type": "header",
+      "content": "t:content.subscription_note_typography"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.font",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": "",
+      "id": "note_font"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.font_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": "",
+      "id": "note_font_tablet"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.font_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": "",
+      "id": "note_font_mobile"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.weight",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ],
+      "default": "",
+      "id": "note_weight"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.weight_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ],
+      "default": "",
+      "id": "note_weight_tablet"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.weight_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ],
+      "default": "",
+      "id": "note_weight_mobile"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.case",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": "",
+      "id": "note_case"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.case_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": "",
+      "id": "note_case_tablet"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.case_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": "",
+      "id": "note_case_mobile"
+    },
+    {
+      "type": "number",
+      "id": "note_letter_spacing",
+      "label": "t:settings.letter_spacing_px"
+    },
+    {
+      "type": "number",
+      "id": "note_letter_spacing_tablet",
+      "label": "t:settings.letter_spacing_px_tablet"
+    },
+    {
+      "type": "number",
+      "id": "note_letter_spacing_mobile",
+      "label": "t:settings.letter_spacing_px_mobile"
+    },
+    {
+      "type": "number",
+      "id": "note_line_height",
+      "label": "t:settings.line_height_percent"
+    },
+    {
+      "type": "number",
+      "id": "note_line_height_tablet",
+      "label": "t:settings.line_height_percent_tablet"
+    },
+    {
+      "type": "number",
+      "id": "note_line_height_mobile",
+      "label": "t:settings.line_height_percent_mobile"
     },
     {
       "type": "checkbox",

@@ -30,7 +30,7 @@
     "text": "টেক্সট"
   },
   "content": {
-    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin \u2192 Settings \u2192 Policies. Leave a field empty to keep the default.",
+    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin → Settings → Policies. Leave a field empty to keep the default.",
     "vl_legal_layout": "Layout",
     "vl_legal_title": "Page title",
     "vl_legal_heading": "Section headings",
@@ -263,7 +263,9 @@
     "disclosures": "ডিসক্লোজার",
     "disclosures_metafield_content": "এই পণ্যের জন্য প্রয়োজনীয় সুরক্ষা সতর্কতা এবং রেগুলেটরি ডিসক্লোজার।",
     "app_required_for_ratings": "পণ্যের রেটিংয়ের জন্য একটি অ্যাপের প্রয়োজন। [আরও জানুন](https://help.shopify.com/manual/apps)",
-    "navigation": "নেভিগেশন"
+    "navigation": "নেভিগেশন",
+    "subscription_note": "Ticked-box terms",
+    "subscription_note_typography": "Ticked-box terms typography"
   },
   "html_defaults": {
     "join_our_email_list": "<h2>আমাদের ইমেইল লিস্টে যোগ দিন</h2>",
@@ -447,7 +449,9 @@
     "media_type_info": "আপনার মেনু লিংক থেকে ফিচারগুলো তৈরি করা হয়",
     "optional_size_override": "Leave as Default to use the preset's size",
     "shop_pay_payment_options": "উপলব্ধ থাকলে Shop Pay ইনস্টলমেন্টস এবং HSA/FSA ব্যাজ দেখায়।",
-    "show_physical_stores_help": "পিকআপ অফার না করলেও, ফিজিক্যাল স্টোরফ্রন্ট হিসেবে চিহ্নিত এবং পণ্যটি স্টকে আছে এমন লোকেশনগুলোও তালিকাভুক্ত করুন।"
+    "show_physical_stores_help": "পিকআপ অফার না করলেও, ফিজিক্যাল স্টোরফ্রন্ট হিসেবে চিহ্নিত এবং পণ্যটি স্টকে আছে এমন লোকেশনগুলোও তালিকাভুক্ত করুন।",
+    "subscription_discount_percent": "Ticking the box lowers product page prices and free-gift thresholds by this percent. Display only: checkout needs a matching selling plan or discount.",
+    "subscription_note": "Shown under the box only while it is ticked. Leave empty to hide."
   },
   "names": {
     "vl_legal_pages": "Legal pages",
@@ -737,7 +741,7 @@
     "button": "বাটন",
     "button_primary": "প্রাইমারি বাটন",
     "button_secondary": "সেকেন্ডারি বাটন",
-"button_tertiary": "Tertiary button",
+    "button_tertiary": "Tertiary button",
     "buttons": "বাটন",
     "capitalize": "ক্যাপিটালাইজ করুন",
     "caption": "ক্যাপশন",
@@ -764,9 +768,9 @@
     "cover": "কভার",
     "crop_to_fit": "মানানসই করতে ক্রপ করুন",
     "custom": "কাস্টম",
-"custom_angle": "Custom angle",
-"custom_px": "Custom (px)",
-"custom_vw": "Custom (vw)",
+    "custom_angle": "Custom angle",
+    "custom_px": "Custom (px)",
+    "custom_vw": "Custom (vw)",
     "dairy": "ডেইরি",
     "dairy_free": "ডেইরি ফ্রি",
     "default": "ডিফল্ট",
@@ -919,7 +923,7 @@
     "ruler": "রুলার",
     "s": "S",
     "scale": "স্কেল",
-"shadow_lift": "Shadow lift",
+    "shadow_lift": "Shadow lift",
     "secondary": "সেকেন্ডারি",
     "secondary_style": "সেকেন্ডারি স্টাইল",
     "semibold": "সেমিবোল্ড",
@@ -991,7 +995,8 @@
     "wide": "চওড়া",
     "youtube": "YouTube",
     "with_hints": "হিন্টসহ",
-    "below_media": "মিডিয়ার নিচে"
+    "below_media": "মিডিয়ার নিচে",
+    "subscription_mode_discount": "Price discount (works without an app)"
   },
   "settings": {
     "vl_legal_align_tablet": "Text alignment, tablet",
@@ -2096,9 +2101,9 @@
     "custom_max_width_px": "Custom max width (px)",
     "custom_class": "Custom CSS class",
     "custom_width_px": "Custom width (px)",
-"custom_width_vw": "Custom width (vw)",
-"custom_height_px": "Custom height (px)",
-"custom_height_vw": "Custom height (vw)",
+    "custom_width_vw": "Custom width (vw)",
+    "custom_height_px": "Custom height (px)",
+    "custom_height_vw": "Custom height (vw)",
     "custom_liquid": "Liquid কোড",
     "customer_account_menu": "গ্রাহক অ্যাকাউন্টের মেনু",
     "default": "ডিফল্ট",
@@ -2159,7 +2164,7 @@
     "heading_size": "Heading size",
     "headings": "হেডিং",
     "height": "উচ্চতা",
-"hover_effect": "Hover effect",
+    "hover_effect": "Hover effect",
     "hide_logo_on_home_page": "হোম পেজে লোগো লুকান",
     "hide_padding": "প্যাডিং লুকান",
     "hide_unselected_variant_media": "নির্বাচন না করা ভ্যারিয়েন্টের মিডিয়া লুকান",
@@ -2354,7 +2359,7 @@
     "show_account_icon": "Show account icon",
     "show_cta_button": "Show CTA button",
     "show_search": "সার্চ দেখান",
-"show_top_border": "Show top border",
+    "show_top_border": "Show top border",
     "show_second_image_on_hover": "হোভার করলে দ্বিতীয় ছবি দেখান",
     "show_swatch_label": "সোয়াচের জন্য টেক্সট লেবেল",
     "show_tax_info": "ট্যাক্স সম্পর্কিত তথ্য",
@@ -2462,7 +2467,18 @@
     "bottom_row_background": "নিচের সারির ব্যাকগ্রাউন্ড",
     "bottom_row_text": "নিচের সারির টেক্সট",
     "shop_pay_payment_options": "Shop Pay পেমেন্ট বিকল্প দেখান",
-    "show_physical_stores": "ফিজিক্যাল স্টোর দেখান"
+    "show_physical_stores": "ফিজিক্যাল স্টোর দেখান",
+    "subscription_discount_percent": "Discount %",
+    "subscription_note": "Terms shown when ticked",
+    "subscription_note_size": "Terms font size (px)",
+    "subscription_note_size_tablet": "Terms font size (px) (tablet)",
+    "subscription_note_size_mobile": "Terms font size (px) (mobile)",
+    "subscription_note_margin_top": "Terms top margin (px)",
+    "subscription_note_margin_top_tablet": "Terms top margin (px) (tablet)",
+    "subscription_note_margin_top_mobile": "Terms top margin (px) (mobile)",
+    "subscription_note_color": "Terms color",
+    "subscription_note_color_tablet": "Terms color (tablet)",
+    "subscription_note_color_mobile": "Terms color (mobile)"
   },
   "text_defaults": {
     "accordion_heading": "অ্যাকর্ডিয়ন হেডিং",

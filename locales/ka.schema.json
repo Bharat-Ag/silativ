@@ -30,7 +30,7 @@
     "text": "ტექსტი"
   },
   "content": {
-    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin \u2192 Settings \u2192 Policies. Leave a field empty to keep the default.",
+    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin → Settings → Policies. Leave a field empty to keep the default.",
     "vl_legal_layout": "Layout",
     "vl_legal_title": "Page title",
     "vl_legal_heading": "Section headings",
@@ -263,7 +263,9 @@
     "disclosures": "განცხადებები",
     "disclosures_metafield_content": "სავალდებულო უსაფრთხოების გაფრთხილებები და მარეგულირებელი განცხადებები ამ პროდუქტისთვის.",
     "app_required_for_ratings": "პროდუქტის რეიტინგებისთვის აპია საჭირო. [გაიგე მეტი](https://help.shopify.com/manual/apps)",
-    "navigation": "ნავიგაცია"
+    "navigation": "ნავიგაცია",
+    "subscription_note": "Ticked-box terms",
+    "subscription_note_typography": "Ticked-box terms typography"
   },
   "html_defaults": {
     "join_our_email_list": "<h2>შემოუერთდი ჩვენს ელფოსტის სიას</h2>",
@@ -447,7 +449,9 @@
     "media_type_info": "ფუნქციები ივსება შენი მენიუს ბმულებიდან",
     "optional_size_override": "Leave as Default to use the preset's size",
     "shop_pay_payment_options": "ხელმისაწვდომობის შემთხვევაში, აჩვენებს Shop Pay Installments-ისა და HSA/FSA-ს ბეჯებს.",
-    "show_physical_stores_help": "ასევე ჩამოთვალე ლოკაციები, რომლებიც მონიშნულია, როგორც ფიზიკური ვიტრინა და პროდუქტი მარაგში აქვთ, მაშინაც კი, თუ გატანას არ სთავაზობენ."
+    "show_physical_stores_help": "ასევე ჩამოთვალე ლოკაციები, რომლებიც მონიშნულია, როგორც ფიზიკური ვიტრინა და პროდუქტი მარაგში აქვთ, მაშინაც კი, თუ გატანას არ სთავაზობენ.",
+    "subscription_discount_percent": "Ticking the box lowers product page prices and free-gift thresholds by this percent. Display only: checkout needs a matching selling plan or discount.",
+    "subscription_note": "Shown under the box only while it is ticked. Leave empty to hide."
   },
   "names": {
     "vl_legal_pages": "Legal pages",
@@ -737,7 +741,7 @@
     "button": "ღილაკი",
     "button_primary": "ძირითადი ღილაკი",
     "button_secondary": "მეორადი ღილაკი",
-"button_tertiary": "Tertiary button",
+    "button_tertiary": "Tertiary button",
     "buttons": "ღილაკები",
     "capitalize": "მთავრულით დაწყება",
     "caption": "წარწერა",
@@ -764,9 +768,9 @@
     "cover": "დაფარვა",
     "crop_to_fit": "მორგებამდე ჩამოჭრა",
     "custom": "მორგებული",
-"custom_angle": "Custom angle",
-"custom_px": "Custom (px)",
-"custom_vw": "Custom (vw)",
+    "custom_angle": "Custom angle",
+    "custom_px": "Custom (px)",
+    "custom_vw": "Custom (vw)",
     "dairy": "რძის პროდუქტები",
     "dairy_free": "რძის გარეშე",
     "default": "ნაგულისხმევი",
@@ -919,7 +923,7 @@
     "ruler": "სახაზავი",
     "s": "S",
     "scale": "მასშტაბი",
-"shadow_lift": "Shadow lift",
+    "shadow_lift": "Shadow lift",
     "secondary": "მეორადი",
     "secondary_style": "მეორადი სტილი",
     "semibold": "ნახევრად მუქი",
@@ -991,7 +995,8 @@
     "wide": "ფართო",
     "youtube": "YouTube",
     "with_hints": "მინიშნებებით",
-    "below_media": "მედიის ქვემოთ"
+    "below_media": "მედიის ქვემოთ",
+    "subscription_mode_discount": "Price discount (works without an app)"
   },
   "settings": {
     "vl_legal_align_tablet": "Text alignment, tablet",
@@ -2096,9 +2101,9 @@
     "custom_max_width_px": "Custom max width (px)",
     "custom_class": "Custom CSS class",
     "custom_width_px": "Custom width (px)",
-"custom_width_vw": "Custom width (vw)",
-"custom_height_px": "Custom height (px)",
-"custom_height_vw": "Custom height (vw)",
+    "custom_width_vw": "Custom width (vw)",
+    "custom_height_px": "Custom height (px)",
+    "custom_height_vw": "Custom height (vw)",
     "custom_liquid": "Liquid-ის კოდი",
     "customer_account_menu": "კლიენტის ანგარიშის მენიუ",
     "default": "ნაგულისხმევი",
@@ -2159,7 +2164,7 @@
     "heading_size": "Heading size",
     "headings": "სათაურები",
     "height": "სიმაღლე",
-"hover_effect": "Hover effect",
+    "hover_effect": "Hover effect",
     "hide_logo_on_home_page": "ლოგოს დამალვა მთავარ გვერდზე",
     "hide_padding": "შიდა ველის დამალვა",
     "hide_unselected_variant_media": "ამოურჩეველი ვარიანტის მედიის დამალვა",
@@ -2354,7 +2359,7 @@
     "show_account_icon": "Show account icon",
     "show_cta_button": "Show CTA button",
     "show_search": "ძიების ჩვენება",
-"show_top_border": "Show top border",
+    "show_top_border": "Show top border",
     "show_second_image_on_hover": "მეორე სურათის ჩვენება კურსორის მიტანისას",
     "show_swatch_label": "ტექსტური ეტიკეტები ნიმუშებისთვის",
     "show_tax_info": "ინფორმაცია გადასახადის შესახებ",
@@ -2462,7 +2467,18 @@
     "bottom_row_background": "ქვედა მწკრივის ფონი",
     "bottom_row_text": "ქვედა მწკრივის ტექსტი",
     "shop_pay_payment_options": "Shop Pay-ს გადახდის ვარიანტების ჩვენება",
-    "show_physical_stores": "ფიზიკური მაღაზიების ჩვენება"
+    "show_physical_stores": "ფიზიკური მაღაზიების ჩვენება",
+    "subscription_discount_percent": "Discount %",
+    "subscription_note": "Terms shown when ticked",
+    "subscription_note_size": "Terms font size (px)",
+    "subscription_note_size_tablet": "Terms font size (px) (tablet)",
+    "subscription_note_size_mobile": "Terms font size (px) (mobile)",
+    "subscription_note_margin_top": "Terms top margin (px)",
+    "subscription_note_margin_top_tablet": "Terms top margin (px) (tablet)",
+    "subscription_note_margin_top_mobile": "Terms top margin (px) (mobile)",
+    "subscription_note_color": "Terms color",
+    "subscription_note_color_tablet": "Terms color (tablet)",
+    "subscription_note_color_mobile": "Terms color (mobile)"
   },
   "text_defaults": {
     "accordion_heading": "აკორდეონის სათაური",

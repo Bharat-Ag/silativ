@@ -64,6 +64,10 @@
         name="{{ product_option.name | escape }}-{{ block_id }}-{{ product_resource.id }}"
         value="{{ product_option_value | escape }}"
         aria-label="{{ product_option_value.name | escape }}{% if plan_variant %}, {{ plan_variant.price | money | strip_html }}{% endif %}{% if product_option_value.available == false %} - {{ 'products.product.sold_out' | t }}{% endif %}"
+        {%- if plan_variant %}
+          data-sub-aria-cents="{{ plan_variant.price }}"
+          data-sub-aria-template="{{ product_option_value.name | escape }}, [price]{% if product_option_value.available == false %} - {{ 'products.product.sold_out' | t }}{% endif %}"
+        {%- endif %}
         {% if product_option_value.available == false %}
           aria-disabled="true"
         {% endif %}
@@ -118,13 +122,21 @@
         <span class="variant-plan__title">{{ product_option_value | escape }}</span>
         {%- if save_percent > 0 and block_settings.plan_save_text != blank -%}
           {%- assign save_label = save_percent | append: '' -%}
-          <span class="variant-plan__badge">{{ block_settings.plan_save_text | escape | replace: '[percent]', save_label }}</span>
+          <span
+            class="variant-plan__badge"
+            data-sub-badge-cents="{{ plan_variant.price }}"
+            data-sub-compare-cents="{{ plan_variant.compare_at_price }}"
+            data-sub-badge-template="{{ block_settings.plan_save_text | escape }}"
+          >{{ block_settings.plan_save_text | escape | replace: '[percent]', save_label }}</span>
         {%- endif -%}
       </span>
 
       {%- if plan_variant -%}
         <span class="variant-plan__prices">
-          <span class="variant-plan__price">{{ plan_variant.price | money }}</span>
+          <span
+            class="variant-plan__price"
+            data-sub-price-cents="{{ plan_variant.price }}"
+          >{{ plan_variant.price | money }}</span>
           {%- if plan_variant.compare_at_price > plan_variant.price -%}
             <s class="variant-plan__compare">{{ plan_variant.compare_at_price | money }}</s>
           {%- endif -%}

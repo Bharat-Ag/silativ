@@ -30,7 +30,7 @@
     "text": "Text"
   },
   "content": {
-    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin \u2192 Settings \u2192 Policies. Leave a field empty to keep the default.",
+    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin → Settings → Policies. Leave a field empty to keep the default.",
     "vl_legal_layout": "Layout",
     "vl_legal_title": "Page title",
     "vl_legal_heading": "Section headings",
@@ -263,7 +263,9 @@
     "disclosures": "Divulgacions",
     "disclosures_metafield_content": "Avisos de seguretat obligatoris i informació normativa per a aquest producte.",
     "app_required_for_ratings": "Cal una aplicació per a les valoracions del producte. [Més informació](https://help.shopify.com/manual/apps)",
-    "navigation": "Navegació"
+    "navigation": "Navegació",
+    "subscription_note": "Ticked-box terms",
+    "subscription_note_typography": "Ticked-box terms typography"
   },
   "html_defaults": {
     "join_our_email_list": "<h2>Uneix-te a la nostra llista de correu</h2>",
@@ -447,7 +449,9 @@
     "media_type_info": "Les característiques s'emplenen a partir dels teus enllaços del menú",
     "optional_size_override": "Leave as Default to use the preset's size",
     "shop_pay_payment_options": "Mostra les insígnies dels pagaments a terminis de Shop Pay i HSA/FSA quan estiguin disponibles.",
-    "show_physical_stores_help": "Mostra també les ubicacions marcades com a aparador físic que tenen el producte en estoc, encara que no ofereixin recollida."
+    "show_physical_stores_help": "Mostra també les ubicacions marcades com a aparador físic que tenen el producte en estoc, encara que no ofereixin recollida.",
+    "subscription_discount_percent": "Ticking the box lowers product page prices and free-gift thresholds by this percent. Display only: checkout needs a matching selling plan or discount.",
+    "subscription_note": "Shown under the box only while it is ticked. Leave empty to hide."
   },
   "names": {
     "vl_legal_pages": "Legal pages",
@@ -737,7 +741,7 @@
     "button": "Botó",
     "button_primary": "Botó principal",
     "button_secondary": "Botó secundari",
-"button_tertiary": "Tertiary button",
+    "button_tertiary": "Tertiary button",
     "buttons": "Botons",
     "capitalize": "Primera lletra en majúscula",
     "caption": "Llegenda",
@@ -764,9 +768,9 @@
     "cover": "Cobreix",
     "crop_to_fit": "Retalla per ajustar",
     "custom": "Personalitzat",
-"custom_angle": "Custom angle",
-"custom_px": "Custom (px)",
-"custom_vw": "Custom (vw)",
+    "custom_angle": "Custom angle",
+    "custom_px": "Custom (px)",
+    "custom_vw": "Custom (vw)",
     "dairy": "Lactis",
     "dairy_free": "Sense lactis",
     "default": "Predeterminat",
@@ -919,7 +923,7 @@
     "ruler": "Regle",
     "s": "S",
     "scale": "Escala",
-"shadow_lift": "Shadow lift",
+    "shadow_lift": "Shadow lift",
     "secondary": "Secundari",
     "secondary_style": "Estil secundari",
     "semibold": "Seminegreta",
@@ -991,7 +995,8 @@
     "wide": "Ample",
     "youtube": "YouTube",
     "with_hints": "Amb indicacions",
-    "below_media": "Sota els elements multimèdia"
+    "below_media": "Sota els elements multimèdia",
+    "subscription_mode_discount": "Price discount (works without an app)"
   },
   "settings": {
     "vl_legal_align_tablet": "Text alignment, tablet",
@@ -2096,9 +2101,9 @@
     "custom_max_width_px": "Custom max width (px)",
     "custom_class": "Custom CSS class",
     "custom_width_px": "Custom width (px)",
-"custom_width_vw": "Custom width (vw)",
-"custom_height_px": "Custom height (px)",
-"custom_height_vw": "Custom height (vw)",
+    "custom_width_vw": "Custom width (vw)",
+    "custom_height_px": "Custom height (px)",
+    "custom_height_vw": "Custom height (vw)",
     "custom_liquid": "Codi Liquid",
     "customer_account_menu": "Menú del compte de client",
     "default": "Per defecte",
@@ -2159,7 +2164,7 @@
     "heading_size": "Heading size",
     "headings": "Encapçalaments",
     "height": "Alçada",
-"hover_effect": "Hover effect",
+    "hover_effect": "Hover effect",
     "hide_logo_on_home_page": "Oculta el logotip a la pàgina d'inici",
     "hide_padding": "Oculta el marge intern",
     "hide_unselected_variant_media": "Oculta els elements multimèdia de les variants no seleccionades",
@@ -2354,7 +2359,7 @@
     "show_account_icon": "Show account icon",
     "show_cta_button": "Show CTA button",
     "show_search": "Mostra la cerca",
-"show_top_border": "Show top border",
+    "show_top_border": "Show top border",
     "show_second_image_on_hover": "Mostra la segona imatge en passar-hi el cursor",
     "show_swatch_label": "Etiquetes de text per a les mostres",
     "show_tax_info": "Informació d'impostos",
@@ -2462,7 +2467,18 @@
     "bottom_row_background": "Fons de la fila inferior",
     "bottom_row_text": "Text de la fila inferior",
     "shop_pay_payment_options": "Mostra les opcions de pagament de Shop Pay",
-    "show_physical_stores": "Mostra les botigues físiques"
+    "show_physical_stores": "Mostra les botigues físiques",
+    "subscription_discount_percent": "Discount %",
+    "subscription_note": "Terms shown when ticked",
+    "subscription_note_size": "Terms font size (px)",
+    "subscription_note_size_tablet": "Terms font size (px) (tablet)",
+    "subscription_note_size_mobile": "Terms font size (px) (mobile)",
+    "subscription_note_margin_top": "Terms top margin (px)",
+    "subscription_note_margin_top_tablet": "Terms top margin (px) (tablet)",
+    "subscription_note_margin_top_mobile": "Terms top margin (px) (mobile)",
+    "subscription_note_color": "Terms color",
+    "subscription_note_color_tablet": "Terms color (tablet)",
+    "subscription_note_color_mobile": "Terms color (mobile)"
   },
   "text_defaults": {
     "accordion_heading": "Encapçalament de l'acordió",

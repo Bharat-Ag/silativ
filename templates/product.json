@@ -542,10 +542,12 @@
             "pdp_subscription": {
               "type": "pdp-subscription",
               "settings": {
-                "display_mode": "static",
+                "display_mode": "discount",
+                "discount_percent": 10,
                 "title": "Ahorra 61% con recargas automáticas",
                 "subtitle": "Sin compromiso | Cancela cuando quieras | Recarga cada 28 días",
-                "checked_by_default": false,
+                "note": "This item is a recurring or deferred purchase. By continuing, I agree to the cancellation policy and authorize charges to my payment method according to the prices, frequency, and dates shown on this page until my order is prepared or I cancel it, if permitted.",
+                "checked_by_default": true,
                 "border_style": "dashed",
                 "padding_block": 18,
                 "padding_block_tablet": 14,

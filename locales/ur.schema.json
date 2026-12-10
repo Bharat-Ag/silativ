@@ -30,7 +30,7 @@
     "text": "ٹیکسٹ"
   },
   "content": {
-    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin \u2192 Settings \u2192 Policies. Leave a field empty to keep the default.",
+    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin → Settings → Policies. Leave a field empty to keep the default.",
     "vl_legal_layout": "Layout",
     "vl_legal_title": "Page title",
     "vl_legal_heading": "Section headings",
@@ -263,7 +263,9 @@
     "disclosures": "ڈسکلوزر",
     "disclosures_metafield_content": "اس پروڈکٹ کے لیے درکار حفاظتی انتباہات اور ریگولیٹری ڈسکلوزر۔",
     "app_required_for_ratings": "پروڈکٹ کی ریٹنگز کے لیے ایک ایپ درکار ہے۔ [مزید جانیں](https://help.shopify.com/manual/apps)",
-    "navigation": "نیویگیشن"
+    "navigation": "نیویگیشن",
+    "subscription_note": "Ticked-box terms",
+    "subscription_note_typography": "Ticked-box terms typography"
   },
   "html_defaults": {
     "join_our_email_list": "<h2>ہماری ای میل لسٹ میں شامل ہوں</h2>",
@@ -447,7 +449,9 @@
     "media_type_info": "خصوصیات آپ کے مینو کے لنک سے پُر کی گئی ہیں",
     "optional_size_override": "Leave as Default to use the preset's size",
     "shop_pay_payment_options": "دستیاب ہونے پر Shop Pay قسطیں اور HSA/FSA کے بیج دکھاتا ہے۔",
-    "show_physical_stores_help": "ایسی لوکیشن کو بھی فہرست میں شامل کریں جو فزیکل اسٹور فرنٹ کے طور پر نشان زد ہیں اور جہاں پروڈکٹ اسٹاک میں موجود ہے، چاہے وہ پک اپ کی سہولت فراہم نہ کرتی ہوں۔"
+    "show_physical_stores_help": "ایسی لوکیشن کو بھی فہرست میں شامل کریں جو فزیکل اسٹور فرنٹ کے طور پر نشان زد ہیں اور جہاں پروڈکٹ اسٹاک میں موجود ہے، چاہے وہ پک اپ کی سہولت فراہم نہ کرتی ہوں۔",
+    "subscription_discount_percent": "Ticking the box lowers product page prices and free-gift thresholds by this percent. Display only: checkout needs a matching selling plan or discount.",
+    "subscription_note": "Shown under the box only while it is ticked. Leave empty to hide."
   },
   "names": {
     "vl_legal_pages": "Legal pages",
@@ -737,7 +741,7 @@
     "button": "بٹن",
     "button_primary": "بنیادی بٹن",
     "button_secondary": "ثانوی بٹن",
-"button_tertiary": "Tertiary button",
+    "button_tertiary": "Tertiary button",
     "buttons": "بٹن",
     "capitalize": "کیپیٹلائز کریں",
     "caption": "کیپشن",
@@ -764,9 +768,9 @@
     "cover": "کور",
     "crop_to_fit": "فٹ کرنے کے لیے کراپ کریں",
     "custom": "کسٹم",
-"custom_angle": "Custom angle",
-"custom_px": "Custom (px)",
-"custom_vw": "Custom (vw)",
+    "custom_angle": "Custom angle",
+    "custom_px": "Custom (px)",
+    "custom_vw": "Custom (vw)",
     "dairy": "ڈیری",
     "dairy_free": "ڈیری فری",
     "default": "ڈیفالٹ",
@@ -919,7 +923,7 @@
     "ruler": "پیمانہ",
     "s": "S",
     "scale": "سکیل",
-"shadow_lift": "Shadow lift",
+    "shadow_lift": "Shadow lift",
     "secondary": "ثانوی",
     "secondary_style": "ثانوی سٹائل",
     "semibold": "سیمی بولڈ",
@@ -991,7 +995,8 @@
     "wide": "چوڑا",
     "youtube": "YouTube",
     "with_hints": "اشاروں کے ساتھ",
-    "below_media": "میڈیا کے نیچے"
+    "below_media": "میڈیا کے نیچے",
+    "subscription_mode_discount": "Price discount (works without an app)"
   },
   "settings": {
     "vl_legal_align_tablet": "Text alignment, tablet",
@@ -2096,9 +2101,9 @@
     "custom_max_width_px": "Custom max width (px)",
     "custom_class": "Custom CSS class",
     "custom_width_px": "Custom width (px)",
-"custom_width_vw": "Custom width (vw)",
-"custom_height_px": "Custom height (px)",
-"custom_height_vw": "Custom height (vw)",
+    "custom_width_vw": "Custom width (vw)",
+    "custom_height_px": "Custom height (px)",
+    "custom_height_vw": "Custom height (vw)",
     "custom_liquid": "Liquid کوڈ",
     "default": "ڈیفالٹ",
     "default_logo": "ڈیفالٹ لوگو",
@@ -2158,7 +2163,7 @@
     "heading_size": "Heading size",
     "headings": "سرخیاں",
     "height": "اونچائی",
-"hover_effect": "Hover effect",
+    "hover_effect": "Hover effect",
     "hide_logo_on_home_page": "ہوم پیج پر لوگو چھپائیں",
     "hide_padding": "پیڈنگ چھپائیں",
     "hide_unselected_variant_media": "غیر منتخب کردہ ویرینٹ کا میڈیا چھپائیں",
@@ -2353,7 +2358,7 @@
     "show_account_icon": "Show account icon",
     "show_cta_button": "Show CTA button",
     "show_search": "تلاش دکھائیں",
-"show_top_border": "Show top border",
+    "show_top_border": "Show top border",
     "show_second_image_on_hover": "ہوور پر دوسری تصویر دکھائیں",
     "show_swatch_label": "سواچز کے لیے متن کے لیبل",
     "show_tax_info": "ٹیکس کی معلومات",
@@ -2462,7 +2467,18 @@
     "bottom_row_text": "نچلی قطار کا متن",
     "customer_account_menu": "کسٹمر اکاؤنٹ مینو",
     "shop_pay_payment_options": "Shop Pay ادائیگی کے اختیارات دکھائیں",
-    "show_physical_stores": "فزیکل اسٹور دکھائیں"
+    "show_physical_stores": "فزیکل اسٹور دکھائیں",
+    "subscription_discount_percent": "Discount %",
+    "subscription_note": "Terms shown when ticked",
+    "subscription_note_size": "Terms font size (px)",
+    "subscription_note_size_tablet": "Terms font size (px) (tablet)",
+    "subscription_note_size_mobile": "Terms font size (px) (mobile)",
+    "subscription_note_margin_top": "Terms top margin (px)",
+    "subscription_note_margin_top_tablet": "Terms top margin (px) (tablet)",
+    "subscription_note_margin_top_mobile": "Terms top margin (px) (mobile)",
+    "subscription_note_color": "Terms color",
+    "subscription_note_color_tablet": "Terms color (tablet)",
+    "subscription_note_color_mobile": "Terms color (mobile)"
   },
   "text_defaults": {
     "accordion_heading": "ایکارڈین کی سرخی",

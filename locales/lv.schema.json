@@ -30,7 +30,7 @@
     "text": "Teksts"
   },
   "content": {
-    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin \u2192 Settings \u2192 Policies. Leave a field empty to keep the default.",
+    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin → Settings → Policies. Leave a field empty to keep the default.",
     "vl_legal_layout": "Layout",
     "vl_legal_title": "Page title",
     "vl_legal_heading": "Section headings",
@@ -263,7 +263,9 @@
     "disclosures": "Norādes",
     "disclosures_metafield_content": "Šim produktam nepieciešamie drošības brīdinājumi un regulatīvās norādes.",
     "app_required_for_ratings": "Lai izmantotu produktu vērtējumus, ir nepieciešama lietotne. [Uzzināt vairāk](https://help.shopify.com/manual/apps)",
-    "navigation": "Navigācija"
+    "navigation": "Navigācija",
+    "subscription_note": "Ticked-box terms",
+    "subscription_note_typography": "Ticked-box terms typography"
   },
   "html_defaults": {
     "join_our_email_list": "<h2>Piesakies mūsu e-pastu saņemšanai</h2>",
@@ -447,7 +449,9 @@
     "media_type_info": "Funkcijas tiek aizpildītas no tavām izvēlnes saitēm",
     "optional_size_override": "Leave as Default to use the preset's size",
     "shop_pay_payment_options": "Parāda Shop Pay Installments un HSA/FSA ikonas, ja tās ir pieejamas.",
-    "show_physical_stores_help": "Rādīt arī tās atrašanās vietas, kas atzīmētas kā fizisks veikals un kurās produkts ir krājumā, pat ja tajās netiek piedāvāta saņemšana."
+    "show_physical_stores_help": "Rādīt arī tās atrašanās vietas, kas atzīmētas kā fizisks veikals un kurās produkts ir krājumā, pat ja tajās netiek piedāvāta saņemšana.",
+    "subscription_discount_percent": "Ticking the box lowers product page prices and free-gift thresholds by this percent. Display only: checkout needs a matching selling plan or discount.",
+    "subscription_note": "Shown under the box only while it is ticked. Leave empty to hide."
   },
   "names": {
     "vl_legal_pages": "Legal pages",
@@ -737,7 +741,7 @@
     "button": "Poga",
     "button_primary": "Primārā poga",
     "button_secondary": "Sekundārā poga",
-"button_tertiary": "Tertiary button",
+    "button_tertiary": "Tertiary button",
     "buttons": "Pogas",
     "capitalize": "Lielie sākumburti",
     "caption": "Paraksts",
@@ -764,9 +768,9 @@
     "cover": "Aizpildīt",
     "crop_to_fit": "Apgriezt, lai ietilptu",
     "custom": "Pielāgots",
-"custom_angle": "Custom angle",
-"custom_px": "Custom (px)",
-"custom_vw": "Custom (vw)",
+    "custom_angle": "Custom angle",
+    "custom_px": "Custom (px)",
+    "custom_vw": "Custom (vw)",
     "dairy": "Piena produkti",
     "dairy_free": "Bez piena",
     "default": "Noklusējums",
@@ -919,7 +923,7 @@
     "ruler": "Lineāls",
     "s": "S",
     "scale": "Mērogot",
-"shadow_lift": "Shadow lift",
+    "shadow_lift": "Shadow lift",
     "secondary": "Sekundārais",
     "secondary_style": "Sekundārais stils",
     "semibold": "Daļēji trekns",
@@ -991,7 +995,8 @@
     "wide": "Plats",
     "youtube": "YouTube",
     "with_hints": "Ar norādēm",
-    "below_media": "Zem multivides"
+    "below_media": "Zem multivides",
+    "subscription_mode_discount": "Price discount (works without an app)"
   },
   "settings": {
     "vl_legal_align_tablet": "Text alignment, tablet",
@@ -2096,9 +2101,9 @@
     "custom_max_width_px": "Custom max width (px)",
     "custom_class": "Custom CSS class",
     "custom_width_px": "Custom width (px)",
-"custom_width_vw": "Custom width (vw)",
-"custom_height_px": "Custom height (px)",
-"custom_height_vw": "Custom height (vw)",
+    "custom_width_vw": "Custom width (vw)",
+    "custom_height_px": "Custom height (px)",
+    "custom_height_vw": "Custom height (vw)",
     "custom_liquid": "Liquid kods",
     "customer_account_menu": "Klienta konta izvēlne",
     "default": "Noklusējuma",
@@ -2159,7 +2164,7 @@
     "heading_size": "Heading size",
     "headings": "Virsraksti",
     "height": "Augstums",
-"hover_effect": "Hover effect",
+    "hover_effect": "Hover effect",
     "hide_logo_on_home_page": "Paslēpt logotipu sākumlapā",
     "hide_padding": "Paslēpt iekšējo atkāpi",
     "hide_unselected_variant_media": "Paslēpt neatlasītā varianta multividi",
@@ -2354,7 +2359,7 @@
     "show_account_icon": "Show account icon",
     "show_cta_button": "Show CTA button",
     "show_search": "Rādīt meklēšanu",
-"show_top_border": "Show top border",
+    "show_top_border": "Show top border",
     "show_second_image_on_hover": "Rādīt otro attēlu norādot",
     "show_swatch_label": "Teksta etiķetes paraugiem",
     "show_tax_info": "Nodokļu informācija",
@@ -2462,7 +2467,18 @@
     "bottom_row_background": "Apakšējās rindas fons",
     "bottom_row_text": "Apakšējās rindas teksts",
     "shop_pay_payment_options": "Rādīt Shop Pay maksājumu iespējas",
-    "show_physical_stores": "Rādīt fiziskos veikalus"
+    "show_physical_stores": "Rādīt fiziskos veikalus",
+    "subscription_discount_percent": "Discount %",
+    "subscription_note": "Terms shown when ticked",
+    "subscription_note_size": "Terms font size (px)",
+    "subscription_note_size_tablet": "Terms font size (px) (tablet)",
+    "subscription_note_size_mobile": "Terms font size (px) (mobile)",
+    "subscription_note_margin_top": "Terms top margin (px)",
+    "subscription_note_margin_top_tablet": "Terms top margin (px) (tablet)",
+    "subscription_note_margin_top_mobile": "Terms top margin (px) (mobile)",
+    "subscription_note_color": "Terms color",
+    "subscription_note_color_tablet": "Terms color (tablet)",
+    "subscription_note_color_mobile": "Terms color (mobile)"
   },
   "text_defaults": {
     "accordion_heading": "Izplešama saraksta virsraksts",

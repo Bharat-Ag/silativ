@@ -30,7 +30,7 @@
     "text": "Tekst"
   },
   "content": {
-    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin \u2192 Settings \u2192 Policies. Leave a field empty to keep the default.",
+    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin → Settings → Policies. Leave a field empty to keep the default.",
     "vl_legal_layout": "Layout",
     "vl_legal_title": "Page title",
     "vl_legal_heading": "Section headings",
@@ -263,7 +263,9 @@
     "disclosures": "Pravne napomene",
     "disclosures_metafield_content": "Obavezna bezbednosna upozorenja i regulatorne pravne napomene za ovaj proizvod.",
     "app_required_for_ratings": "Za ocene proizvoda je potrebna aplikacija. [Saznajte više](https://help.shopify.com/manual/apps)",
-    "navigation": "Navigacija"
+    "navigation": "Navigacija",
+    "subscription_note": "Ticked-box terms",
+    "subscription_note_typography": "Ticked-box terms typography"
   },
   "html_defaults": {
     "join_our_email_list": "<h2>Pridružite se našoj imejl listi</h2>",
@@ -447,7 +449,9 @@
     "media_type_info": "Funkcije se popunjavaju iz linkova menija",
     "optional_size_override": "Leave as Default to use the preset's size",
     "shop_pay_payment_options": "Prikazuje oznake za Shop Pay na rate i HSA/FSA kada su dostupne.",
-    "show_physical_stores_help": "Navedite i lokacije označene kao fizički izlog koje imaju proizvod na zalihama, čak i kada ne nude preuzimanje."
+    "show_physical_stores_help": "Navedite i lokacije označene kao fizički izlog koje imaju proizvod na zalihama, čak i kada ne nude preuzimanje.",
+    "subscription_discount_percent": "Ticking the box lowers product page prices and free-gift thresholds by this percent. Display only: checkout needs a matching selling plan or discount.",
+    "subscription_note": "Shown under the box only while it is ticked. Leave empty to hide."
   },
   "names": {
     "vl_legal_pages": "Legal pages",
@@ -737,7 +741,7 @@
     "button": "Dugme",
     "button_primary": "Primarno dugme",
     "button_secondary": "Sekundarno dugme",
-"button_tertiary": "Tertiary button",
+    "button_tertiary": "Tertiary button",
     "buttons": "Dugmad",
     "capitalize": "Velika početna slova",
     "caption": "Natpis",
@@ -764,9 +768,9 @@
     "cover": "Popuni",
     "crop_to_fit": "Opseci da se uklopi",
     "custom": "Prilagođeno",
-"custom_angle": "Custom angle",
-"custom_px": "Custom (px)",
-"custom_vw": "Custom (vw)",
+    "custom_angle": "Custom angle",
+    "custom_px": "Custom (px)",
+    "custom_vw": "Custom (vw)",
     "dairy": "Mlečni proizvodi",
     "dairy_free": "Bez mleka",
     "default": "Podrazumevano",
@@ -919,7 +923,7 @@
     "ruler": "Lenjir",
     "s": "S",
     "scale": "Skaliranje",
-"shadow_lift": "Shadow lift",
+    "shadow_lift": "Shadow lift",
     "secondary": "Sekundarni",
     "secondary_style": "Sekundarni stil",
     "semibold": "Poludebelo",
@@ -991,7 +995,8 @@
     "wide": "Široko",
     "youtube": "YouTube",
     "with_hints": "Sa savetima",
-    "below_media": "Ispod medija"
+    "below_media": "Ispod medija",
+    "subscription_mode_discount": "Price discount (works without an app)"
   },
   "settings": {
     "vl_legal_align_tablet": "Text alignment, tablet",
@@ -2096,9 +2101,9 @@
     "custom_max_width_px": "Custom max width (px)",
     "custom_class": "Custom CSS class",
     "custom_width_px": "Custom width (px)",
-"custom_width_vw": "Custom width (vw)",
-"custom_height_px": "Custom height (px)",
-"custom_height_vw": "Custom height (vw)",
+    "custom_width_vw": "Custom width (vw)",
+    "custom_height_px": "Custom height (px)",
+    "custom_height_vw": "Custom height (vw)",
     "custom_liquid": "Liquid kôd",
     "customer_account_menu": "Meni naloga kupca",
     "default": "Podrazumevano",
@@ -2159,7 +2164,7 @@
     "heading_size": "Heading size",
     "headings": "Naslovi",
     "height": "Visina",
-"hover_effect": "Hover effect",
+    "hover_effect": "Hover effect",
     "hide_logo_on_home_page": "Sakrij logotip na početnoj stranici",
     "hide_padding": "Sakrij unutrašnju marginu",
     "hide_unselected_variant_media": "Sakrij medije neizabrane varijante",
@@ -2354,7 +2359,7 @@
     "show_account_icon": "Show account icon",
     "show_cta_button": "Show CTA button",
     "show_search": "Prikaži pretragu",
-"show_top_border": "Show top border",
+    "show_top_border": "Show top border",
     "show_second_image_on_hover": "Prikaži drugu sliku pri prelasku mišem",
     "show_swatch_label": "Tekstualne oznake za uzorke",
     "show_tax_info": "Informacije o porezu",
@@ -2462,7 +2467,18 @@
     "bottom_row_background": "Pozadina donjeg reda",
     "bottom_row_text": "Tekst donjeg reda",
     "shop_pay_payment_options": "Prikaži opcije plaćanja za Shop Pay",
-    "show_physical_stores": "Prikaži fizičke prodavnice"
+    "show_physical_stores": "Prikaži fizičke prodavnice",
+    "subscription_discount_percent": "Discount %",
+    "subscription_note": "Terms shown when ticked",
+    "subscription_note_size": "Terms font size (px)",
+    "subscription_note_size_tablet": "Terms font size (px) (tablet)",
+    "subscription_note_size_mobile": "Terms font size (px) (mobile)",
+    "subscription_note_margin_top": "Terms top margin (px)",
+    "subscription_note_margin_top_tablet": "Terms top margin (px) (tablet)",
+    "subscription_note_margin_top_mobile": "Terms top margin (px) (mobile)",
+    "subscription_note_color": "Terms color",
+    "subscription_note_color_tablet": "Terms color (tablet)",
+    "subscription_note_color_mobile": "Terms color (mobile)"
   },
   "text_defaults": {
     "accordion_heading": "Naslov harmonike",

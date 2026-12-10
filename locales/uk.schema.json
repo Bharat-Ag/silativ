@@ -30,7 +30,7 @@
     "text": "Текст"
   },
   "content": {
-    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin \u2192 Settings \u2192 Policies. Leave a field empty to keep the default.",
+    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin → Settings → Policies. Leave a field empty to keep the default.",
     "vl_legal_layout": "Layout",
     "vl_legal_title": "Page title",
     "vl_legal_heading": "Section headings",
@@ -263,7 +263,9 @@
     "disclosures": "Розкриття інформації",
     "disclosures_metafield_content": "Обов'язкові попередження про небезпеку та нормативне розкриття інформації для цього товару.",
     "app_required_for_ratings": "Для рейтингів товару потрібен застосунок. [Дізнатися більше](https://help.shopify.com/manual/apps)",
-    "navigation": "Навігація"
+    "navigation": "Навігація",
+    "subscription_note": "Ticked-box terms",
+    "subscription_note_typography": "Ticked-box terms typography"
   },
   "html_defaults": {
     "join_our_email_list": "<h2>Приєднуйтеся до нашої розсилки</h2>",
@@ -447,7 +449,9 @@
     "media_type_info": "Функції заповнюються з посилань у вашому меню",
     "optional_size_override": "Leave as Default to use the preset's size",
     "shop_pay_payment_options": "Відображає бейджі Shop Pay Installments та HSA/FSA за наявності.",
-    "show_physical_stores_help": "Також показувати розташування, позначені як фізична вітрина, де товар є в наявності, навіть якщо вони не пропонують самовивіз."
+    "show_physical_stores_help": "Також показувати розташування, позначені як фізична вітрина, де товар є в наявності, навіть якщо вони не пропонують самовивіз.",
+    "subscription_discount_percent": "Ticking the box lowers product page prices and free-gift thresholds by this percent. Display only: checkout needs a matching selling plan or discount.",
+    "subscription_note": "Shown under the box only while it is ticked. Leave empty to hide."
   },
   "names": {
     "vl_legal_pages": "Legal pages",
@@ -737,7 +741,7 @@
     "button": "Кнопка",
     "button_primary": "Основна кнопка",
     "button_secondary": "Додаткова кнопка",
-"button_tertiary": "Tertiary button",
+    "button_tertiary": "Tertiary button",
     "buttons": "Кнопки",
     "capitalize": "З великої літери",
     "caption": "Підпис",
@@ -764,9 +768,9 @@
     "cover": "Заповнювати",
     "crop_to_fit": "Обрізати для вписування",
     "custom": "Спеціальний",
-"custom_angle": "Custom angle",
-"custom_px": "Custom (px)",
-"custom_vw": "Custom (vw)",
+    "custom_angle": "Custom angle",
+    "custom_px": "Custom (px)",
+    "custom_vw": "Custom (vw)",
     "dairy": "Молочні продукти",
     "dairy_free": "Без молочних продуктів",
     "default": "За замовчуванням",
@@ -919,7 +923,7 @@
     "ruler": "Лінійка",
     "s": "S",
     "scale": "Масштабування",
-"shadow_lift": "Shadow lift",
+    "shadow_lift": "Shadow lift",
     "secondary": "Додатковий",
     "secondary_style": "Додатковий стиль",
     "semibold": "Напівжирний",
@@ -991,7 +995,8 @@
     "wide": "Широкий",
     "youtube": "YouTube",
     "with_hints": "З підказками",
-    "below_media": "Під мультимедіа"
+    "below_media": "Під мультимедіа",
+    "subscription_mode_discount": "Price discount (works without an app)"
   },
   "settings": {
     "vl_legal_align_tablet": "Text alignment, tablet",
@@ -2096,9 +2101,9 @@
     "custom_max_width_px": "Custom max width (px)",
     "custom_class": "Custom CSS class",
     "custom_width_px": "Custom width (px)",
-"custom_width_vw": "Custom width (vw)",
-"custom_height_px": "Custom height (px)",
-"custom_height_vw": "Custom height (vw)",
+    "custom_width_vw": "Custom width (vw)",
+    "custom_height_px": "Custom height (px)",
+    "custom_height_vw": "Custom height (vw)",
     "custom_liquid": "Код Liquid",
     "customer_account_menu": "Меню акаунта клієнта",
     "default": "За замовчуванням",
@@ -2159,7 +2164,7 @@
     "heading_size": "Heading size",
     "headings": "Заголовки",
     "height": "Висота",
-"hover_effect": "Hover effect",
+    "hover_effect": "Hover effect",
     "hide_logo_on_home_page": "Приховати логотип на головній сторінці",
     "hide_padding": "Приховати внутрішній відступ",
     "hide_unselected_variant_media": "Приховати мультимедіа невідмічених варіантів",
@@ -2354,7 +2359,7 @@
     "show_account_icon": "Show account icon",
     "show_cta_button": "Show CTA button",
     "show_search": "Показувати пошук",
-"show_top_border": "Show top border",
+    "show_top_border": "Show top border",
     "show_second_image_on_hover": "Показувати друге зображення під час наведення",
     "show_swatch_label": "Текстові мітки для зразків",
     "show_tax_info": "Податкова інформація",
@@ -2462,7 +2467,18 @@
     "bottom_row_background": "Фон нижнього рядка",
     "bottom_row_text": "Текст нижнього рядка",
     "shop_pay_payment_options": "Показувати варіанти оплати Shop Pay",
-    "show_physical_stores": "Показувати фізичні магазини"
+    "show_physical_stores": "Показувати фізичні магазини",
+    "subscription_discount_percent": "Discount %",
+    "subscription_note": "Terms shown when ticked",
+    "subscription_note_size": "Terms font size (px)",
+    "subscription_note_size_tablet": "Terms font size (px) (tablet)",
+    "subscription_note_size_mobile": "Terms font size (px) (mobile)",
+    "subscription_note_margin_top": "Terms top margin (px)",
+    "subscription_note_margin_top_tablet": "Terms top margin (px) (tablet)",
+    "subscription_note_margin_top_mobile": "Terms top margin (px) (mobile)",
+    "subscription_note_color": "Terms color",
+    "subscription_note_color_tablet": "Terms color (tablet)",
+    "subscription_note_color_mobile": "Terms color (mobile)"
   },
   "text_defaults": {
     "accordion_heading": "Заголовок акордеона",

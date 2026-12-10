@@ -1244,9 +1244,9 @@
     "custom_max_width_px": "Custom max width (px)",
     "custom_class": "Custom CSS class",
     "custom_width_px": "Custom width (px)",
-"custom_width_vw": "Custom width (vw)",
-"custom_height_px": "Custom height (px)",
-"custom_height_vw": "Custom height (vw)",
+    "custom_width_vw": "Custom width (vw)",
+    "custom_height_px": "Custom height (px)",
+    "custom_height_vw": "Custom height (vw)",
     "enable_video_looping": "동영상 반복",
     "favicon": "Favicon",
     "heading": "제목",
@@ -1315,7 +1315,7 @@
     "width_mobile": "모바일 너비",
     "border_style": "테두리 스타일",
     "height": "높이",
-"hover_effect": "Hover effect",
+    "hover_effect": "Hover effect",
     "thickness": "두께",
     "stroke": "선 두께",
     "filter_style": "필터 스타일",
@@ -1544,7 +1544,7 @@
     "show_account_icon": "Show account icon",
     "show_cta_button": "Show CTA button",
     "show_search": "검색 표시",
-"show_top_border": "Show top border",
+    "show_top_border": "Show top border",
     "use_global_button_padding": "Use global button padding",
     "use_global_tech_tab_style": "Use shared tab style",
     "use_global_feature_card_style": "Use shared card style",
@@ -1687,7 +1687,18 @@
     "title_preset": "제목 사전 설정",
     "customer_account_menu": "고객 계정 메뉴",
     "shop_pay_payment_options": "Shop Pay 결제 옵션 표시",
-    "show_physical_stores": "실제 스토어 표시"
+    "show_physical_stores": "실제 스토어 표시",
+    "subscription_discount_percent": "Discount %",
+    "subscription_note": "Terms shown when ticked",
+    "subscription_note_size": "Terms font size (px)",
+    "subscription_note_size_tablet": "Terms font size (px) (tablet)",
+    "subscription_note_size_mobile": "Terms font size (px) (mobile)",
+    "subscription_note_margin_top": "Terms top margin (px)",
+    "subscription_note_margin_top_tablet": "Terms top margin (px) (tablet)",
+    "subscription_note_margin_top_mobile": "Terms top margin (px) (mobile)",
+    "subscription_note_color": "Terms color",
+    "subscription_note_color_tablet": "Terms color (tablet)",
+    "subscription_note_color_mobile": "Terms color (mobile)"
   },
   "options": {
     "vl_justify": "Justify",
@@ -1710,7 +1721,7 @@
     "custom": "사용자 지정",
     "custom_angle": "Custom angle",
     "custom_px": "Custom (px)",
-"custom_vw": "Custom (vw)",
+    "custom_vw": "Custom (vw)",
     "dairy_free": "유제품 미포함",
     "dairy": "유제품",
     "dropdowns": "드롭다운",
@@ -1981,7 +1992,7 @@
     "body": "본문",
     "button_primary": "기본 버튼",
     "button_secondary": "보조 버튼",
-"button_tertiary": "Tertiary button",
+    "button_tertiary": "Tertiary button",
     "compact": "컴팩트",
     "crop_to_fit": "잘라서 맞춤",
     "hidden": "숨김",
@@ -2009,7 +2020,7 @@
     "lift": "리프트",
     "reveal": "드러내기",
     "scale": "확장",
-"shadow_lift": "Shadow lift",
+    "shadow_lift": "Shadow lift",
     "subtle_zoom": "확대/축소",
     "with_hints": "힌트 포함",
     "below_media": "미디어 아래",
@@ -2021,10 +2032,11 @@
     "direction_end": "오른쪽",
     "direction_start": "왼쪽",
     "direction_top_end": "오른쪽 상단",
-    "direction_top_start": "왼쪽 상단"
+    "direction_top_start": "왼쪽 상단",
+    "subscription_mode_discount": "Price discount (works without an app)"
   },
   "content": {
-    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin \u2192 Settings \u2192 Policies. Leave a field empty to keep the default.",
+    "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin → Settings → Policies. Leave a field empty to keep the default.",
     "vl_legal_layout": "Layout",
     "vl_legal_title": "Page title",
     "vl_legal_heading": "Section headings",
@@ -2257,7 +2269,9 @@
     "gift_card_products": "기프트 카드 제품",
     "disclosures": "고지 사항",
     "disclosures_metafield_content": "이 제품에 필수적인 안전 경고 및 규제 관련 고지 사항입니다.",
-    "page_text_color_contrast_info": "사용자 지정 배경 색상이 있는 섹션은 색상 대비가 충분한 경우에만 이 텍스트 색상을 사용합니다."
+    "page_text_color_contrast_info": "사용자 지정 배경 색상이 있는 섹션은 색상 대비가 충분한 경우에만 이 텍스트 색상을 사용합니다.",
+    "subscription_note": "Ticked-box terms",
+    "subscription_note_typography": "Ticked-box terms typography"
   },
   "html_defaults": {
     "share_information_about_your": "<p>고객과 브랜드에 대한 정보를 공유하세요. 제품을 설명하거나, 공지 사항을 알리거나, 스토어를 방문하는 고객을 환영할 수 있습니다.</p>",
@@ -2480,7 +2494,9 @@
     "edit_input_field_in_theme_settings": "[테마 설정](/editor?context=theme&category=input%20fields)에서 입력 필드 편집",
     "edit_variants_in_theme_settings": "[테마 설정](/editor?context=theme&category=variant%20pickers)에서 이형 상품 스타일을 편집하십시오.",
     "shop_pay_payment_options": "사용 가능한 경우 Shop Pay 할부 및 HSA/FSA 배지를 표시합니다.",
-    "show_physical_stores_help": "픽업을 제공하지 않는 경우에도 제품 재고가 있고 실제 스토어프론트로 표시된 위치를 함께 나열합니다."
+    "show_physical_stores_help": "픽업을 제공하지 않는 경우에도 제품 재고가 있고 실제 스토어프론트로 표시된 위치를 함께 나열합니다.",
+    "subscription_discount_percent": "Ticking the box lowers product page prices and free-gift thresholds by this percent. Display only: checkout needs a matching selling plan or discount.",
+    "subscription_note": "Shown under the box only while it is ticked. Leave empty to hide."
   },
   "categories": {
     "basic": "기본",
