@@ -162,5 +162,7 @@
     {% if settings.quick_add or settings.mobile_quick_add %}
       {% render 'quick-add-modal' %}
     {% endif %}
+    {%- comment -%} Microsoft Clarity (project zqm6kkj07n): loads after page load or first interaction, follows Shopify cookie consent, skipped in the theme editor. Keep this when deploying. {%- endcomment -%}
+    <script>(function(w,d,id){if(w.__vlClarity||(w.Shopify&&w.Shopify.designMode))return;w.__vlClarity=1;w.clarity=w.clarity||function(){(w.clarity.q=w.clarity.q||[]).push(arguments)};function c(a,m){w.clarity('consentv2',{analytics_Storage:a?'granted':'denied',ad_Storage:m?'granted':'denied'})}d.addEventListener('visitorConsentCollected',function(e){var x=(e&&e.detail)||{};c(!!x.analyticsAllowed,!!x.marketingAllowed)});var L=0,E=['pointerdown','keydown','touchstart','scroll'];function l(){if(L)return;L=1;E.forEach(function(v){w.removeEventListener(v,l)});var S=w.Shopify;if(S&&S.loadFeatures)S.loadFeatures([{name:'consent-tracking-api',version:'0.1'}],function(r){var p=S.customerPrivacy;if(!r&&p&&p.analyticsProcessingAllowed)c(p.analyticsProcessingAllowed(),p.marketingAllowed())});var s=d.createElement('script');s.async=1;s.src='https://www.clarity.ms/tag/'+id;d.head.appendChild(s)}E.forEach(function(v){w.addEventListener(v,l,{passive:true,once:true})});function o(){if('requestIdleCallback' in w)w.requestIdleCallback(l,{timeout:3000});else setTimeout(l,1500)}if(d.readyState==='complete')o();else w.addEventListener('load',o,{once:true})})(window,document,'zqm6kkj07n');</script>
   </body>
 </html>
