@@ -24,7 +24,7 @@
             "alignment": "left",
             "alignment_mobile": "left",
             "type_preset": "h1",
-            "font_family": "",
+            "font_family": "custom_1",
             "font": "var(--font-body--family)",
             "font_size": "1rem",
             "font_size_tablet": 42,
@@ -249,7 +249,7 @@
             "custom_height_mobile_vw": 8,
             "font_size": 16,
             "line_height": "normal",
-            "font": "subheading",
+            "font": "heading",
             "letter_spacing": "normal",
             "case": "",
             "use_global_button_padding": false,
@@ -385,7 +385,7 @@
             "text_stars": {
               "type": "text",
               "settings": {
-                "text": "<p>&#9733;&#9733;&#9733;&#9733;&#9733;</p>",
+                "text": "<p>★★★★★</p>",
                 "width": "fit-content",
                 "width_tablet": "fit-content",
                 "width_mobile": "fit-content",
@@ -445,7 +445,8 @@
                 "padding-inline-end": 0,
                 "hide_on_desktop": false,
                 "hide_on_tablet": false,
-                "hide_on_mobile": false
+                "hide_on_mobile": false,
+                "font_size_desktop": 15
               },
               "blocks": {}
             }
@@ -553,7 +554,8 @@
                 "padding-inline-end": 0,
                 "hide_on_desktop": false,
                 "hide_on_tablet": false,
-                "hide_on_mobile": false
+                "hide_on_mobile": false,
+                "font_size_desktop": 15
               },
               "blocks": {}
             },
@@ -587,7 +589,8 @@
                 "padding-inline-end": 0,
                 "hide_on_desktop": false,
                 "hide_on_tablet": false,
-                "hide_on_mobile": false
+                "hide_on_mobile": false,
+                "font_size_desktop": 15
               },
               "blocks": {}
             },
@@ -621,7 +624,8 @@
                 "padding-inline-end": 0,
                 "hide_on_desktop": false,
                 "hide_on_tablet": false,
-                "hide_on_mobile": false
+                "hide_on_mobile": false,
+                "font_size_desktop": 15
               },
               "blocks": {}
             }

@@ -62,15 +62,43 @@
         --button-line-height: 1.5;
     {% endcase %}
     --button-letter-spacing: var(--letter-spacing--body-{{ block_settings.letter_spacing | default: 'normal' }});
+    {%- liquid
+      assign has_weight = false
+      if block_settings.font_weight != blank or block_settings.font_weight_tablet != blank or block_settings.font_weight_mobile != blank
+        assign has_weight = true
+      endif
+    -%}
     {% if block_settings.font != blank %}
       --button-font-family-override: var(--font-{{ block_settings.font }}--family);
       --button-font-style-override: var(--font-{{ block_settings.font }}--style);
-      --button-font-weight-override: var(--font-{{ block_settings.font }}--weight);
+      {% unless has_weight %}
+        --button-font-weight-override: var(--font-{{ block_settings.font }}--weight);
+      {% endunless %}
+    {% endif %}
+    {% if has_weight %}
+      {%- liquid
+        if block_settings.font != blank
+          assign weight_base = 'var(--font-' | append: block_settings.font | append: '--weight)'
+        elsif block_settings.style_class == 'button-secondary'
+          assign weight_base = 'var(--button-font-weight-secondary)'
+        elsif block_settings.style_class == 'button-tertiary'
+          assign weight_base = 'var(--button-font-weight-tertiary)'
+        else
+          assign weight_base = 'var(--button-font-weight-primary)'
+        endif
+      -%}
+      --button-fw-base: {{ weight_base }};
+      {% if block_settings.font_weight != blank %}--button-fw-d: {{ block_settings.font_weight }};{% endif %}
+      {% if block_settings.font_weight_tablet != blank %}--button-fw-t: {{ block_settings.font_weight_tablet }};{% endif %}
+      {% if block_settings.font_weight_mobile != blank %}--button-fw-m: {{ block_settings.font_weight_mobile }};{% endif %}
     {% endif %}
     {% if block_settings.case != blank %}
       --button-text-case-override: {{ block_settings.case }};
     {% endif %}
   "
+  {% if has_weight %}
+    data-font-weight
+  {% endif %}
   {% if block_settings.hover_effect != blank and block_settings.hover_effect != 'none' %}
     data-hover-effect="{{ block_settings.hover_effect }}"
   {% endif %}
@@ -94,6 +122,23 @@
 </a>
 
 {% stylesheet %}
+  /* Button "Font weight" settings (desktop/tablet/mobile); unset tiers fall back to desktop, then the font's weight. */
+  [data-font-weight] {
+    --button-font-weight-override: var(--button-fw-m, var(--button-fw-d, var(--button-fw-base)));
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    [data-font-weight] {
+      --button-font-weight-override: var(--button-fw-t, var(--button-fw-d, var(--button-fw-base)));
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    [data-font-weight] {
+      --button-font-weight-override: var(--button-fw-d, var(--button-fw-base));
+    }
+  }
+
   /* Per-breakpoint button labels: only one span is visible at a time. */
   .button__label--d,
   .button__label--t {

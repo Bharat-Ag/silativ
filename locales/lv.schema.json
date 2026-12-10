@@ -30,6 +30,7 @@
     "text": "Teksts"
   },
   "content": {
+    "custom_fonts_info": "Extra fonts you can pick in any Font setting (headings H1–H6, text blocks and every element's typography), next to Body, Subheading, Heading and Accent.",
     "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin → Settings → Policies. Leave a field empty to keep the default.",
     "vl_legal_layout": "Layout",
     "vl_legal_title": "Page title",
@@ -676,6 +677,9 @@
     "pdp_subscription_note": "Subscription terms"
   },
   "options": {
+    "custom_font_1": "Custom font 1",
+    "custom_font_2": "Custom font 2",
+    "custom_font_3": "Custom font 3",
     "swiss_flag": "Swiss flag",
     "vl_justify": "Justify",
     "vl_full_width": "Full width",
