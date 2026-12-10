@@ -109,7 +109,7 @@
           "static": true,
           "settings": {
             "extend_summary": true,
-            "background_color": "{{ settings.color_palette.color2 }}",
+            "background_color": "#CAD5DF",
             "text_color": "",
             "border": "none",
             "border_width": 1,
@@ -310,7 +310,7 @@
       },
       "name": "t:names.product_list",
       "settings": {
-        "collection": "medicamento",
+        "collection": "vitalis-regrowth-system",
         "layout_type": "grid",
         "carousel_on_mobile": false,
         "max_products": 4,

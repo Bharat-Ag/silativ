@@ -517,18 +517,18 @@
                     "label": "Mystery Gift",
                     "badge": "GRATIS",
                     "badge_value": "€15",
-                    "unlock_amount": 90
+                    "unlock_amount": 70
                   },
                   "blocks": {}
                 },
                 "gift_cepillo": {
                   "type": "_pdp-gift-tile",
                   "settings": {
-                    "icon": "shopify://shop_images/regalo-cepillo.png",
+                    "icon": "shopify://shop_images/vitalis-regalo-cepillo.avif",
                     "label": "Cepillo Masajeador",
                     "badge": "GRATIS",
                     "badge_value": "€25",
-                    "unlock_amount": 140
+                    "unlock_amount": 149
                   },
                   "blocks": {}
                 }
@@ -707,6 +707,7 @@
                 "policy_page": "politica-de-cancelacion",
                 "policy_content": "",
                 "policy_title": "Política de cancelación",
+                "policy_link_text": "política de cancelación",
                 "popup_background": "",
                 "popup_title_color": "",
                 "popup_title_color_tablet": "",

@@ -110,10 +110,28 @@
     {%- endfor -%}
     }
   {%- endcapture -%}
+  {%- capture variant_points -%}
+    {
+    {%- for variant in closest.product.variants -%}
+      "{{ variant.id }}": {{ variant.metafields.custom.subscription_discount.value | json }}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+    }
+  {%- endcapture -%}
+  {%- liquid
+    # Cart total without gift lines; a cart that already reaches a threshold unlocks that tile.
+    assign cart_cents = 0
+    for item in cart.items
+      if item.properties._regalo == blank
+        assign cart_cents = cart_cents | plus: item.final_line_price
+      endif
+    endfor
+  -%}
   <variant-refresh data-key="{{ block.id }}">
     <gift-unlock
+      data-cart-cents="{{ cart_cents }}"
       data-variant-prices="{{ variant_prices | strip | escape }}"
       data-variant-compares="{{ variant_compares | strip | escape }}"
+      data-variant-points="{{ variant_points | strip | escape }}"
     >
       <ul
         class="pdp-gift-tiles__list list-unstyled"

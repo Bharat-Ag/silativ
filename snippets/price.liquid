@@ -63,8 +63,11 @@
   # Product page: raw cents let the subscription discount checkbox (assets/subscription-discount.js) reprice it.
   assign sub_price_cents = blank
   assign sub_compare_cents = 0
+  assign sub_points = blank
   unless is_product_card
     assign sub_price_cents = price
+    # Per-variant extra saving points (variant metafield custom.subscription_discount); blank uses the block's.
+    assign sub_points = selected_variant.metafields.custom.subscription_discount.value
     if show_compare_price
       assign sub_compare_cents = compare_at_price
     endif
@@ -103,7 +106,7 @@
       {% if show_sale_price_first %}
         <span class="price-item__group price">
           <span class="visually-hidden">{{ 'content.price_sale' | t }}&nbsp;</span>
-          <bdi{% if sub_price_cents != blank %} data-sub-price-cents="{{ sub_price_cents }}" data-sub-compare-cents="{{ sub_compare_cents }}"{% endif %}>{{ price | default: '&nbsp;' }}</bdi>
+          <bdi{% if sub_price_cents != blank %} data-sub-price-cents="{{ sub_price_cents }}" data-sub-compare-cents="{{ sub_compare_cents }}" data-sub-points="{{ sub_points }}"{% endif %}>{{ price | default: '&nbsp;' }}</bdi>
         </span>
         <span class="price-item__group price-item--regular compare-at-price">
           <span class="visually-hidden">{{ 'content.price_regular' | t }}&nbsp;</span>
@@ -116,12 +119,12 @@
         </span>
         <span class="price-item__group price">
           <span class="visually-hidden">{{ 'content.price_sale' | t }}&nbsp;</span>
-          <bdi{% if sub_price_cents != blank %} data-sub-price-cents="{{ sub_price_cents }}" data-sub-compare-cents="{{ sub_compare_cents }}"{% endif %}>{{ price | default: '&nbsp;' }}</bdi>
+          <bdi{% if sub_price_cents != blank %} data-sub-price-cents="{{ sub_price_cents }}" data-sub-compare-cents="{{ sub_compare_cents }}" data-sub-points="{{ sub_points }}"{% endif %}>{{ price | default: '&nbsp;' }}</bdi>
         </span>
       {% endif %}
     {% else %}
       <span class="price"
-        ><bdi{% if sub_price_cents != blank %} data-sub-price-cents="{{ sub_price_cents }}" data-sub-compare-cents="{{ sub_compare_cents }}"{% endif %}>{{ price | default: '&nbsp;' }}</bdi></span
+        ><bdi{% if sub_price_cents != blank %} data-sub-price-cents="{{ sub_price_cents }}" data-sub-compare-cents="{{ sub_compare_cents }}" data-sub-points="{{ sub_points }}"{% endif %}>{{ price | default: '&nbsp;' }}</bdi></span
       >
     {% endif %}
   {% endif %}

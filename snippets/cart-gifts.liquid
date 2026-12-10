@@ -1,7 +1,9 @@
 {%- doc -%}
-  Renders the "gift for you" cards for gift-type rewards (Theme settings → Cart design & rewards)
-  that are not in the cart yet: locked gifts, and unlocked ones until the script has added them.
-  Unlocked cards link to the gift's product page; locked ones are not clickable. A gift is unlocked once the cart total without gift lines reaches its amount; assets/cart-gifts.js
+  Renders the "gift for you" cards for every gift-type reward (Theme settings → Cart design & rewards),
+  locked or unlocked. Unlocked gifts stay here even after the script adds their cart line (that line is
+  hidden in the item list). Unlocked cards with a product link to it; locked cards and rewards without a
+  product (e.g. a mystery gift) are not clickable. Card title/image come from `cart_reward_N_card_title` /
+  `cart_reward_N_image`, falling back to the product (then the reward label and a gift icon). A gift is unlocked once the cart total without gift lines reaches its amount; assets/cart-gifts.js
   adds/removes the matching gift line (property `_regalo`). Shared by the drawer and the cart page.
 
   @example
@@ -27,7 +29,7 @@
         assign gift = settings[product_key]
         assign amount = settings[amount_key]
       -%}
-      {%- if settings[type_key] == 'gift' and gift != blank and amount > 0 -%}
+      {%- if settings[type_key] == 'gift' and amount > 0 -%}
         {%- liquid
           assign cents = amount | times: 100
           assign unlocked = false
@@ -36,26 +38,31 @@
           endif
           assign gift_variant = gift.selected_or_first_available_variant
           assign amount_label = cents | money_without_trailing_zeros
-          # An unlocked gift that is already a cart line shows in the item list instead of here.
-          assign in_cart = false
-          for item in cart.items
-            if item.properties._regalo != blank and item.variant_id == gift_variant.id
-              assign in_cart = true
-              break
-            endif
-          endfor
+          assign label_key = 'cart_reward_' | append: n | append: '_label'
+          assign title_key = 'cart_reward_' | append: n | append: '_card_title'
+          assign image_key = 'cart_reward_' | append: n | append: '_image'
+          assign gift_title = settings[title_key] | default: gift.title | default: settings[label_key]
+          assign gift_image = settings[image_key] | default: gift.featured_image
         -%}
-        {%- if unlocked and in_cart -%}
-          {%- continue -%}
-        {%- endif -%}
-        <li class="vl-cart-gift{% if unlocked %} vl-cart-gift--unlocked{% else %} vl-cart-gift--locked{% endif %}">
+        <li class="vl-cart-gift{% if unlocked %} vl-cart-gift--unlocked{% else %} vl-cart-gift--locked{% endif %}{% if gift == blank %} vl-cart-gift--mystery{% endif %}">
           <div class="vl-cart-gift__media">
-            {%- if gift.featured_image -%}
+            {%- if gift_image -%}
               {{
-                gift.featured_image
+                gift_image
                 | image_url: width: 200
                 | image_tag: widths: '100, 200', sizes: '80px', loading: 'lazy', alt: '', class: 'vl-cart-gift__image'
               }}
+            {%- else -%}
+              <span
+                class="vl-cart-gift__icon"
+                aria-hidden="true"
+              >
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="3.5" y="9" width="17" height="11" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M2.5 9h19v-3h-19zM12 6v14" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M12 6c-1.5-3-5.5-3.5-5.5-1S9.5 6 12 6c2.5 0 5.5-.5 5.5-1S13.5 3 12 6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                </svg>
+              </span>
             {%- endif -%}
             {%- unless unlocked -%}
               <span
@@ -77,10 +84,10 @@
             {%- if settings.cart_gift_eyebrow != blank -%}
               <p class="vl-cart-gift__eyebrow">{{ settings.cart_gift_eyebrow | escape }}</p>
             {%- endif -%}
-            {%- if unlocked -%}
-              <p class="vl-cart-gift__title"><a class="vl-cart-gift__link" href="{{ gift.url }}">{{ gift.title | escape }}</a></p>
+            {%- if unlocked and gift != blank -%}
+              <p class="vl-cart-gift__title"><a class="vl-cart-gift__link" href="{{ gift.url }}">{{ gift_title | escape }}</a></p>
             {%- else -%}
-              <p class="vl-cart-gift__title">{{ gift.title | escape }}</p>
+              <p class="vl-cart-gift__title">{{ gift_title | escape }}</p>
             {%- endif -%}
             {%- liquid
               assign desc_key = 'cart_reward_' | append: n | append: '_description'

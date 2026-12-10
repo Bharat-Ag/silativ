@@ -18,8 +18,15 @@
     assign selected_variant = closest.product.variants | where: 'id', default_plan_id | first | default: selected_variant
   endif
   assign unlock_cents = bs.unlock_amount | default: 0 | times: 100
+  # A cart that already reaches the threshold (gift lines excluded, as in snippets/cart-gifts) unlocks it too.
+  assign cart_cents = 0
+  for item in cart.items
+    if item.properties._regalo == blank
+      assign cart_cents = cart_cents | plus: item.final_line_price
+    endif
+  endfor
   assign unlocked = true
-  if unlock_cents > 0
+  if unlock_cents > 0 and cart_cents < unlock_cents
     if selected_variant == blank or selected_variant.price < unlock_cents
       assign unlocked = false
     endif

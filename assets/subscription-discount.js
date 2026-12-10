@@ -5,6 +5,7 @@ import { formatMoney } from '@theme/money-formatting';
  * While checked, every price marked `data-sub-price-cents` (radio labels: `data-sub-aria-cents`) in the
  * section gets `data-percent` more points of saving against its compare-at price (`data-sub-compare-cents`):
  * 40% off €99,90 plus 10 becomes 50% off, €49,95. Without a compare-at price it takes the percent off the price.
+ * An element's `data-sub-points` (variant metafield custom.subscription_discount) overrides `data-percent`.
  * Savings badges (`data-sub-badge-template`) recount against that price and <gift-unlock> tiles
  * compare their thresholds with it. Section re-renders on variant change reset the markup to full
  * prices, so a MutationObserver re-applies the current state; the state is kept per block so it
@@ -68,20 +69,25 @@ class SubscriptionDiscount extends HTMLElement {
     return input instanceof HTMLInputElement ? input : null;
   }
 
-  /** Extra saving points while ticked, else 0. */
-  get points() {
-    const percent = Math.min(Math.max(Number(this.dataset.percent) || 0, 0), 100);
-    return this.#input?.checked ? percent : 0;
+  /**
+   * Extra saving points while ticked, else 0.
+   * @param {number | string | null} [own] - the variant's own points; empty uses the block's `data-percent`
+   */
+  points(own) {
+    if (!this.#input?.checked) return 0;
+    const value = own === undefined || own === null || own === '' ? this.dataset.percent : own;
+    return Math.min(Math.max(Number(value) || 0, 0), 100);
   }
 
   /**
    * Price for the current checkbox state.
    * @param {number} price - full price in cents
    * @param {number} [compare] - compare-at price in cents
+   * @param {number | string | null} [own] - the variant's own extra points
    * @returns {number}
    */
-  adjust(price, compare = 0) {
-    const points = this.points;
+  adjust(price, compare = 0, own) {
+    const points = this.points(own);
     if (!points || !Number.isFinite(price)) return price;
     if (compare > price) {
       const saving = Math.round(((compare - price) * 100) / compare);
@@ -114,7 +120,11 @@ class SubscriptionDiscount extends HTMLElement {
      * @param {string} attribute - attribute holding the full price in cents
      */
     const priceOf = (element, attribute) =>
-      this.adjust(Number(element.getAttribute(attribute)), Number(element.getAttribute('data-sub-compare-cents')) || 0);
+      this.adjust(
+        Number(element.getAttribute(attribute)),
+        Number(element.getAttribute('data-sub-compare-cents')) || 0,
+        element.getAttribute('data-sub-points')
+      );
 
     for (const element of section.querySelectorAll('[data-sub-price-cents]')) {
       const text = money(priceOf(element, 'data-sub-price-cents'));
@@ -136,9 +146,9 @@ class SubscriptionDiscount extends HTMLElement {
     }
 
     for (const element of section.querySelectorAll('gift-unlock')) {
-      /** @type {HTMLElement & { setPriceAdjust?: (adjust: (price: number, compare?: number) => number) => void }} */ (
+      /** @type {HTMLElement & { setPriceAdjust?: (adjust: (price: number, compare?: number, points?: number | null) => number) => void }} */ (
         element
-      ).setPriceAdjust?.((price, compare) => this.adjust(price, compare));
+      ).setPriceAdjust?.((price, compare, points) => this.adjust(price, compare, points));
     }
   }
 }

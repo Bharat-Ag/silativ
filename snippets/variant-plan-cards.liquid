@@ -67,6 +67,7 @@
         {%- if plan_variant %}
           data-sub-aria-cents="{{ plan_variant.price }}"
           data-sub-compare-cents="{{ plan_variant.compare_at_price | default: 0 }}"
+          data-sub-points="{{ plan_variant.metafields.custom.subscription_discount.value }}"
           data-sub-aria-template="{{ product_option_value.name | escape }}, [price]{% if product_option_value.available == false %} - {{ 'products.product.sold_out' | t }}{% endif %}"
         {%- endif %}
         {% if product_option_value.available == false %}
@@ -126,6 +127,7 @@
           <span
             class="variant-plan__badge"
             data-sub-badge-cents="{{ plan_variant.price }}"
+            data-sub-points="{{ plan_variant.metafields.custom.subscription_discount.value }}"
             data-sub-compare-cents="{{ plan_variant.compare_at_price }}"
             data-sub-badge-template="{{ block_settings.plan_save_text | escape }}"
           >{{ block_settings.plan_save_text | escape | replace: '[percent]', save_label }}</span>
@@ -138,6 +140,7 @@
             class="variant-plan__price"
             data-sub-price-cents="{{ plan_variant.price }}"
             data-sub-compare-cents="{{ plan_variant.compare_at_price | default: 0 }}"
+            data-sub-points="{{ plan_variant.metafields.custom.subscription_discount.value }}"
           >{{ plan_variant.price | money }}</span>
           {%- if plan_variant.compare_at_price > plan_variant.price -%}
             <s class="variant-plan__compare">{{ plan_variant.compare_at_price | money }}</s>

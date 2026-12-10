@@ -334,6 +334,12 @@
     "vl_cft_gift_desc_space_tablet": "Gift description: space above, tablet (px)",
     "vl_cft_gift_desc_space_mobile": "Gift description: space above, mobile (px)",
     "vl_cart_reward_description": "Gift description",
+    "vl_cart_reward_card_title": "Gift card title (overrides product title)",
+    "vl_cart_reward_image": "Gift card image (overrides product image)",
+    "vl_cart_reward_item_note": "Note under cart products when unlocked",
+    "vl_cft_item_gift_note_space": "Gift note: space above (px)",
+    "vl_cft_item_gift_note_space_tablet": "Gift note: space above, tablet (px)",
+    "vl_cft_item_gift_note_space_mobile": "Gift note: space above, mobile (px)",
     "vl_text_size_px": "Font size (px)",
     "vl_text_size_px_tablet": "Font size, tablet (px)",
     "vl_text_size_px_mobile": "Font size, mobile (px)",
@@ -2071,6 +2077,7 @@
     "vl_cft_quantity": "Quantity selector",
     "vl_cft_gift_images": "Gift images and spacing",
     "vl_cft_gift_desc": "Gift description (gift rows and gift boxes)",
+    "vl_cft_item_gift_note": "Gift note under cart products",
     "vl_cft_gift_row_title": "Gift title (gift rows and gift boxes)",
     "vl_cft_gift_row_text": "Gift row: \"Regalo gratis\" and options",
     "vl_cft_gift_row_unit_price": "Gift row: price line",
@@ -2394,6 +2401,7 @@
     "disclosures": "Divulgações"
   },
   "info": {
+    "vl_cart_reward_item_note": "Shown under each product in the cart once this gift is unlocked, e.g. Regalo: Cepillo masajeador (plan de 5 meses, desde 149 €).",
     "vl_css_size": "Any CSS size, e.g. 28px, 1.75rem or clamp(1.5rem, 6vw, 2rem)",
     "collection_list_shown": "Pick the collections to show, in order. Leave empty to show all collections.",
     "vl_nf_home_link": "Leave empty to link to the home page",
