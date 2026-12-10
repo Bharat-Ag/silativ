@@ -103,8 +103,18 @@
     {%- endfor -%}
     }
   {%- endcapture -%}
+  {%- capture variant_compares -%}
+    {
+    {%- for variant in closest.product.variants -%}
+      "{{ variant.id }}": {{ variant.compare_at_price | default: 0 }}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+    }
+  {%- endcapture -%}
   <variant-refresh data-key="{{ block.id }}">
-    <gift-unlock data-variant-prices="{{ variant_prices | strip | escape }}">
+    <gift-unlock
+      data-variant-prices="{{ variant_prices | strip | escape }}"
+      data-variant-compares="{{ variant_compares | strip | escape }}"
+    >
       <ul
         class="pdp-gift-tiles__list list-unstyled"
         role="list"

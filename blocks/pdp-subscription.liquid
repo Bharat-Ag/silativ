@@ -4,7 +4,8 @@
   app that adds a selling plan to the product; without one it is hidden on the storefront and shows a preview plus a notice in the theme editor.
   Display mode "static" shows the box as an always-ticked design element that submits nothing.
   Display mode "discount" makes it a working toggle without a subscription app: while ticked, product page
-  prices in the section (plan cards, sticky price) drop by "Discount %" and the free-gift tiles recheck
+  prices in the section (plan cards, sticky price) save "Discount %" more points of the compare-at price
+  (40% off + 10 = 50% off) and the free-gift tiles recheck
   their thresholds (assets/subscription-discount.js). "[percent]" in the title shows that number.
   It changes displayed prices only; the checkout price needs a matching selling plan or discount.
 {%- enddoc -%}

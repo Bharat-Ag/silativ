@@ -2,8 +2,10 @@ import { formatMoney } from '@theme/money-formatting';
 
 /**
  * Product page "automatic refills" checkbox in price-discount mode (blocks/pdp-subscription.liquid).
- * While checked, every price marked `data-sub-price-cents` in the section shows `data-percent` less,
- * savings badges (`data-sub-badge-template`) recount against that price and <gift-unlock> tiles
+ * While checked, every price marked `data-sub-price-cents` (radio labels: `data-sub-aria-cents`) in the
+ * section gets `data-percent` more points of saving against its compare-at price (`data-sub-compare-cents`):
+ * 40% off €99,90 plus 10 becomes 50% off, €49,95. Without a compare-at price it takes the percent off the price.
+ * Savings badges (`data-sub-badge-template`) recount against that price and <gift-unlock> tiles
  * compare their thresholds with it. Section re-renders on variant change reset the markup to full
  * prices, so a MutationObserver re-applies the current state; the state is kept per block so it
  * survives the checkbox itself being morphed.
@@ -66,10 +68,26 @@ class SubscriptionDiscount extends HTMLElement {
     return input instanceof HTMLInputElement ? input : null;
   }
 
-  /** Price multiplier for the current checkbox state, e.g. 0.39 for 61% off. */
-  get factor() {
+  /** Extra saving points while ticked, else 0. */
+  get points() {
     const percent = Math.min(Math.max(Number(this.dataset.percent) || 0, 0), 100);
-    return this.#input?.checked ? 1 - percent / 100 : 1;
+    return this.#input?.checked ? percent : 0;
+  }
+
+  /**
+   * Price for the current checkbox state.
+   * @param {number} price - full price in cents
+   * @param {number} [compare] - compare-at price in cents
+   * @returns {number}
+   */
+  adjust(price, compare = 0) {
+    const points = this.points;
+    if (!points || !Number.isFinite(price)) return price;
+    if (compare > price) {
+      const saving = Math.round(((compare - price) * 100) / compare);
+      return Math.round((compare * (100 - Math.min(saving + points, 100))) / 100);
+    }
+    return Math.round((price * (100 - points)) / 100);
   }
 
   #schedule = () => {
@@ -87,7 +105,6 @@ class SubscriptionDiscount extends HTMLElement {
     const wanted = checkedByBlock.get(key);
     if (typeof wanted === 'boolean' && input.checked !== wanted) input.checked = wanted;
 
-    const factor = this.factor;
     const format = this.dataset.moneyFormat || '{{amount}}';
     const currency = this.dataset.currency || 'EUR';
     /** @param {number} cents */
@@ -96,7 +113,8 @@ class SubscriptionDiscount extends HTMLElement {
      * @param {Element} element
      * @param {string} attribute - attribute holding the full price in cents
      */
-    const priceOf = (element, attribute) => Math.round(Number(element.getAttribute(attribute)) * factor);
+    const priceOf = (element, attribute) =>
+      this.adjust(Number(element.getAttribute(attribute)), Number(element.getAttribute('data-sub-compare-cents')) || 0);
 
     for (const element of section.querySelectorAll('[data-sub-price-cents]')) {
       const text = money(priceOf(element, 'data-sub-price-cents'));
@@ -111,14 +129,16 @@ class SubscriptionDiscount extends HTMLElement {
     for (const badge of section.querySelectorAll('[data-sub-badge-template]')) {
       const compare = Number(badge.getAttribute('data-sub-compare-cents'));
       const price = priceOf(badge, 'data-sub-badge-cents');
-      const percent = compare > price ? Math.floor(((compare - price) * 100) / compare) : 0;
+      const percent = compare > price ? Math.round(((compare - price) * 100) / compare) : 0;
       const text = (badge.getAttribute('data-sub-badge-template') || '').replace('[percent]', String(percent));
       if (badge.textContent !== text) badge.textContent = text;
       badge.toggleAttribute('hidden', percent <= 0);
     }
 
     for (const element of section.querySelectorAll('gift-unlock')) {
-      /** @type {HTMLElement & { setPriceFactor?: (factor: number) => void }} */ (element).setPriceFactor?.(factor);
+      /** @type {HTMLElement & { setPriceAdjust?: (adjust: (price: number, compare?: number) => number) => void }} */ (
+        element
+      ).setPriceAdjust?.((price, compare) => this.adjust(price, compare));
     }
   }
 }

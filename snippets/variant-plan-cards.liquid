@@ -51,7 +51,7 @@
 
       assign save_percent = 0
       if plan_variant.compare_at_price > plan_variant.price
-        assign save_percent = plan_variant.compare_at_price | minus: plan_variant.price | times: 100.0 | divided_by: plan_variant.compare_at_price | floor
+        assign save_percent = plan_variant.compare_at_price | minus: plan_variant.price | times: 100.0 | divided_by: plan_variant.compare_at_price | round
       endif
 
       # Variant metafield custom.plan_icon keeps card icons out of the product gallery.
@@ -66,6 +66,7 @@
         aria-label="{{ product_option_value.name | escape }}{% if plan_variant %}, {{ plan_variant.price | money | strip_html }}{% endif %}{% if product_option_value.available == false %} - {{ 'products.product.sold_out' | t }}{% endif %}"
         {%- if plan_variant %}
           data-sub-aria-cents="{{ plan_variant.price }}"
+          data-sub-compare-cents="{{ plan_variant.compare_at_price | default: 0 }}"
           data-sub-aria-template="{{ product_option_value.name | escape }}, [price]{% if product_option_value.available == false %} - {{ 'products.product.sold_out' | t }}{% endif %}"
         {%- endif %}
         {% if product_option_value.available == false %}
@@ -136,6 +137,7 @@
           <span
             class="variant-plan__price"
             data-sub-price-cents="{{ plan_variant.price }}"
+            data-sub-compare-cents="{{ plan_variant.compare_at_price | default: 0 }}"
           >{{ plan_variant.price | money }}</span>
           {%- if plan_variant.compare_at_price > plan_variant.price -%}
             <s class="variant-plan__compare">{{ plan_variant.compare_at_price | money }}</s>

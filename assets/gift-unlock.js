@@ -2,12 +2,14 @@
  * Switches gift tiles between locked and unlocked as soon as a variant is picked, without waiting for the
  * section re-render. Reads variant prices (cents) from `data-variant-prices` and each tile's threshold from
  * `data-unlock-cents`. The server-rendered state that <variant-refresh> morphs in afterwards matches this.
- * <subscription-discount> calls setPriceFactor() so thresholds compare against the discounted price.
+ * <subscription-discount> calls setPriceAdjust() so thresholds compare against the discounted price;
+ * `data-variant-compares` holds the compare-at prices (cents) it needs.
  */
 class GiftUnlock extends HTMLElement {
   /** @type {AbortController | null} */
   #controller = null;
-  #factor = 1;
+  /** @type {(price: number, compare?: number) => number} */
+  #adjust = (price) => price;
   /** @type {string | undefined} */
   #variantId;
 
@@ -34,12 +36,21 @@ class GiftUnlock extends HTMLElement {
   }
 
   /**
-   * Multiplies variant prices before comparing them with tile thresholds, then refreshes the tiles.
-   * @param {number} factor - e.g. 0.39 while a 61% subscription discount is ticked
+   * Sets how variant prices are adjusted before comparing them with tile thresholds, then refreshes the tiles.
+   * @param {(price: number, compare?: number) => number} adjust - returns the displayed price in cents
    */
-  setPriceFactor(factor) {
-    this.#factor = Number.isFinite(factor) && factor >= 0 ? factor : 1;
+  setPriceAdjust(adjust) {
+    this.#adjust = typeof adjust === 'function' ? adjust : (price) => price;
     this.#update();
+  }
+
+  /** @returns {Record<string, number>} */
+  get #compares() {
+    try {
+      return JSON.parse(this.dataset.variantCompares || '{}');
+    } catch {
+      return {};
+    }
   }
 
   /** @param {Event} event */
@@ -74,7 +85,7 @@ class GiftUnlock extends HTMLElement {
 
     const base = this.#prices[variantId];
     if (typeof base !== 'number') return;
-    const price = Math.round(base * this.#factor);
+    const price = this.#adjust(base, this.#compares[variantId] || 0);
 
     for (const tile of this.querySelectorAll('[data-unlock-cents]')) {
       const unlocked = price >= Number(tile.getAttribute('data-unlock-cents') || 0);

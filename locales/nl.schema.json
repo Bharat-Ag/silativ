@@ -1699,7 +1699,27 @@
     "subscription_note_margin_top_mobile": "Terms top margin (px) (mobile)",
     "subscription_note_color": "Terms color",
     "subscription_note_color_tablet": "Terms color (tablet)",
-    "subscription_note_color_mobile": "Terms color (mobile)"
+    "subscription_note_color_mobile": "Terms color (mobile)",
+    "policy_page": "Popup page",
+    "policy_title": "Popup title",
+    "policy_popup_width": "Popup width (px)",
+    "policy_popup_width_tablet": "Popup width (px) (tablet)",
+    "policy_popup_width_mobile": "Popup width (px) (mobile)",
+    "policy_popup_title_size": "Popup title size (px)",
+    "policy_popup_title_size_tablet": "Popup title size (px) (tablet)",
+    "policy_popup_title_size_mobile": "Popup title size (px) (mobile)",
+    "policy_popup_title_color": "Popup title color",
+    "policy_popup_title_color_tablet": "Popup title color (tablet)",
+    "policy_popup_title_color_mobile": "Popup title color (mobile)",
+    "policy_popup_body_size": "Popup text size (px)",
+    "policy_popup_body_size_tablet": "Popup text size (px) (tablet)",
+    "policy_popup_body_size_mobile": "Popup text size (px) (mobile)",
+    "policy_popup_body_color": "Popup text color",
+    "policy_popup_body_color_tablet": "Popup text color (tablet)",
+    "policy_popup_body_color_mobile": "Popup text color (mobile)",
+    "policy_popup_background": "Popup background",
+    "policy_content": "Popup text",
+    "policy_link_text": "Popup link text"
   },
   "options": {
     "vl_justify": "Justify",
@@ -2272,7 +2292,10 @@
     "disclosures_metafield_content": "Verplichte veiligheidswaarschuwingen en wettelijke vermeldingen voor dit product.",
     "page_text_color_contrast_info": "Secties met een aangepaste achtergrondkleur gebruiken deze tekstkleur alleen als er voldoende kleurcontrast is.",
     "subscription_note": "Ticked-box terms",
-    "subscription_note_typography": "Ticked-box terms typography"
+    "subscription_note_typography": "Ticked-box terms typography",
+    "policy_popup": "Policy popup",
+    "policy_popup_title_typography": "Popup title typography",
+    "policy_popup_body_typography": "Popup text typography"
   },
   "html_defaults": {
     "share_information_about_your": "<p>Deel informatie over je merk met je klanten. Beschrijf een product, doe aankondigingen of heet klanten welkom in je winkel.</p>",
@@ -2497,7 +2520,11 @@
     "shop_pay_payment_options": "Geeft badges voor Shop Pay-termijnbetalingen en HSA/FSA weer indien beschikbaar.",
     "show_physical_stores_help": "Vermeld ook locaties die als fysieke winkel zijn gemarkeerd en het product op voorraad hebben, zelfs als ze geen afhaalmoment aanbieden.",
     "subscription_discount_percent": "Ticking the box lowers product page prices and free-gift thresholds by this percent. Display only: checkout needs a matching selling plan or discount.",
-    "subscription_note": "Shown under the box only while it is ticked. Leave empty to hide."
+    "subscription_note": "Shown under the box only while it is ticked. Leave empty to hide.",
+    "policy_page": "Links in the terms open this page in a popup. Empty uses the store subscription policy (Settings > Policies); with neither, links open normally.",
+    "policy_title": "Leave empty to use the page title.",
+    "policy_content": "Used when no page is picked. Paste the cancellation policy here.",
+    "policy_link_text": "These words in the terms become the link that opens the popup (when the text has no link of its own). Must match the text exactly."
   },
   "categories": {
     "product_list": "Uitgelichte collectie",
