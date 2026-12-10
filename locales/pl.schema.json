@@ -216,7 +216,8 @@
     "product_sku": "SKU",
     "layered_slideshow": "Warstwowy pokaz slajdów",
     "cart_drawer": "Szuflada koszyka",
-    "disclosures": "Informacje prawne"
+    "disclosures": "Informacje prawne",
+    "pdp_subscription_note": "Subscription terms"
   },
   "settings": {
     "vl_legal_align_tablet": "Text alignment, tablet",

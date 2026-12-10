@@ -216,7 +216,8 @@
     "product_sku": "SKU",
     "layered_slideshow": "分层幻灯片",
     "cart_drawer": "购物车抽屉",
-    "disclosures": "披露信息"
+    "disclosures": "披露信息",
+    "pdp_subscription_note": "Subscription terms"
   },
   "settings": {
     "vl_legal_align_tablet": "Text alignment, tablet",

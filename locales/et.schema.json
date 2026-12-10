@@ -661,7 +661,8 @@
     "view_all_button": "Vaata kõiki",
     "disclosures": "Kohustuslik teave",
     "pills": "Ovaalid",
-    "comparison_slider": "Võrdlusliugur"
+    "comparison_slider": "Võrdlusliugur",
+    "pdp_subscription_note": "Subscription terms"
   },
   "options": {
     "vl_justify": "Justify",

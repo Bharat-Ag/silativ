@@ -216,7 +216,8 @@
     "product_sku": "SKU-koodi",
     "layered_slideshow": "Kerroksittainen diaesitys",
     "cart_drawer": "Veto-ostoskori",
-    "disclosures": "Ilmoitukset"
+    "disclosures": "Ilmoitukset",
+    "pdp_subscription_note": "Subscription terms"
   },
   "settings": {
     "vl_legal_align_tablet": "Text alignment, tablet",

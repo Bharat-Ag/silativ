@@ -216,7 +216,8 @@
     "product_sku": "Lagerhållningsenhet",
     "layered_slideshow": "Bildspel med lager",
     "cart_drawer": "Varukorgspanel",
-    "disclosures": "Upplysningar"
+    "disclosures": "Upplysningar",
+    "pdp_subscription_note": "Subscription terms"
   },
   "settings": {
     "vl_legal_align_tablet": "Text alignment, tablet",

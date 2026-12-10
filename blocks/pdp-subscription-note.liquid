@@ -1,0 +1,446 @@
+{%- doc -%}
+  Recurring-purchase terms for the product page, placed under the buy buttons. Shown only while the
+  "automatic refills" checkbox (blocks/pdp-subscription.liquid) in the same section is ticked; always
+  shown in the theme editor so it can be styled. The text is rich text, so "política de cancelación" can link to a policy.
+{%- enddoc -%}
+
+{%- assign bs = block.settings -%}
+
+{%- if bs.note != blank -%}
+  <p
+    class="pdp-subscription-note{% if request.design_mode %} pdp-subscription-note--editor{% endif %}"
+    style="
+    {%- if bs['note_size'] != blank %} --sn-ns-d: {{ bs['note_size'] }}px;{% endif -%}
+    {%- if bs['note_size_tablet'] != blank %} --sn-ns-t: {{ bs['note_size_tablet'] }}px;{% endif -%}
+    {%- if bs['note_size_mobile'] != blank %} --sn-ns-m: {{ bs['note_size_mobile'] }}px;{% endif -%}
+    {%- if bs['note_margin_top'] != blank %} --sn-nm-d: {{ bs['note_margin_top'] }}px;{% endif -%}
+    {%- if bs['note_margin_top_tablet'] != blank %} --sn-nm-t: {{ bs['note_margin_top_tablet'] }}px;{% endif -%}
+    {%- if bs['note_margin_top_mobile'] != blank %} --sn-nm-m: {{ bs['note_margin_top_mobile'] }}px;{% endif -%}
+    {%- if bs.note_color != blank %} --sn-nc-d: {{ bs.note_color }};{% endif -%}
+    {%- if bs.note_color_tablet != blank %} --sn-nc-t: {{ bs.note_color_tablet }};{% endif -%}
+    {%- if bs.note_color_mobile != blank %} --sn-nc-m: {{ bs.note_color_mobile }};{% endif -%}
+    {%- render 'typo-vars', s: bs, key: 'note', var: 'sn-n' -%}
+    "
+    {{ block.shopify_attributes }}
+  >
+    {{ bs.note }}
+  </p>
+{%- endif -%}
+
+{% stylesheet %}
+  .pdp-subscription-note {
+    --sn-ns: var(--sn-ns-m, var(--sn-ns-d));
+    --sn-nm: var(--sn-nm-m, var(--sn-nm-d));
+    --sn-nc: var(--sn-nc-m, var(--sn-nc-d));
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      --sn-ns: var(--sn-ns-t, var(--sn-ns-d));
+      --sn-nm: var(--sn-nm-t, var(--sn-nm-d));
+      --sn-nc: var(--sn-nc-t, var(--sn-nc-d));
+    }
+
+    @media screen and (min-width: 990px) {
+      --sn-ns: var(--sn-ns-d);
+      --sn-nm: var(--sn-nm-d);
+      --sn-nc: var(--sn-nc-d);
+    }
+  }
+
+  .pdp-subscription-note {
+    display: none;
+    margin: var(--sn-nm, 12px) 0 0;
+    margin-block-end: 0;
+    font-size: var(--sn-ns, 13px);
+    color: var(--sn-nc, #5b6873);
+    font-family: var(--sn-n-font-m, var(--sn-n-font, var(--font-body--family)));
+    font-weight: var(--sn-n-weight-m, var(--sn-n-weight, 400));
+    text-transform: var(--sn-n-case-m, var(--sn-n-case, none));
+    letter-spacing: var(--sn-n-ls-m, var(--sn-n-ls-d, normal));
+    line-height: var(--sn-n-lh-m, var(--sn-n-lh-d, 1.45));
+    overflow-wrap: anywhere;
+
+    @media screen and (min-width: 750px) and (max-width: 989px) {
+      font-family: var(--sn-n-font-t, var(--sn-n-font, var(--font-body--family)));
+      font-weight: var(--sn-n-weight-t, var(--sn-n-weight, 400));
+      text-transform: var(--sn-n-case-t, var(--sn-n-case, none));
+      letter-spacing: var(--sn-n-ls-t, var(--sn-n-ls-d, normal));
+      line-height: var(--sn-n-lh-t, var(--sn-n-lh-d, 1.45));
+    }
+
+    @media screen and (min-width: 990px) {
+      font-family: var(--sn-n-font, var(--font-body--family));
+      font-weight: var(--sn-n-weight, 400);
+      text-transform: var(--sn-n-case, none);
+      letter-spacing: var(--sn-n-ls-d, normal);
+      line-height: var(--sn-n-lh-d, 1.45);
+    }
+  }
+
+  .shopify-section:has(.pdp-subscription__input:checked) .pdp-subscription-note,
+  .pdp-subscription-note--editor {
+    display: block;
+  }
+
+  .pdp-subscription-note a {
+    color: inherit;
+    text-decoration: underline;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.pdp_subscription_note",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:content.subscription_note"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "note",
+      "label": "t:settings.subscription_note",
+      "info": "t:info.subscription_note",
+      "default": "Este artículo es una compra recurrente o diferida. Al continuar, acepto la <a href=\"/policies/terms-of-service\" title=\"Política de cancelación\">política de cancelación</a> y autorizo a realizar cargos en mi forma de pago según los precios, la frecuencia y las fechas indicadas en esta página hasta que se prepare mi pedido o yo lo cancele, si está permitido."
+    },
+    {
+      "type": "number",
+      "id": "note_size",
+      "label": "t:settings.subscription_note_size"
+    },
+    {
+      "type": "number",
+      "id": "note_size_tablet",
+      "label": "t:settings.subscription_note_size_tablet"
+    },
+    {
+      "type": "number",
+      "id": "note_size_mobile",
+      "label": "t:settings.subscription_note_size_mobile"
+    },
+    {
+      "type": "number",
+      "id": "note_margin_top",
+      "label": "t:settings.subscription_note_margin_top"
+    },
+    {
+      "type": "number",
+      "id": "note_margin_top_tablet",
+      "label": "t:settings.subscription_note_margin_top_tablet"
+    },
+    {
+      "type": "number",
+      "id": "note_margin_top_mobile",
+      "label": "t:settings.subscription_note_margin_top_mobile"
+    },
+    {
+      "type": "color",
+      "id": "note_color",
+      "label": "t:settings.subscription_note_color",
+      "alpha": true
+    },
+    {
+      "type": "color",
+      "id": "note_color_tablet",
+      "label": "t:settings.subscription_note_color_tablet",
+      "alpha": true
+    },
+    {
+      "type": "color",
+      "id": "note_color_mobile",
+      "label": "t:settings.subscription_note_color_mobile",
+      "alpha": true
+    },
+    {
+      "type": "header",
+      "content": "t:content.subscription_note_typography"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.font",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": "",
+      "id": "note_font"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.font_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": "",
+      "id": "note_font_tablet"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.font_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": "",
+      "id": "note_font_mobile"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.weight",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ],
+      "default": "",
+      "id": "note_weight"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.weight_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ],
+      "default": "",
+      "id": "note_weight_tablet"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.weight_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "300",
+          "label": "t:options.weight_light"
+        },
+        {
+          "value": "400",
+          "label": "t:options.weight_regular"
+        },
+        {
+          "value": "500",
+          "label": "t:options.weight_medium"
+        },
+        {
+          "value": "600",
+          "label": "t:options.weight_semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:options.weight_bold"
+        }
+      ],
+      "default": "",
+      "id": "note_weight_mobile"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.case",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": "",
+      "id": "note_case"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.case_tablet",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": "",
+      "id": "note_case_tablet"
+    },
+    {
+      "type": "select",
+      "label": "t:settings.case_mobile",
+      "options": [
+        {
+          "value": "",
+          "label": "t:settings.default"
+        },
+        {
+          "value": "none",
+          "label": "t:options.normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "t:options.capitalize"
+        }
+      ],
+      "default": "",
+      "id": "note_case_mobile"
+    },
+    {
+      "type": "number",
+      "id": "note_letter_spacing",
+      "label": "t:settings.letter_spacing_px"
+    },
+    {
+      "type": "number",
+      "id": "note_letter_spacing_tablet",
+      "label": "t:settings.letter_spacing_px_tablet"
+    },
+    {
+      "type": "number",
+      "id": "note_letter_spacing_mobile",
+      "label": "t:settings.letter_spacing_px_mobile"
+    },
+    {
+      "type": "number",
+      "id": "note_line_height",
+      "label": "t:settings.line_height_percent"
+    },
+    {
+      "type": "number",
+      "id": "note_line_height_tablet",
+      "label": "t:settings.line_height_percent_tablet"
+    },
+    {
+      "type": "number",
+      "id": "note_line_height_mobile",
+      "label": "t:settings.line_height_percent_mobile"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.pdp_subscription_note"
+    }
+  ]
+}
+{% endschema %}

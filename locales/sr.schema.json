@@ -661,7 +661,8 @@
     "view_all_button": "Prikaži sve",
     "disclosures": "Pravne napomene",
     "pills": "Ovalna dugmad",
-    "comparison_slider": "Klizač za poređenje"
+    "comparison_slider": "Klizač za poređenje",
+    "pdp_subscription_note": "Subscription terms"
   },
   "options": {
     "vl_justify": "Justify",

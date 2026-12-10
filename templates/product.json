@@ -546,7 +546,6 @@
                 "discount_percent": 10,
                 "title": "Ahorra 61% con recargas automáticas",
                 "subtitle": "Sin compromiso | Cancela cuando quieras | Recarga cada 28 días",
-                "note": "This item is a recurring or deferred purchase. By continuing, I agree to the cancellation policy and authorize charges to my payment method according to the prices, frequency, and dates shown on this page until my order is prepared or I cancel it, if permitted.",
                 "checked_by_default": true,
                 "border_style": "dashed",
                 "padding_block": 18,
@@ -662,7 +661,7 @@
                   "type": "add-to-cart",
                   "static": true,
                   "settings": {
-                    "button_label": "Empezar mi tratamiento",
+                    "button_label": "Añadir al carrito",
                     "show_icon": false,
                     "button_font_size": 20,
                     "button_font_size_tablet": 20,
@@ -688,6 +687,13 @@
                 }
               },
               "block_order": []
+            },
+            "pdp_subscription_note": {
+              "type": "pdp-subscription-note",
+              "settings": {
+                "note": "Este artículo es una compra recurrente o diferida. Al continuar, acepto la <a href=\"/policies/terms-of-service\" title=\"Política de cancelación\">política de cancelación</a> y autorizo a realizar cargos en mi forma de pago según los precios, la frecuencia y las fechas indicadas en esta página hasta que se prepare mi pedido o yo lo cancele, si está permitido."
+              },
+              "blocks": {}
             }
           },
           "block_order": [
@@ -698,7 +704,8 @@
             "variant_picker_R3rGDr",
             "pdp_gifts",
             "pdp_subscription",
-            "buy_buttons_eYQEYi"
+            "buy_buttons_eYQEYi",
+            "pdp_subscription_note"
           ]
         },
         "media-extras": {

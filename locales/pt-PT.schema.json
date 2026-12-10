@@ -216,7 +216,8 @@
     "product_sku": "SKU",
     "layered_slideshow": "Apresentação em camadas",
     "cart_drawer": "Painel deslizante do carrinho",
-    "disclosures": "Divulgações"
+    "disclosures": "Divulgações",
+    "pdp_subscription_note": "Subscription terms"
   },
   "settings": {
     "vl_legal_align_tablet": "Text alignment, tablet",

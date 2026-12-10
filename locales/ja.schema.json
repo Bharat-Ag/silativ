@@ -216,7 +216,8 @@
     "product_sku": "SKU",
     "layered_slideshow": "レイヤースライドショー",
     "cart_drawer": "カートドロワー",
-    "disclosures": "開示情報"
+    "disclosures": "開示情報",
+    "pdp_subscription_note": "Subscription terms"
   },
   "settings": {
     "vl_legal_align_tablet": "Text alignment, tablet",

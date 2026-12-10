@@ -216,7 +216,8 @@
     "product_sku": "SKU",
     "layered_slideshow": "Vrstvená prezentace",
     "cart_drawer": "Výsuvný košík",
-    "disclosures": "Prohlášení"
+    "disclosures": "Prohlášení",
+    "pdp_subscription_note": "Subscription terms"
   },
   "settings": {
     "vl_legal_align_tablet": "Text alignment, tablet",
