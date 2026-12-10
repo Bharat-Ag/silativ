@@ -87,6 +87,10 @@
   endcapture
 %}
 
+{%- liquid
+  assign typo_selector = '.text-block--' | append: block.id | append: ', .text-block--' | append: block.id | append: ' > *'
+  render 'vl-typo-css', s: block_settings, prefix: 'typo', selector: typo_selector
+-%}
 {% capture attributes %}
   class="{{ class }} spacing-style text-block text-block--{{ block.id }} {{ block_settings.type_preset }}
     {{ text_block_classes }}

@@ -30,6 +30,9 @@
     "text": "Tekst"
   },
   "content": {
+    "typography_by_device": "Typography by device",
+    "paragraph_typography": "Paragraph typography",
+    "description_typography": "Description typography",
     "custom_fonts_info": "Extra fonts you can pick in any Font setting (headings H1–H6, text blocks and every element's typography), next to Body, Subheading, Heading and Accent.",
     "vl_legal_intro": "Styles the privacy, terms, shipping and refund pages. Their text is edited in Shopify admin → Settings → Policies. Leave a field empty to keep the default.",
     "vl_legal_layout": "Layout",

@@ -45,7 +45,16 @@
             "padding-block-end-mobile": 30,
             "hide_on_desktop": false,
             "hide_on_tablet": false,
-            "hide_on_mobile": false
+            "hide_on_mobile": false,
+            "typo_case": "",
+            "typo_font_tablet": "",
+            "typo_case_tablet": "",
+            "typo_weight": "",
+            "typo_weight_tablet": "",
+            "typo_font_mobile": "",
+            "typo_case_mobile": "",
+            "typo_font": "",
+            "typo_weight_mobile": ""
           },
           "blocks": {}
         },
@@ -167,7 +176,16 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "typo_case_mobile": "",
+                "typo_case": "",
+                "typo_font_tablet": "",
+                "typo_case_tablet": "",
+                "typo_weight": "",
+                "typo_font": "",
+                "typo_weight_mobile": "",
+                "typo_weight_tablet": "",
+                "typo_font_mobile": ""
               },
               "blocks": {}
             },
@@ -187,7 +205,16 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "typo_case_mobile": "",
+                "typo_case": "",
+                "typo_font_tablet": "",
+                "typo_case_tablet": "",
+                "typo_weight": "",
+                "typo_font": "",
+                "typo_weight_mobile": "",
+                "typo_weight_tablet": "",
+                "typo_font_mobile": ""
               },
               "blocks": {}
             },
@@ -207,7 +234,16 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "typo_case_mobile": "",
+                "typo_case": "",
+                "typo_font_tablet": "",
+                "typo_case_tablet": "",
+                "typo_weight": "",
+                "typo_font": "",
+                "typo_weight_mobile": "",
+                "typo_weight_tablet": "",
+                "typo_font_mobile": ""
               },
               "blocks": {}
             }
@@ -259,7 +295,16 @@
             "padding-inline-end": 32,
             "padding-block-start-mobile": 12,
             "padding-block-end-mobile": 12,
-            "hover_effect": "scale"
+            "hover_effect": "scale",
+            "typo_case": "",
+            "typo_font_tablet": "",
+            "typo_case_tablet": "",
+            "font_weight_tablet": "",
+            "typo_font_mobile": "",
+            "typo_case_mobile": "",
+            "font_weight": "600",
+            "font_weight_mobile": "",
+            "typo_font": ""
           },
           "blocks": {}
         }
@@ -411,7 +456,16 @@
                 "padding-inline-end": 0,
                 "hide_on_desktop": false,
                 "hide_on_tablet": false,
-                "hide_on_mobile": false
+                "hide_on_mobile": false,
+                "typo_case_mobile": "",
+                "typo_case": "",
+                "typo_font_tablet": "",
+                "typo_case_tablet": "",
+                "typo_weight": "",
+                "typo_font": "",
+                "typo_weight_mobile": "",
+                "typo_weight_tablet": "",
+                "typo_font_mobile": ""
               },
               "blocks": {}
             },
@@ -446,7 +500,16 @@
                 "hide_on_desktop": false,
                 "hide_on_tablet": false,
                 "hide_on_mobile": false,
-                "font_size_desktop": 15
+                "font_size_desktop": 15,
+                "typo_case": "",
+                "typo_font_tablet": "",
+                "typo_case_tablet": "",
+                "typo_weight": "",
+                "typo_weight_tablet": "",
+                "typo_font_mobile": "",
+                "typo_case_mobile": "",
+                "typo_font": "",
+                "typo_weight_mobile": ""
               },
               "blocks": {}
             }
@@ -555,7 +618,16 @@
                 "hide_on_desktop": false,
                 "hide_on_tablet": false,
                 "hide_on_mobile": false,
-                "font_size_desktop": 15
+                "font_size_desktop": 15,
+                "typo_case": "",
+                "typo_font_tablet": "",
+                "typo_case_tablet": "",
+                "typo_weight": "",
+                "typo_weight_tablet": "",
+                "typo_font_mobile": "",
+                "typo_case_mobile": "",
+                "typo_font": "",
+                "typo_weight_mobile": ""
               },
               "blocks": {}
             },
@@ -590,7 +662,16 @@
                 "hide_on_desktop": false,
                 "hide_on_tablet": false,
                 "hide_on_mobile": false,
-                "font_size_desktop": 15
+                "font_size_desktop": 15,
+                "typo_case": "",
+                "typo_font_tablet": "",
+                "typo_case_tablet": "",
+                "typo_weight": "",
+                "typo_weight_tablet": "",
+                "typo_font_mobile": "",
+                "typo_case_mobile": "",
+                "typo_font": "",
+                "typo_weight_mobile": ""
               },
               "blocks": {}
             },
@@ -625,7 +706,16 @@
                 "hide_on_desktop": false,
                 "hide_on_tablet": false,
                 "hide_on_mobile": false,
-                "font_size_desktop": 15
+                "font_size_desktop": 15,
+                "typo_case": "",
+                "typo_font_tablet": "",
+                "typo_case_tablet": "",
+                "typo_weight": "",
+                "typo_weight_tablet": "",
+                "typo_font_mobile": "",
+                "typo_case_mobile": "",
+                "typo_font": "",
+                "typo_weight_mobile": ""
               },
               "blocks": {}
             }
@@ -785,7 +875,18 @@
                 "padding-inline-end": 0,
                 "hide_on_desktop": false,
                 "hide_on_tablet": false,
-                "hide_on_mobile": false
+                "hide_on_mobile": false,
+                "typo_case": "",
+                "typo_font_tablet": "",
+                "typo_case_tablet": "",
+                "typo_weight": "500",
+                "font_size_desktop": 38,
+                "typo_weight_tablet": "",
+                "typo_font_mobile": "",
+                "typo_case_mobile": "",
+                "typo_font": "custom_1",
+                "typo_weight_mobile": "",
+                "font_size_mobile": 32
               },
               "blocks": {}
             },
@@ -856,7 +957,16 @@
                 "padding-inline-end": 0,
                 "hide_on_desktop": false,
                 "hide_on_tablet": false,
-                "hide_on_mobile": false
+                "hide_on_mobile": false,
+                "typo_case": "",
+                "typo_font_tablet": "",
+                "typo_case_tablet": "",
+                "typo_weight": "",
+                "typo_weight_tablet": "",
+                "typo_font_mobile": "",
+                "typo_case_mobile": "",
+                "typo_font": "",
+                "typo_weight_mobile": ""
               },
               "blocks": {}
             },
@@ -889,7 +999,16 @@
                 "padding-inline-end": 0,
                 "hide_on_desktop": false,
                 "hide_on_tablet": false,
-                "hide_on_mobile": false
+                "hide_on_mobile": false,
+                "typo_case_mobile": "",
+                "typo_case": "",
+                "typo_font_tablet": "",
+                "typo_case_tablet": "",
+                "typo_weight": "",
+                "typo_font": "",
+                "typo_weight_mobile": "",
+                "typo_weight_tablet": "",
+                "typo_font_mobile": ""
               },
               "blocks": {}
             }
@@ -988,7 +1107,16 @@
                 "padding-block-start": 28,
                 "padding-block-end": 28,
                 "padding-inline-start": 20,
-                "padding-inline-end": 20
+                "padding-inline-end": 20,
+                "typo_case_mobile": "",
+                "typo_case": "",
+                "typo_font_tablet": "",
+                "typo_case_tablet": "",
+                "typo_weight": "",
+                "typo_font": "",
+                "typo_weight_mobile": "",
+                "typo_weight_tablet": "",
+                "typo_font_mobile": ""
               },
               "blocks": {}
             },
@@ -1011,7 +1139,16 @@
                 "padding-block-start": 28,
                 "padding-block-end": 28,
                 "padding-inline-start": 20,
-                "padding-inline-end": 20
+                "padding-inline-end": 20,
+                "typo_case_mobile": "",
+                "typo_case": "",
+                "typo_font_tablet": "",
+                "typo_case_tablet": "",
+                "typo_weight": "",
+                "typo_font": "",
+                "typo_weight_mobile": "",
+                "typo_weight_tablet": "",
+                "typo_font_mobile": ""
               },
               "blocks": {}
             },
@@ -1034,7 +1171,16 @@
                 "padding-block-start": 28,
                 "padding-block-end": 28,
                 "padding-inline-start": 20,
-                "padding-inline-end": 20
+                "padding-inline-end": 20,
+                "typo_case_mobile": "",
+                "typo_case": "",
+                "typo_font_tablet": "",
+                "typo_case_tablet": "",
+                "typo_weight": "",
+                "typo_font": "",
+                "typo_weight_mobile": "",
+                "typo_weight_tablet": "",
+                "typo_font_mobile": ""
               },
               "blocks": {}
             }
@@ -1154,7 +1300,43 @@
             "button_padding-block-start": 8,
             "button_padding-block-end": 8,
             "button_padding-inline-start": 28,
-            "button_padding-inline-end": 28
+            "button_padding-inline-end": 28,
+            "paragraph_weight": "",
+            "heading_weight_mobile": "",
+            "button_case_tablet": "",
+            "heading_case_mobile": "",
+            "paragraph_case": "",
+            "button_case": "",
+            "eyebrow_font": "",
+            "heading_weight_tablet": "",
+            "heading_case": "",
+            "eyebrow_weight": "",
+            "paragraph_case_mobile": "",
+            "button_font": "",
+            "eyebrow_case_mobile": "",
+            "heading_font": "custom_1",
+            "heading_font_mobile": "",
+            "button_font_tablet": "",
+            "button_weight_tablet": "",
+            "paragraph_font": "",
+            "eyebrow_weight_mobile": "",
+            "paragraph_weight_mobile": "",
+            "heading_case_tablet": "",
+            "eyebrow_font_mobile": "",
+            "paragraph_case_tablet": "",
+            "button_weight_mobile": "",
+            "eyebrow_weight_tablet": "",
+            "paragraph_font_mobile": "",
+            "eyebrow_case_tablet": "",
+            "heading_font_tablet": "",
+            "button_font_mobile": "",
+            "eyebrow_font_tablet": "",
+            "heading_weight": "",
+            "button_case_mobile": "",
+            "button_weight": "",
+            "paragraph_font_tablet": "",
+            "paragraph_weight_tablet": "",
+            "eyebrow_case": ""
           },
           "blocks": {
             "tab_01": {
@@ -1169,7 +1351,25 @@
                 "title_color": "#14344b",
                 "description_font_size": 15,
                 "description_color": "#586779",
-                "description_max_width_px": 0
+                "description_max_width_px": 0,
+                "title_weight_tablet": "",
+                "title_case_mobile": "",
+                "title_weight_mobile": "",
+                "description_font_tablet": "",
+                "description_weight": "",
+                "description_weight_tablet": "",
+                "title_font_tablet": "",
+                "title_case": "",
+                "description_case": "",
+                "title_case_tablet": "",
+                "description_case_mobile": "",
+                "description_font": "",
+                "title_font": "",
+                "title_weight": "",
+                "description_font_mobile": "",
+                "title_font_mobile": "",
+                "description_case_tablet": "",
+                "description_weight_mobile": ""
               },
               "blocks": {}
             },
@@ -1185,7 +1385,25 @@
                 "title_color": "#14344b",
                 "description_font_size": 15,
                 "description_color": "#586779",
-                "description_max_width_px": 0
+                "description_max_width_px": 0,
+                "title_weight_tablet": "",
+                "title_case_mobile": "",
+                "title_weight_mobile": "",
+                "description_font_tablet": "",
+                "description_weight": "",
+                "description_weight_tablet": "",
+                "title_font_tablet": "",
+                "title_case": "",
+                "description_case": "",
+                "title_case_tablet": "",
+                "description_case_mobile": "",
+                "description_font": "",
+                "title_font": "",
+                "title_weight": "",
+                "description_font_mobile": "",
+                "title_font_mobile": "",
+                "description_case_tablet": "",
+                "description_weight_mobile": ""
               },
               "blocks": {}
             },
@@ -1201,7 +1419,25 @@
                 "title_color": "#14344b",
                 "description_font_size": 15,
                 "description_color": "#586779",
-                "description_max_width_px": 0
+                "description_max_width_px": 0,
+                "title_weight_tablet": "",
+                "title_case_mobile": "",
+                "title_weight_mobile": "",
+                "description_font_tablet": "",
+                "description_weight": "",
+                "description_weight_tablet": "",
+                "title_font_tablet": "",
+                "title_case": "",
+                "description_case": "",
+                "title_case_tablet": "",
+                "description_case_mobile": "",
+                "description_font": "",
+                "title_font": "",
+                "title_weight": "",
+                "description_font_mobile": "",
+                "title_font_mobile": "",
+                "description_case_tablet": "",
+                "description_weight_mobile": ""
               },
               "blocks": {}
             }
@@ -1270,7 +1506,25 @@
             "title_color": "#ffffff",
             "description_font_size": 16,
             "description_color": "#ffffff",
-            "description_max_width_px": 0
+            "description_max_width_px": 0,
+            "title_weight_tablet": "",
+            "title_case_mobile": "",
+            "title_weight_mobile": "",
+            "description_font_tablet": "",
+            "description_weight": "",
+            "description_weight_tablet": "",
+            "title_font_tablet": "",
+            "title_case": "",
+            "description_case": "",
+            "title_case_tablet": "",
+            "description_case_mobile": "",
+            "description_font": "",
+            "title_font": "",
+            "title_weight": "",
+            "description_font_mobile": "",
+            "title_font_mobile": "",
+            "description_case_tablet": "",
+            "description_weight_mobile": ""
           },
           "blocks": {}
         },
@@ -1284,7 +1538,25 @@
             "title_color": "#ffffff",
             "description_font_size": 16,
             "description_color": "#ffffff",
-            "description_max_width_px": 0
+            "description_max_width_px": 0,
+            "title_weight_tablet": "",
+            "title_case_mobile": "",
+            "title_weight_mobile": "",
+            "description_font_tablet": "",
+            "description_weight": "",
+            "description_weight_tablet": "",
+            "title_font_tablet": "",
+            "title_case": "",
+            "description_case": "",
+            "title_case_tablet": "",
+            "description_case_mobile": "",
+            "description_font": "",
+            "title_font": "",
+            "title_weight": "",
+            "description_font_mobile": "",
+            "title_font_mobile": "",
+            "description_case_tablet": "",
+            "description_weight_mobile": ""
           },
           "blocks": {}
         },
@@ -1298,7 +1570,25 @@
             "title_color": "#ffffff",
             "description_font_size": 16,
             "description_color": "#ffffff",
-            "description_max_width_px": 0
+            "description_max_width_px": 0,
+            "title_weight_tablet": "",
+            "title_case_mobile": "",
+            "title_weight_mobile": "",
+            "description_font_tablet": "",
+            "description_weight": "",
+            "description_weight_tablet": "",
+            "title_font_tablet": "",
+            "title_case": "",
+            "description_case": "",
+            "title_case_tablet": "",
+            "description_case_mobile": "",
+            "description_font": "",
+            "title_font": "",
+            "title_weight": "",
+            "description_font_mobile": "",
+            "title_font_mobile": "",
+            "description_case_tablet": "",
+            "description_weight_mobile": ""
           },
           "blocks": {}
         }
@@ -1326,7 +1616,7 @@
         "product_width_pct_mobile": 80,
         "product_left_pct": 52,
         "product_top_pct": 50,
-        "product_mobile_height_px": 220,
+        "product_mobile_height_px": 150,
         "product_rotation_deg": -45,
         "product_rotation_deg_tablet": 0,
         "product_rotation_deg_mobile": 0,
@@ -1414,7 +1704,53 @@
             "arrow_border_width": 1,
             "arrow_size_px": 48,
             "arrow_hover_background_color": "#14344b",
-            "arrow_hover_icon_color": "#ffffff"
+            "arrow_hover_icon_color": "#ffffff",
+            "caption_weight_tablet": "",
+            "heading_weight_mobile": "",
+            "description_font_tablet": "",
+            "heading_case_mobile": "",
+            "description_case": "",
+            "eyebrow_font": "",
+            "caption_case": "",
+            "caption_font": "",
+            "description_font": "",
+            "heading_weight_tablet": "",
+            "heading_case": "",
+            "eyebrow_weight": "",
+            "description_weight": "",
+            "eyebrow_case_mobile": "",
+            "heading_font": "custom_1",
+            "heading_font_mobile": "",
+            "badge_case_mobile": "",
+            "description_weight_tablet": "",
+            "eyebrow_weight_mobile": "",
+            "description_case_mobile": "",
+            "caption_case_mobile": "",
+            "heading_case_tablet": "",
+            "badge_font_mobile": "",
+            "description_font_mobile": "",
+            "eyebrow_font_mobile": "",
+            "description_case_tablet": "",
+            "caption_weight_mobile": "",
+            "badge_weight_mobile": "",
+            "caption_weight": "",
+            "eyebrow_weight_tablet": "",
+            "caption_font_tablet": "",
+            "badge_font_tablet": "",
+            "badge_case_tablet": "",
+            "eyebrow_case_tablet": "",
+            "badge_weight_tablet": "",
+            "heading_font_tablet": "",
+            "caption_case_tablet": "",
+            "description_weight_mobile": "",
+            "eyebrow_font_tablet": "",
+            "heading_weight": "500",
+            "badge_weight": "",
+            "badge_font": "",
+            "badge_case": "",
+            "eyebrow_case": "",
+            "caption_font_mobile": "",
+            "heading_font_size_mobile": 32
           },
           "blocks": {
             "result_card_1": {
@@ -1441,7 +1777,25 @@
                 "card_padding-block-start": 20,
                 "card_padding-block-end": 20,
                 "card_padding-inline-start": 20,
-                "card_padding-inline-end": 20
+                "card_padding-inline-end": 20,
+                "name_font_mobile": "",
+                "name_font": "",
+                "tag_case": "",
+                "tag_weight": "",
+                "name_weight_mobile": "",
+                "name_case": "",
+                "name_weight_tablet": "",
+                "tag_case_mobile": "",
+                "tag_weight_tablet": "",
+                "tag_weight_mobile": "",
+                "tag_case_tablet": "",
+                "name_case_mobile": "",
+                "tag_font_mobile": "",
+                "name_weight": "",
+                "name_font_tablet": "",
+                "tag_font_tablet": "",
+                "tag_font": "",
+                "name_case_tablet": ""
               },
               "blocks": {}
             },
@@ -1469,7 +1823,25 @@
                 "card_padding-block-start": 20,
                 "card_padding-block-end": 20,
                 "card_padding-inline-start": 20,
-                "card_padding-inline-end": 20
+                "card_padding-inline-end": 20,
+                "name_font_mobile": "",
+                "name_font": "",
+                "tag_case": "",
+                "tag_weight": "",
+                "name_weight_mobile": "",
+                "name_case": "",
+                "name_weight_tablet": "",
+                "tag_case_mobile": "",
+                "tag_weight_tablet": "",
+                "tag_weight_mobile": "",
+                "tag_case_tablet": "",
+                "name_case_mobile": "",
+                "tag_font_mobile": "",
+                "name_weight": "",
+                "name_font_tablet": "",
+                "tag_font_tablet": "",
+                "tag_font": "",
+                "name_case_tablet": ""
               },
               "blocks": {}
             },
@@ -1497,7 +1869,25 @@
                 "card_padding-block-start": 20,
                 "card_padding-block-end": 20,
                 "card_padding-inline-start": 20,
-                "card_padding-inline-end": 20
+                "card_padding-inline-end": 20,
+                "name_font_mobile": "",
+                "name_font": "",
+                "tag_case": "",
+                "tag_weight": "",
+                "name_weight_mobile": "",
+                "name_case": "",
+                "name_weight_tablet": "",
+                "tag_case_mobile": "",
+                "tag_weight_tablet": "",
+                "tag_weight_mobile": "",
+                "tag_case_tablet": "",
+                "name_case_mobile": "",
+                "tag_font_mobile": "",
+                "name_weight": "",
+                "name_font_tablet": "",
+                "tag_font_tablet": "",
+                "tag_font": "",
+                "name_case_tablet": ""
               },
               "blocks": {}
             },
@@ -1525,7 +1915,25 @@
                 "card_padding-block-start": 20,
                 "card_padding-block-end": 20,
                 "card_padding-inline-start": 20,
-                "card_padding-inline-end": 20
+                "card_padding-inline-end": 20,
+                "name_font_mobile": "",
+                "name_font": "",
+                "tag_case": "",
+                "tag_weight": "",
+                "name_weight_mobile": "",
+                "name_case": "",
+                "name_weight_tablet": "",
+                "tag_case_mobile": "",
+                "tag_weight_tablet": "",
+                "tag_weight_mobile": "",
+                "tag_case_tablet": "",
+                "name_case_mobile": "",
+                "tag_font_mobile": "",
+                "name_weight": "",
+                "name_font_tablet": "",
+                "tag_font_tablet": "",
+                "tag_font": "",
+                "name_case_tablet": ""
               },
               "blocks": {}
             }
@@ -1641,7 +2049,16 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "typo_case_mobile": "",
+                "typo_case": "",
+                "typo_font_tablet": "",
+                "typo_case_tablet": "",
+                "typo_weight": "",
+                "typo_font": "",
+                "typo_weight_mobile": "",
+                "typo_weight_tablet": "",
+                "typo_font_mobile": ""
               },
               "blocks": {}
             },
@@ -1725,7 +2142,16 @@
                 "padding-block-start": 4,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "typo_case_mobile": "",
+                "typo_case": "",
+                "typo_font_tablet": "",
+                "typo_case_tablet": "",
+                "typo_weight": "",
+                "typo_font": "",
+                "typo_weight_mobile": "",
+                "typo_weight_tablet": "",
+                "typo_font_mobile": ""
               },
               "blocks": {}
             },
@@ -1748,7 +2174,16 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "typo_case_mobile": "",
+                "typo_case": "",
+                "typo_font_tablet": "",
+                "typo_case_tablet": "",
+                "typo_weight": "",
+                "typo_font": "",
+                "typo_weight_mobile": "",
+                "typo_weight_tablet": "",
+                "typo_font_mobile": ""
               },
               "blocks": {}
             }
@@ -1834,10 +2269,10 @@
             "icon_gap_tablet": 20,
             "icon_gap_mobile": 16,
             "mobile_order": 2,
-            "label_font": "",
+            "label_font": "custom_1",
             "label_font_tablet": "",
             "label_font_mobile": "",
-            "label_weight": "",
+            "label_weight": "500",
             "label_weight_tablet": "",
             "label_weight_mobile": "",
             "label_case": "",
@@ -1924,7 +2359,7 @@
                 "alignment_mobile": "left",
                 "mobile_order": 1,
                 "type_preset": "h2",
-                "font_family": "",
+                "font_family": "custom_1",
                 "font": "var(--font-body--family)",
                 "font_size": "1rem",
                 "line_height": "normal",
@@ -1941,7 +2376,17 @@
                 "padding-inline-end": 0,
                 "hide_on_desktop": false,
                 "hide_on_tablet": false,
-                "hide_on_mobile": false
+                "hide_on_mobile": false,
+                "typo_case": "",
+                "typo_font_tablet": "",
+                "typo_case_tablet": "",
+                "typo_weight": "",
+                "typo_weight_tablet": "",
+                "typo_font_mobile": "",
+                "typo_case_mobile": "",
+                "typo_font": "",
+                "typo_weight_mobile": "",
+                "font_size_mobile": 32
               },
               "blocks": {}
             },
@@ -2030,7 +2475,34 @@
                     "padding-block-start": 0,
                     "padding-block-end": 0,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 15
+                    "padding-inline-end": 15,
+                    "title_weight_tablet": "",
+                    "title_case_mobile": "",
+                    "title_weight_mobile": "",
+                    "description_font_tablet": "",
+                    "description_weight": "",
+                    "number_font_mobile": "",
+                    "number_case": "",
+                    "description_weight_tablet": "",
+                    "title_font_tablet": "",
+                    "title_case": "",
+                    "description_case": "",
+                    "number_weight_tablet": "",
+                    "title_case_tablet": "",
+                    "number_font": "",
+                    "number_font_tablet": "",
+                    "number_case_tablet": "",
+                    "description_case_mobile": "",
+                    "description_font": "",
+                    "number_case_mobile": "",
+                    "title_font": "",
+                    "number_weight_mobile": "",
+                    "title_weight": "",
+                    "description_font_mobile": "",
+                    "title_font_mobile": "",
+                    "description_case_tablet": "",
+                    "description_weight_mobile": "",
+                    "number_weight": ""
                   },
                   "blocks": {}
                 },
@@ -2052,7 +2524,34 @@
                     "padding-block-start": 0,
                     "padding-block-end": 0,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0
+                    "padding-inline-end": 0,
+                    "title_weight_tablet": "",
+                    "title_case_mobile": "",
+                    "title_weight_mobile": "",
+                    "description_font_tablet": "",
+                    "description_weight": "",
+                    "number_font_mobile": "",
+                    "number_case": "",
+                    "description_weight_tablet": "",
+                    "title_font_tablet": "",
+                    "title_case": "",
+                    "description_case": "",
+                    "number_weight_tablet": "",
+                    "title_case_tablet": "",
+                    "number_font": "",
+                    "number_font_tablet": "",
+                    "number_case_tablet": "",
+                    "description_case_mobile": "",
+                    "description_font": "",
+                    "number_case_mobile": "",
+                    "title_font": "",
+                    "number_weight_mobile": "",
+                    "title_weight": "",
+                    "description_font_mobile": "",
+                    "title_font_mobile": "",
+                    "description_case_tablet": "",
+                    "description_weight_mobile": "",
+                    "number_weight": ""
                   },
                   "blocks": {}
                 },
@@ -2074,7 +2573,34 @@
                     "padding-block-start": 0,
                     "padding-block-end": 0,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0
+                    "padding-inline-end": 0,
+                    "title_weight_tablet": "",
+                    "title_case_mobile": "",
+                    "title_weight_mobile": "",
+                    "description_font_tablet": "",
+                    "description_weight": "",
+                    "number_font_mobile": "",
+                    "number_case": "",
+                    "description_weight_tablet": "",
+                    "title_font_tablet": "",
+                    "title_case": "",
+                    "description_case": "",
+                    "number_weight_tablet": "",
+                    "title_case_tablet": "",
+                    "number_font": "",
+                    "number_font_tablet": "",
+                    "number_case_tablet": "",
+                    "description_case_mobile": "",
+                    "description_font": "",
+                    "number_case_mobile": "",
+                    "title_font": "",
+                    "number_weight_mobile": "",
+                    "title_weight": "",
+                    "description_font_mobile": "",
+                    "title_font_mobile": "",
+                    "description_case_tablet": "",
+                    "description_weight_mobile": "",
+                    "number_weight": ""
                   },
                   "blocks": {}
                 }
@@ -2128,7 +2654,16 @@
                 "padding-block-start-mobile": 12,
                 "padding-block-end-mobile": 12,
                 "padding-inline-start-mobile": 0,
-                "hover_effect": "none"
+                "hover_effect": "none",
+                "typo_case": "",
+                "typo_font_tablet": "",
+                "typo_case_tablet": "",
+                "font_weight_tablet": "",
+                "typo_font_mobile": "",
+                "typo_case_mobile": "",
+                "font_weight": "600",
+                "font_weight_mobile": "",
+                "typo_font": ""
               },
               "blocks": {}
             }
@@ -2192,7 +2727,7 @@
           "type": "comparison-table",
           "settings": {
             "heading": "Por qué los hombres se pasan a Vitalis.",
-            "heading_font_size": 56,
+            "heading_font_size": 44,
             "heading_font_size_mobile": 32,
             "heading_color": "#14344b",
             "heading_max_width_px": 1090,
@@ -2278,7 +2813,34 @@
             "button_bottom_inset_px": 38,
             "button_margin_top_px": 20,
             "button_area_height_px": 65,
-            "show_card_button_small": false
+            "show_card_button_small": false,
+            "heading_weight_mobile": "",
+            "button_case_tablet": "",
+            "heading_case_mobile": "",
+            "row_label_case": "",
+            "button_case": "",
+            "row_label_weight": "",
+            "heading_weight_tablet": "",
+            "heading_case": "",
+            "button_font": "",
+            "row_label_font": "",
+            "heading_font": "custom_1",
+            "heading_font_mobile": "",
+            "button_font_tablet": "",
+            "row_label_case_tablet": "",
+            "button_weight_tablet": "",
+            "row_label_font_mobile": "",
+            "row_label_case_mobile": "",
+            "heading_case_tablet": "",
+            "button_weight_mobile": "",
+            "heading_font_tablet": "",
+            "button_font_mobile": "",
+            "heading_weight": "500",
+            "row_label_weight_tablet": "",
+            "button_case_mobile": "",
+            "button_weight": "",
+            "row_label_font_tablet": "",
+            "row_label_weight_mobile": ""
           },
           "blocks": {
             "card_vitalis": {
@@ -2302,7 +2864,25 @@
                 "name_font_size": 26,
                 "name_color": "#16405f",
                 "value_font_size": 18,
-                "value_color": "#2b3a4a"
+                "value_color": "#2b3a4a",
+                "name_font_mobile": "",
+                "value_font_tablet": "",
+                "name_font": "",
+                "name_weight_mobile": "",
+                "name_case": "",
+                "name_weight_tablet": "",
+                "value_weight_tablet": "",
+                "value_font": "",
+                "value_weight_mobile": "",
+                "value_case_mobile": "",
+                "name_case_mobile": "",
+                "name_weight": "",
+                "value_case": "",
+                "name_font_tablet": "",
+                "name_case_tablet": "",
+                "value_weight": "",
+                "value_font_mobile": "",
+                "value_case_tablet": ""
               },
               "blocks": {}
             },
@@ -2327,7 +2907,25 @@
                 "name_font_size": 26,
                 "name_color": "#16405f",
                 "value_font_size": 18,
-                "value_color": "#2b3a4a"
+                "value_color": "#2b3a4a",
+                "name_font_mobile": "",
+                "value_font_tablet": "",
+                "name_font": "",
+                "name_weight_mobile": "",
+                "name_case": "",
+                "name_weight_tablet": "",
+                "value_weight_tablet": "",
+                "value_font": "",
+                "value_weight_mobile": "",
+                "value_case_mobile": "",
+                "name_case_mobile": "",
+                "name_weight": "",
+                "value_case": "",
+                "name_font_tablet": "",
+                "name_case_tablet": "",
+                "value_weight": "",
+                "value_font_mobile": "",
+                "value_case_tablet": ""
               },
               "blocks": {}
             },
@@ -2352,7 +2950,25 @@
                 "name_font_size": 26,
                 "name_color": "#16405f",
                 "value_font_size": 18,
-                "value_color": "#2b3a4a"
+                "value_color": "#2b3a4a",
+                "name_font_mobile": "",
+                "value_font_tablet": "",
+                "name_font": "",
+                "name_weight_mobile": "",
+                "name_case": "",
+                "name_weight_tablet": "",
+                "value_weight_tablet": "",
+                "value_font": "",
+                "value_weight_mobile": "",
+                "value_case_mobile": "",
+                "name_case_mobile": "",
+                "name_weight": "",
+                "value_case": "",
+                "name_font_tablet": "",
+                "name_case_tablet": "",
+                "value_weight": "",
+                "value_font_mobile": "",
+                "value_case_tablet": ""
               },
               "blocks": {}
             },
@@ -2377,7 +2993,25 @@
                 "name_font_size": 26,
                 "name_color": "#16405f",
                 "value_font_size": 18,
-                "value_color": "#2b3a4a"
+                "value_color": "#2b3a4a",
+                "name_font_mobile": "",
+                "value_font_tablet": "",
+                "name_font": "",
+                "name_weight_mobile": "",
+                "name_case": "",
+                "name_weight_tablet": "",
+                "value_weight_tablet": "",
+                "value_font": "",
+                "value_weight_mobile": "",
+                "value_case_mobile": "",
+                "name_case_mobile": "",
+                "name_weight": "",
+                "value_case": "",
+                "name_font_tablet": "",
+                "name_case_tablet": "",
+                "value_weight": "",
+                "value_font_mobile": "",
+                "value_case_tablet": ""
               },
               "blocks": {}
             },
@@ -2402,7 +3036,25 @@
                 "name_font_size": 26,
                 "name_color": "#16405f",
                 "value_font_size": 18,
-                "value_color": "#2b3a4a"
+                "value_color": "#2b3a4a",
+                "name_font_mobile": "",
+                "value_font_tablet": "",
+                "name_font": "",
+                "name_weight_mobile": "",
+                "name_case": "",
+                "name_weight_tablet": "",
+                "value_weight_tablet": "",
+                "value_font": "",
+                "value_weight_mobile": "",
+                "value_case_mobile": "",
+                "name_case_mobile": "",
+                "name_weight": "",
+                "value_case": "",
+                "name_font_tablet": "",
+                "name_case_tablet": "",
+                "value_weight": "",
+                "value_font_mobile": "",
+                "value_case_tablet": ""
               },
               "blocks": {}
             }
@@ -2541,7 +3193,7 @@
                 "alignment": "left",
                 "alignment_mobile": "left",
                 "type_preset": "h2",
-                "font_family": "",
+                "font_family": "custom_1",
                 "font": "var(--font-body--family)",
                 "font_size": "1rem",
                 "line_height": "normal",
@@ -2558,7 +3210,18 @@
                 "padding-inline-end": 0,
                 "hide_on_desktop": false,
                 "hide_on_tablet": false,
-                "hide_on_mobile": false
+                "hide_on_mobile": false,
+                "typo_case_mobile": "",
+                "typo_case": "",
+                "typo_font_tablet": "",
+                "typo_case_tablet": "",
+                "typo_weight": "500",
+                "typo_font": "",
+                "typo_weight_mobile": "",
+                "typo_weight_tablet": "",
+                "typo_font_mobile": "",
+                "font_size_desktop": 44,
+                "font_size_mobile": 32
               },
               "blocks": {}
             },
@@ -2607,7 +3270,25 @@
                     "padding-block-start": 32,
                     "padding-block-end": 32,
                     "padding-inline-start": 32,
-                    "padding-inline-end": 32
+                    "padding-inline-end": 32,
+                    "quote_case_mobile": "",
+                    "quote_weight_mobile": "",
+                    "author_name_weight_tablet": "",
+                    "quote_weight_tablet": "",
+                    "author_name_font": "",
+                    "author_name_case_mobile": "",
+                    "quote_weight": "",
+                    "author_name_weight_mobile": "",
+                    "quote_case_tablet": "",
+                    "author_name_case_tablet": "",
+                    "quote_font_tablet": "",
+                    "quote_font": "",
+                    "author_name_font_mobile": "",
+                    "quote_font_mobile": "",
+                    "author_name_weight": "",
+                    "author_name_case": "",
+                    "author_name_font_tablet": "",
+                    "quote_case": ""
                   },
                   "blocks": {}
                 },
@@ -2642,7 +3323,25 @@
                     "padding-block-start": 32,
                     "padding-block-end": 32,
                     "padding-inline-start": 32,
-                    "padding-inline-end": 32
+                    "padding-inline-end": 32,
+                    "quote_case_mobile": "",
+                    "quote_weight_mobile": "",
+                    "author_name_weight_tablet": "",
+                    "quote_weight_tablet": "",
+                    "author_name_font": "",
+                    "author_name_case_mobile": "",
+                    "quote_weight": "",
+                    "author_name_weight_mobile": "",
+                    "quote_case_tablet": "",
+                    "author_name_case_tablet": "",
+                    "quote_font_tablet": "",
+                    "quote_font": "",
+                    "author_name_font_mobile": "",
+                    "quote_font_mobile": "",
+                    "author_name_weight": "",
+                    "author_name_case": "",
+                    "author_name_font_tablet": "",
+                    "quote_case": ""
                   },
                   "blocks": {}
                 },
@@ -2677,7 +3376,25 @@
                     "padding-block-start": 32,
                     "padding-block-end": 32,
                     "padding-inline-start": 32,
-                    "padding-inline-end": 32
+                    "padding-inline-end": 32,
+                    "quote_case_mobile": "",
+                    "quote_weight_mobile": "",
+                    "author_name_weight_tablet": "",
+                    "quote_weight_tablet": "",
+                    "author_name_font": "",
+                    "author_name_case_mobile": "",
+                    "quote_weight": "",
+                    "author_name_weight_mobile": "",
+                    "quote_case_tablet": "",
+                    "author_name_case_tablet": "",
+                    "quote_font_tablet": "",
+                    "quote_font": "",
+                    "author_name_font_mobile": "",
+                    "quote_font_mobile": "",
+                    "author_name_weight": "",
+                    "author_name_case": "",
+                    "author_name_font_tablet": "",
+                    "quote_case": ""
                   },
                   "blocks": {}
                 }
@@ -2811,7 +3528,16 @@
             "padding-inline-end": 0,
             "hide_on_desktop": false,
             "hide_on_tablet": false,
-            "hide_on_mobile": false
+            "hide_on_mobile": false,
+            "typo_case_mobile": "",
+            "typo_case": "",
+            "typo_font_tablet": "",
+            "typo_case_tablet": "",
+            "typo_weight": "",
+            "typo_font": "",
+            "typo_weight_mobile": "",
+            "typo_weight_tablet": "",
+            "typo_font_mobile": ""
           },
           "blocks": {}
         },
@@ -2826,7 +3552,7 @@
             "custom_max_width_px": 600,
             "alignment": "center",
             "alignment_mobile": "center",
-            "type_preset": "h1",
+            "type_preset": "h2",
             "font_family": "",
             "font": "var(--font-body--family)",
             "font_size": "1rem",
@@ -2845,7 +3571,17 @@
             "padding-block-end-mobile": 15,
             "hide_on_desktop": false,
             "hide_on_tablet": false,
-            "hide_on_mobile": false
+            "hide_on_mobile": false,
+            "typo_case": "",
+            "typo_font_tablet": "",
+            "typo_case_tablet": "",
+            "typo_weight": "",
+            "typo_weight_tablet": "",
+            "typo_font_mobile": "",
+            "typo_case_mobile": "",
+            "typo_font": "",
+            "typo_weight_mobile": "",
+            "font_size_mobile": 32
           },
           "blocks": {}
         },
@@ -2870,7 +3606,16 @@
             "padding-block-start": 8,
             "padding-block-end": 8,
             "padding-inline-start": 24,
-            "padding-inline-end": 24
+            "padding-inline-end": 24,
+            "heading_weight_mobile": "",
+            "heading_font": "",
+            "heading_font_mobile": "",
+            "heading_weight": "",
+            "heading_case_mobile": "",
+            "heading_case_tablet": "",
+            "heading_weight_tablet": "",
+            "heading_font_tablet": "",
+            "heading_case": ""
           },
           "blocks": {
             "row_01": {
@@ -2911,7 +3656,16 @@
                     "padding-inline-end": 0,
                     "hide_on_desktop": false,
                     "hide_on_tablet": false,
-                    "hide_on_mobile": false
+                    "hide_on_mobile": false,
+                    "typo_case_mobile": "",
+                    "typo_case": "",
+                    "typo_font_tablet": "",
+                    "typo_case_tablet": "",
+                    "typo_weight": "",
+                    "typo_font": "",
+                    "typo_weight_mobile": "",
+                    "typo_weight_tablet": "",
+                    "typo_font_mobile": ""
                   },
                   "blocks": {}
                 }
@@ -2946,7 +3700,16 @@
             "padding-block-start": 8,
             "padding-block-end": 8,
             "padding-inline-start": 24,
-            "padding-inline-end": 24
+            "padding-inline-end": 24,
+            "heading_weight_mobile": "",
+            "heading_font": "",
+            "heading_font_mobile": "",
+            "heading_weight": "",
+            "heading_case_mobile": "",
+            "heading_case_tablet": "",
+            "heading_weight_tablet": "",
+            "heading_font_tablet": "",
+            "heading_case": ""
           },
           "blocks": {
             "row_02": {
@@ -2987,7 +3750,16 @@
                     "padding-inline-end": 0,
                     "hide_on_desktop": false,
                     "hide_on_tablet": false,
-                    "hide_on_mobile": false
+                    "hide_on_mobile": false,
+                    "typo_case_mobile": "",
+                    "typo_case": "",
+                    "typo_font_tablet": "",
+                    "typo_case_tablet": "",
+                    "typo_weight": "",
+                    "typo_font": "",
+                    "typo_weight_mobile": "",
+                    "typo_weight_tablet": "",
+                    "typo_font_mobile": ""
                   },
                   "blocks": {}
                 }
@@ -3022,7 +3794,16 @@
             "padding-block-start": 8,
             "padding-block-end": 8,
             "padding-inline-start": 24,
-            "padding-inline-end": 24
+            "padding-inline-end": 24,
+            "heading_weight_mobile": "",
+            "heading_font": "",
+            "heading_font_mobile": "",
+            "heading_weight": "",
+            "heading_case_mobile": "",
+            "heading_case_tablet": "",
+            "heading_weight_tablet": "",
+            "heading_font_tablet": "",
+            "heading_case": ""
           },
           "blocks": {
             "row_03": {
@@ -3063,7 +3844,16 @@
                     "padding-inline-end": 0,
                     "hide_on_desktop": false,
                     "hide_on_tablet": false,
-                    "hide_on_mobile": false
+                    "hide_on_mobile": false,
+                    "typo_case_mobile": "",
+                    "typo_case": "",
+                    "typo_font_tablet": "",
+                    "typo_case_tablet": "",
+                    "typo_weight": "",
+                    "typo_font": "",
+                    "typo_weight_mobile": "",
+                    "typo_weight_tablet": "",
+                    "typo_font_mobile": ""
                   },
                   "blocks": {}
                 }
@@ -3098,7 +3888,16 @@
             "padding-block-start": 8,
             "padding-block-end": 8,
             "padding-inline-start": 24,
-            "padding-inline-end": 24
+            "padding-inline-end": 24,
+            "heading_weight_mobile": "",
+            "heading_font": "",
+            "heading_font_mobile": "",
+            "heading_weight": "",
+            "heading_case_mobile": "",
+            "heading_case_tablet": "",
+            "heading_weight_tablet": "",
+            "heading_font_tablet": "",
+            "heading_case": ""
           },
           "blocks": {
             "row_04": {
@@ -3139,7 +3938,16 @@
                     "padding-inline-end": 0,
                     "hide_on_desktop": false,
                     "hide_on_tablet": false,
-                    "hide_on_mobile": false
+                    "hide_on_mobile": false,
+                    "typo_case_mobile": "",
+                    "typo_case": "",
+                    "typo_font_tablet": "",
+                    "typo_case_tablet": "",
+                    "typo_weight": "",
+                    "typo_font": "",
+                    "typo_weight_mobile": "",
+                    "typo_weight_tablet": "",
+                    "typo_font_mobile": ""
                   },
                   "blocks": {}
                 }
@@ -3174,7 +3982,16 @@
             "padding-block-start": 8,
             "padding-block-end": 8,
             "padding-inline-start": 24,
-            "padding-inline-end": 24
+            "padding-inline-end": 24,
+            "heading_weight_mobile": "",
+            "heading_font": "",
+            "heading_font_mobile": "",
+            "heading_weight": "",
+            "heading_case_mobile": "",
+            "heading_case_tablet": "",
+            "heading_weight_tablet": "",
+            "heading_font_tablet": "",
+            "heading_case": ""
           },
           "blocks": {
             "row_05": {
@@ -3215,7 +4032,16 @@
                     "padding-inline-end": 0,
                     "hide_on_desktop": false,
                     "hide_on_tablet": false,
-                    "hide_on_mobile": false
+                    "hide_on_mobile": false,
+                    "typo_case_mobile": "",
+                    "typo_case": "",
+                    "typo_font_tablet": "",
+                    "typo_case_tablet": "",
+                    "typo_weight": "",
+                    "typo_font": "",
+                    "typo_weight_mobile": "",
+                    "typo_weight_tablet": "",
+                    "typo_font_mobile": ""
                   },
                   "blocks": {}
                 }
@@ -3250,7 +4076,16 @@
             "padding-block-start": 8,
             "padding-block-end": 8,
             "padding-inline-start": 24,
-            "padding-inline-end": 24
+            "padding-inline-end": 24,
+            "heading_weight_mobile": "",
+            "heading_font": "",
+            "heading_font_mobile": "",
+            "heading_weight": "",
+            "heading_case_mobile": "",
+            "heading_case_tablet": "",
+            "heading_weight_tablet": "",
+            "heading_font_tablet": "",
+            "heading_case": ""
           },
           "blocks": {
             "row_06": {
@@ -3291,7 +4126,16 @@
                     "padding-inline-end": 0,
                     "hide_on_desktop": false,
                     "hide_on_tablet": false,
-                    "hide_on_mobile": false
+                    "hide_on_mobile": false,
+                    "typo_case_mobile": "",
+                    "typo_case": "",
+                    "typo_font_tablet": "",
+                    "typo_case_tablet": "",
+                    "typo_weight": "",
+                    "typo_font": "",
+                    "typo_weight_mobile": "",
+                    "typo_weight_tablet": "",
+                    "typo_font_mobile": ""
                   },
                   "blocks": {}
                 }
@@ -3326,7 +4170,16 @@
             "padding-block-start": 8,
             "padding-block-end": 8,
             "padding-inline-start": 24,
-            "padding-inline-end": 24
+            "padding-inline-end": 24,
+            "heading_weight_mobile": "",
+            "heading_font": "",
+            "heading_font_mobile": "",
+            "heading_weight": "",
+            "heading_case_mobile": "",
+            "heading_case_tablet": "",
+            "heading_weight_tablet": "",
+            "heading_font_tablet": "",
+            "heading_case": ""
           },
           "blocks": {
             "row_07": {
@@ -3367,7 +4220,16 @@
                     "padding-inline-end": 0,
                     "hide_on_desktop": false,
                     "hide_on_tablet": false,
-                    "hide_on_mobile": false
+                    "hide_on_mobile": false,
+                    "typo_case_mobile": "",
+                    "typo_case": "",
+                    "typo_font_tablet": "",
+                    "typo_case_tablet": "",
+                    "typo_weight": "",
+                    "typo_font": "",
+                    "typo_weight_mobile": "",
+                    "typo_weight_tablet": "",
+                    "typo_font_mobile": ""
                   },
                   "blocks": {}
                 }
@@ -3402,7 +4264,16 @@
             "padding-block-start": 8,
             "padding-block-end": 8,
             "padding-inline-start": 24,
-            "padding-inline-end": 24
+            "padding-inline-end": 24,
+            "heading_weight_mobile": "",
+            "heading_font": "",
+            "heading_font_mobile": "",
+            "heading_weight": "",
+            "heading_case_mobile": "",
+            "heading_case_tablet": "",
+            "heading_weight_tablet": "",
+            "heading_font_tablet": "",
+            "heading_case": ""
           },
           "blocks": {
             "row_08": {
@@ -3443,7 +4314,16 @@
                     "padding-inline-end": 0,
                     "hide_on_desktop": false,
                     "hide_on_tablet": false,
-                    "hide_on_mobile": false
+                    "hide_on_mobile": false,
+                    "typo_case_mobile": "",
+                    "typo_case": "",
+                    "typo_font_tablet": "",
+                    "typo_case_tablet": "",
+                    "typo_weight": "",
+                    "typo_font": "",
+                    "typo_weight_mobile": "",
+                    "typo_weight_tablet": "",
+                    "typo_font_mobile": ""
                   },
                   "blocks": {}
                 }
@@ -3478,7 +4358,16 @@
             "padding-block-start": 8,
             "padding-block-end": 8,
             "padding-inline-start": 24,
-            "padding-inline-end": 24
+            "padding-inline-end": 24,
+            "heading_weight_mobile": "",
+            "heading_font": "",
+            "heading_font_mobile": "",
+            "heading_weight": "",
+            "heading_case_mobile": "",
+            "heading_case_tablet": "",
+            "heading_weight_tablet": "",
+            "heading_font_tablet": "",
+            "heading_case": ""
           },
           "blocks": {
             "row_09": {
@@ -3519,7 +4408,16 @@
                     "padding-inline-end": 0,
                     "hide_on_desktop": false,
                     "hide_on_tablet": false,
-                    "hide_on_mobile": false
+                    "hide_on_mobile": false,
+                    "typo_case_mobile": "",
+                    "typo_case": "",
+                    "typo_font_tablet": "",
+                    "typo_case_tablet": "",
+                    "typo_weight": "",
+                    "typo_font": "",
+                    "typo_weight_mobile": "",
+                    "typo_weight_tablet": "",
+                    "typo_font_mobile": ""
                   },
                   "blocks": {}
                 }
@@ -3554,7 +4452,16 @@
             "padding-block-start": 8,
             "padding-block-end": 8,
             "padding-inline-start": 24,
-            "padding-inline-end": 24
+            "padding-inline-end": 24,
+            "heading_weight_mobile": "",
+            "heading_font": "",
+            "heading_font_mobile": "",
+            "heading_weight": "",
+            "heading_case_mobile": "",
+            "heading_case_tablet": "",
+            "heading_weight_tablet": "",
+            "heading_font_tablet": "",
+            "heading_case": ""
           },
           "blocks": {
             "row_10": {
@@ -3595,7 +4502,16 @@
                     "padding-inline-end": 0,
                     "hide_on_desktop": false,
                     "hide_on_tablet": false,
-                    "hide_on_mobile": false
+                    "hide_on_mobile": false,
+                    "typo_case_mobile": "",
+                    "typo_case": "",
+                    "typo_font_tablet": "",
+                    "typo_case_tablet": "",
+                    "typo_weight": "",
+                    "typo_font": "",
+                    "typo_weight_mobile": "",
+                    "typo_weight_tablet": "",
+                    "typo_font_mobile": ""
                   },
                   "blocks": {}
                 }
@@ -3630,7 +4546,16 @@
             "padding-block-start": 8,
             "padding-block-end": 8,
             "padding-inline-start": 24,
-            "padding-inline-end": 24
+            "padding-inline-end": 24,
+            "heading_weight_mobile": "",
+            "heading_font": "",
+            "heading_font_mobile": "",
+            "heading_weight": "",
+            "heading_case_mobile": "",
+            "heading_case_tablet": "",
+            "heading_weight_tablet": "",
+            "heading_font_tablet": "",
+            "heading_case": ""
           },
           "blocks": {
             "row_11": {
@@ -3671,7 +4596,16 @@
                     "padding-inline-end": 0,
                     "hide_on_desktop": false,
                     "hide_on_tablet": false,
-                    "hide_on_mobile": false
+                    "hide_on_mobile": false,
+                    "typo_case_mobile": "",
+                    "typo_case": "",
+                    "typo_font_tablet": "",
+                    "typo_case_tablet": "",
+                    "typo_weight": "",
+                    "typo_font": "",
+                    "typo_weight_mobile": "",
+                    "typo_weight_tablet": "",
+                    "typo_font_mobile": ""
                   },
                   "blocks": {}
                 }
@@ -3706,7 +4640,16 @@
             "padding-block-start": 8,
             "padding-block-end": 8,
             "padding-inline-start": 24,
-            "padding-inline-end": 24
+            "padding-inline-end": 24,
+            "heading_weight_mobile": "",
+            "heading_font": "",
+            "heading_font_mobile": "",
+            "heading_weight": "",
+            "heading_case_mobile": "",
+            "heading_case_tablet": "",
+            "heading_weight_tablet": "",
+            "heading_font_tablet": "",
+            "heading_case": ""
           },
           "blocks": {
             "row_12": {
@@ -3747,7 +4690,16 @@
                     "padding-inline-end": 0,
                     "hide_on_desktop": false,
                     "hide_on_tablet": false,
-                    "hide_on_mobile": false
+                    "hide_on_mobile": false,
+                    "typo_case_mobile": "",
+                    "typo_case": "",
+                    "typo_font_tablet": "",
+                    "typo_case_tablet": "",
+                    "typo_weight": "",
+                    "typo_font": "",
+                    "typo_weight_mobile": "",
+                    "typo_weight_tablet": "",
+                    "typo_font_mobile": ""
                   },
                   "blocks": {}
                 }
@@ -3854,7 +4806,16 @@
             "padding-inline-end": 0,
             "hide_on_desktop": false,
             "hide_on_tablet": false,
-            "hide_on_mobile": false
+            "hide_on_mobile": false,
+            "typo_case_mobile": "",
+            "typo_case": "",
+            "typo_font_tablet": "",
+            "typo_case_tablet": "",
+            "typo_weight": "",
+            "typo_font": "",
+            "typo_weight_mobile": "",
+            "typo_weight_tablet": "",
+            "typo_font_mobile": ""
           },
           "blocks": {}
         },
@@ -3887,7 +4848,16 @@
             "padding-inline-end": 0,
             "hide_on_desktop": false,
             "hide_on_tablet": false,
-            "hide_on_mobile": false
+            "hide_on_mobile": false,
+            "typo_case_mobile": "",
+            "typo_case": "",
+            "typo_font_tablet": "",
+            "typo_case_tablet": "",
+            "typo_weight": "",
+            "typo_font": "",
+            "typo_weight_mobile": "",
+            "typo_weight_tablet": "",
+            "typo_font_mobile": ""
           },
           "blocks": {}
         },
@@ -3920,7 +4890,16 @@
             "padding-inline-end": 0,
             "hide_on_desktop": false,
             "hide_on_tablet": false,
-            "hide_on_mobile": false
+            "hide_on_mobile": false,
+            "typo_case_mobile": "",
+            "typo_case": "",
+            "typo_font_tablet": "",
+            "typo_case_tablet": "",
+            "typo_weight": "",
+            "typo_font": "",
+            "typo_weight_mobile": "",
+            "typo_weight_tablet": "",
+            "typo_font_mobile": ""
           },
           "blocks": {}
         },
@@ -3963,7 +4942,16 @@
             "padding-block-end": 15,
             "padding-inline-start": 24,
             "padding-inline-end": 24,
-            "hover_effect": "none"
+            "hover_effect": "none",
+            "typo_case": "",
+            "typo_font_tablet": "",
+            "typo_case_tablet": "",
+            "font_weight_tablet": "",
+            "typo_font_mobile": "",
+            "typo_case_mobile": "",
+            "font_weight": "",
+            "font_weight_mobile": "",
+            "typo_font": ""
           },
           "blocks": {}
         }

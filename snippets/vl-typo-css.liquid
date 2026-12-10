@@ -1,0 +1,66 @@
+{%- doc -%}
+  Writes a scoped <style> rule for one text element's typography settings, per breakpoint
+  (mobile < 750px, tablet 750–989px, desktop ≥ 990px). Only values that are set are written, so
+  anything left empty keeps the element's normal styling. Tablet and mobile values fall back to desktop.
+
+  Settings read from `s` (each also with _tablet / _mobile): <prefix>_font (body, subheading, heading,
+  accent, custom_1–3), <prefix>_weight, <prefix>_case, <prefix>_letter_spacing (px),
+  <prefix>_line_height (%). Size and color stay with each element's own settings.
+
+  @param {object} s - Settings object (block.settings or section.settings)
+  @param {string} prefix - Setting id prefix, e.g. 'typo' or 'heading'
+  @param {string} selector - CSS selector for the element(s), unique to the block instance
+
+  @example
+  {% render 'vl-typo-css', s: block.settings, prefix: 'heading', selector: '.comparison-table--abc .comparison-table__heading' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign css = ''
+  for i in (1..3)
+    case i
+      when 1
+        assign suffix = ''
+      when 2
+        assign suffix = '_tablet'
+      else
+        assign suffix = '_mobile'
+    endcase
+    assign decl = ''
+    assign k = prefix | append: '_font' | append: suffix
+    if s[k] != blank
+      assign decl = decl | append: 'font-family:var(--font-' | append: s[k] | append: '--family) !important;'
+    endif
+    assign k = prefix | append: '_weight' | append: suffix
+    if s[k] != blank
+      assign decl = decl | append: 'font-weight:' | append: s[k] | append: ' !important;'
+    endif
+    assign k = prefix | append: '_case' | append: suffix
+    if s[k] != blank
+      assign decl = decl | append: 'text-transform:' | append: s[k] | append: ' !important;'
+    endif
+    assign k = prefix | append: '_letter_spacing' | append: suffix
+    if s[k] != blank
+      assign decl = decl | append: 'letter-spacing:' | append: s[k] | append: 'px !important;'
+    endif
+    assign k = prefix | append: '_line_height' | append: suffix
+    if s[k] != blank and s[k] > 0
+      assign lh = s[k] | divided_by: 100.0
+      assign decl = decl | append: 'line-height:' | append: lh | append: ' !important;'
+    endif
+    if decl != blank
+      assign rule = selector | append: '{' | append: decl | append: '}'
+      case i
+        when 1
+          assign css = css | append: rule
+        when 2
+          assign css = css | append: '@media screen and (min-width:750px) and (max-width:989px){' | append: rule | append: '}'
+        else
+          assign css = css | append: '@media screen and (max-width:749px){' | append: rule | append: '}'
+      endcase
+    endif
+  endfor
+-%}
+{%- if css != blank -%}
+  <style>{{ css }}</style>
+{%- endif -%}

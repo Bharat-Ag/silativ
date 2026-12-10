@@ -10,6 +10,10 @@
 
 {% assign block_settings = block.settings %}
 {% render 'button-custom-styles', block_settings: block_settings, block_id: block.id %}
+{%- liquid
+  assign typo_selector = '.' | append: block_settings.style_class | append: '--' | append: block.id
+  render 'vl-typo-css', s: block_settings, prefix: 'typo', selector: typo_selector
+-%}
 
 <a
   {% if link == blank %}
